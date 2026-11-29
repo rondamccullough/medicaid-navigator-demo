@@ -1,4 +1,4 @@
-# Google AdSense setup — site code prepared; account activation pending
+# Google AdSense setup — code installed; account activation pending
 
 ## Correct site to add in AdSense
 
@@ -7,14 +7,17 @@
 
 Add the canonical root domain to AdSense. Do not add the legacy `benefits.radiantmotivenavigator.com` alias as a separate site, and do not add the separate FQHC Clinic Track site as part of this setup.
 
-The public-benefits site is deployed separately on Netlify from GitHub branch `public-medicaid-ad-revenue-mvp-2026-11`, with `public-medicaid` as its publish directory. The shared `adsense-loader.js` is included on the public content pages. The 404, Privacy, and Terms pages intentionally do not load AdSense.
+The public-benefits site is deployed separately on Netlify from GitHub branch `public-medicaid-ad-revenue-mvp-2026-11`, with `public-medicaid` as its publish directory. The exact AdSense code snippet supplied from the owner's AdSense account is now placed directly inside the `<head>` of all 12 public-benefits content pages. The old `adsense-loader.js` references have been removed from those pages; the file remains as an unused legacy file. The 404, Privacy, and Terms pages intentionally do not load AdSense. The separate FQHC Clinic Track site was not changed.
 
 ## Current implementation status
 
-- Shared AdSense loader: present on the public content pages.
-- Publisher ID: intentionally blank; no AdSense ad request is made yet.
-- Google AdSense account connection: not visible in the repository; account status must be checked in the owner's AdSense dashboard.
-- Site verification and review request: not confirmed.
+- AdSense publisher code: installed directly in the HTML `<head>` on all 12 public-benefits content pages.
+- Publisher ID installed: `ca-pub-3511813244755014`.
+- GitHub branch: `public-medicaid-ad-revenue-mvp-2026-11`; latest code-installation commit: `739a53719b006e29e12c36797dca4227dcc863fd`.
+- Repository verification: all 12 eligible pages contain the code exactly once in `<head>`; the 404, Privacy, and Terms pages contain no AdSense code.
+- Legacy loader: references removed from the content pages; `adsense-loader.js` remains unused and must not be configured separately.
+- Netlify live deployment: not independently confirmed; verify that the latest production deploy for the configured branch is published before clicking Verify.
+- Google AdSense account connection, site verification, and review request: not confirmed; check the owner's AdSense dashboard.
 - Auto Ads and Privacy & messaging configuration: account-side steps; not confirmed.
 - `ads.txt`: not yet created because the exact publisher record has not been supplied.
 - Privacy notice: currently states that advertising is not enabled. Update it before ads are activated.
@@ -26,9 +29,9 @@ Do not publish a placeholder publisher ID, invent an `ads.txt` line, or copy ano
 1. Sign in to the owner's Google account at https://adsense.google.com/ and complete the AdSense account onboarding.
 2. In AdSense, choose **Add site** and add `radiantmotivenavigator.com` as the site. Complete the account information and payment setup requested by Google.
 3. Open the site's **Connect your site to AdSense** flow. Choose the AdSense code snippet verification method, or use the Google-provided meta-tag method if AdSense offers it for this site.
-4. Copy the publisher ID from the code Google generates. It has the format `ca-pub-` followed by 16 digits. Send only that publisher ID here so it can be inserted into `public-medicaid/adsense-loader.js`. Do not send passwords, payment details, tax information, or account recovery codes.
-5. **Install the code before requesting review.** The publisher ID must be added to the live site before you click Verify and Request review. Do not wait for approval to add the code. Google requires the code in the page head on pages where ads will appear.
-6. After the site code is updated and deployed, return to AdSense, confirm that the code is installed, click **Verify**, and then click **Request review**.
+4. The exact code from your AdSense account has already been installed in the `<head>` of the 12 public-benefits content pages. The publisher ID in the committed code is `ca-pub-3511813244755014`. No Google password, payment details, tax information, or recovery codes were needed.
+5. **Confirm the deployment is live before requesting review.** The code is committed to the configured production branch, but the live Netlify deployment must finish first. Open the live site and inspect the page source on a content page to confirm the publisher code is present in `<head>`. Google requires the code in the page head on pages where ads will appear.
+6. Once the live deployment is confirmed, return to AdSense, check the box confirming the code is installed, click **Verify**, and then click **Request review**.
 7. Google reviews the site for policy compliance. Google says this usually takes a few days, but can take 2–4 weeks. Check the Sites area and respond to any review feedback. Do not describe the site as approved until Google confirms it is ready to show ads.
 8. After the code is live, use the AdSense Auto Ads preview to inspect mobile and desktop placements. Apply and save the settings only after reviewing the preview. Exclude placements that interrupt the tools or could be mistaken for official Medicaid application, renewal, or agency links.
 9. Configure the appropriate consent messages in **Privacy & messaging** before serving ads to visitors in jurisdictions where consent or opt-out messaging is required.
