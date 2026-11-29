@@ -9,12 +9,12 @@ A public-facing utility website separate from the paid FQHC Clinic Track. Medica
 - app.js: homepage rendering and Medicaid next-step builder. No backend, user account, or patient data store.
 - tool-pages.js: browser-only logic for the original activity planner, renewal checklist, and notice deadline calculator.
 - extra-tools.js: browser-only logic for the weekly-to-monthly hours converter, income frequency converter, notice response planner, and agency call preparation sheet.
-- adsense-loader.js: shared, owner-configurable AdSense Auto Ads loader. The publisher ID is intentionally blank until the owner receives it from Google.
+- AdSense publisher code: exact snippet for `ca-pub-3511813244755014` is installed directly in the `<head>` of all 12 public-benefits content pages; the old `adsense-loader.js` file is unused.
 - Focused search landing pages: `medicaid-80-hour-tracker.html`, `medicaid-renewal-checklist.html`, `medicaid-notice-deadline-calculator.html`, `medicaid-hours-converter.html`, `medicaid-income-converter.html`, `medicaid-notice-action-planner.html`, and `medicaid-call-prep.html`.
 - styles.css and components.css: responsive visual system, accessible controls, and print layout.
 - guides.html: original Medicaid educational content and official references.
 - about.html, editorial-policy.html, privacy.html, terms.html: trust, source, privacy, and use disclosures.
-- ADSENSE-SETUP.md: owner-side AdSense Auto Ads setup sequence based on the uploaded video transcript.
+- ADSENSE-SETUP.md: owner-side AdSense deployment verification, site review, Auto Ads, consent, privacy, and `ads.txt` steps.
 - ../social-bot/: approval-first social post generator; it creates draft content and does not publish to social networks.
 
 ## Utility tools in the current Medicaid module
