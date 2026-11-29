@@ -1,4 +1,6 @@
-# Optional Medicaid-only host alias
+# Legacy benefits hostname -> root canonical domain
+http://benefits.radiantmotivenavigator.com/* https://radiantmotivenavigator.com/:splat 301!
+https://benefits.radiantmotivenavigator.com/* https://radiantmotivenavigator.com/:splat 301!# Optional Medicaid-only host alias
 http://medicaid.radiantmotivenavigator.com/* https://radiantmotivenavigator.com/medicaid/:splat 301!
 https://medicaid.radiantmotivenavigator.com/* https://radiantmotivenavigator.com/medicaid/:splat 301!
 
