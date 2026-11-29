@@ -1,13 +1,25 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <meta name="theme-color" content="#102b3f">
+    <link rel="icon" type="image/png" sizes="180x180" href="/brand/radiant-motive-navigator-icon.png">
+    <link rel="apple-touch-icon" href="/brand/radiant-motive-navigator-icon.png">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Radiant Motive Navigator">
+    <meta property="og:url" content="https://app.radiantmotivenavigator.com/">
+    <meta property="og:title" content="Maryland Medicaid Navigation Guide | Radiant Motive Navigator">
+    <meta property="og:description" content="A guided Maryland Medicaid navigation resource for members, applicants, clinics and community helpers. General information only; Maryland determines eligibility and deadlines.">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Maryland Medicaid Navigation Guide | Radiant Motive Navigator">
+    <meta name="twitter:description" content="A guided Maryland Medicaid navigation resource for members, applicants, clinics and community helpers. General information only; Maryland determines eligibility and deadlines.">
+    
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="color-scheme" content="dark">
     <title>Maryland Medicaid Navigation Guide | Radiant Motive Navigator</title>
     <meta name="description" content="A guided Maryland Medicaid navigation resource for members, applicants, clinics and community helpers. General information only; Maryland determines eligibility and deadlines.">
     <style>
-        :root { box-sizing: border-box; padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); color-scheme: dark; }
+        .rmn-brand-name{font-size:clamp(18px,4.6vw,24px);line-height:1.1;font-weight:900;letter-spacing:.09em;color:#fff}.rmn-brand-name strong{color:#d89d43;font-weight:900}.rmn-brand-subtitle{font-size:10px;letter-spacing:.16em;color:#2dd4bf;font-weight:800;margin-top:6px}@media(max-width:480px){.rmn-brand-subtitle{font-size:9px;letter-spacing:.12em}}\n        :root { box-sizing: border-box; padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); color-scheme: dark; }
         html { scroll-padding-top: env(safe-area-inset-top, 0px); }
         .opt { display: block; width: 100%; text-align: left; background-color: #0f172a; color: #f8fafc; border: 1px solid #334155; border-radius: 8px; padding: 14px; margin-bottom: 10px; font-size: 14px; font-family: inherit; cursor: pointer; }
         .opt:hover, .opt:focus-visible { border-color: #2dd4bf; background-color: #134e4a; outline: none; }
@@ -50,8 +62,8 @@
 <body style="background-color: #0f172a; color: #f8fafc; font-family: sans-serif; padding: 20px; margin: 0;">
 
     <!-- HEADER AREA -->
-    <div style="background-color: #020617; padding: 15px; border-radius: 8px; margin-bottom: 20px; border: 1px solid #1e293b;">
-        <span style="color: #10b981; font-weight: bold; font-size: 16px;">🟢 RADIANT MOTIVE NAVIGATOR • MARYLAND MEDICAID GUIDE</span>
+    <div style="background-color: #102b3f; padding: 16px; border-radius: 10px; margin-bottom: 20px; border: 1px solid #d89d43; box-shadow: 0 12px 28px rgba(0,0,0,.18);">
+        <div class="rmn-brand-lockup" aria-label="Radiant Motive Navigator"><div class="rmn-brand-name"><span>RADIANT</span> <strong>MOTIVE</strong></div><div class="rmn-brand-subtitle">NAVIGATOR <span aria-hidden="true">•</span> MARYLAND MEDICAID GUIDE</div></div>
         <div role="group" aria-label="Choose language" style="margin-top: 10px; display: flex; flex-wrap: wrap; gap: 6px;"><button class="lang" id="lang-en" aria-pressed="true" onclick="setLang('en')">English</button><button class="lang" id="lang-es" aria-pressed="false" onclick="setLang('es')">Español</button><button class="lang" id="lang-zh" aria-pressed="false" onclick="setLang('zh')">中文</button><button class="lang" id="lang-ko" aria-pressed="false" onclick="setLang('ko')">한국어</button><button class="lang" id="lang-vi" aria-pressed="false" onclick="setLang('vi')">Tiếng Việt</button></div>
         <div id="hdr-sub" style="color: #94a3b8; font-size: 11px; margin-top: 6px; line-height: 1.5;">Maryland Medicaid 2027 guide • General information only, not legal or eligibility advice • Guidance reviewed Nov. 22, 2026. Confirm details with the state</div>
     </div>
