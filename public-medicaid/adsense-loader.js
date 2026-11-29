@@ -1,8 +1,8 @@
-/* 
- * Google AdSense loader for every public-benefits page.
- * After Google approves the site, replace the empty string below with the
- * publisher ID shown in the AdSense account (format: ca-pub- followed by 16 digits).
- * Auto Ads must also be enabled in the AdSense dashboard.
+/*
+ * Google AdSense loader for the public-benefits content pages.
+ * When Google issues the publisher ID, enter it below BEFORE site verification
+ * and the site-review request. Do not wait for approval to install the code.
+ * Auto Ads and consent settings are configured separately in AdSense.
  */
 (function () {
   "use strict";
