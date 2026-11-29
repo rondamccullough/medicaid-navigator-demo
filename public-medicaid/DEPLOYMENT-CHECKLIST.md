@@ -1,35 +1,38 @@
 # Public Benefits Navigator — deployment checklist
 
 ## Selected host
-- Primary: https://benefits.radiantmotivenavigator.com/
-- Medicaid hub: https://benefits.radiantmotivenavigator.com/medicaid/
-- Optional alias: https://medicaid.radiantmotivenavigator.com (redirects to the Medicaid hub once assigned in Netlify).
+- Canonical primary: https://radiantmotivenavigator.com/
+- Medicaid hub: https://radiantmotivenavigator.com/medicaid/
+- `www.radiantmotivenavigator.com` redirects to the canonical primary domain.
+- Legacy `benefits.radiantmotivenavigator.com` remains an alias that redirects to the canonical primary domain.
+- The optional `medicaid.radiantmotivenavigator.com` alias is not required for the current deployment.
 
 ## Keep the two products separate
-Create a **new Netlify site** connected to the existing GitHub repository. Do not edit the current FQHC site's Netlify project or production settings.
+The public-benefits site is a separate Netlify deployment. Do not change the existing FQHC site's Netlify project, production branch, domain, or build settings.
 
-## Netlify build settings
+## Existing Netlify build settings
+- Netlify site: `luxury-nougat-349ccc`
 - Repository: `rondamccullough/medicaid-navigator-demo`
 - Production branch: `public-medicaid-ad-revenue-mvp-2026-11`
 - Base directory: repository root (blank/default)
 - Build command: blank
 - Publish directory: `public-medicaid`
-- This is a static site; no Node build, database, server, or patient-data service is required.
+- Static HTML/CSS/JavaScript; no Node build, database, server, or patient-data service is required.
 
-Deploy first to the temporary `.netlify.app` URL and test all pages and tools. Then add `benefits.radiantmotivenavigator.com` in the new site's Domain management screen. Netlify will show the exact DNS record to use.
+## Domain and DNS
+The root domain is the canonical host. The `www` host redirects to it, and the legacy `benefits` host is retained as an alias that redirects to it. Do not change the existing Google Workspace MX/TXT records. The optional `medicaid` host alias is not needed for AdSense or the current canonical setup.
 
-## DNS setup
-For an externally managed domain, add the custom domain in Netlify first, then create the CNAME record for host `benefits` using the exact target shown in Netlify. If you add the optional `medicaid` alias, add it as a domain alias on the same site and create its CNAME using the exact target shown. Do not alter existing mail-related MX/TXT records.
-
-## Pre-launch tests
+## Pre-launch and maintenance checks
 - Open the homepage, Medicaid hub, guides, each tool page, About, Editorial Standards, Privacy, and Terms.
 - Test the state selector and next-step builder.
 - Test the hours planner, renewal checklist, and deadline calculator on mobile and desktop.
 - Confirm that state data and official links are current.
-- Confirm HTTPS works for the primary domain and optional alias.
+- Confirm HTTPS works for the canonical domain and its configured aliases.
 - Check `/robots.txt` and `/sitemap.xml`.
-- Verify the primary domain in Google Search Console and submit the sitemap.
-- Update the social workflow repository variable `PUBLIC_MEDICAID_SITE_URL` if needed.
+- Verify the canonical root domain in Google Search Console and submit the sitemap if not already done.
+- If setting `PUBLIC_MEDICAID_SITE_URL` for the social workflow, use `https://radiantmotivenavigator.com/`.
 
-## Monetization gate
-No AdSense script, publisher ID, consent configuration, or live ads are included. Complete the owner-side setup in `ADSENSE-SETUP.md` only after the domain is live and content has been tested. Approval and revenue are not guaranteed.
+## AdSense readiness
+The shared AdSense loader is included on the public content pages, but its publisher ID is intentionally blank. It makes no AdSense request until the owner supplies the exact publisher ID. The 404, Privacy, and Terms pages do not load the AdSense script. No placeholder publisher ID or placeholder `ads.txt` record is used.
+
+Follow `ADSENSE-SETUP.md` for the owner-side AdSense account connection, site verification, review, Auto Ads, consent, privacy disclosures, and optional recommended `ads.txt` setup. Approval and revenue are not guaranteed.
