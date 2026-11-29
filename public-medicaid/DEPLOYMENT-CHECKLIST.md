@@ -33,6 +33,12 @@ The root domain is the canonical host. The `www` host redirects to it, and the l
 - If setting `PUBLIC_MEDICAID_SITE_URL` for the social workflow, use `https://radiantmotivenavigator.com/`.
 
 ## AdSense readiness
-The shared AdSense loader is included on the public content pages, but its publisher ID is intentionally blank. It makes no AdSense request until the owner supplies the exact publisher ID. The 404, Privacy, and Terms pages do not load the AdSense script. No placeholder publisher ID or placeholder `ads.txt` record is used.
+- The exact publisher code for `ca-pub-3511813244755014` is installed directly in the `<head>` of all 12 public-benefits content pages.
+- The 404, Privacy, and Terms pages do not load the AdSense script.
+- Old references to `adsense-loader.js` were removed from eligible pages; the legacy file remains unused.
+- The FQHC Clinic Track deployment was not changed.
+- Code is committed to production branch `public-medicaid-ad-revenue-mvp-2026-11` (latest commit: `739a53719b006e29e12c36797dca4227dcc863fd`).
+- Confirm the latest Netlify deployment is published and inspect the live page source before clicking Verify in AdSense.
+- No `ads.txt` file has been created; add only the exact record supplied by the AdSense account.
 
-Follow `ADSENSE-SETUP.md` for the owner-side AdSense account connection, site verification, review, Auto Ads, consent, privacy disclosures, and optional recommended `ads.txt` setup. Approval and revenue are not guaranteed.
+Follow `ADSENSE-SETUP.md` for the owner-side AdSense account connection, live deployment check, site verification, review, Auto Ads, consent, privacy disclosures, and optional recommended `ads.txt` setup. Approval and revenue are not guaranteed.
