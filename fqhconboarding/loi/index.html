@@ -58,7 +58,7 @@ footer{max-width:850px;margin:auto;padding:0 20px 30px;color:var(--muted);font-s
   <p>This letter records the organization's non-binding interest in exploring Radiant Motive Navigator, a browser-based, non-clinical navigation guide designed to organize public program information into clear, repeatable steps and direct users to official resources and enrollment assistance.</p>
 
   <h3>Interest in a 14-day evaluation</h3>
-  <p>The organization is interested in discussing a no-charge, 14-day evaluation of the Navigator at mutually agreed clinic locations. Radiant Motive will separately confirm the evaluation start date. Signing this letter does not start the evaluation.</p>
+  <p>The organization requests a no-charge, 14-day evaluation of the Navigator at the clinic locations identified in its FQHC request. When the authorized representative submits this electronic acknowledgment, the 14-day evaluation begins and the start and end dates are emailed to the organization contact.</p>
 
   <h3>Non-binding status</h3>
   <p>This letter is an expression of interest only. It is not a purchase order, contract, pilot agreement, procurement approval, endorsement, or commitment to purchase, license, deploy, or continue using the Navigator. Either party may end exploratory discussions at any time.</p>
@@ -74,7 +74,7 @@ footer{max-width:850px;margin:auto;padding:0 20px 30px;color:var(--muted);font-s
   </ul>
 
   <h3>Authorized representative acknowledgment</h3>
-  <p>By submitting the electronic acknowledgment below, the representative confirms only that the organization is open to further exploratory discussion about a no-charge 14-day evaluation. This signature does not commit the organization to participate, purchase, pay, or proceed.</p>
+  <p>By submitting the electronic acknowledgment below, the representative confirms that the organization is requesting the no-charge 14-day evaluation. This signature does not commit the organization to purchase, pay, continue after the evaluation, or proceed with a paid deployment.</p>
 
   <div class="no-print">
    <button class="printButton" type="button" onclick="window.print()">Print / Save this LOI as PDF</button>
@@ -92,12 +92,12 @@ footer{max-width:850px;margin:auto;padding:0 20px 30px;color:var(--muted);font-s
      <input id="signatureEmail" name="signatureEmail" type="email" maxlength="180" autocomplete="email" required>
     </div>
     <label class="check"><input id="authorized" type="checkbox" required><span>I am authorized to express this non-binding interest on behalf of the organization named above.</span></label>
-    <label class="check"><input id="consent" type="checkbox" required><span>I intend to sign this letter electronically by typing my name and submitting this form. I understand this letter is non-binding, does not start the evaluation, and does not authorize billing.</span></label>
+    <label class="check"><input id="consent" type="checkbox" required><span>I intend to sign this letter electronically by typing my name and submitting this form. I understand this letter is non-binding, starts the requested no-charge 14-day evaluation, and does not authorize billing or automatic conversion to a paid service.</span></label>
     <button id="signButton" type="submit">Sign and return non-binding LOI</button>
    </form>
   </div>
   <div id="status" role="status" aria-live="polite"></div>
-  <p class="small">Terms version: RMN-FQHC-LOI-2026-11-v1. The signature record includes the typed name, title, email, timestamp, and terms version. The signed PDF is emailed to the signer, the original contact, and Radiant Motive.</p>
+  <p class="small">Terms version: RMN-FQHC-LOI-2026-11-v1. The signature record includes the typed name, title, email, timestamp, and terms version. The signed PDF is emailed to the signer, the original contact, and Radiant Motive. The requested 14-day no-charge evaluation starts automatically when the signature is recorded.</p>
   <p class="small">This is a simple typed-name electronic acknowledgment, not a third-party certified e-signature workflow. Obtain legal review before relying on it for a binding contract.</p>
  </section>
 </main>
@@ -137,7 +137,7 @@ footer{max-width:850px;margin:auto;padding:0 20px 30px;color:var(--muted);font-s
    const data=await response.json();
    if(!response.ok||!data.ok)throw new Error(data.error||"Signature could not be recorded.");
    status.className="";
-   status.innerHTML="<strong>LOI signed successfully.</strong><p>The signed PDF has been created and emailed to the signer, the organization contact, and Radiant Motive. The letter does not start the evaluation or authorize billing. Radiant Motive will confirm the evaluation start separately.</p>";
+   status.innerHTML="<strong>LOI signed successfully.</strong><p>The signed PDF has been created and emailed to the signer, the organization contact, and Radiant Motive. The requested 14-day no-charge evaluation has started. No automatic conversion or billing will occur.</p>";
    status.style.display="block";form.style.display="none";
   }catch(error){showError(error.message);}
   finally{button.disabled=false;button.textContent="Sign and return non-binding LOI";}
