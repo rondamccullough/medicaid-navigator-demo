@@ -8,7 +8,7 @@ const SHEETS = {
       "clinicSitesProvided","clinicLocationsText","stage","loiStatus","loiSignedAt",
       "loiSignerName","loiSignerTitle","loiSignerEmail","loiTermsVersion","loiPdfFileId",
       "loiPdfUrl","evaluationStatus","evaluationStart","evaluationEnd","reminder7Sent",
-      "reminder2Sent","reminderEndSent","selectedClinicCount","monthlyPricePerClinic",
+      "reminder2Sent","reminderEndSent","selectedClinicCount","selectedClinicIds","monthlyPricePerClinic",
       "checkoutSessionId","checkoutUrl","stripeCustomerId","stripeSubscriptionId",
       "subscriptionStatus","lastStripeEventId","updatedAt"
     ]
@@ -349,6 +349,7 @@ function listRecords_() {
       evaluationStart: obj.evaluationStart,
       evaluationEnd: obj.evaluationEnd,
       selectedClinicCount: obj.selectedClinicCount,
+      selectedClinicIds: obj.selectedClinicIds,
       checkoutUrl: obj.checkoutUrl,
       subscriptionStatus: obj.subscriptionStatus,
       stripeSubscriptionId: obj.stripeSubscriptionId,
@@ -362,11 +363,19 @@ function listRecords_() {
 function prepareCheckout_(p) {
   const record = findOrganization_(clean_(p.organizationId, 80));
   if (!record) throw new Error("Organization not found.");
-  const clinicCount = parseInt(p.clinicCount, 10);
-  const reported = parseInt(record.object.reportedClinicCount, 10) || 0;
-  if (!clinicCount || clinicCount < 1 || clinicCount > reported) {
-    throw new Error("Choose a participating clinic count between 1 and the reported clinic count (" + reported + ").");
+  const clinicIds = Array.isArray(p.clinicIds) ? p.clinicIds.map(function(id) { return clean_(id, 80); }).filter(Boolean) : [];
+  const uniqueIds = clinicIds.filter(function(id, index) { return clinicIds.indexOf(id) === index; });
+  const clinicCount = uniqueIds.length;
+  if (!clinicCount) throw new Error("Select at least one named clinic location before creating checkout.");
+  const clinicSheet = getSpreadsheet_().getSheetByName("Clinic Sites");
+  const clinicValues = clinicSheet.getDataRange().getValues();
+  const organizationClinicIds = [];
+  for (let i = 1; i < clinicValues.length; i++) {
+    if (String(clinicValues[i][1]) === String(record.object.organizationId)) organizationClinicIds.push(String(clinicValues[i][0]));
   }
+  if (!organizationClinicIds.length) throw new Error("Add clinic site names to this FQHC record before checkout.");
+  const invalidIds = uniqueIds.filter(function(id) { return organizationClinicIds.indexOf(id) < 0; });
+  if (invalidIds.length) throw new Error("One or more selected clinic locations do not belong to this FQHC.");
   if (record.object.evaluationStatus !== "Completed") {
     const end = record.object.evaluationEnd ? new Date(record.object.evaluationEnd) : null;
     if (!end || end.getTime() > Date.now()) {
@@ -380,6 +389,7 @@ function prepareCheckout_(p) {
     organizationName: record.object.organizationName,
     contactEmail: record.object.contactEmail,
     clinicCount: clinicCount,
+    clinicIds: uniqueIds,
     monthlyPricePerClinic: 200,
     monthlyTotal: clinicCount * 200
   };
@@ -388,12 +398,14 @@ function prepareCheckout_(p) {
 function recordCheckout_(p) {
   const record = findOrganization_(clean_(p.organizationId, 80));
   if (!record) throw new Error("Organization not found.");
-  const clinicCount = parseInt(p.clinicCount, 10);
+  const clinicIds = Array.isArray(p.clinicIds) ? p.clinicIds.map(function(id) { return clean_(id, 80); }).filter(Boolean) : [];
+  const clinicCount = clinicIds.length;
   const checkoutUrl = clean_(p.checkoutUrl, 1000);
   const sessionId = clean_(p.checkoutSessionId, 180);
   if (!checkoutUrl || !sessionId || !clinicCount) throw new Error("Checkout details are incomplete.");
   updateOrganization_(record.object.organizationId, {
     selectedClinicCount: clinicCount,
+    selectedClinicIds: JSON.stringify(clinicIds),
     monthlyPricePerClinic: 200,
     checkoutSessionId: sessionId,
     checkoutUrl: checkoutUrl,
@@ -401,7 +413,8 @@ function recordCheckout_(p) {
     subscriptionStatus: "Incomplete",
     updatedAt: new Date().toISOString()
   });
-  logEvent_(record.object.organizationId, "CHECKOUT_CREATED", "Stripe checkout created for " + clinicCount + " clinic(s); $" + (clinicCount * 200) + " per month.");
+  updateClinicStatuses_(record.object.organizationId, clinicIds, "Checkout Sent");
+  logEvent_(record.object.organizationId, "CHECKOUT_CREATED", "Stripe checkout created for " + clinicCount + " selected clinic(s); $" + (clinicCount * 200) + " per month.");
   const message = "Your Radiant Motive Navigator subscription checkout is ready. Selected clinics: " + clinicCount + ". Monthly price: $" + (clinicCount * 200) + ". No charge occurs unless you complete Stripe checkout. Checkout: " + checkoutUrl;
   sendEmail_(record.object.contactEmail, "Radiant Motive Navigator — subscription checkout", message, "<p>" + escapeHtml_(message) + "</p><p><a href=\"" + escapeHtml_(checkoutUrl) + "\">Continue to secure Stripe checkout</a></p>");
   const adminEmail = getAdminEmail_();
@@ -416,6 +429,9 @@ function paymentConfirmed_(p) {
   if (!record) throw new Error("Organization not found for Stripe checkout.");
   const now = new Date().toISOString();
   const clinicCount = parseInt(p.clinicCount, 10) || parseInt(record.object.selectedClinicCount, 10) || 1;
+  let selectedClinicIds = [];
+  try { selectedClinicIds = JSON.parse(record.object.selectedClinicIds || "[]"); } catch (e) {}
+  updateClinicStatuses_(record.object.organizationId, selectedClinicIds, "Active");
   updateOrganization_(record.object.organizationId, {
     selectedClinicCount: clinicCount,
     stripeCustomerId: clean_(p.stripeCustomerId, 180),
@@ -446,6 +462,15 @@ function subscriptionUpdated_(p) {
     updatedAt: now,
     lastStripeEventId: eventId
   });
+  if (status === "canceled" || status === "unpaid") {
+    let selectedClinicIds = [];
+    try { selectedClinicIds = JSON.parse(record.object.selectedClinicIds || "[]"); } catch (e) {}
+    updateClinicStatuses_(record.object.organizationId, selectedClinicIds, "Inactive");
+  } else if (status === "past_due") {
+    let selectedClinicIds = [];
+    try { selectedClinicIds = JSON.parse(record.object.selectedClinicIds || "[]"); } catch (e) {}
+    updateClinicStatuses_(record.object.organizationId, selectedClinicIds, "Past Due");
+  }
   logEvent_(record.object.organizationId, "SUBSCRIPTION_" + status.toUpperCase(), "Stripe subscription status changed to " + status + ".", eventId);
   const adminEmail = getAdminEmail_();
   if (adminEmail) sendEmail_(adminEmail, "Subscription status changed — " + record.object.organizationName, "Subscription status: " + status, "<p>Subscription status: " + escapeHtml_(status) + "</p>");
@@ -539,6 +564,21 @@ function createLoiPdf_(org, signer) {
   const pdfFile = folder.createFile(pdfBlob);
   DriveApp.getFileById(doc.getId()).setTrashed(true);
   return pdfFile;
+}
+
+function updateClinicStatuses_(organizationId, clinicIds, status) {
+  const sheet = getSpreadsheet_().getSheetByName("Clinic Sites");
+  const values = sheet.getDataRange().getValues();
+  if (values.length < 2) return;
+  const idSet = {};
+  (clinicIds || []).forEach(function(id) { idSet[String(id)] = true; });
+  for (let i = 1; i < values.length; i++) {
+    const rowOrgId = String(values[i][1] || "");
+    const clinicId = String(values[i][0] || "");
+    if (rowOrgId === String(organizationId) && (!clinicIds || !clinicIds.length || idSet[clinicId])) {
+      sheet.getRange(i + 1, 7).setValue(status);
+    }
+  }
 }
 
 function ensureSheet_(ss, name, headers) {
