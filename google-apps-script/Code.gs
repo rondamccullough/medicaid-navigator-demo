@@ -279,8 +279,8 @@ function signLoi_(p) {
       MailApp.sendEmail({
         to: recipients.join(","),
         subject: "Signed non-binding LOI — " + record.object.organizationName,
-        body: "Attached is the signed non-binding letter of interest for " + record.object.organizationName + ". This letter records interest only and does not start the evaluation or authorize billing.",
-        htmlBody: "<p>Attached is the signed non-binding letter of interest for <strong>" + escapeHtml_(record.object.organizationName) + "</strong>.</p><p>This letter records interest only. It does not start the evaluation or authorize billing.</p>",
+        body: "Attached is the signed non-binding letter of interest for " + record.object.organizationName + ". The requested 14-day no-charge evaluation starts now. There is no automatic conversion or billing.",
+        htmlBody: "<p>Attached is the signed non-binding letter of interest for <strong>" + escapeHtml_(record.object.organizationName) + "</strong>.</p><p>The requested 14-day no-charge evaluation starts now. There is no automatic conversion or billing.</p>",
         attachments: [pdfBlob],
         name: "Radiant Motive Navigator",
         replyTo: getAdminEmail_() || undefined
@@ -289,7 +289,20 @@ function signLoi_(p) {
       logEvent_(record.object.organizationId, "LOI_EMAIL_FAILED", "Signed LOI saved, but email delivery failed: " + String(mailError.message || mailError));
     }
   }
-  return { ok: true, signedAt: signedAt, message: "The signed LOI PDF has been created and emailed to the signer and Radiant Motive." };
+  let evaluation = null;
+  try {
+    evaluation = startEvaluation_({ organizationId: record.object.organizationId });
+  } catch (evaluationError) {
+    logEvent_(record.object.organizationId, "EVALUATION_START_FAILED", String(evaluationError.message || evaluationError));
+  }
+  return {
+    ok: true,
+    signedAt: signedAt,
+    evaluationStarted: !!evaluation,
+    evaluationStart: evaluation ? evaluation.evaluationStart : "",
+    evaluationEnd: evaluation ? evaluation.evaluationEnd : "",
+    message: evaluation ? "The signed LOI PDF has been emailed and the requested 14-day no-charge evaluation has started." : "The LOI was signed and saved. Radiant Motive must manually start the evaluation from the admin dashboard."
+  };
 }
 
 function startEvaluation_(p) {
