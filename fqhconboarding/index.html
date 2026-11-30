@@ -107,8 +107,8 @@ footer{max-width:980px;margin:0 auto;padding:0 20px 34px;color:var(--muted);font
     </div>
     <div class="field">
      <label for="clinicLocations">Clinic locations (one per line)</label>
-     <textarea id="clinicLocations" name="clinicLocations" maxlength="5000" placeholder="Clinic name | City, State&#10;Clinic name | City, State"></textarea>
-     <div class="hint">Optional at this stage. Use one clinic per line, with a vertical bar between the clinic name and city/state.</div>
+     <textarea id="clinicLocations" name="clinicLocations" maxlength="5000" required placeholder="Clinic name | City, State&#10;Clinic name | City, State"></textarea>
+     <div class="hint">Required: enter one line for every clinic location in the count above. Use a vertical bar between the clinic name and city/state. These become separate child clinic records under the parent FQHC.</div>
     </div>
     <div class="hp" aria-hidden="true">
      <label for="companyFax">Leave this field blank</label>
