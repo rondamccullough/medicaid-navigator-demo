@@ -77,3 +77,18 @@ The project is configured for Netlify static hosting. The production branch is `
 ## South Carolina policy references
 
 See [data/sc/SOURCES.md](data/sc/SOURCES.md) for the official SCDHHS, CMS and DSS source basis and important policy qualifications.
+
+
+## FQHC evaluation and onboarding
+
+The FQHC flow is a separate organization-level workflow and does not collect patient information.
+
+- [FQHC evaluation overview](/fqhc/)
+- [Nonbinding 14-day FQHC LOI](/loi/)
+- [Clinic-site activation page](/fqhc/activate/)
+- [Free setup instructions](automation/SETUP.md)
+- [Tally form specification](automation/TALLY_FORM_SETUP.md)
+
+The proposed evaluation is no-cost for 14 days and starts only after separate coordination and approval. Signing the LOI does not create a purchase commitment or payment obligation. The proposed post-evaluation subscription is $200 per participating clinic site per month, activated only by a separate Stripe checkout. The workflow uses Tally Free, Google Sheets/Apps Script, the existing Netlify Free project, and the existing Stripe account; it does not use HubSpot or require a new paid CRM/workflow subscription.
+
+The current clinic preview is display-only, not an authenticated private tenant or production integration. Keep patient names, Medicaid IDs, diagnoses, notices, and medical records out of the onboarding form and tracking sheet.
