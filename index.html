@@ -107,21 +107,8 @@
     </div>
 
     <!-- INVESTOR TELEMETRY PANEL LAYER -->
-    <div class="muted" style="line-height: 1.6; margin-bottom: 12px;"><span id="privacy-copy">Privacy: This preview does not ask for your name, Medicaid ID, health details or documents and has no document-upload feature. The website host may process standard technical information such as IP address, browser/device details and request timestamps. Patient-level analytics and clinic reporting are disabled in this preview. Do not enter personal information. Maryland determines eligibility and deadlines.</span> <button id="analytics-toggle" class="lang" style="margin-left: 0;" onclick="toggleDemo()">View Demonstration Analytics</button></div>
-    <div id="demo-panel" style="display: none; background-color: #020617; padding: 15px; border-radius: 8px; border: 1px solid #1e293b;">
-        <div style="font-size: 12px; color: #94a3b8; font-weight: bold; text-transform: uppercase;">Demo Analytics Preview (simulated)</div>
-        <div style="font-size: 11px; color: #64748b; margin-top: 4px; margin-bottom: 10px;">Shows example event fields a configured clinic version could report. Simulated for this root demo; nothing is stored or sent.</div>
+    <div class="muted" style="line-height: 1.6; margin-bottom: 12px;"><span id="privacy-copy">Privacy: This preview does not ask for your name, Medicaid ID, health details or documents and has no document-upload feature. The website host may process standard technical information such as IP address, browser/device details and request timestamps. Patient-level analytics and clinic reporting are disabled in this preview. Do not enter personal information. Maryland determines eligibility and deadlines.</span></div>
 
-        <div style="font-size: 12px; font-family: monospace; margin-bottom: 6px;">
-            Active Logic Node: <span id="telemetry-node" style="color: #f59e0b;">WELCOME_SCREEN</span>
-        </div>
-        <pre id="telemetry-json" style="background-color: #0f172a; padding: 10px; border-radius: 4px; border: 1px solid #1e293b; color: #2dd4bf; font-family: monospace; font-size: 11px; margin: 0; overflow-x: auto;"></pre>
-    </div>
-
-    <style>
-      /* Public-facing pages never expose internal diagnostics or simulated event payloads. */
-      #demo-panel, #analytics-toggle { display: none !important; }
-    </style>
     <script>
         const navigationEngine = {
             "WELCOME_SCREEN": {
@@ -343,7 +330,6 @@
         let current = 'WELCOME_SCREEN';
         const BACK = { en: '← Back', es: '← Atrás', zh: '← 返回', ko: '← 뒤로', vi: '← Quay lại' };
         function goBack() { if (history.length > 1) { history.pop(); render(history[history.length - 1], true); } }
-        function toggleDemo() { const d = document.getElementById('demo-panel'); d.style.display = d.style.display === 'none' ? 'block' : 'none'; }
         let lang = 'en';
         const LANGUAGE_NOTES = {
             es: 'Nota de idioma: Algunas explicaciones detalladas pueden aparecer en inglés. Para recibir ayuda en su idioma, llame al 855-642-8572 (TTY 711).',
@@ -707,19 +693,6 @@ const ES = {
             });
 
             renderResult(nodeId);
-            document.getElementById('telemetry-node').textContent = nodeId + ' · ' + navigationEngine[nodeId].name;
-            document.getElementById('telemetry-json').textContent = JSON.stringify({
-                node: nodeId,
-                previous_node: history.length > 1 ? history[history.length - 2] : null,
-                session_step: history.length,
-                step: node.step,
-                phase: node.name,
-                available_transitions: node.options.map(function (o) { return o.next; }),
-                path_history: history,
-                selected_region: selectedRegion || null,
-                data_stored: 'none (demo only)',
-                timestamp: new Date().toISOString()
-            }, null, 2);
         }
 
         history = [];
@@ -753,7 +726,6 @@ const ES = {
   // Configured clinic IDs are recognized; "preview" permits a display-only prospect label without creating a tenant.
   var clinicSlug = Object.prototype.hasOwnProperty.call(CLINIC_DIRECTORY, rawSlug) ? rawSlug : '';
   var isGenericPreview = rawSlug === 'preview';
-  var isDebug = params.get('debug') === 'true';
   var requestedDisplayName = (params.get('clinic_name') || '').trim().slice(0, 80);
   var clinicName = clinicSlug ? (requestedDisplayName || CLINIC_DIRECTORY[clinicSlug]) : (isGenericPreview ? requestedDisplayName : '');
   window.__rmClinicName = clinicName;
@@ -818,12 +790,6 @@ const ES = {
   window.refreshClinicPreviewNote = showClinicPreviewNote;
   window.refreshPolicyBanner = function () { showBanner(); showClinicPreviewNote(); };
 
-  if (!isDebug) {
-    var toggle = document.getElementById('analytics-toggle');
-    var panel = document.getElementById('demo-panel');
-    if (toggle) toggle.style.display = 'none';
-    if (panel) panel.style.display = 'none';
-  }
   showBanner();
   applyClinic();
 })();;
