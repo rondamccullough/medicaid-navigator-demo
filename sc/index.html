@@ -40,7 +40,6 @@ h1{font-size:clamp(23px,4.5vw,34px);line-height:1.2;margin:10px 0;color:#fff}#su
     <div class="languages" role="group" aria-label="Choose language">
       <button class="lang" id="enBtn" aria-pressed="true" type="button">English</button>
       <button class="lang" id="esBtn" aria-pressed="false" type="button">Español</button>
-      <a class="pill" href="/" aria-label="Return to Maryland demo">Maryland demo ↗</a>
     </div>
   </div>
   <p class="tagline" id="tagline">A clearer path through South Carolina coverage questions.</p>
@@ -48,15 +47,15 @@ h1{font-size:clamp(23px,4.5vw,34px);line-height:1.2;margin:10px 0;color:#fff}#su
 <section class="notice" aria-label="Important South Carolina policy distinction">
   <details open>
     <summary id="noticeSummary">Important: the federal 80-hour rule and Palmetto Pathways are different</summary>
-    <div id="noticeBody">Loading the current South Carolina policy summary…</div>
+    <div id="noticeBody">South Carolina Healthy Connections coverage rules and the proposed Palmetto Pathways program are different. The federal 80-hour community engagement rule does not apply to standard Healthy Connections. Palmetto Pathways is a separate proposal; confirm its current status with SCDHHS.</div>
   </details>
 </section>
 <main class="card" id="guide" aria-live="polite">
-  <div class="eyebrow" id="step">Loading South Carolina guide…</div>
+  <div class="eyebrow" id="step">Start here</div>
   <button class="pill back" id="backBtn" type="button" hidden>← Back</button>
   <h1 id="title">South Carolina Healthy Connections Guide</h1>
-  <p id="subtitle">Loading the interactive guide…</p>
-  <div class="explain" id="explanation">Please wait while the guide loads.</div>
+  <p id="subtitle">Choose the option that best describes the coverage question you are working through.</p>
+  <div class="explain" id="explanation">This guide provides general navigation information and links to official resources. South Carolina determines eligibility. Do not enter personal or health information.</div>
   <div class="options" id="options"></div>
   <section id="result" aria-label="Navigation result"></section>
   <div class="help">
@@ -66,7 +65,7 @@ h1{font-size:clamp(23px,4.5vw,34px);line-height:1.2;margin:10px 0;color:#fff}#su
 </main>
 <p class="privacy" id="privacy">Privacy: This public demonstration does not request or store names, Medicaid IDs, diagnoses, bills, documents, or patient-level information. Do not enter personal or protected health information.</p>
 <footer class="foot">
-  <strong>Radiant Motive Navigator</strong> • Independent navigation demonstration • General information only.
+  <strong>Radiant Motive Navigator</strong> • South Carolina coverage navigation • General information only.
   This guide does not determine eligibility, submit applications, interpret an individual's case, or replace SCDHHS, CMS, Medicare, a plan, or a qualified counselor. Confirm current rules, notices, and deadlines with the responsible agency. South Carolina determines Healthy Connections eligibility.
   <br><br>Policy content last reviewed: November 23, 2026. <a href="https://www.scdhhs.gov/" target="_blank" rel="noopener noreferrer">South Carolina Department of Health and Human Services</a> • <a href="https://www.cms.gov/" target="_blank" rel="noopener noreferrer">Centers for Medicare &amp; Medicaid Services</a>
 </footer>
@@ -101,7 +100,7 @@ function render(id,push){
  var n=nodeFor(id);if(!n){$('options').innerHTML='';$('result').innerHTML='';return}
  if(push!==false){if(id==='WELCOME_SCREEN')history=[];history.push(id)}
  current=id;$('backBtn').hidden=history.length<2;
- $('step').textContent=(language==='es'?'Paso ':'Step ')+(n.step||'')+' • '+(n.name||'');
+ $('step').textContent=id==='WELCOME_SCREEN'?(language==='es'?'Comience aquí':'Start here'):(language==='es'?'Su siguiente paso':'Your next step');
  $('title').textContent=n.title||'';$('subtitle').textContent=n.subtitle||'';$('explanation').textContent=n.explanation||'';
  $('helpBox').textContent=n.help||'';$('helpBox').style.display='none';
  $('options').innerHTML='';(n.options||[]).forEach(function(o){var b=document.createElement('button');b.type='button';b.className='option';b.textContent=o.text;b.addEventListener('click',function(){render(o.next,true)});$('options').appendChild(b)});
@@ -117,7 +116,7 @@ Promise.all([
  fetch('/data/sc/locales/en.json').then(function(r){if(!r.ok)throw Error('English');return r.json()}),
  fetch('/data/sc/locales/es.json').then(function(r){if(!r.ok)throw Error('Spanish');return r.json()})
 ]).then(function(data){rules=data[0];en=data[1];es=data[2];document.title='South Carolina Healthy Connections Guide | Radiant Motive Navigator';policy();render('WELCOME_SCREEN',true)}).catch(function(){
- $('step').textContent='South Carolina guide unavailable';$('title').textContent='We could not load the South Carolina guide.';$('subtitle').textContent='Please refresh this page. If the issue continues, use the official South Carolina resources below.';$('explanation').innerHTML='<div class="error">The South Carolina navigation data did not load. No information has been submitted or stored.</div>';$('options').innerHTML='<a class="cta" href="https://www.scdhhs.gov/" target="_blank" rel="noopener noreferrer">Visit South Carolina DHHS</a>';
+ $('step').textContent='South Carolina coverage guide';$('title').textContent='The interactive guide is temporarily unavailable.';$('subtitle').textContent='Please refresh this page. If the issue continues, use the official South Carolina resources below.';$('explanation').innerHTML='<div class="error">The South Carolina navigation data did not load. No information has been submitted or stored.</div>';$('options').innerHTML='<a class="cta" href="https://www.scdhhs.gov/" target="_blank" rel="noopener noreferrer">Visit South Carolina DHHS</a>';
 });
 })();
 </script>
