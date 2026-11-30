@@ -55,7 +55,7 @@ function testConfiguration() {
 
 function doGet(e) {
   const p = e && e.parameter ? e.parameter : {};
-  if (p.action === 'unsubscribe') return unsubscribe_(String(p.token || ''));
+  if (p.action === 'unsubscribe') return unsubscribeConfirmation_(String(p.token || ''));
   if (p.action === 'health') {
     return HtmlService.createHtmlOutput('Radiant Motive Navigator evaluation endpoint is available.');
   }
@@ -68,6 +68,7 @@ function doPost(e) {
     if (p.website_url) return htmlResult_('Thank you.');
     if (p.action === 'registerEvaluation') return registerEvaluation_(p);
     if (p.action === 'signLOI') return signLOI_(p);
+    if (p.action === 'unsubscribe') return unsubscribe_(String(p.token || ''));
     return htmlResult_('This request could not be processed. Please contact Radiant Motive.');
   } catch (err) {
     console.error(err && err.stack ? err.stack : err);
@@ -256,13 +257,27 @@ function sendTouch_(sh, row, email, event, subject, body) {
   sh.getRange(row, 15, 1, 2).setValues([[event, new Date()]]);
 }
 
+function unsubscribeConfirmation_(token) {
+  if (!token) return htmlResult_('This opt-out link is incomplete. Reply to the email with your request and Radiant Motive will process it.');
+  const safeToken = escapeHtml_(token);
+  const actionUrl = ScriptApp.getService().getUrl() || getProp_('WEB_APP_URL');
+  if (!actionUrl) return htmlResult_('The opt-out service is temporarily unavailable. Reply to the email with your request.');
+  const html = '<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"></head>' +
+    '<body style="font:16px Arial,sans-serif;padding:24px;color:#17324d"><h2>Stop evaluation emails</h2>' +
+    '<p>Confirm that you want to stop evaluation-related emails for this request.</p>' +
+    '<form method="post" action="' + escapeHtml_(actionUrl) + '">' +
+    '<input type="hidden" name="action" value="unsubscribe"><input type="hidden" name="token" value="' + safeToken + '">' +
+    '<button type="submit" style="padding:12px 18px;background:#147d78;color:white;border:0;border-radius:6px">Confirm opt-out</button>' +
+    '</form></body></html>';
+  return HtmlService.createHtmlOutput(html).setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL);
+}
 function unsubscribe_(token) {
   if (!token) return htmlResult_('This opt-out link is incomplete. Reply to the email with your request and Radiant Motive will process it.');
   const sh = getSheet_(), data = sh.getDataRange().getValues();
   for (let i = 1; i < data.length; i++) {
     if (String(data[i][13]) === token) {
       sh.getRange(i + 1, 21).setValue('NO');
-      return htmlResult_('Your request has been recorded. You will not receive further evaluation-related emails for this request.');
+      return htmlResult_('Your opt-out has been recorded. You will not receive further evaluation-related emails for this request.');
     }
   }
   return htmlResult_('This opt-out link could not be matched. Reply to the email with your request and Radiant Motive will process it.');
