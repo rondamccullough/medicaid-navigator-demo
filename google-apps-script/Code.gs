@@ -595,7 +595,7 @@ function sendDailyReminders() {
       }
     }
     if (daysLeft <= 0 && !org.reminderEndSent) {
-      const msg = "Your 14-day no-charge evaluation has ended. No subscription has been created and no payment has been taken. If you wish to continue, reply to confirm the participating clinic locations and request a separate Stripe checkout.";
+      const msg = "Your 14-day no-charge evaluation has ended. No subscription has been created and no payment has been taken. If your organization wishes to continue, use the secure clinic-selection link in the day-12 continuation email to select participating locations and complete a separate Stripe checkout.";
       const ok = sendEmail_(org.contactEmail, "Your Radiant Motive Navigator evaluation has ended", msg, "<p>" + escapeHtml_(msg) + "</p>");
       if (ok) {
         updateOrganization_(org.organizationId, { reminderEndSent: new Date().toISOString(), evaluationStatus: "Completed", stage: "Evaluation Completed", updatedAt: new Date().toISOString() });
