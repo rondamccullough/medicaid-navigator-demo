@@ -103,6 +103,7 @@ a{color:#116d83}
     '<h3>'+esc(org.organizationName)+'</h3>'+
     '<div class="meta">'+esc(org.state||"")+' · '+esc(org.contactName||"")+' · <a href="mailto:'+encodeURIComponent(org.contactEmail||"")+'">'+esc(org.contactEmail||"")+'</a></div>'+
     '<div class="meta">Clinic locations reported: <strong>'+esc(String(org.reportedClinicCount||0))+'</strong> · Named in intake: '+esc(String(org.clinicSitesProvided||0))+'</div>'+
+    '<div class="meta">Clinic sites: '+((org.clinicSites||[]).length?(org.clinicSites||[]).map(function(site){return esc(site.clinicName)+(site.clinicAddress?' — '+esc(site.clinicAddress):'');}).join(' · '):'Site names pending')+'</div>'+
     '<div><span class="badge">LOI: '+esc(org.loiStatus||"Not sent")+'</span><span class="badge">Evaluation: '+esc(org.evaluationStatus||"Not started")+'</span><span class="badge">Subscription: '+esc(org.subscriptionStatus||"Not started")+'</span></div>'+
     '<div class="meta">Evaluation: '+esc(fmt(org.evaluationStart))+' → '+esc(fmt(org.evaluationEnd))+'</div>'+
     '<div class="meta">Selected clinics: '+esc(String(org.selectedClinicCount||"Not selected"))+'</div>'+
