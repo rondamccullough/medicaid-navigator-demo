@@ -57,6 +57,7 @@ The daily trigger runs at approximately 9 a.m. in the Apps Script project's time
 
 - Restrict the spreadsheet to the owner and authorized company personnel.
 - Do not share the spreadsheet publicly or place it in a broadly shared folder.
+- If a contact replies asking to stop evaluation emails, set that row's **Email Consent** field to `NO` in the private register before the next daily trigger. The reminder processor checks this field and suppresses further evaluation emails.
 - Do not collect patient data through this form.
 - The form does not upload logos; the logo is read locally by the visitor's browser.
 - Review Apps Script quotas and Google Workspace terms before scaling. This implementation is suitable for a small controlled evaluation cohort, not high-volume marketing.
