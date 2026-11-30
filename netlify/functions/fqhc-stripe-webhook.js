@@ -70,7 +70,8 @@ exports.handler = async function(event) {
     const type = stripeEvent.type;
     const object = stripeEvent.data && stripeEvent.data.object ? stripeEvent.data.object : {};
     if ((type === "checkout.session.completed" || type === "checkout.session.async_payment_succeeded") &&
-        object.mode === "subscription" && object.subscription) {
+        object.mode === "subscription" && object.subscription &&
+        (object.payment_status === "paid" || object.payment_status === "no_payment_required")) {
       await callAppsScript("payment_confirmed", {
         organizationId: object.metadata && object.metadata.organization_id,
         clinicCount: object.metadata && object.metadata.clinic_count,
