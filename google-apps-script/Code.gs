@@ -8,7 +8,7 @@ const SHEETS = {
       "clinicSitesProvided","clinicLocationsText","stage","loiStatus","loiSignedAt",
       "loiSignerName","loiSignerTitle","loiSignerEmail","loiAuthorized","loiElectronicConsent","loiTermsVersion","loiPdfFileId",
       "loiPdfUrl","evaluationStatus","evaluationStart","evaluationEnd","loiInviteSent","loiReminder9Sent",
-      "loiReminder11Sent","conversionProposalSent","reminder7Sent","reminder2Sent","reminderEndSent","selectedClinicCount","selectedClinicIds","monthlyPricePerClinic",
+      "loiReminder11Sent","conversionProposalSent","portalTokenHash","portalTokenExpires","reminder7Sent","reminder2Sent","reminderEndSent","selectedClinicCount","selectedClinicIds","monthlyPricePerClinic",
       "checkoutSessionId","checkoutUrl","stripeCustomerId","stripeSubscriptionId",
       "subscriptionStatus","lastStripeEventId","updatedAt"
     ]
@@ -103,6 +103,12 @@ function doPost(e) {
       case "prepare_checkout":
         result = prepareCheckout_(payload);
         break;
+      case "get_customer_portal":
+        result = getCustomerPortal_(payload);
+        break;
+      case "prepare_customer_checkout":
+        result = prepareCustomerCheckout_(payload);
+        break;
       case "record_checkout":
         result = recordCheckout_(payload);
         break;
@@ -174,6 +180,8 @@ function createInquiry_(p) {
     loiReminder9Sent: "",
     loiReminder11Sent: "",
     conversionProposalSent: "",
+    portalTokenHash: "",
+    portalTokenExpires: "",
     reminder7Sent: "",
     reminder2Sent: "",
     reminderEndSent: "",
@@ -418,6 +426,54 @@ function prepareCheckout_(p) {
   };
 }
 
+function getCustomerPortal_(p) {
+  const record = findOrganizationByPortalToken_(clean_(p.token, 200));
+  if (!record) throw new Error("This secure organization link is invalid or has expired. Contact Radiant Motive for a refreshed link.");
+  const values = getSpreadsheet_().getSheetByName("Clinic Sites").getDataRange().getValues();
+  const clinics = [];
+  for (let i = 1; i < values.length; i++) {
+    if (String(values[i][1]) === String(record.object.organizationId)) {
+      clinics.push({ clinicId: String(values[i][0]), clinicName: String(values[i][3]), clinicAddress: String(values[i][4]), participationStatus: String(values[i][6] || "Proposed") });
+    }
+  }
+  let selectedClinicIds = [];
+  try { selectedClinicIds = JSON.parse(record.object.selectedClinicIds || "[]"); } catch (e) {}
+  return { ok: true, organizationName: record.object.organizationName, evaluationStatus: record.object.evaluationStatus,
+    evaluationEnd: record.object.evaluationEnd, subscriptionStatus: record.object.subscriptionStatus,
+    clinics: clinics, selectedClinicIds: selectedClinicIds, monthlyPricePerClinic: 200 };
+}
+
+function prepareCustomerCheckout_(p) {
+  const record = findOrganizationByPortalToken_(clean_(p.token, 200));
+  if (!record) throw new Error("This secure organization link is invalid or has expired. Contact Radiant Motive for a refreshed link.");
+  return prepareCheckout_({ organizationId: record.object.organizationId, clinicIds: p.clinicIds });
+}
+
+function createCustomerPortalToken_() {
+  return Utilities.getUuid().replace(/-/g, "") + Utilities.getUuid().replace(/-/g, "") + Utilities.getUuid().replace(/-/g, "");
+}
+
+function sha256Hex_(value) {
+  const bytes = Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, String(value), Utilities.Charset.UTF_8);
+  return bytes.map(function(b) { const v = (b + 256) % 256; return ("0" + v.toString(16)).slice(-2); }).join("");
+}
+
+function findOrganizationByPortalToken_(token) {
+  if (!token || token.length < 60) return null;
+  const hash = sha256Hex_(token);
+  const values = getSpreadsheet_().getSheetByName("FQHC Organizations").getDataRange().getValues();
+  if (values.length < 2) return null;
+  const headers = values[0];
+  for (let i = 1; i < values.length; i++) {
+    const obj = rowToObject_(headers, values[i]);
+    if (!obj.organizationId || !obj.portalTokenHash || !constantTimeEquals_(String(obj.portalTokenHash), hash)) continue;
+    const expires = obj.portalTokenExpires ? new Date(obj.portalTokenExpires) : null;
+    if (!expires || isNaN(expires.getTime()) || expires.getTime() < Date.now()) return null;
+    return { object: obj };
+  }
+  return null;
+}
+
 function recordCheckout_(p) {
   const record = findOrganization_(clean_(p.organizationId, 80));
   if (!record) throw new Error("Organization not found.");
@@ -525,11 +581,17 @@ function sendDailyReminders() {
       if (ok) updateOrganization_(org.organizationId, { loiReminder11Sent: new Date().toISOString(), updatedAt: new Date().toISOString() });
     }
     if (dayNumber >= 12 && !org.conversionProposalSent) {
-      const msg = "Your evaluation is nearing completion. The proposed continuation price is $200 per participating clinic per month. Your FQHC may select only the clinic locations it wishes to include; multiple locations can be grouped under one organization and one consolidated subscription. Reply to this email to confirm the participating clinics and request a separate Stripe checkout. No charge or automatic conversion occurs.";
-      const ok = sendEmail_(org.contactEmail, "Plan your FQHC continuation — $200 per clinic/month", msg, "<p>Your evaluation is nearing completion.</p><p><strong>$200 per participating clinic per month.</strong> Your FQHC may select only the clinic locations it wishes to include; multiple locations can be grouped under one organization and one consolidated subscription.</p><p>Reply to this email to confirm participating clinics and request a separate Stripe checkout. No charge or automatic conversion occurs.</p>");
+      const portalToken = createCustomerPortalToken_();
+      const expires = new Date(end.getTime() + 45 * 86400000).toISOString();
+      let appOrigin = PropertiesService.getScriptProperties().getProperty("APP_ORIGIN") || "https://app.radiantmotivenavigator.com";
+      while (appOrigin.endsWith("/")) appOrigin = appOrigin.slice(0, -1);
+      const portalUrl = appOrigin + "/fqhconboarding/continue/?token=" + encodeURIComponent(portalToken);
+      const msg = "Your evaluation is nearing completion. The proposed continuation price is $200 per participating clinic per month. Use the secure organization link below to select only the clinic locations your FQHC wishes to continue with and, after the evaluation ends, proceed to a single consolidated Stripe checkout. No charge or automatic conversion occurs.";
+      const html = "<p>Your evaluation is nearing completion.</p><p><strong>$200 per participating clinic per month.</strong> Select only the clinic locations your FQHC wishes to continue with; multiple locations are grouped under one organization and one consolidated subscription.</p><p><a href=\"" + escapeHtml_(portalUrl) + "\">Review clinic locations and continue</a></p><p>No charge or automatic conversion occurs. A separate Stripe checkout is required.</p>";
+      const ok = sendEmail_(org.contactEmail, "Plan your FQHC continuation — $200 per clinic/month", msg + "\n\nSelect clinics: " + portalUrl, html);
       if (ok) {
-        updateOrganization_(org.organizationId, { conversionProposalSent: new Date().toISOString(), updatedAt: new Date().toISOString() });
-        logEvent_(org.organizationId, "CONTINUATION_PROPOSAL_SENT", "Day 12 pricing and clinic-selection email sent.");
+        updateOrganization_(org.organizationId, { conversionProposalSent: new Date().toISOString(), portalTokenHash: sha256Hex_(portalToken), portalTokenExpires: expires, updatedAt: new Date().toISOString() });
+        logEvent_(org.organizationId, "CONTINUATION_PROPOSAL_SENT", "Day 12 pricing and secure self-service clinic selection link sent.");
       }
     }
     if (daysLeft <= 0 && !org.reminderEndSent) {
