@@ -134,6 +134,9 @@ function createInquiry_(p) {
   const locationLines = locationsText.split(/\r?\n/).map(function(line) {
     return line.trim();
   }).filter(Boolean);
+  if (locationLines.length !== clinicCount) {
+    throw new Error("Please list one clinic location per line. The number of clinic lines must match the clinic count.");
+  }
   const organizationId = Utilities.getUuid();
   const now = new Date().toISOString();
   const appOrigin = clean_(p.appOrigin || PropertiesService.getScriptProperties().getProperty("APP_ORIGIN"), 300).replace(/\/+$/, "");
