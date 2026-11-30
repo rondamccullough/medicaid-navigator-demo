@@ -7,8 +7,8 @@ const SHEETS = {
       "contactName","contactTitle","contactEmail","contactPhone","reportedClinicCount",
       "clinicSitesProvided","clinicLocationsText","stage","loiStatus","loiSignedAt",
       "loiSignerName","loiSignerTitle","loiSignerEmail","loiAuthorized","loiElectronicConsent","loiTermsVersion","loiPdfFileId",
-      "loiPdfUrl","evaluationStatus","evaluationStart","evaluationEnd","reminder7Sent",
-      "reminder2Sent","reminderEndSent","selectedClinicCount","selectedClinicIds","monthlyPricePerClinic",
+      "loiPdfUrl","evaluationStatus","evaluationStart","evaluationEnd","loiInviteSent","loiReminder9Sent",
+      "loiReminder11Sent","conversionProposalSent","reminder7Sent","reminder2Sent","reminderEndSent","selectedClinicCount","selectedClinicIds","monthlyPricePerClinic",
       "checkoutSessionId","checkoutUrl","stripeCustomerId","stripeSubscriptionId",
       "subscriptionStatus","lastStripeEventId","updatedAt"
     ]
@@ -156,8 +156,8 @@ function createInquiry_(p) {
     reportedClinicCount: clinicCount,
     clinicSitesProvided: locationLines.length,
     clinicLocationsText: locationsText,
-    stage: "New FQHC Inquiry",
-    loiStatus: "Sent",
+    stage: "14-Day Evaluation Active",
+    loiStatus: "Scheduled Day 7",
     loiSignedAt: "",
     loiSignerName: "",
     loiSignerTitle: "",
@@ -167,9 +167,17 @@ function createInquiry_(p) {
     loiTermsVersion: TERMS_VERSION,
     loiPdfFileId: "",
     loiPdfUrl: "",
-    evaluationStatus: "Not Started",
-    evaluationStart: "",
-    evaluationEnd: "",
+    evaluationStatus: "Active",
+    evaluationStart: now,
+    evaluationEnd: new Date(Date.now() + 14 * 24 * 60 * 60 * 1000).toISOString(),
+    loiInviteSent: "",
+    loiReminder9Sent: "",
+    loiReminder11Sent: "",
+    conversionProposalSent: "",
+    loiInviteSent: record.object.loiInviteSent || "",
+    loiReminder9Sent: record.object.loiReminder9Sent || "",
+    loiReminder11Sent: record.object.loiReminder11Sent || "",
+    conversionProposalSent: record.object.conversionProposalSent || "",
     reminder7Sent: "",
     reminder2Sent: "",
     reminderEndSent: "",
@@ -198,24 +206,17 @@ function createInquiry_(p) {
     });
   });
 
-  const signingUrl = appOrigin + "/fqhconboarding/loi/?id=" + encodeURIComponent(organizationId);
-  logEvent_(organizationId, "INQUIRY_RECEIVED", "Inquiry submitted; LOI link issued.");
-  sendEmail_(
-    contactEmail,
-    "Radiant Motive Navigator — non-binding letter of interest",
-    "Thank you for your interest in Radiant Motive Navigator. Your non-binding letter of interest is ready to review and sign: " + signingUrl + "\n\nSigning records interest only. It does not start an evaluation, create a purchase obligation, or authorize billing.",
-    "<p>Thank you for your interest in Radiant Motive Navigator.</p><p><a href=\"" + escapeHtml_(signingUrl) + "\">Review and sign the non-binding letter of interest</a></p><p>Signing records interest only. It does not start an evaluation, create a purchase obligation, or authorize billing.</p>"
-  );
+  logEvent_(organizationId, "INQUIRY_RECEIVED", "FQHC inquiry saved; 14-day no-charge evaluation started automatically. LOI invitation scheduled for day 7.");
+  const endDate = new Date(Date.now() + 14 * 24 * 60 * 60 * 1000);
+  const welcome = "Your 14-day no-charge Radiant Motive Navigator evaluation is now active and is scheduled to end on " + formatDate_(endDate) + ". Your organization can explore the evaluation before receiving a non-binding Letter of Interest on day 7. The LOI does not create a purchase obligation or authorize billing. There is no automatic conversion or charge.";
+  sendEmail_(contactEmail, "Your Radiant Motive Navigator 14-day evaluation is active", welcome, "<p>" + escapeHtml_(welcome) + "</p>");
   const adminEmail = getAdminEmail_();
-  if (adminEmail) {
-    sendEmail_(
-      adminEmail,
-      "New FQHC inquiry — " + organizationName,
-      "A new FQHC inquiry was received.\nOrganization: " + organizationName + "\nContact: " + contactName + "\nEmail: " + contactEmail + "\nReported clinic count: " + clinicCount + "\nLOI: " + signingUrl,
-      "<p><strong>New FQHC inquiry</strong></p><p>" + escapeHtml_(organizationName) + "<br>" + escapeHtml_(contactName) + " · " + escapeHtml_(contactEmail) + "<br>Reported clinic count: " + clinicCount + "</p><p><a href=\"" + escapeHtml_(signingUrl) + "\">Open LOI signing page</a></p>"
-    );
-  }
-  return { ok: true, organizationId: organizationId, signingUrl: signingUrl, message: "Inquiry saved and LOI link emailed." };
+  if (adminEmail) sendEmail_(adminEmail, "New FQHC evaluation started — " + organizationName,
+    "A new FQHC evaluation started automatically.\nOrganization: " + organizationName + "\nContact: " + contactName + "\nEmail: " + contactEmail + "\nClinic locations: " + clinicCount + "\nLOI invitation scheduled for day 7.",
+    "<p><strong>New FQHC evaluation</strong></p><p>" + escapeHtml_(organizationName) + "<br>" + escapeHtml_(contactName) + " · " + escapeHtml_(contactEmail) + "<br>Clinic locations: " + clinicCount + "<br>LOI invitation: day 7</p>");
+  return { ok: true, organizationId: organizationId, evaluationStatus: "Active", evaluationStart: now,
+    evaluationEnd: new Date(Date.now() + 14 * 24 * 60 * 60 * 1000).toISOString(),
+    message: "Your 14-day no-charge evaluation has started. Your non-binding LOI will be emailed automatically on day 7." };
 }
 
 function getLoi_(p) {
@@ -238,6 +239,7 @@ function signLoi_(p) {
   const record = findOrganization_(clean_(p.organizationId, 80));
   if (!record) throw new Error("This LOI link could not be found.");
   if (record.object.loiStatus === "Signed") throw new Error("This letter has already been signed.");
+  if (record.object.loiStatus === "Not Sent" || record.object.loiStatus === "Scheduled Day 7") throw new Error("The LOI invitation is scheduled for day 7 of the evaluation. Please use the emailed invitation when it arrives.");
   const signatureName = clean_(p.signatureName, 120);
   const signatureTitle = clean_(p.signatureTitle, 120);
   const signatureEmail = clean_(p.signatureEmail, 180).toLowerCase();
@@ -279,8 +281,8 @@ function signLoi_(p) {
       MailApp.sendEmail({
         to: recipients.join(","),
         subject: "Signed non-binding LOI — " + record.object.organizationName,
-        body: "Attached is the signed non-binding letter of interest for " + record.object.organizationName + ". The requested 14-day no-charge evaluation starts now. There is no automatic conversion or billing.",
-        htmlBody: "<p>Attached is the signed non-binding letter of interest for <strong>" + escapeHtml_(record.object.organizationName) + "</strong>.</p><p>The requested 14-day no-charge evaluation starts now. There is no automatic conversion or billing.</p>",
+        body: "Attached is the signed non-binding letter of interest for " + record.object.organizationName + ". Your 14-day no-charge evaluation is already active and continues through its scheduled end date. The LOI does not create a purchase obligation or authorize billing.",
+        htmlBody: "<p>Attached is the signed non-binding letter of interest for <strong>" + escapeHtml_(record.object.organizationName) + "</strong>.</p><p>Your 14-day no-charge evaluation is already active and continues through its scheduled end date. The LOI does not create a purchase obligation or authorize billing.</p>",
         attachments: [pdfBlob],
         name: "Radiant Motive Navigator",
         replyTo: getAdminEmail_() || undefined
@@ -289,27 +291,21 @@ function signLoi_(p) {
       logEvent_(record.object.organizationId, "LOI_EMAIL_FAILED", "Signed LOI saved, but email delivery failed: " + String(mailError.message || mailError));
     }
   }
-  let evaluation = null;
-  try {
-    evaluation = startEvaluation_({ organizationId: record.object.organizationId });
-  } catch (evaluationError) {
-    logEvent_(record.object.organizationId, "EVALUATION_START_FAILED", String(evaluationError.message || evaluationError));
-  }
   return {
     ok: true,
     signedAt: signedAt,
-    evaluationStarted: !!evaluation,
-    evaluationStart: evaluation ? evaluation.evaluationStart : "",
-    evaluationEnd: evaluation ? evaluation.evaluationEnd : "",
-    message: evaluation ? "The signed LOI PDF has been emailed and the requested 14-day no-charge evaluation has started." : "The LOI was signed and saved. Radiant Motive must manually start the evaluation from the admin dashboard."
+    evaluationStarted: false,
+    evaluationStart: record.object.evaluationStart || "",
+    evaluationEnd: record.object.evaluationEnd || "",
+    message: "The signed LOI PDF has been emailed. Your 14-day evaluation continues on its original schedule; no purchase obligation or billing is created."
   };
 }
 
 function startEvaluation_(p) {
   const record = findOrganization_(clean_(p.organizationId, 80));
   if (!record) throw new Error("Organization not found.");
-  if (record.object.loiStatus !== "Signed") throw new Error("The non-binding LOI must be signed before an evaluation can start.");
-  if (record.object.evaluationStatus === "Active") throw new Error("The evaluation is already active.");
+  if (record.object.evaluationStatus === "Active") return { ok: true, evaluationStart: record.object.evaluationStart, evaluationEnd: record.object.evaluationEnd, message: "The evaluation is already active." };
+  if (record.object.evaluationStatus === "Completed") throw new Error("This evaluation has already ended.");
   const start = new Date();
   const end = new Date(start.getTime() + 14 * 24 * 60 * 60 * 1000);
   const startIso = start.toISOString();
@@ -505,33 +501,58 @@ function subscriptionUpdated_(p) {
 }
 
 function sendDailyReminders() {
-  const ss = getSpreadsheet_();
-  const sheet = ss.getSheetByName("FQHC Organizations");
+  const sheet = getSpreadsheet_().getSheetByName("FQHC Organizations");
   const values = sheet.getDataRange().getValues();
   if (values.length < 2) return;
   const headers = values[0];
   const today = dateOnly_(new Date());
   values.slice(1).forEach(function(row) {
-    const obj = rowToObject_(headers, row);
-    if (!obj.organizationId || obj.evaluationStatus !== "Active" || !obj.evaluationEnd) return;
-    const end = dateOnly_(new Date(obj.evaluationEnd));
-    const daysLeft = Math.round((end.getTime() - today.getTime()) / 86400000);
-    if (daysLeft === 7 && !obj.reminder7Sent) {
-      sendEvaluationReminder_(obj, 7);
-      updateOrganization_(obj.organizationId, { reminder7Sent: new Date().toISOString(), updatedAt: new Date().toISOString() });
-    } else if (daysLeft === 2 && !obj.reminder2Sent) {
-      sendEvaluationReminder_(obj, 2);
-      updateOrganization_(obj.organizationId, { reminder2Sent: new Date().toISOString(), updatedAt: new Date().toISOString() });
-    } else if (daysLeft <= 0 && !obj.reminderEndSent) {
-      sendEvaluationReminder_(obj, 0);
-      updateOrganization_(obj.organizationId, {
-        reminderEndSent: new Date().toISOString(),
-        evaluationStatus: "Completed",
-        stage: "Evaluation Completed",
-        updatedAt: new Date().toISOString()
-      });
+    const org = rowToObject_(headers, row);
+    if (!org.organizationId || org.evaluationStatus !== "Active" || !org.evaluationStart || !org.evaluationEnd) return;
+    const start = dateOnly_(new Date(org.evaluationStart));
+    const end = dateOnly_(new Date(org.evaluationEnd));
+    const dayNumber = Math.floor((today.getTime() - start.getTime()) / 86400000);
+    const daysLeft = Math.ceil((end.getTime() - today.getTime()) / 86400000);
+    if (dayNumber >= 7 && !org.loiInviteSent) {
+      if (sendLoiInvitation_(org)) updateOrganization_(org.organizationId, { loiInviteSent: new Date().toISOString(), loiStatus: "Sent", updatedAt: new Date().toISOString() });
+    }
+    if (dayNumber >= 9 && org.loiStatus !== "Signed" && !org.loiReminder9Sent) {
+      const ok = sendEmail_(org.contactEmail, "Reminder: your non-binding LOI is ready", "Your 14-day no-charge evaluation is underway. The non-binding LOI invitation was sent on day 7. Please review it if your organization wishes to document its interest. Signing is not a purchase commitment and does not authorize billing.", "<p>Your 14-day no-charge evaluation is underway. The non-binding LOI invitation was sent on day 7. Please review it if your organization wishes to document its interest. Signing is not a purchase commitment and does not authorize billing.</p>");
+      if (ok) updateOrganization_(org.organizationId, { loiReminder9Sent: new Date().toISOString(), updatedAt: new Date().toISOString() });
+    }
+    if (dayNumber >= 11 && org.loiStatus !== "Signed" && !org.loiReminder11Sent) {
+      const ok = sendEmail_(org.contactEmail, "Final reminder: non-binding LOI", "Your evaluation is nearing its end. If your organization wishes to record its non-binding interest, please use the LOI invitation previously emailed. No signature is required to finish the evaluation, and no automatic billing will occur.", "<p>Your evaluation is nearing its end. If your organization wishes to record its non-binding interest, please use the LOI invitation previously emailed. No signature is required to finish the evaluation, and no automatic billing will occur.</p>");
+      if (ok) updateOrganization_(org.organizationId, { loiReminder11Sent: new Date().toISOString(), updatedAt: new Date().toISOString() });
+    }
+    if (dayNumber >= 12 && !org.conversionProposalSent) {
+      const msg = "Your evaluation is nearing completion. The proposed continuation price is $200 per participating clinic per month. Your FQHC may select only the clinic locations it wishes to include; multiple locations can be grouped under one organization and one consolidated subscription. Reply to this email to confirm the participating clinics and request a separate Stripe checkout. No charge or automatic conversion occurs.";
+      const ok = sendEmail_(org.contactEmail, "Plan your FQHC continuation — $200 per clinic/month", msg, "<p>Your evaluation is nearing completion.</p><p><strong>$200 per participating clinic per month.</strong> Your FQHC may select only the clinic locations it wishes to include; multiple locations can be grouped under one organization and one consolidated subscription.</p><p>Reply to this email to confirm participating clinics and request a separate Stripe checkout. No charge or automatic conversion occurs.</p>");
+      if (ok) {
+        updateOrganization_(org.organizationId, { conversionProposalSent: new Date().toISOString(), updatedAt: new Date().toISOString() });
+        logEvent_(org.organizationId, "CONTINUATION_PROPOSAL_SENT", "Day 12 pricing and clinic-selection email sent.");
+      }
+    }
+    if (daysLeft <= 0 && !org.reminderEndSent) {
+      const msg = "Your 14-day no-charge evaluation has ended. No subscription has been created and no payment has been taken. If you wish to continue, reply to confirm the participating clinic locations and request a separate Stripe checkout.";
+      const ok = sendEmail_(org.contactEmail, "Your Radiant Motive Navigator evaluation has ended", msg, "<p>" + escapeHtml_(msg) + "</p>");
+      if (ok) {
+        updateOrganization_(org.organizationId, { reminderEndSent: new Date().toISOString(), evaluationStatus: "Completed", stage: "Evaluation Completed", updatedAt: new Date().toISOString() });
+        logEvent_(org.organizationId, "EVALUATION_COMPLETED", "14-day evaluation ended; no automatic conversion or billing.");
+      }
     }
   });
+}
+
+function sendLoiInvitation_(org) {
+  const appOrigin = (PropertiesService.getScriptProperties().getProperty("APP_ORIGIN") || "https://app.radiantmotivenavigator.com").replace(/\\/+$/, "");
+  const url = appOrigin + "/fqhconboarding/loi/?id=" + encodeURIComponent(org.organizationId);
+  const subject = "Radiant Motive Navigator — your non-binding LOI";
+  const message = "As part of your 14-day no-charge evaluation, your non-binding Letter of Interest is ready to review. It records exploratory interest only. It is not a contract, purchase order, procurement approval, or commitment to buy, and it does not authorize billing. Your evaluation continues through its original end date.";
+  const sent = sendEmail_(org.contactEmail, subject, message + "\n\nReview and sign: " + url, "<p>" + escapeHtml_(message) + "</p><p><a href=\"" + escapeHtml_(url) + "\">Review and sign the non-binding LOI</a></p>");
+  if (sent) logEvent_(org.organizationId, "LOI_INVITATION_SENT", "Automated day-7 non-binding LOI invitation sent.");
+  const admin = getAdminEmail_();
+  if (sent && admin) sendEmail_(admin, "Day-7 LOI invitation sent — " + org.organizationName, "LOI invitation sent to " + org.contactEmail + ": " + url, "<p>LOI invitation sent to " + escapeHtml_(org.contactEmail) + ".</p><p><a href=\"" + escapeHtml_(url) + "\">Open LOI</a></p>");
+  return sent;
 }
 
 function sendEvaluationReminder_(org, daysLeft) {
@@ -565,7 +586,7 @@ function createLoiPdf_(org, signer) {
   body.appendParagraph("");
   body.appendParagraph("Purpose. This letter records the organization's non-binding interest in exploring Radiant Motive Navigator, a browser-based, non-clinical navigation guide designed to organize public program information into clear, repeatable steps and direct users to official resources and enrollment assistance.");
   body.appendParagraph("");
-  body.appendParagraph("Exploratory evaluation. The organization requests a no-charge, 14-day evaluation of the Navigator at the clinic locations identified in its FQHC request. When the authorized representative submits this electronic acknowledgment, the 14-day evaluation begins and the start and end dates are emailed to the organization contact.");
+  body.appendParagraph("Exploratory evaluation. The organization began a no-charge, 14-day evaluation when it submitted its FQHC request. This letter is provided during the evaluation to record non-binding interest. Signing does not start, extend, or restart the evaluation.");
   body.appendParagraph("");
   body.appendParagraph("Non-binding status. This letter is an expression of interest only. It is not a purchase order, contract, pilot agreement, procurement approval, endorsement, or commitment to purchase, license, deploy, or continue using the Navigator. Either party may end exploratory discussions at any time.");
   body.appendParagraph("");
@@ -575,7 +596,7 @@ function createLoiPdf_(org, signer) {
   body.appendParagraph("");
   body.appendParagraph("Future work. Any future deployment, data exchange, integration, procurement, service-level commitment, or business associate arrangement requires separate written agreements and the organization's normal privacy, security, legal, compliance, clinical, and procurement review, as applicable.");
   body.appendParagraph("");
-  body.appendParagraph("Electronic acknowledgment. The representative typed their name below and affirmatively selected the electronic-signature acknowledgment on the signing page. This signature starts the requested no-charge 14-day evaluation but does not authorize billing. The signature record includes the signer name, title, email, timestamp, and this document version.");
+  body.appendParagraph("Electronic acknowledgment. The representative typed their name below and affirmatively selected the electronic-signature acknowledgment on the signing page. This signature records non-binding interest only; it does not start, extend, or restart the evaluation and does not authorize billing. The signature record includes the signer name, title, email, timestamp, and this document version.");
   body.appendParagraph("Authorized representative: " + signer.signatureName);
   body.appendParagraph("Title: " + signer.signatureTitle);
   body.appendParagraph("Email: " + signer.signatureEmail);
@@ -618,6 +639,13 @@ function ensureSheet_(ss, name, headers) {
     sheet.setFrozenRows(1);
     sheet.getRange(1, 1, 1, headers.length).setFontWeight("bold").setBackground("#17324d").setFontColor("#ffffff");
     sheet.autoResizeColumns(1, headers.length);
+  } else {
+    const existing = sheet.getRange(1, 1, 1, sheet.getLastColumn()).getValues()[0];
+    const missing = headers.filter(function(h) { return existing.indexOf(h) < 0; });
+    if (missing.length) {
+      sheet.getRange(1, existing.length + 1, 1, missing.length).setValues([missing]);
+      sheet.getRange(1, existing.length + 1, 1, missing.length).setFontWeight("bold").setBackground("#17324d").setFontColor("#ffffff");
+    }
   }
 }
 
