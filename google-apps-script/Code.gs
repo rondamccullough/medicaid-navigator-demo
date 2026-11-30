@@ -311,6 +311,22 @@ function listRecords_() {
   const sheet = ss.getSheetByName("FQHC Organizations");
   const values = sheet.getDataRange().getValues();
   if (values.length < 2) return { ok: true, records: [] };
+  const clinicSheet = ss.getSheetByName("Clinic Sites");
+  const clinicValues = clinicSheet.getDataRange().getValues();
+  const clinicMap = {};
+  if (clinicValues.length > 1) {
+    for (let i = 1; i < clinicValues.length; i++) {
+      const row = clinicValues[i];
+      if (!row[1]) continue;
+      if (!clinicMap[row[1]]) clinicMap[row[1]] = [];
+      clinicMap[row[1]].push({
+        clinicId: row[0],
+        clinicName: row[3],
+        clinicAddress: row[4],
+        participationStatus: row[6]
+      });
+    }
+  }
   const headers = values[0];
   const records = values.slice(1).filter(function(row) { return row[0]; }).map(function(row) {
     const obj = rowToObject_(headers, row);
@@ -324,6 +340,7 @@ function listRecords_() {
       contactPhone: obj.contactPhone,
       reportedClinicCount: obj.reportedClinicCount,
       clinicSitesProvided: obj.clinicSitesProvided,
+      clinicSites: clinicMap[obj.organizationId] || [],
       stage: obj.stage,
       loiStatus: obj.loiStatus,
       loiSignedAt: obj.loiSignedAt,
