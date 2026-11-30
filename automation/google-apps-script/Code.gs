@@ -64,6 +64,7 @@ const RMN_CONFIG = {
 function setup() {
   const ss = SpreadsheetApp.getActiveSpreadsheet();
   if (!ss) throw new Error("Open this script from the Tally-linked Google Sheet.");
+  PropertiesService.getScriptProperties().setProperty("RMN_SPREADSHEET_ID", ss.getId());
 
   const responseSheet = findResponseSheet_(ss);
   ensureWorkflowColumns_(responseSheet);
@@ -96,7 +97,7 @@ function installTriggers_(ss) {
 }
 
 function processNewSubmissions() {
-  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const ss = spreadsheet_();
   const sheet = findResponseSheet_(ss);
   ensureWorkflowColumns_(sheet);
   const values = sheet.getDataRange().getValues();
@@ -187,7 +188,7 @@ function startEvaluation_(sheet, rowNumber, headers) {
 function dailyEvaluationAutomation() {
   processNewSubmissions();
 
-  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const ss = spreadsheet_();
   const sheet = findResponseSheet_(ss);
   const values = sheet.getDataRange().getValues();
   if (values.length < 2) return;
@@ -246,7 +247,7 @@ function doPost(e) {
     processStripeEvent_(payload.event);
     return jsonResponse_({ ok: true });
   } catch (err) {
-    logActivity_(SpreadsheetApp.getActiveSpreadsheet(), "", "WEBHOOK_ERROR", String(err));
+    logActivity_(spreadsheet_(), "", "WEBHOOK_ERROR", String(err));
     return jsonResponse_({ ok: false, error: String(err) }, 500);
   }
 }
@@ -535,6 +536,16 @@ function sendEmail_(to, subject, body) {
     name: "Radiant Motive Navigator",
     replyTo: internal
   });
+}
+
+
+function spreadsheet_() {
+  const properties = PropertiesService.getScriptProperties();
+  const id = properties.getProperty("RMN_SPREADSHEET_ID");
+  if (id) return SpreadsheetApp.openById(id);
+  const active = SpreadsheetApp.getActiveSpreadsheet();
+  if (active) return active;
+  throw new Error("Spreadsheet ID is not configured. Run setup() from the Tally-linked Google Sheet first.");
 }
 
 function internalEmail_() {
