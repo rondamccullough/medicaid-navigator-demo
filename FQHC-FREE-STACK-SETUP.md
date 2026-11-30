@@ -31,8 +31,8 @@ The proposed ongoing price in this build is $200 per selected clinic per month. 
 
 - **GitHub:** existing repository and a feature branch; no additional subscription.
 - **Netlify:** the existing Free plan can host the static pages and serverless functions. Netlify's credit-based Free plan has a 300-credit monthly hard limit; function compute and requests consume credits. Do not enable paid auto-recharge or upgrade to a paid plan for this prototype.
-- **Google Sheets, Apps Script, Drive, and MailApp:** used as the lightweight business CRM, PDF storage, mailer, and reminder scheduler. Apps Script has quotas (including daily email recipient limits); these are sufficient for a small pilot if usage remains low. Use an existing Google account; do not purchase a new Workspace plan for this build.
-- **Stripe Standard:** hosted Checkout Sessions are created on demand. Standard payments have no monthly platform fee, but successful payments incur processing fees and recurring billing on pay-as-you-go has a separate usage fee. The customer subscription itself is the product being sold; it is not a subscription to CRM or automation software.
+- **Google Sheets, Apps Script, Drive, and MailApp:** used as the lightweight business CRM, PDF storage, mailer, and reminder scheduler. Apps Script has quotas: the current published MailApp recipient limit is 100 recipients/day for consumer Gmail accounts and 1,500/day for Google Workspace accounts. These are sufficient for a small pilot if usage remains low. Use an existing Google account; do not purchase a new Workspace plan for this build.
+- **Stripe Standard:** hosted Checkout Sessions are created on demand. Standard payments have no monthly platform fee. Current published US domestic card pricing is 2.9% + $0.30 per successful charge; Stripe Billing pay-as-you-go adds 0.7% of recurring billing volume. These are transaction fees, not monthly software subscriptions. The customer subscription itself is the product being sold; it is not a subscription to CRM or automation software.
 
 Free tiers and quotas can change. Keep Netlify on Free with its hard limit, monitor usage, and do not add paid services without explicit approval.
 
@@ -94,7 +94,7 @@ The app creates a Stripe-hosted Checkout Session with the selected clinic quanti
 - Internal dashboard: /fqhconboarding/admin/
 - Checkout return: /fqhconboarding/success/
 
-The dashboard asks for ADMIN_TOKEN. It is a lightweight owner-only access gate, not a full multi-user identity system. Do not share the token. A manual Start Evaluation action remains available as a recovery path if automatic start fails.
+The dashboard asks for ADMIN_TOKEN. It is a lightweight owner-only access gate, not a full multi-user identity system. Do not share the token. The signer email must match the primary work email submitted with the FQHC request; use the authorized representative as the primary contact when submitting. A manual Start Evaluation action remains available as a recovery path if automatic start fails.
 
 ## Privacy and legal boundaries
 
