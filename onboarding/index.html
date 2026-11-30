@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#102b3f">
+<title>Organization Evaluation | Radiant Motive Navigator</title><meta name="description" content="Request a 14-day organization evaluation of Radiant Motive Navigator.">
+<style>
+:root{--navy:#102b3f;--deep:#0b1d2d;--gold:#d89d43;--teal:#2dd4bf;--ink:#1b2d3b;--muted:#5d6c79;--line:#d9e2e8}
+*{box-sizing:border-box}body{margin:0;background:#f3f6f8;color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+.hero{background:linear-gradient(125deg,var(--deep),var(--navy));color:#fff;border-bottom:4px solid var(--gold)}.wrap{max-width:1080px;margin:auto;padding:26px 20px}
+.brand{font-size:14px;letter-spacing:.15em;font-weight:900}.brand b{color:var(--gold)}.eyebrow{color:var(--teal);font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;margin-top:28px}
+h1{font-size:clamp(30px,5vw,46px);line-height:1.12;max-width:780px;margin:10px 0}.hero p{max-width:760px;color:#dce7ee;font-size:17px;margin:14px 0 0}
+main{max-width:1080px;margin:28px auto;padding:0 20px 55px;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(260px,.8fr);gap:22px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:clamp(20px,4vw,32px);box-shadow:0 10px 32px #102b3f0d}
+h2{margin:0 0 8px;color:var(--navy);font-size:23px}.intro{color:var(--muted);margin:0 0 22px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}.field{display:flex;flex-direction:column;gap:6px}.field.full{grid-column:1/-1}
+label{font-size:13px;font-weight:750;color:#294254}input,select{width:100%;min-height:46px;border:1px solid #c7d4dc;border-radius:8px;padding:10px 12px;font:inherit;color:var(--ink);background:#fff}
+input:focus,select:focus{outline:3px solid #2dd4bf55;border-color:#138b83}.help{font-size:12px;color:var(--muted);font-weight:400}
+.check{display:flex;gap:10px;align-items:flex-start;margin:17px 0;font-size:13px;color:#435564}.check input{width:18px;min-height:18px;margin-top:2px;flex:0 0 auto}
+button,.btn{display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:9px;padding:13px 18px;background:var(--teal);color:#063b39;font-weight:850;font-size:15px;text-decoration:none;cursor:pointer}
+button:disabled{opacity:.45;cursor:not-allowed}.status{margin-top:15px;padding:12px 14px;border-radius:9px;background:#fff6e8;border:1px solid #edd4a8;color:#654a1f;font-size:13px}
+.status.ok{background:#eaf7f4;border-color:#a9d9cd;color:#17574f}.side{background:#102b3f;color:#f5f8fa}.side h2{color:#fff}.side p,.side li{color:#d3e0e8;font-size:14px}.side ul{padding-left:20px}.side li{margin:9px 0}
+.tag{display:inline-block;border:1px solid #4a7186;border-radius:999px;padding:5px 10px;font-size:11px;color:#bfece4;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.brand-preview{margin-top:18px;border:1px dashed #7693a5;border-radius:10px;padding:14px;background:#0b1d2d}.preview-logo{max-width:120px;max-height:54px;display:none;object-fit:contain}.preview-name{font-weight:900;letter-spacing:.08em;margin:4px 0}.preview-swatch{width:22px;height:22px;border-radius:5px;display:inline-block;vertical-align:middle;border:1px solid #ffffff55}
+footer{max-width:1080px;margin:auto;padding:0 20px 32px;color:#667784;font-size:12px}footer a{color:#116b7b}
+@media(max-width:800px){main{grid-template-columns:1fr}}@media(max-width:540px){.grid{grid-template-columns:1fr}.field.full{grid-column:auto}.wrap{padding:22px 17px}}
+</style></head><body>
+<header class="hero"><div class="wrap"><div class="brand">RADIANT <b>MOTIVE</b> <span style="color:#2dd4bf">NAVIGATOR</span></div>
+<div class="eyebrow">For community health centers and healthcare organizations</div>
+<h1>See how a clearer navigation pathway could support your team.</h1>
+<p>Request a 14-day organization evaluation. Explore the guide, preview your organization’s visual identity, and assess whether the workflow fits your service environment.</p></div></header>
+<main>
+<section class="card"><h2>Request your organization evaluation</h2><p class="intro">Organizational contacts only. Do not submit patient names, Medicaid IDs, health information, documents, or other patient data.</p>
+<form id="evaluationForm" method="post" target="rmnSubmitFrame">
+<div class="grid">
+<div class="field"><label for="org">Organization name *</label><input id="org" name="organization" required maxlength="120" autocomplete="organization"></div>
+<div class="field"><label for="contact">Authorized contact name *</label><input id="contact" name="contact_name" required maxlength="100" autocomplete="name"></div>
+<div class="field"><label for="email">Work email *</label><input id="email" name="email" type="email" required maxlength="180" autocomplete="email"></div>
+<div class="field"><label for="role">Role / title *</label><input id="role" name="role" required maxlength="100"></div>
+<div class="field"><label for="sites">Number of clinic / service sites *</label><select id="sites" name="site_count" required><option value="">Select one</option><option>1</option><option>2–5</option><option>6–10</option><option>11–25</option><option>26+</option></select></div>
+<div class="field"><label for="state">Primary state *</label><select id="state" name="state" required><option value="">Select state</option><option>Maryland</option><option>South Carolina</option><option>Other / multi-state</option></select></div>
+<div class="field full"><label for="guide">Guide to evaluate *</label><select id="guide" name="guide" required><option value="">Select guide</option><option>Maryland Medicaid</option><option>South Carolina Healthy Connections</option><option>Both state guides</option></select></div>
+<div class="field full"><label for="website">Organization website (optional)</label><input id="website" name="website" type="url" maxlength="220" placeholder="https://"></div>
+<div class="field full"><label for="logo">Preview your logo (optional; stays on this device)</label><input id="logo" type="file" accept="image/png,image/jpeg,image/svg+xml,image/webp"><span class="help">Used only for this local visual preview. It is not uploaded or included with your request.</span></div>
+<div class="field"><label for="brandColor">Brand color (optional)</label><input id="brandColor" type="color" value="#147d78"></div>
+<div class="field"><label for="brandLabel">Display name for preview (optional)</label><input id="brandLabel" maxlength="80" placeholder="Your organization"></div></div>
+<div class="brand-preview"><img id="previewLogo" class="preview-logo" alt="Local logo preview"><div class="preview-name" id="previewName">YOUR ORGANIZATION</div><span class="preview-swatch" id="previewSwatch"></span> <span style="font-size:12px;color:#cbd8e0">Visual preview only — no tenant or integration is created.</span></div>
+<input type="text" name="website_url" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-10000px;opacity:0">
+<input type="hidden" name="action" value="registerEvaluation">
+<label class="check"><input type="checkbox" name="evaluation_terms" value="yes" required><span>I am authorized to submit this organizational request. I understand the 14-day evaluation is for review only, does not create a paid subscription, and does not automatically charge my organization. I will not submit patient information.</span></label>
+<label class="check"><input type="checkbox" name="email_consent" value="yes" required><span>I agree to receive evaluation-related emails about setup, the LOI, reminders, and evaluation closeout. I can ask to stop these messages at any time.</span></label>
+<button id="submitBtn" type="submit" disabled>Request 14-day evaluation</button>
+<div class="status" id="setupStatus">The secure intake endpoint has not yet been connected. The form will activate after Google Workspace setup is completed.</div>
+</form><iframe name="rmnSubmitFrame" title="Form submission response" style="width:0;height:0;border:0;position:absolute"></iframe>
+</section>
+<aside class="card side"><span class="tag">14-day evaluation</span><h2 style="margin-top:14px">What happens next</h2>
+<ul><li><strong>Day 0:</strong> Confirmation and evaluation link.</li><li><strong>Day 7:</strong> Nonbinding Letter of Interest invitation.</li><li><strong>Days 9 and 11:</strong> Courtesy reminders if unsigned.</li><li><strong>Day 12:</strong> Evaluation closeout and optional licensing discussion.</li><li><strong>Day 14:</strong> Evaluation ends. No automatic charge or paid conversion.</li></ul>
+<p>Workflow emails go only to the organizational contact who requests the evaluation. No patient data is needed.</p>
+<p><a class="btn" style="background:#d89d43;color:#142b3d" href="https://app.radiantmotivenavigator.com/">View Maryland guide</a></p>
+<p><a class="btn" style="background:#d89d43;color:#142b3d" href="https://app.radiantmotivenavigator.com/sc/">View South Carolina guide</a></p></aside>
+</main>
+<footer>Radiant Motive LLC · <a href="mailto:Contact@radiantmotivenavigator.com">Contact@radiantmotivenavigator.com</a><br>Evaluation access is for organizational review only. It is not an eligibility service, clinical service, production deployment, endorsement, or substitute for official program resources. Privacy and security review may be required before organizational use.</footer>
+<script>
+(function(){
+'use strict';
+var ENDPOINT=''; // Paste the deployed Google Apps Script Web App URL ending in /exec.
+var form=document.getElementById('evaluationForm'),btn=document.getElementById('submitBtn'),status=document.getElementById('setupStatus'),submitted=false;
+if(ENDPOINT){form.action=ENDPOINT;btn.disabled=false;status.className='status';status.textContent='Secure intake is connected. Your information will be used only to administer the organization evaluation.';}
+document.getElementById('brandLabel').addEventListener('input',function(){document.getElementById('previewName').textContent=(this.value||'YOUR ORGANIZATION').toUpperCase()});
+document.getElementById('brandColor').addEventListener('input',function(){document.getElementById('previewSwatch').style.background=this.value;document.getElementById('previewName').style.color=this.value});
+document.getElementById('previewSwatch').style.background=document.getElementById('brandColor').value;
+document.getElementById('logo').addEventListener('change',function(){var f=this.files&&this.files[0];if(!f)return;var img=document.getElementById('previewLogo');img.src=URL.createObjectURL(f);img.style.display='block'});
+form.addEventListener('submit',function(e){if(!ENDPOINT||submitted){e.preventDefault();return;}if(!form.reportValidity()){e.preventDefault();return;}submitted=true;btn.disabled=true;btn.textContent='Submitting…';status.textContent='Submitting your organization request securely…';});
+window.addEventListener('message',function(e){if(!e.data||e.data.type!=='RMN_EVALUATION_SUBMITTED')return;status.className='status ok';status.textContent='Your evaluation request has been received. Check your work email for confirmation and access details. No payment has been taken.';btn.textContent='Request received';});
+})();
+</script></body></html>
