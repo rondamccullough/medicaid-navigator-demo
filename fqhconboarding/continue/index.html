@@ -45,7 +45,7 @@ footer{max-width:900px;margin:0 auto;padding:0 20px 30px;color:var(--muted);font
  const token=new URLSearchParams(location.search).get("token")||"";
  const loading=document.getElementById("loading"),portal=document.getElementById("portal"),invalid=document.getElementById("invalid");
  const list=document.getElementById("clinicList"),status=document.getElementById("status"),button=document.getElementById("checkoutButton");
- let evaluationComplete=false, clinicData=[];
+ let evaluationComplete=false, subscriptionActive=false, clinicData=[];
  function escapeHtml(v){return String(v==null?"":v).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");}
  async function api(payload){
   const r=await fetch("/.netlify/functions/fqhc-api",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});
@@ -55,8 +55,8 @@ footer{max-width:900px;margin:0 auto;padding:0 20px 30px;color:var(--muted);font
  function updateSummary(){
   const count=selections().length;document.getElementById("selectedCount").textContent=count;
   document.getElementById("monthlyTotal").textContent="$"+(count*200).toLocaleString("en-US");
-  button.disabled=!evaluationComplete||count===0;
-  button.textContent=evaluationComplete?"Continue to secure Stripe checkout":"Checkout available after evaluation";
+  button.disabled=!evaluationComplete||count===0||subscriptionActive;
+  button.textContent=subscriptionActive?"Subscription already active":(evaluationComplete?"Continue to secure Stripe checkout":"Checkout available after evaluation");
  }
  async function init(){
   if(!token){throw new Error("This link is missing its secure access token.");}
@@ -65,7 +65,8 @@ footer{max-width:900px;margin:0 auto;padding:0 20px 30px;color:var(--muted);font
   document.getElementById("orgName").textContent=data.organizationName||"Your FQHC";
   const end=data.evaluationEnd?new Date(data.evaluationEnd):null;
   evaluationComplete=data.evaluationStatus==="Completed"||(end&&end.getTime()<=Date.now());
-  if(data.subscriptionStatus==="Active"){
+  subscriptionActive=data.subscriptionStatus==="Active";
+  if(subscriptionActive){
    document.getElementById("trialNotice").textContent="Your organization already has an active subscription. Contact Radiant Motive if you need to change participating locations.";
    button.disabled=true;button.textContent="Subscription already active";
   }else if(!evaluationComplete){
