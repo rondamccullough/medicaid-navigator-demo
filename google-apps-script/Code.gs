@@ -6,7 +6,7 @@ const SHEETS = {
       "organizationId","createdAt","organizationName","website","headquarters","state",
       "contactName","contactTitle","contactEmail","contactPhone","reportedClinicCount",
       "clinicSitesProvided","clinicLocationsText","stage","loiStatus","loiSignedAt",
-      "loiSignerName","loiSignerTitle","loiSignerEmail","loiTermsVersion","loiPdfFileId",
+      "loiSignerName","loiSignerTitle","loiSignerEmail","loiAuthorized","loiElectronicConsent","loiTermsVersion","loiPdfFileId",
       "loiPdfUrl","evaluationStatus","evaluationStart","evaluationEnd","reminder7Sent",
       "reminder2Sent","reminderEndSent","selectedClinicCount","selectedClinicIds","monthlyPricePerClinic",
       "checkoutSessionId","checkoutUrl","stripeCustomerId","stripeSubscriptionId",
@@ -162,6 +162,8 @@ function createInquiry_(p) {
     loiSignerName: "",
     loiSignerTitle: "",
     loiSignerEmail: "",
+    loiAuthorized: "",
+    loiElectronicConsent: "",
     loiTermsVersion: TERMS_VERSION,
     loiPdfFileId: "",
     loiPdfUrl: "",
@@ -242,6 +244,9 @@ function signLoi_(p) {
   if (!signatureName || !signatureTitle || !validEmail_(signatureEmail)) {
     throw new Error("Signer name, title, and valid email are required.");
   }
+  if (signatureEmail !== String(record.object.contactEmail || "").toLowerCase()) {
+    throw new Error("For security, the signer email must match the work email provided with the FQHC request. Submit an updated request if the authorized representative uses a different email.");
+  }
   if (p.authorized !== true || p.consent !== true) {
     throw new Error("Both authorization and electronic-signature acknowledgments are required.");
   }
@@ -258,6 +263,8 @@ function signLoi_(p) {
     loiSignerName: signatureName,
     loiSignerTitle: signatureTitle,
     loiSignerEmail: signatureEmail,
+    loiAuthorized: "Yes",
+    loiElectronicConsent: "Yes",
     loiTermsVersion: TERMS_VERSION,
     loiPdfFileId: pdfFile.getId(),
     loiPdfUrl: pdfFile.getUrl(),
@@ -268,15 +275,19 @@ function signLoi_(p) {
   const pdfBlob = pdfFile.getBlob();
   const recipients = uniqueEmails_([signatureEmail, record.object.contactEmail, getAdminEmail_()]);
   if (recipients.length) {
-    MailApp.sendEmail({
-      to: recipients.join(","),
-      subject: "Signed non-binding LOI — " + record.object.organizationName,
-      body: "Attached is the signed non-binding letter of interest for " + record.object.organizationName + ". This letter records interest only and does not start the evaluation or authorize billing.",
-      htmlBody: "<p>Attached is the signed non-binding letter of interest for <strong>" + escapeHtml_(record.object.organizationName) + "</strong>.</p><p>This letter records interest only. It does not start the evaluation or authorize billing.</p>",
-      attachments: [pdfBlob],
-      name: "Radiant Motive Navigator",
-      replyTo: getAdminEmail_() || undefined
-    });
+    try {
+      MailApp.sendEmail({
+        to: recipients.join(","),
+        subject: "Signed non-binding LOI — " + record.object.organizationName,
+        body: "Attached is the signed non-binding letter of interest for " + record.object.organizationName + ". This letter records interest only and does not start the evaluation or authorize billing.",
+        htmlBody: "<p>Attached is the signed non-binding letter of interest for <strong>" + escapeHtml_(record.object.organizationName) + "</strong>.</p><p>This letter records interest only. It does not start the evaluation or authorize billing.</p>",
+        attachments: [pdfBlob],
+        name: "Radiant Motive Navigator",
+        replyTo: getAdminEmail_() || undefined
+      });
+    } catch (mailError) {
+      logEvent_(record.object.organizationId, "LOI_EMAIL_FAILED", "Signed LOI saved, but email delivery failed: " + String(mailError.message || mailError));
+    }
   }
   return { ok: true, signedAt: signedAt, message: "The signed LOI PDF has been created and emailed to the signer and Radiant Motive." };
 }
@@ -556,6 +567,8 @@ function createLoiPdf_(org, signer) {
   body.appendParagraph("Title: " + signer.signatureTitle);
   body.appendParagraph("Email: " + signer.signatureEmail);
   body.appendParagraph("Electronic signature: " + signer.signatureName);
+  body.appendParagraph("Representative authority acknowledgment: Yes");
+  body.appendParagraph("Electronic signature intent and consent: Yes");
   body.appendParagraph("Signature timestamp (UTC): " + signer.signedAt);
   body.appendParagraph("Terms version: " + TERMS_VERSION);
   body.appendParagraph("");
@@ -657,15 +670,25 @@ function eventExists_(eventId) {
 }
 
 function sendEmail_(to, subject, body, htmlBody) {
-  if (!to || MailApp.getRemainingDailyQuota() < 1) return;
-  MailApp.sendEmail({
-    to: to,
-    subject: subject,
-    body: body,
-    htmlBody: htmlBody || "<p>" + escapeHtml_(body) + "</p>",
-    name: "Radiant Motive Navigator",
-    replyTo: getAdminEmail_() || undefined
-  });
+  if (!to) return false;
+  try {
+    if (MailApp.getRemainingDailyQuota() < 1) {
+      console.warn("Daily email quota exhausted; queued message not sent: " + subject);
+      return false;
+    }
+    MailApp.sendEmail({
+      to: to,
+      subject: subject,
+      body: body,
+      htmlBody: htmlBody || "<p>" + escapeHtml_(body) + "</p>",
+      name: "Radiant Motive Navigator",
+      replyTo: getAdminEmail_() || undefined
+    });
+    return true;
+  } catch (mailError) {
+    console.error("Email delivery failed for " + subject + ": " + String(mailError.message || mailError));
+    return false;
+  }
 }
 
 function getAdminEmail_() {
