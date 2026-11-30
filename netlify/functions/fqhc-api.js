@@ -21,7 +21,7 @@ function json(statusCode, payload, origin) {
 function isAllowedOrigin(origin) {
   if (!origin) return true;
   if (origin === APP_ORIGIN) return true;
-  return /^https:\/\/deploy-preview-[0-9]+--[a-z0-9-]+\.netlify\.app$/i.test(origin);
+  return /^https:\/\/[a-z0-9-]+--[a-z0-9-]+\.netlify\.app$/i.test(origin);
 }
 
 function safeEqual(a, b) {
