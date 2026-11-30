@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>FQHC Onboarding Dashboard | Radiant Motive Navigator</title>
+<style>
+:root{--navy:#17324d;--teal:#147d78;--ink:#24313d;--muted:#617181;--line:#d9e1e7;--paper:#fff;--bg:#f2f5f7;--pale:#eaf4f3}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Arial,Helvetica,sans-serif}
+header{background:var(--navy);color:#fff;padding:24px 20px}
+.wrap{max-width:1120px;margin:auto}
+.brand{font-size:12px;letter-spacing:.15em;text-transform:uppercase;color:#c9e2e3;font-weight:700}
+h1{margin:7px 0 0;font-size:30px}
+main{max-width:1120px;margin:24px auto 50px;padding:0 16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px;margin-bottom:18px;box-shadow:0 5px 18px rgba(16,42,67,.05)}
+h2{color:var(--navy);margin:0 0 10px}
+label{display:block;font-weight:700;color:var(--navy);margin:0 0 6px}
+input{font:inherit;padding:10px 12px;border:1px solid #b9c6d0;border-radius:7px;width:min(100%,420px)}
+button,.button{border:0;border-radius:7px;background:var(--teal);color:#fff;padding:10px 14px;font:inherit;font-weight:700;cursor:pointer;text-decoration:none;display:inline-block}
+button.secondary{background:#e6edf1;color:var(--navy);border:1px solid #cbd7df}
+button:disabled{opacity:.6;cursor:wait}
+.toolbar{display:flex;gap:10px;align-items:end;flex-wrap:wrap}
+#message{display:none;margin-top:12px;padding:12px;border-radius:7px;background:var(--pale)}
+#error{background:#fff0ef;color:#8c2f25}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.org{border:1px solid var(--line);border-radius:10px;padding:17px;background:#fff}
+.org h3{color:var(--navy);margin:0 0 5px;font-size:18px}
+.meta{color:var(--muted);font-size:13px;margin:4px 0}
+.badge{display:inline-block;background:var(--pale);color:var(--teal);padding:4px 8px;border-radius:20px;font-size:12px;font-weight:700;margin:3px 4px 8px 0}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.actions button,.actions a{font-size:13px}
+a{color:#116d83}
+.empty{color:var(--muted);padding:20px;text-align:center}
+.small{font-size:12px;color:var(--muted)}
+#dashboard{display:none}
+@media(max-width:560px){h1{font-size:24px}.toolbar input{width:100%}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><div class="brand">Radiant Motive LLC · Internal view</div><h1>FQHC Onboarding Dashboard</h1></div></header>
+<main>
+ <section class="card" id="login">
+  <h2>Admin access</h2>
+  <p class="small">Enter the admin access key configured in your Netlify environment variables. The key is held only in this browser session and is not stored in the source code.</p>
+  <div class="toolbar">
+   <div><label for="adminToken">Admin access key</label><input id="adminToken" type="password" autocomplete="current-password"></div>
+   <button id="connectButton" type="button">Open dashboard</button>
+  </div>
+  <div id="message" role="status"></div>
+ </section>
+ <section id="dashboard">
+  <section class="card">
+   <div class="toolbar">
+    <div style="flex:1"><h2>Organizations and evaluations</h2><p class="small">Parent FQHC organizations, their reported clinic counts, LOI status, evaluation dates, and Stripe subscription status.</p></div>
+    <button id="refreshButton" class="secondary" type="button">Refresh</button>
+    <button id="logoutButton" class="secondary" type="button">Lock dashboard</button>
+   </div>
+   <div id="messageDashboard" role="status"></div>
+  </section>
+  <div id="records" class="grid"></div>
+ </section>
+</main>
+<script>
+(function(){
+ const endpoint="/.netlify/functions/fqhc-api";
+ const tokenInput=document.getElementById("adminToken");
+ const login=document.getElementById("login");
+ const dashboard=document.getElementById("dashboard");
+ const records=document.getElementById("records");
+ const message=document.getElementById("message");
+ const dashboardMessage=document.getElementById("messageDashboard");
+ let token=sessionStorage.getItem("rmn_fqhc_admin_token")||"";
+ tokenInput.value=token;
+ async function api(payload){
+  const response=await fetch(endpoint,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(Object.assign({},payload,{adminToken:token}))});
+  const data=await response.json();
+  if(!response.ok||!data.ok)throw new Error(data.error||"Request failed.");
+  return data;
+ }
+ function showMessage(target,text,isError){
+  target.textContent=text;target.style.display="block";target.style.background=isError?"#fff0ef":"#eaf4f3";target.style.color=isError?"#8c2f25":"#075f61";
+ }
+ async function load(){
+  dashboardMessage.style.display="none";
+  records.innerHTML='<div class="empty">Loading organizations…</div>';
+  try{
+   const data=await api({action:"list_records"});
+   render(data.records||[]);
+   login.style.display="none";dashboard.style.display="block";
+  }catch(error){
+   records.innerHTML="";showMessage(dashboardMessage,error.message,true);
+   if(/access key|admin access/i.test(error.message)){dashboard.style.display="none";login.style.display="block";}
+  }
+ }
+ function render(items){
+  if(!items.length){records.innerHTML='<div class="card empty">No FQHC inquiries have been submitted yet.</div>';return;}
+  records.innerHTML=items.map(function(org){
+   const canStart=org.loiStatus==="Signed"&&org.evaluationStatus!=="Active"&&org.subscriptionStatus!=="Active";
+   const canCheckout=org.evaluationStatus==="Completed"&&org.subscriptionStatus!=="Active";
+   return '<article class="org">'+
+    '<h3>'+esc(org.organizationName)+'</h3>'+
+    '<div class="meta">'+esc(org.state||"")+' · '+esc(org.contactName||"")+' · <a href="mailto:'+encodeURIComponent(org.contactEmail||"")+'">'+esc(org.contactEmail||"")+'</a></div>'+
+    '<div class="meta">Clinic locations reported: <strong>'+esc(String(org.reportedClinicCount||0))+'</strong> · Named in intake: '+esc(String(org.clinicSitesProvided||0))+'</div>'+
+    '<div><span class="badge">LOI: '+esc(org.loiStatus||"Not sent")+'</span><span class="badge">Evaluation: '+esc(org.evaluationStatus||"Not started")+'</span><span class="badge">Subscription: '+esc(org.subscriptionStatus||"Not started")+'</span></div>'+
+    '<div class="meta">Evaluation: '+esc(fmt(org.evaluationStart))+' → '+esc(fmt(org.evaluationEnd))+'</div>'+
+    '<div class="meta">Selected clinics: '+esc(String(org.selectedClinicCount||"Not selected"))+'</div>'+
+    '<div class="actions">'+
+     (org.loiPdfUrl?'<a class="button secondary" href="'+esc(org.loiPdfUrl)+'" target="_blank" rel="noopener">Open signed LOI PDF</a>':"")+
+     (org.checkoutUrl?'<a class="button secondary" href="'+esc(org.checkoutUrl)+'" target="_blank" rel="noopener">Open checkout link</a>':"")+
+     (canStart?'<button type="button" data-start="'+esc(org.organizationId)+'" data-name="'+esc(org.organizationName)+'">Start 14-day evaluation</button>':"")+
+     (canCheckout?'<button type="button" data-checkout="'+esc(org.organizationId)+'" data-name="'+esc(org.organizationName)+'" data-count="'+esc(String(org.reportedClinicCount||1))+'">Create Stripe checkout</button>':"")+
+    '</div></article>';
+  }).join("");
+  records.querySelectorAll("[data-start]").forEach(function(button){button.addEventListener("click",async function(){
+   if(!confirm("Start the no-charge 14-day evaluation for "+button.dataset.name+"? This will send the evaluation start email and begin the reminder schedule."))return;
+   button.disabled=true;
+   try{await api({action:"start_evaluation",organizationId:button.dataset.start});showMessage(dashboardMessage,"The 14-day evaluation has started and emails have been sent.",false);await load();}
+   catch(error){showMessage(dashboardMessage,error.message,true);button.disabled=false;}
+  });});
+  records.querySelectorAll("[data-checkout]").forEach(function(button){button.addEventListener("click",async function(){
+   const suggested=button.dataset.count||"1";
+   const answer=prompt("How many clinic locations will be included in the paid subscription? The proposed rate is $200 per clinic per month.",suggested);
+   if(answer===null)return;
+   const count=Number(answer);
+   if(!Number.isInteger(count)||count<1||count>Number(suggested)){showMessage(dashboardMessage,"Enter a whole number between 1 and "+suggested+".",true);return;}
+   if(!confirm("Create a Stripe subscription checkout for "+count+" clinic(s), totaling $"+(count*200)+" per month? The customer is charged only if they complete checkout."))return;
+   button.disabled=true;
+   try{
+    const data=await api({action:"create_checkout",organizationId:button.dataset.checkout,clinicCount:count});
+    showMessage(dashboardMessage,"Checkout created. Opening the secure Stripe page in a new tab.",false);
+    window.open(data.checkoutUrl,"_blank","noopener");
+    await load();
+   }catch(error){showMessage(dashboardMessage,error.message,true);button.disabled=false;}
+  });});
+ }
+ function fmt(value){if(!value)return "—";const date=new Date(value);return isNaN(date.getTime())?String(value):date.toLocaleDateString();}
+ function esc(value){return String(value===undefined||value===null?"":value).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");}
+ document.getElementById("connectButton").addEventListener("click",function(){token=tokenInput.value.trim();sessionStorage.setItem("rmn_fqhc_admin_token",token);load();});
+ document.getElementById("refreshButton").addEventListener("click",load);
+ document.getElementById("logoutButton").addEventListener("click",function(){sessionStorage.removeItem("rmn_fqhc_admin_token");token="";tokenInput.value="";dashboard.style.display="none";login.style.display="block";});
+ if(token)load();
+})();
+</script>
+</body>
+</html>
