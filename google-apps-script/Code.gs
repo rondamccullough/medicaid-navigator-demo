@@ -78,6 +78,7 @@ function processDailyTrials(){
   for(let i=1;i<data.length;i++){
     const r=data[i],row=i+1;if(String(r[11])!=='ACTIVE')continue;
     const start=new Date(r[9]),age=Math.floor((dateOnly_(today)-dateOnly_(start))/86400000);
+    if(String(r[20])!=='YES'){if(age>=14)sh.getRange(row,12).setValue('CLOSED');continue;}
     const email=String(r[3]),name=String(r[2]),org=String(r[1]),token=String(r[13]),loi=String(r[12]);
     if(age>=14){
       sh.getRange(row,12).setValue('CLOSED');
