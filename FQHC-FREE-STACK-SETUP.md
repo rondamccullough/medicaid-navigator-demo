@@ -101,7 +101,7 @@ The dashboard asks for ADMIN_TOKEN. It is a lightweight owner-only access gate, 
 - Store organization details, clinic names/locations, business contact details, LOI signature metadata, evaluation dates, and Stripe identifiers only.
 - Do not collect patient names, Medicaid IDs, diagnoses, medical details, documents, or any patient-level analytics.
 - The typed-name signature record stores the representative's name, title, email, timestamp, and terms version. It is not a third-party certified e-signature workflow. Have counsel review the LOI and electronic-signature process before relying on it for a binding agreement.
-- The LOI is non-binding. It does not start the evaluation or create a payment obligation.
+- The LOI is non-binding. Signing starts the requested no-charge 14-day evaluation, but does not create a purchase or payment obligation.
 - The evaluation is no-charge for 14 days and has no automatic conversion or billing.
 - A paid subscription requires a separate Stripe checkout completed by the FQHC.
 - This is an early operational build, not a security certification, HIPAA determination, BAA, or production SLA.
