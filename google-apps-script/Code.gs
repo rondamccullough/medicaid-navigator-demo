@@ -565,7 +565,7 @@ function createLoiPdf_(org, signer) {
   body.appendParagraph("");
   body.appendParagraph("Purpose. This letter records the organization's non-binding interest in exploring Radiant Motive Navigator, a browser-based, non-clinical navigation guide designed to organize public program information into clear, repeatable steps and direct users to official resources and enrollment assistance.");
   body.appendParagraph("");
-  body.appendParagraph("Exploratory evaluation. The organization is interested in discussing a no-charge, 14-day evaluation of the Navigator at mutually agreed clinic locations. The evaluation start date must be separately confirmed by Radiant Motive. Signing this letter does not start the evaluation.");
+  body.appendParagraph("Exploratory evaluation. The organization requests a no-charge, 14-day evaluation of the Navigator at the clinic locations identified in its FQHC request. When the authorized representative submits this electronic acknowledgment, the 14-day evaluation begins and the start and end dates are emailed to the organization contact.");
   body.appendParagraph("");
   body.appendParagraph("Non-binding status. This letter is an expression of interest only. It is not a purchase order, contract, pilot agreement, procurement approval, endorsement, or commitment to purchase, license, deploy, or continue using the Navigator. Either party may end exploratory discussions at any time.");
   body.appendParagraph("");
@@ -575,7 +575,7 @@ function createLoiPdf_(org, signer) {
   body.appendParagraph("");
   body.appendParagraph("Future work. Any future deployment, data exchange, integration, procurement, service-level commitment, or business associate arrangement requires separate written agreements and the organization's normal privacy, security, legal, compliance, clinical, and procurement review, as applicable.");
   body.appendParagraph("");
-  body.appendParagraph("Electronic acknowledgment. The representative typed their name below and affirmatively selected the electronic-signature acknowledgment on the signing page. The signature record includes the signer name, title, email, timestamp, and this document version.");
+  body.appendParagraph("Electronic acknowledgment. The representative typed their name below and affirmatively selected the electronic-signature acknowledgment on the signing page. This signature starts the requested no-charge 14-day evaluation but does not authorize billing. The signature record includes the signer name, title, email, timestamp, and this document version.");
   body.appendParagraph("Authorized representative: " + signer.signatureName);
   body.appendParagraph("Title: " + signer.signatureTitle);
   body.appendParagraph("Email: " + signer.signatureEmail);
