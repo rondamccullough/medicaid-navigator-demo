@@ -46,6 +46,7 @@ const RMN_CONFIG = {
     "RMN Checkout Session ID",
     "RMN Subscription Status",
     "RMN Active Clinic Count",
+    "RMN Activation Clinic List",
     "RMN Monthly Amount",
     "RMN Currency",
     "RMN Activation Date",
@@ -54,7 +55,7 @@ const RMN_CONFIG = {
   ],
   clinicSheetName: "RMN Clinics",
   activitySheetName: "RMN Activity",
-  adminActions: ["PENDING", "APPROVE_START", "DECLINE"],
+  adminActions: ["PENDING", "APPROVE_START", "APPROVED", "DECLINE"],
   defaultInternalEmail: "Contact@radiantmotivenavigator.com",
   defaultDemoUrl: "https://app.radiantmotivenavigator.com/",
   defaultActivationUrl: "https://app.radiantmotivenavigator.com/fqhc/activate/"
@@ -267,7 +268,7 @@ function processStripeEvent_(event) {
     }
     const subId = text_(object.subscription || (subscription && subscription.id));
     const customerId = text_(object.customer);
-    const subStatus = text_((subscription && subscription.status) || "active");
+    const subStatus = text_((subscription && subscription.status) || "active").toUpperCase();
     const items = subscription && subscription.items && subscription.items.data ? subscription.items.data : [];
     const quantity = items.reduce(function(total, item) { return total + Number(item.quantity || 0); }, 0);
     const monthlyCents = items.reduce(function(total, item) {
@@ -281,18 +282,21 @@ function processStripeEvent_(event) {
     setByHeader_(sheet, rowNumber, headers, "RMN Stripe Customer ID", customerId);
     setByHeader_(sheet, rowNumber, headers, "RMN Stripe Subscription ID", subId);
     setByHeader_(sheet, rowNumber, headers, "RMN Checkout Session ID", text_(object.id));
-    setByHeader_(sheet, rowNumber, headers, "RMN Subscription Status", subStatus.toUpperCase());
+    setByHeader_(sheet, rowNumber, headers, "RMN Subscription Status", subStatus);
     setByHeader_(sheet, rowNumber, headers, "RMN Active Clinic Count", quantity);
+    const activationClinicList = getStripeCustomField_(object, "Clinic locations to activate");
+    setByHeader_(sheet, rowNumber, headers, "RMN Activation Clinic List", activationClinicList);
+    if (activationClinicList) markSelectedClinics_(ss, accountId, activationClinicList);
     setByHeader_(sheet, rowNumber, headers, "RMN Monthly Amount", monthlyCents / 100);
     setByHeader_(sheet, rowNumber, headers, "RMN Currency", currency);
     setByHeader_(sheet, rowNumber, headers, "RMN Activation Date", new Date());
-    setByHeader_(sheet, rowNumber, headers, "RMN Workflow Status", "SUBSCRIPTION_ACTIVE");
-    logActivity_(ss, accountId, "SUBSCRIPTION_ACTIVE", "Stripe checkout completed; sites " + quantity + "; monthly amount " + (monthlyCents / 100) + " " + currency + ".");
-    sendActivationEmail_(sheet, rowNumber, headers, quantity, monthlyCents / 100, currency);
+    setByHeader_(sheet, rowNumber, headers, "RMN Workflow Status", subStatus === "ACTIVE" ? "SUBSCRIPTION_ACTIVE" : "SUBSCRIPTION_" + subStatus);
+    logActivity_(ss, accountId, "SUBSCRIPTION_CHECKOUT_COMPLETED", "Stripe checkout completed; status " + subStatus + "; sites " + quantity + "; monthly amount " + (monthlyCents / 100) + " " + currency + ".");
+    if (subStatus === "ACTIVE" || subStatus === "TRIALING") sendActivationEmail_(sheet, rowNumber, headers, quantity, monthlyCents / 100, currency);
     return;
   }
 
-  const subscriptionId = text_(object.id || object.subscription);
+  const subscriptionId = text_(object.id || object.subscription || (object.parent && object.parent.subscription_details && object.parent.subscription_details.subscription));
   if (!subscriptionId) return;
   const rowNumber = findRowByHeaderValue_(sheet, headers, "RMN Stripe Subscription ID", subscriptionId);
   if (!rowNumber) {
@@ -389,7 +393,39 @@ function sendActivationEmail_(sheet, rowNumber, headers, quantity, monthlyAmount
   sendEmail_(email, "Radiant Motive Navigator subscription confirmed",
     "Hello,\n\nStripe has confirmed the subscription for " + org + ".\n\n" +
     "Participating clinic quantity: " + quantity + "\nMonthly subscription amount: " + currency + " " + monthlyAmount.toFixed(2) +
+    "\nSelected clinic locations: " + text_(valueByHeader_(row, headers, "RMN Activation Clinic List")) +
     "\n\nYour subscription is separate from the nonbinding LOI. For changes to clinic quantity or account setup, contact Contact@radiantmotivenavigator.com.\n\nRadiant Motive Navigator");
+}
+
+
+function getStripeCustomField_(session, label) {
+  const fields = session && Array.isArray(session.custom_fields) ? session.custom_fields : [];
+  for (let i = 0; i < fields.length; i++) {
+    const field = fields[i];
+    const customLabel = field.label && (field.label.custom || field.label);
+    if (text_(customLabel).toLowerCase() === label.toLowerCase()) {
+      return text_(field.text && field.text.value);
+    }
+  }
+  return "";
+}
+
+function markSelectedClinics_(ss, accountId, selectedText) {
+  const sheet = ss.getSheetByName(RMN_CONFIG.clinicSheetName);
+  if (!sheet || sheet.getLastRow() < 2) return;
+  const selected = selectedText.split(/[,;\\n]+/).map(function(x) { return x.trim().toLowerCase(); }).filter(Boolean);
+  const values = sheet.getDataRange().getValues();
+  const headers = headerMap_(values[0]);
+  for (let i = 1; i < values.length; i++) {
+    const row = values[i];
+    if (text_(valueByHeader_(row, headers, "RMN Account ID")) !== accountId) continue;
+    const name = text_(valueByHeader_(row, headers, "Clinic / Site Name")).toLowerCase();
+    const matched = selected.some(function(item) { return item === name || (name && item.indexOf(name) !== -1); });
+    if (matched) {
+      sheet.getRange(i + 1, headers["Clinic Status"] + 1).setValue("ACTIVE");
+      sheet.getRange(i + 1, headers["Subscription Status"] + 1).setValue("ACTIVE");
+    }
+  }
 }
 
 function appendClinicRows_(ss, accountId, row, headers, legalName) {
