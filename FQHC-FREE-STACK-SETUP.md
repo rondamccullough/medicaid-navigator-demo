@@ -20,7 +20,7 @@ No HubSpot account, CRM subscription, paid e-signature subscription, paid automa
 3. The contact receives a non-binding LOI link.
 4. The authorized representative types their name/title/email and affirmatively acknowledges the non-binding terms.
 5. A signed PDF is generated, stored in the owner's private Google Drive folder, and emailed to the signer, original contact, and Radiant Motive.
-6. The founder reviews the signed LOI and clicks **Start 14-day evaluation** in the admin dashboard. This deliberate human step prevents an LOI signature from accidentally starting an evaluation.
+6. When the authorized representative signs the LOI, the requested 14-day no-charge evaluation starts automatically. The founder can see the signed LOI and evaluation dates in the admin dashboard.
 7. Google Apps Script sends the start email and checks evaluations daily. It sends reminders with 7 days left, 2 days left, and on the scheduled end date.
 8. After the evaluation is complete, the founder selects the participating clinic sites in the dashboard and creates a Stripe-hosted subscription checkout.
 9. Stripe's signed webhook updates the subscription status and sends activation notices. The evaluation never converts to paid service automatically.
@@ -94,7 +94,7 @@ The app creates a Stripe-hosted Checkout Session with the selected clinic quanti
 - Internal dashboard: /fqhconboarding/admin/
 - Checkout return: /fqhconboarding/success/
 
-The dashboard asks for ADMIN_TOKEN. It is a lightweight owner-only access gate, not a full multi-user identity system. Do not share the token.
+The dashboard asks for ADMIN_TOKEN. It is a lightweight owner-only access gate, not a full multi-user identity system. Do not share the token. A manual Start Evaluation action remains available as a recovery path if automatic start fails.
 
 ## Privacy and legal boundaries
 
