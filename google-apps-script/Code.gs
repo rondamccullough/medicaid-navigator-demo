@@ -174,10 +174,6 @@ function createInquiry_(p) {
     loiReminder9Sent: "",
     loiReminder11Sent: "",
     conversionProposalSent: "",
-    loiInviteSent: record.object.loiInviteSent || "",
-    loiReminder9Sent: record.object.loiReminder9Sent || "",
-    loiReminder11Sent: record.object.loiReminder11Sent || "",
-    conversionProposalSent: record.object.conversionProposalSent || "",
     reminder7Sent: "",
     reminder2Sent: "",
     reminderEndSent: "",
@@ -314,6 +310,10 @@ function startEvaluation_(p) {
     evaluationStatus: "Active",
     evaluationStart: startIso,
     evaluationEnd: endIso,
+    loiInviteSent: "",
+    loiReminder9Sent: "",
+    loiReminder11Sent: "",
+    conversionProposalSent: "",
     reminder7Sent: "",
     reminder2Sent: "",
     reminderEndSent: "",
@@ -544,7 +544,8 @@ function sendDailyReminders() {
 }
 
 function sendLoiInvitation_(org) {
-  const appOrigin = (PropertiesService.getScriptProperties().getProperty("APP_ORIGIN") || "https://app.radiantmotivenavigator.com").replace(/\\/+$/, "");
+  let appOrigin = PropertiesService.getScriptProperties().getProperty("APP_ORIGIN") || "https://app.radiantmotivenavigator.com";
+  while (appOrigin.endsWith("/")) appOrigin = appOrigin.slice(0, -1);
   const url = appOrigin + "/fqhconboarding/loi/?id=" + encodeURIComponent(org.organizationId);
   const subject = "Radiant Motive Navigator — your non-binding LOI";
   const message = "As part of your 14-day no-charge evaluation, your non-binding Letter of Interest is ready to review. It records exploratory interest only. It is not a contract, purchase order, procurement approval, or commitment to buy, and it does not authorize billing. Your evaluation continues through its original end date.";
