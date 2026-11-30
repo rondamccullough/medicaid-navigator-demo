@@ -69,7 +69,11 @@
         .clinic-sales ul, .clinic-sales ol { padding-left:20px; }
         .clinic-sales .cta { margin-top:12px; }
     </style>
-</head>
+<style>
+.rmn-eval-bar{position:fixed;z-index:9999;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap:wrap;padding:12px 18px;background:#102b3f;border-top:2px solid #d89d43;box-shadow:0 -8px 28px rgba(0,0,0,.22);color:#f8fafc;font:14px/1.4 Arial,sans-serif}
+.rmn-eval-bar strong{color:#fff}.rmn-eval-bar a{display:inline-block;background:#2dd4bf;color:#082f2e;text-decoration:none;font-weight:800;border-radius:7px;padding:10px 16px}
+@media(max-width:520px){.rmn-eval-bar{gap:7px;padding:9px 12px;font-size:12px}.rmn-eval-bar a{padding:8px 12px}}
+</style></head>
 <body style="background-color: #0f172a; color: #f8fafc; font-family: sans-serif; padding: 20px; margin: 0;">
 
     <!-- HEADER AREA -->
@@ -901,5 +905,6 @@ const ES = {
 })();
 </script>
 
+<div class="rmn-eval-bar" role="region" aria-label="Organization evaluation"><strong>For clinics and healthcare organizations</strong><a href="/onboarding/">Request a 14-day evaluation</a></div>
 </body>
 </html>
