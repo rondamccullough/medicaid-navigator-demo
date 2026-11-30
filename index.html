@@ -82,13 +82,13 @@
     <!-- MAIN APP SCREEN INTERFACE -->
     <div style="background-color: #1e293b; padding: 20px; border-radius: 12px; border: 1px solid #334155; margin-bottom: 30px;">
         <button id="back-btn" class="lang" style="display:none;margin:0 0 10px 0" onclick="goBack()">← Back</button>
-        <div id="step-badge" style="color: #2dd4bf; font-size: 12px; font-weight: bold; text-transform: uppercase; letter-spacing: 1px;">Step 1 of 4 • Objective Discovery</div>
+        <div id="step-badge" style="color: #2dd4bf; font-size: 12px; font-weight: bold; text-transform: uppercase; letter-spacing: 1px;">Start here</div>
 
         <h1 id="app-title" style="font-size: 24px; color: #ffffff; margin-top: 10px; margin-bottom: 10px;">Let’s make navigating your benefits easier.</h1>
         <p id="app-subtitle" style="color: #cbd5e1; font-size: 14px; line-height: 1.5; margin-bottom: 20px;">Maryland is preparing structural changes to certain Medicaid eligibility and renewal requirements beginning in 2027.</p>
 
         <div id="app-explanation" style="background-color: #020617; padding: 12px; border-radius: 6px; font-size: 13px; color: #94a3b8; margin-bottom: 20px; border: 1px solid #1e293b;">
-            Select your core objective today to initiate a personalized guidance track. We do not make eligibility decisions or ask for personal documentation.
+            Choose the option that best describes what you need help with. We provide general navigation information—not eligibility decisions—and never ask you to upload personal documents.
         </div>
 
         <div id="language-coverage-note" class="language-note" role="note" hidden></div>
@@ -114,6 +114,10 @@
         <pre id="telemetry-json" style="background-color: #0f172a; padding: 10px; border-radius: 4px; border: 1px solid #1e293b; color: #2dd4bf; font-family: monospace; font-size: 11px; margin: 0; overflow-x: auto;"></pre>
     </div>
 
+    <style>
+      /* Public-facing pages never expose internal diagnostics or simulated event payloads. */
+      #demo-panel, #analytics-toggle { display: none !important; }
+    </style>
     <script>
         const navigationEngine = {
             "WELCOME_SCREEN": {
@@ -679,7 +683,7 @@ const ES = {
             document.getElementById('back-btn').textContent = BACK[lang] || BACK.en;
             if (!redraw && history.length > 1) { const t = document.getElementById('app-title'); t.setAttribute('tabindex', '-1'); if (t.focus) t.focus({ preventScroll: true }); }
 
-            document.getElementById('step-badge').textContent = (node.step ? (lang === 'es' ? 'Paso ' : (LANGS[lang] ? LANGS[lang].step : 'Step ')) + Math.max(1, history.length - 1) + ' • ' : '') + node.name;
+            document.getElementById('step-badge').textContent = nodeId === 'WELCOME_SCREEN' ? (lang === 'es' ? 'Comience aquí' : 'Start here') : (lang === 'es' ? 'Su siguiente paso' : 'Your next step');
             document.getElementById('app-title').textContent = node.title;
             document.getElementById('app-subtitle').textContent = node.subtitle;
             document.getElementById('app-explanation').textContent = node.explanation;
