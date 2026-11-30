@@ -7,6 +7,7 @@ This implementation adds an FQHC-only onboarding path to the existing app reposi
 - /fqhconboarding/ — FQHC intake page.
 - /fqhconboarding/loi/?id=... — non-binding LOI review and typed-name electronic acknowledgment.
 - /fqhconboarding/admin/ — private-by-token internal dashboard.
+- /fqhconboarding/continue/?token=... — customer-specific secure clinic selection and continuation page; link is sent automatically on day 12.
 - netlify/functions/fqhc-api.js — server-side intake, admin actions, and Stripe Checkout session creation.
 - netlify/functions/fqhc-stripe-webhook.js — verifies Stripe webhook signatures and activates subscriptions after Stripe confirms checkout.
 - google-apps-script/Code.gs — free Google Sheets / Drive / MailApp backend, signed PDF generation, and daily evaluation reminders.
@@ -21,7 +22,8 @@ No HubSpot account, CRM subscription, paid e-signature subscription, paid automa
 4. On day 7, the daily Google Apps Script trigger emails the authorized representative the non-binding LOI link. Signing creates a dated PDF in the owner's private Drive folder and emails it to the signer, original contact, and Radiant Motive. Signing does not start, extend, or restart the evaluation.
 5. If unsigned, automated LOI reminders are sent on days 9 and 11. On day 12, the organization receives the proposed $200-per-participating-clinic monthly price and instructions to confirm which sites it wants to continue with.
 6. On day 14, the evaluation is marked complete and the contact receives an end-of-evaluation notice. No automatic conversion or billing occurs.
-7. After evaluation, the founder confirms the participating clinic sites in the dashboard and creates one consolidated Stripe-hosted subscription checkout for the parent FQHC.
+7. On day 12, the organization receives a unique, expiring secure link to its self-service continuation page. The decision-maker selects participating clinic locations and sees the monthly total before proceeding. The token is stored as a SHA-256 hash in the Google Sheet and expires 45 days after the scheduled evaluation end date.
+8. After evaluation, the decision-maker can use that same link to create one consolidated Stripe-hosted subscription checkout for the parent FQHC. The server validates the token, clinic ownership, and evaluation end date before creating checkout. The founder can still use the internal dashboard as an administrative fallback.
 8. Stripe's signed webhook updates subscription status and sends activation notices. The customer is charged only if it separately completes Stripe checkout.
 
 The proposed ongoing price in this build is $200 per selected clinic per month. The customer is charged only if they complete Stripe checkout.
@@ -93,7 +95,7 @@ The app creates a Stripe-hosted Checkout Session with the selected clinic quanti
 - Internal dashboard: /fqhconboarding/admin/
 - Checkout return: /fqhconboarding/success/
 
-The dashboard asks for ADMIN_TOKEN. It is a lightweight owner-only access gate, not a full multi-user identity system. Do not share the token. The signer email must match the primary work email submitted with the FQHC request; use the authorized representative as the primary contact when submitting. The Apps Script daily trigger sends the day-7 LOI, day-9/day-11 reminders, day-12 continuation/pricing email, and day-14 evaluation-end notice. Set the Apps Script project time zone to America/New_York if 9:00 a.m. Eastern delivery is desired. The manual Start Evaluation action is retained only as a legacy/recovery action.
+The dashboard asks for ADMIN_TOKEN. It is a lightweight owner-only access gate, not a full multi-user identity system. Do not share the token. The customer continuation link is a bearer link: send it only to the FQHC's authorized business contact and do not post or forward it publicly. Its raw token is not stored in the spreadsheet; only its SHA-256 hash and expiry are stored. The link expires 45 days after the scheduled evaluation end date. The signer email must match the primary work email submitted with the FQHC request; use the authorized representative as the primary contact when submitting. The Apps Script daily trigger sends the day-7 LOI, day-9/day-11 reminders, day-12 continuation/pricing email with the secure clinic-selection link, and day-14 evaluation-end notice. Set the Apps Script project time zone to America/New_York if 9:00 a.m. Eastern delivery is desired. The manual Start Evaluation action is retained only as a legacy/recovery action.
 
 ## Privacy and legal boundaries
 
