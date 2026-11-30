@@ -121,7 +121,7 @@ exports.handler = async (event) => {
     }
     let result = {};
     try { result = JSON.parse(responseText); } catch (_) {}
-    if (result.ok === false) {
+    if (result.ok !== true) {
       return { statusCode: 502, body: "Automation endpoint rejected event: " + (result.error || "unknown error") };
     }
     return { statusCode: 200, headers: { "Content-Type": "application/json" }, body: JSON.stringify({ received: true }) };
