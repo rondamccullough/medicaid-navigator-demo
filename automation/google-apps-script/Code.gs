@@ -253,7 +253,7 @@ function doPost(e) {
 }
 
 function processStripeEvent_(event) {
-  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const ss = spreadsheet_();
   const sheet = findResponseSheet_(ss);
   const headers = headerMap_(sheet.getRange(1, 1, 1, sheet.getLastColumn()).getValues()[0]);
   const type = event.type || "";
