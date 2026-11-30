@@ -127,11 +127,11 @@ exports.handler = async function(event) {
 
   const action = clean(body.action, 40);
   const adminActions = ["list_records", "start_evaluation", "create_checkout"];
+  if (adminActions.indexOf(action) >= 0 && !process.env.ADMIN_TOKEN) {
+    return json(503, { ok: false, error: "Set ADMIN_TOKEN in Netlify environment variables before using the admin dashboard." }, origin);
+  }
   if (adminActions.indexOf(action) >= 0 && !safeEqual(body.adminToken, process.env.ADMIN_TOKEN)) {
     return json(401, { ok: false, error: "Admin access key is incorrect." }, origin);
-  }
-  if (!process.env.ADMIN_TOKEN && adminActions.indexOf(action) >= 0) {
-    return json(503, { ok: false, error: "Set ADMIN_TOKEN in Netlify environment variables before using the admin dashboard." }, origin);
   }
 
   try {
