@@ -17,13 +17,12 @@ No HubSpot account, CRM subscription, paid e-signature subscription, paid automa
 
 1. FQHC submits its organization, decision-maker, and clinic-location details.
 2. The parent FQHC is stored as one organization row; every clinic location is stored as a separate child row linked by organizationId.
-3. The contact receives a non-binding LOI link.
-4. The authorized representative types their name/title/email and affirmatively acknowledges the non-binding terms.
-5. A signed PDF is generated, stored in the owner's private Google Drive folder, and emailed to the signer, original contact, and Radiant Motive.
-6. When the authorized representative signs the LOI, the requested 14-day no-charge evaluation starts automatically. The founder can see the signed LOI and evaluation dates in the admin dashboard.
-7. Google Apps Script sends the start email and checks evaluations daily. It sends reminders with 7 days left, 2 days left, and on the scheduled end date.
-8. After the evaluation is complete, the founder selects the participating clinic sites in the dashboard and creates a Stripe-hosted subscription checkout.
-9. Stripe's signed webhook updates the subscription status and sends activation notices. The evaluation never converts to paid service automatically.
+3. The 14-day no-charge evaluation starts automatically at submission. The contact receives the start/end dates and welcome email immediately.
+4. On day 7, the daily Google Apps Script trigger emails the authorized representative the non-binding LOI link. Signing creates a dated PDF in the owner's private Drive folder and emails it to the signer, original contact, and Radiant Motive. Signing does not start, extend, or restart the evaluation.
+5. If unsigned, automated LOI reminders are sent on days 9 and 11. On day 12, the organization receives the proposed $200-per-participating-clinic monthly price and instructions to confirm which sites it wants to continue with.
+6. On day 14, the evaluation is marked complete and the contact receives an end-of-evaluation notice. No automatic conversion or billing occurs.
+7. After evaluation, the founder confirms the participating clinic sites in the dashboard and creates one consolidated Stripe-hosted subscription checkout for the parent FQHC.
+8. Stripe's signed webhook updates subscription status and sends activation notices. The customer is charged only if it separately completes Stripe checkout.
 
 The proposed ongoing price in this build is $200 per selected clinic per month. The customer is charged only if they complete Stripe checkout.
 
@@ -94,14 +93,14 @@ The app creates a Stripe-hosted Checkout Session with the selected clinic quanti
 - Internal dashboard: /fqhconboarding/admin/
 - Checkout return: /fqhconboarding/success/
 
-The dashboard asks for ADMIN_TOKEN. It is a lightweight owner-only access gate, not a full multi-user identity system. Do not share the token. The signer email must match the primary work email submitted with the FQHC request; use the authorized representative as the primary contact when submitting. A manual Start Evaluation action remains available as a recovery path if automatic start fails.
+The dashboard asks for ADMIN_TOKEN. It is a lightweight owner-only access gate, not a full multi-user identity system. Do not share the token. The signer email must match the primary work email submitted with the FQHC request; use the authorized representative as the primary contact when submitting. The Apps Script daily trigger sends the day-7 LOI, day-9/day-11 reminders, day-12 continuation/pricing email, and day-14 evaluation-end notice. Set the Apps Script project time zone to America/New_York if 9:00 a.m. Eastern delivery is desired. The manual Start Evaluation action is retained only as a legacy/recovery action.
 
 ## Privacy and legal boundaries
 
 - Store organization details, clinic names/locations, business contact details, LOI signature metadata, evaluation dates, and Stripe identifiers only.
 - Do not collect patient names, Medicaid IDs, diagnoses, medical details, documents, or any patient-level analytics.
 - The typed-name signature record stores the representative's name, title, email, timestamp, and terms version. It is not a third-party certified e-signature workflow. Have counsel review the LOI and electronic-signature process before relying on it for a binding agreement.
-- The LOI is non-binding. Signing starts the requested no-charge 14-day evaluation, but does not create a purchase or payment obligation.
+- The LOI is non-binding and is automatically sent on day 7 of the evaluation. The 14-day evaluation begins when the FQHC submits its request; signing does not start, extend, or restart it and does not create a purchase or payment obligation.
 - The evaluation is no-charge for 14 days and has no automatic conversion or billing.
 - A paid subscription requires a separate Stripe checkout completed by the FQHC.
 - This is an early operational build, not a security certification, HIPAA determination, BAA, or production SLA.
