@@ -65,12 +65,13 @@ async function createStripeCheckout(body) {
     throw new Error("Stripe is not configured yet. Add STRIPE_SECRET_KEY and STRIPE_PRICE_ID in Netlify environment variables.");
   }
   const organizationId = clean(body.organizationId, 80);
-  const clinicCount = Math.max(1, Math.min(500, parseInt(body.clinicCount, 10) || 0));
-  if (!organizationId || clinicCount < 1) throw new Error("Organization and clinic count are required.");
+  const clinicIds = Array.isArray(body.clinicIds) ? body.clinicIds.map(function(id) { return clean(id, 80); }).filter(Boolean) : [];
+  const clinicCount = clinicIds.length;
+  if (!organizationId || clinicCount < 1 || clinicCount > 500) throw new Error("Organization and at least one selected clinic are required.");
 
   const prepared = await callAppsScript("prepare_checkout", {
     organizationId: organizationId,
-    clinicCount: clinicCount
+    clinicIds: clinicIds
   });
 
   const params = new URLSearchParams();
@@ -103,7 +104,7 @@ async function createStripeCheckout(body) {
 
   await callAppsScript("record_checkout", {
     organizationId: organizationId,
-    clinicCount: clinicCount,
+    clinicIds: clinicIds,
     checkoutSessionId: session.id,
     checkoutUrl: session.url,
     monthlyTotal: prepared.monthlyTotal
