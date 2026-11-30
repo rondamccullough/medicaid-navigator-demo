@@ -200,13 +200,13 @@ function processDailyTrials() {
         continue;
       }
       if (age >= 14) {
-        sh.getRange(row, 12).setValue('CLOSED');
         if (lastEvent !== 'DAY14') {
           sendTouch_(sh, row, email, 'DAY14', 'Your 14-day evaluation has ended',
             'Hello ' + name + ',\n\nThe 14-day Radiant Motive Navigator evaluation for ' + org +
             ' has ended. No payment has been taken and no automatic subscription has been created. ' +
             'If your organization would like to discuss a license or future evaluation, reply to this email.\n\n' + footer_(token));
         }
+        sh.getRange(row, 12).setValue('CLOSED');
         notifyAdmin_('Evaluation ended', org + ' evaluation ended. LOI status: ' + loi + '. No automatic charge.');
         continue;
       }
