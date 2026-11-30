@@ -7,7 +7,9 @@ This is the free/low-cost organization evaluation workflow intended to run under
 - Accepts an organization-only 14-day evaluation request.
 - Creates a private Google Sheet evaluation register.
 - Sends a confirmation email with the selected guide.
-- Installs one daily time trigger to process all active evaluations.
+- Installs one daily time trigger (approximately 9 a.m. in the project time zone) to process active evaluations.
+- Provides a confirmation step for an unsubscribe link; only the explicit confirmation suppresses future evaluation emails.
+- Uses a script lock to reduce duplicate submissions and overlapping daily processing.
 - Sends the nonbinding LOI invitation on Day 7.
 - Sends reminders on Days 9 and 11 if the LOI is unsigned.
 - Sends a closeout email on Day 12.
@@ -25,15 +27,16 @@ The system stores organization name, business contact details, selected state/gu
    - ADMIN_EMAIL = monitored company inbox, such as Contact@radiantmotivenavigator.com
    - COMPANY_POSTAL_ADDRESS = valid business mailing address (required before commercial evaluation emails are sent)
    - PUBLIC_BASE_URL = https://app.radiantmotivenavigator.com
-   - PAYMENT_LINK = leave blank until the actual Stripe Payment Link and separate licensing terms are approved
-5. Save. Select setup in the function selector and click **Run**. Authorize Google Sheets, Gmail, and trigger access. This creates the evaluation spreadsheet and daily trigger. Keep the spreadsheet private to the company.
-6. Select **Deploy → New deployment → Web app**:
+   - PAYMENT_LINK = leave blank until the actual Stripe Payment Link and separate licensing terms are approved (the current script does not initiate charges)
+5. Save. Select `setup` in the function selector and click **Run**. Authorize Google Sheets, Gmail, and trigger access. This creates the evaluation spreadsheet and daily trigger. Keep the spreadsheet private to the company. The function returns the spreadsheet URL; retain it privately.
+6. Select `testConfiguration` and click **Run**. It checks required properties, spreadsheet access, and available email quota without sending a test email.
+7. Select **Deploy → New deployment → Web app**:
    - Execute as: **Me**
    - Who has access: **Anyone**
    - Deploy and copy the Web App URL ending in /exec.
-7. Test with an internal company email before opening the public form. Confirm that the row is added to the private register, the confirmation arrives, and the LOI test token can be signed.
-8. Add the Web App URL to the ENDPOINT constant in both onboarding/index.html and loi/sign/index.html.
-9. Publish the website changes. The request and signature buttons remain disabled until an endpoint is configured.
+8. Test with an internal company email before opening the public form. Confirm that the row is added to the private register, the confirmation arrives, the LOI invitation can be signed, the PDF arrives, and the opt-out link displays a confirmation page before changing the Email Consent field to `NO`.
+9. Add the Web App URL to the `ENDPOINT` constant in both `onboarding/index.html` and `loi/sign/index.html`.
+10. Publish the website changes. The request and signature buttons remain disabled until an endpoint is configured.
 
 ## Required business details before launch
 
@@ -51,13 +54,13 @@ The system stores organization name, business contact details, selected state/gu
 - Day 12: closeout and optional licensing discussion.
 - Day 14: evaluation closed; no automatic payment.
 
-The daily trigger runs at approximately 9 a.m. in the Apps Script project's time zone. It is a daily processor, not an exact-minute delivery guarantee.
+The daily trigger runs at approximately 9 a.m. in the Apps Script project's time zone. It is a daily processor, not an exact-minute delivery guarantee. If a scheduled run is delayed, the processor advances through the next eligible reminder stage on subsequent runs; it does not promise delivery at an exact day/hour.
 
 ## Privacy, security, and operating boundaries
 
 - Restrict the spreadsheet to the owner and authorized company personnel.
 - Do not share the spreadsheet publicly or place it in a broadly shared folder.
-- If a contact replies asking to stop evaluation emails, set that row's **Email Consent** field to `NO` in the private register before the next daily trigger. The reminder processor checks this field and suppresses further evaluation emails.
+- Each evaluation email includes an opt-out link. The recipient must confirm on the opt-out page; the script then sets that row's **Email Consent** field to `NO`. The daily processor checks this field and suppresses future evaluation emails. If someone opts out by replying instead, the owner must still set that row's field to `NO` manually.
 - Do not collect patient data through this form.
 - The form does not upload logos; the logo is read locally by the visitor's browser.
 - Review Apps Script quotas and Google Workspace terms before scaling. This implementation is suitable for a small controlled evaluation cohort, not high-volume marketing.
