@@ -120,7 +120,7 @@ footer{background:var(--navy);color:#d8e2eb;padding:24px 20px;font-size:13px}
     u.searchParams.set("transparentBackground","1");
     u.searchParams.set("dynamicHeight","1");
     const frame = document.createElement("iframe");
-    frame.src = u.toString();
+    frame.setAttribute("data-tally-src", u.toString());
     frame.title = "Radiant Motive Navigator FQHC Letter of Intent form";
     frame.loading = "lazy";
     frame.allow = "camera; microphone; autoplay; encrypted-media;";
