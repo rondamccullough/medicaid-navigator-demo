@@ -34,6 +34,7 @@ input:focus{outline:3px solid #b7dcd8;border-color:var(--teal)}
 .check input{margin-top:5px}
 button{border:0;border-radius:8px;padding:13px 18px;background:var(--teal);color:#fff;font-weight:700;font-size:16px;cursor:pointer}
 button:disabled{opacity:.6;cursor:wait}
+.printButton{background:#e6edf1;color:var(--navy);border:1px solid #cbd7df;margin:0 0 12px}
 #status{display:none;margin-top:18px;padding:15px;border-radius:8px;background:var(--pale);border:1px solid #b7dcd8}
 .error{background:#fff0ef!important;border-color:#e8b8b2!important;color:#8c2f25}
 .small{font-size:12px;color:var(--muted)}
@@ -76,6 +77,7 @@ footer{max-width:850px;margin:auto;padding:0 20px 30px;color:var(--muted);font-s
   <p>By submitting the electronic acknowledgment below, the representative confirms only that the organization is open to further exploratory discussion about a no-charge 14-day evaluation. This signature does not commit the organization to participate, purchase, pay, or proceed.</p>
 
   <div class="no-print">
+   <button class="printButton" type="button" onclick="window.print()">Print / Save this LOI as PDF</button>
    <form id="signatureForm">
     <div class="field">
      <label for="signatureName">Authorized representative — full name *</label>
