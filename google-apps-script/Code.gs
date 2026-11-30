@@ -489,13 +489,13 @@ function subscriptionUpdated_(p) {
     updatedAt: now,
     lastStripeEventId: eventId
   });
-  if (status === "canceled" || status === "unpaid") {
-    let selectedClinicIds = [];
-    try { selectedClinicIds = JSON.parse(record.object.selectedClinicIds || "[]"); } catch (e) {}
+  let selectedClinicIds = [];
+  try { selectedClinicIds = JSON.parse(record.object.selectedClinicIds || "[]"); } catch (e) {}
+  if (status === "active" || status === "trialing") {
+    updateClinicStatuses_(record.object.organizationId, selectedClinicIds, "Active");
+  } else if (status === "canceled" || status === "unpaid") {
     updateClinicStatuses_(record.object.organizationId, selectedClinicIds, "Inactive");
   } else if (status === "past_due") {
-    let selectedClinicIds = [];
-    try { selectedClinicIds = JSON.parse(record.object.selectedClinicIds || "[]"); } catch (e) {}
     updateClinicStatuses_(record.object.organizationId, selectedClinicIds, "Past Due");
   }
   logEvent_(record.object.organizationId, "SUBSCRIPTION_" + status.toUpperCase(), "Stripe subscription status changed to " + status + ".", eventId);
