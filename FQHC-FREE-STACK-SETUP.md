@@ -16,18 +16,15 @@ No HubSpot account, CRM subscription, paid e-signature subscription, paid automa
 
 ## Customer journey
 
-1. FQHC submits its organization, decision-maker, and clinic-location details.
-2. The parent FQHC is stored as one organization row; every clinic location is stored as a separate child row linked by organizationId.
+1. The FQHC submits its parent-organization, decision-maker, and clinic-location details.
+2. The parent FQHC is stored as one organization row; each clinic location is stored as a separate child row linked by organizationId.
 3. The 14-day no-charge evaluation starts automatically at submission. The contact receives the start/end dates and welcome email immediately.
 4. On day 7, the daily Google Apps Script trigger emails the authorized representative the non-binding LOI link. Signing creates a dated PDF in the owner's private Drive folder and emails it to the signer, original contact, and Radiant Motive. Signing does not start, extend, or restart the evaluation.
-5. If unsigned, automated LOI reminders are sent on days 9 and 11. On day 12, the organization receives the proposed $200-per-participating-clinic monthly price and instructions to confirm which sites it wants to continue with.
-6. On day 14, the evaluation is marked complete and the contact receives an end-of-evaluation notice. No automatic conversion or billing occurs.
-7. On day 12, the organization receives a unique, expiring secure link to its self-service continuation page. The decision-maker selects participating clinic locations and sees the monthly total before proceeding. The token is stored as a SHA-256 hash in the Google Sheet and expires 45 days after the scheduled evaluation end date.
-8. After evaluation, the decision-maker can use that same link to create one consolidated Stripe-hosted subscription checkout for the parent FQHC. The server validates the token, clinic ownership, and evaluation end date before creating checkout. The founder can still use the internal dashboard as an administrative fallback.
-8. Stripe's signed webhook updates subscription status and sends activation notices. The customer is charged only if it separately completes Stripe checkout.
-
-The proposed ongoing price in this build is $200 per selected clinic per month. The customer is charged only if they complete Stripe checkout.
-
+5. If unsigned, automated LOI reminders are sent on days 9 and 11.
+6. On day 12, the organization receives the proposed $200-per-participating-clinic monthly price and a unique, expiring secure link to its self-service continuation page. The decision-maker can select participating clinic locations and see the monthly total. The token is stored as a SHA-256 hash in the Google Sheet and expires 45 days after the scheduled evaluation end date.
+7. On day 14, the evaluation is marked complete and the contact receives an end-of-evaluation notice. No automatic conversion or billing occurs.
+8. After evaluation, the decision-maker uses the same secure link to create one consolidated Stripe-hosted subscription checkout for the parent FQHC. The server validates the token, clinic ownership, and evaluation end date before creating checkout. The founder can still use the internal dashboard as an administrative fallback.
+9. Stripe's signed webhook updates subscription status and sends activation notices. The customer is charged only if it separately completes Stripe checkout.
 ## Free / pay-as-you-go services
 
 - **GitHub:** existing repository and a feature branch; no additional subscription.
