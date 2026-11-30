@@ -61,54 +61,42 @@ async function callAppsScript(action, fields) {
 }
 
 async function createStripeCheckout(body) {
-  if (!process.env.STRIPE_SECRET_KEY || !process.env.STRIPE_PRICE_ID) {
-    throw new Error("Stripe is not configured yet. Add STRIPE_SECRET_KEY and STRIPE_PRICE_ID in Netlify environment variables.");
-  }
   const organizationId = clean(body.organizationId, 80);
   const clinicIds = Array.isArray(body.clinicIds) ? body.clinicIds.map(function(id) { return clean(id, 80); }).filter(Boolean) : [];
-  const clinicCount = clinicIds.length;
-  if (!organizationId || clinicCount < 1 || clinicCount > 500) throw new Error("Organization and at least one selected clinic are required.");
+  if (!organizationId || clinicIds.length < 1 || clinicIds.length > 500) throw new Error("Organization and at least one selected clinic are required.");
+  const prepared = await callAppsScript("prepare_checkout", { organizationId: organizationId, clinicIds: clinicIds });
+  return createStripeCheckoutFromPrepared(prepared, "");
+}
 
-  const prepared = await callAppsScript("prepare_checkout", {
-    organizationId: organizationId,
-    clinicIds: clinicIds
-  });
-
+async function createStripeCheckoutFromPrepared(prepared, customerToken) {
+  if (!process.env.STRIPE_SECRET_KEY || !process.env.STRIPE_PRICE_ID) throw new Error("Stripe is not configured yet. Add STRIPE_SECRET_KEY and STRIPE_PRICE_ID in Netlify environment variables.");
+  const organizationId = clean(prepared.organizationId, 80);
+  const clinicIds = Array.isArray(prepared.clinicIds) ? prepared.clinicIds : [];
+  const clinicCount = Number(prepared.clinicCount || clinicIds.length);
+  if (!organizationId || clinicCount < 1 || clinicCount > 500) throw new Error("The selected clinic list is invalid.");
   const params = new URLSearchParams();
   params.set("mode", "subscription");
   params.set("line_items[0][price]", process.env.STRIPE_PRICE_ID);
   params.set("line_items[0][quantity]", String(clinicCount));
+  const cancelUrl = customerToken ? APP_ORIGIN + "/fqhconboarding/continue/?token=" + encodeURIComponent(customerToken) : APP_ORIGIN + "/fqhconboarding/admin/";
   params.set("success_url", APP_ORIGIN + "/fqhconboarding/success/?session_id={CHECKOUT_SESSION_ID}");
-  params.set("cancel_url", APP_ORIGIN + "/fqhconboarding/admin/");
+  params.set("cancel_url", cancelUrl);
   params.set("client_reference_id", organizationId);
+  params.set("customer_email", clean(prepared.contactEmail, 180));
   params.set("metadata[organization_id]", organizationId);
   params.set("metadata[clinic_count]", String(clinicCount));
   params.set("subscription_data[metadata][organization_id]", organizationId);
   params.set("subscription_data[metadata][clinic_count]", String(clinicCount));
   params.set("subscription_data[metadata][product]", "Radiant Motive Navigator FQHC");
-
   const stripeResponse = await fetch("https://api.stripe.com/v1/checkout/sessions", {
-    method: "POST",
-    headers: {
-      "Authorization": "Bearer " + process.env.STRIPE_SECRET_KEY,
-      "Content-Type": "application/x-www-form-urlencoded"
-    },
+    method: "POST", headers: { "Authorization": "Bearer " + process.env.STRIPE_SECRET_KEY, "Content-Type": "application/x-www-form-urlencoded" },
     body: params.toString()
   });
   const stripeText = await stripeResponse.text();
   let session;
   try { session = JSON.parse(stripeText); } catch (e) { throw new Error("Stripe returned an unreadable response."); }
-  if (!stripeResponse.ok) {
-    throw new Error(session.error && session.error.message ? session.error.message : "Stripe could not create the checkout session.");
-  }
-
-  await callAppsScript("record_checkout", {
-    organizationId: organizationId,
-    clinicIds: clinicIds,
-    checkoutSessionId: session.id,
-    checkoutUrl: session.url,
-    monthlyTotal: prepared.monthlyTotal
-  });
+  if (!stripeResponse.ok) throw new Error(session.error && session.error.message ? session.error.message : "Stripe could not create the checkout session.");
+  await callAppsScript("record_checkout", { organizationId: organizationId, clinicIds: clinicIds, checkoutSessionId: session.id, checkoutUrl: session.url, monthlyTotal: prepared.monthlyTotal });
   return { ok: true, checkoutUrl: session.url, clinicCount: clinicCount, monthlyTotal: prepared.monthlyTotal };
 }
 
@@ -182,6 +170,11 @@ exports.handler = async function(event) {
       result = await callAppsScript("start_evaluation", { organizationId: clean(body.organizationId, 80) });
     } else if (action === "create_checkout") {
       result = await createStripeCheckout(body);
+    } else if (action === "get_customer_portal") {
+      result = await callAppsScript("get_customer_portal", { token: clean(body.token, 200) });
+    } else if (action === "customer_checkout") {
+      const prepared = await callAppsScript("prepare_customer_checkout", { token: clean(body.token, 200), clinicIds: body.clinicIds });
+      result = await createStripeCheckoutFromPrepared(prepared, body.token);
     } else {
       return json(400, { ok: false, error: "Unknown action." }, origin);
     }
