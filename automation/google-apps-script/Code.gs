@@ -413,7 +413,7 @@ function getStripeCustomField_(session, label) {
 function markSelectedClinics_(ss, accountId, selectedText) {
   const sheet = ss.getSheetByName(RMN_CONFIG.clinicSheetName);
   if (!sheet || sheet.getLastRow() < 2) return;
-  const selected = selectedText.split(/[,;\\n]+/).map(function(x) { return x.trim().toLowerCase(); }).filter(Boolean);
+  const selected = selectedText.split(/[,;\n]+/).map(function(x) { return x.trim().toLowerCase(); }).filter(Boolean);
   const values = sheet.getDataRange().getValues();
   const headers = headerMap_(values[0]);
   for (let i = 1; i < values.length; i++) {
