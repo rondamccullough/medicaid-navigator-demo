@@ -28,6 +28,11 @@ button:disabled{opacity:.6;cursor:wait}
 .org{border:1px solid var(--line);border-radius:10px;padding:17px;background:#fff}
 .org h3{color:var(--navy);margin:0 0 5px;font-size:18px}
 .meta{color:var(--muted);font-size:13px;margin:4px 0}
+.clinic-list{border:1px solid var(--line);border-radius:8px;padding:12px;margin:12px 0;background:#fbfcfd}
+.clinic-list>strong{display:block;color:var(--navy);font-size:13px;margin-bottom:8px}
+.clinic-option{display:flex;gap:9px;align-items:flex-start;padding:8px 2px;border-top:1px solid #edf1f4;font-size:13px;cursor:pointer}
+.clinic-option input{margin-top:3px;flex:0 0 auto}
+.clinic-option small{display:block;color:var(--muted);font-size:11px}
 .badge{display:inline-block;background:var(--pale);color:var(--teal);padding:4px 8px;border-radius:20px;font-size:12px;font-weight:700;margin:3px 4px 8px 0}
 .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 .actions button,.actions a{font-size:13px}
@@ -97,21 +102,29 @@ a{color:#116d83}
  function render(items){
   if(!items.length){records.innerHTML='<div class="card empty">No FQHC inquiries have been submitted yet.</div>';return;}
   records.innerHTML=items.map(function(org){
-   const canStart=org.loiStatus==="Signed"&&org.evaluationStatus!=="Active"&&org.subscriptionStatus!=="Active";
-   const canCheckout=org.evaluationStatus==="Completed"&&org.subscriptionStatus!=="Active";
+   const canStart=org.loiStatus==="Signed"&&org.evaluationStatus==="Not Started"&&org.subscriptionStatus!=="Active";
+   const sites=org.clinicSites||[];
+   let selectedIds=[];
+   try{selectedIds=JSON.parse(org.selectedClinicIds||"[]");}catch(e){}
+   const siteMarkup=sites.map(function(site){
+    const active=site.participationStatus==="Active";
+    const checked=active||selectedIds.indexOf(String(site.clinicId))>=0;
+    return '<label class="clinic-option"><input class="clinic-choice" type="checkbox" value="'+esc(site.clinicId)+'" '+(checked?'checked ':'')+(active?'disabled ':'')+'><span><strong>'+esc(site.clinicName)+'</strong>'+(site.clinicAddress?' — '+esc(site.clinicAddress):'')+'<small>'+esc(site.participationStatus||"Proposed")+'</small></span></label>';
+   }).join("");
+   const canCheckout=org.evaluationStatus==="Completed"&&org.subscriptionStatus!=="Active"&&sites.length>0;
    return '<article class="org">'+
     '<h3>'+esc(org.organizationName)+'</h3>'+
     '<div class="meta">'+esc(org.state||"")+' · '+esc(org.contactName||"")+' · <a href="mailto:'+encodeURIComponent(org.contactEmail||"")+'">'+esc(org.contactEmail||"")+'</a></div>'+
-    '<div class="meta">Clinic locations reported: <strong>'+esc(String(org.reportedClinicCount||0))+'</strong> · Named in intake: '+esc(String(org.clinicSitesProvided||0))+'</div>'+
-    '<div class="meta">Clinic sites: '+((org.clinicSites||[]).length?(org.clinicSites||[]).map(function(site){return esc(site.clinicName)+(site.clinicAddress?' — '+esc(site.clinicAddress):'');}).join(' · '):'Site names pending')+'</div>'+
+    '<div class="meta">Clinic locations reported: <strong>'+esc(String(org.reportedClinicCount||0))+'</strong> · Named child records: '+esc(String(sites.length))+'</div>'+
     '<div><span class="badge">LOI: '+esc(org.loiStatus||"Not sent")+'</span><span class="badge">Evaluation: '+esc(org.evaluationStatus||"Not started")+'</span><span class="badge">Subscription: '+esc(org.subscriptionStatus||"Not started")+'</span></div>'+
     '<div class="meta">Evaluation: '+esc(fmt(org.evaluationStart))+' → '+esc(fmt(org.evaluationEnd))+'</div>'+
-    '<div class="meta">Selected clinics: '+esc(String(org.selectedClinicCount||"Not selected"))+'</div>'+
+    '<div class="meta">Selected clinics for checkout: '+esc(String(org.selectedClinicCount||"Not selected"))+'</div>'+
+    (sites.length?'<div class="clinic-list"><strong>Select the participating clinic sites for the paid subscription</strong>'+siteMarkup+'</div>':'<div class="meta">Clinic site names are required before checkout can be created.</div>')+
     '<div class="actions">'+
      (org.loiPdfUrl?'<a class="button secondary" href="'+esc(org.loiPdfUrl)+'" target="_blank" rel="noopener">Open signed LOI PDF</a>':"")+
      (org.checkoutUrl?'<a class="button secondary" href="'+esc(org.checkoutUrl)+'" target="_blank" rel="noopener">Open checkout link</a>':"")+
      (canStart?'<button type="button" data-start="'+esc(org.organizationId)+'" data-name="'+esc(org.organizationName)+'">Start 14-day evaluation</button>':"")+
-     (canCheckout?'<button type="button" data-checkout="'+esc(org.organizationId)+'" data-name="'+esc(org.organizationName)+'" data-count="'+esc(String(org.reportedClinicCount||1))+'">Create Stripe checkout</button>':"")+
+     (canCheckout?'<button type="button" data-checkout="'+esc(org.organizationId)+'" data-name="'+esc(org.organizationName)+'">Create Stripe checkout</button>':"")+
     '</div></article>';
   }).join("");
   records.querySelectorAll("[data-start]").forEach(function(button){button.addEventListener("click",async function(){
@@ -121,22 +134,24 @@ a{color:#116d83}
    catch(error){showMessage(dashboardMessage,error.message,true);button.disabled=false;}
   });});
   records.querySelectorAll("[data-checkout]").forEach(function(button){button.addEventListener("click",async function(){
-   const suggested=button.dataset.count||"1";
-   const answer=prompt("How many clinic locations will be included in the paid subscription? The proposed rate is $200 per clinic per month.",suggested);
-   if(answer===null)return;
-   const count=Number(answer);
-   if(!Number.isInteger(count)||count<1||count>Number(suggested)){showMessage(dashboardMessage,"Enter a whole number between 1 and "+suggested+".",true);return;}
-   if(!confirm("Create a Stripe subscription checkout for "+count+" clinic(s), totaling $"+(count*200)+" per month? The customer is charged only if they complete checkout."))return;
+   const card=button.closest(".org");
+   const clinicIds=Array.from(card.querySelectorAll(".clinic-choice:checked")).map(function(input){return input.value;});
+   if(!clinicIds.length){showMessage(dashboardMessage,"Select at least one participating clinic location.",true);return;}
+   const monthlyTotal=clinicIds.length*200;
+   if(!confirm("Create a Stripe subscription checkout for "+clinicIds.length+" selected clinic(s), totaling $"+monthlyTotal+" per month? The customer is charged only if they complete checkout."))return;
+   const checkoutWindow=window.open("about:blank","_blank");
+   if(checkoutWindow)checkoutWindow.opener=null;
    button.disabled=true;
    try{
-    const data=await api({action:"create_checkout",organizationId:button.dataset.checkout,clinicCount:count});
-    showMessage(dashboardMessage,"Checkout created. Opening the secure Stripe page in a new tab.",false);
-    window.open(data.checkoutUrl,"_blank","noopener");
+    const data=await api({action:"create_checkout",organizationId:button.dataset.checkout,clinicIds:clinicIds});
+    showMessage(dashboardMessage,"Checkout created. The secure Stripe page is opening.",false);
+    if(checkoutWindow)checkoutWindow.location.href=data.checkoutUrl;
+    else window.location.href=data.checkoutUrl;
     await load();
-   }catch(error){showMessage(dashboardMessage,error.message,true);button.disabled=false;}
+   }catch(error){if(checkoutWindow)checkoutWindow.close();showMessage(dashboardMessage,error.message,true);button.disabled=false;}
   });});
- }
- function fmt(value){if(!value)return "—";const date=new Date(value);return isNaN(date.getTime())?String(value):date.toLocaleDateString();}
+}
+function fmt(value){if(!value)return "—";const date=new Date(value);return isNaN(date.getTime())?String(value):date.toLocaleDateString();}
  function esc(value){return String(value===undefined||value===null?"":value).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");}
  document.getElementById("connectButton").addEventListener("click",function(){token=tokenInput.value.trim();sessionStorage.setItem("rmn_fqhc_admin_token",token);load();});
  document.getElementById("refreshButton").addEventListener("click",load);
