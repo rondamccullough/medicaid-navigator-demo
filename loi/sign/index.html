@@ -34,7 +34,7 @@ footer{padding:0 20px 30px;color:var(--muted);font-size:12px}
 <footer>Radiant Motive LLC · Contact@radiantmotivenavigator.com<br>Do not enter patient information, Medicaid identifiers, diagnoses, or other sensitive personal information.</footer>
 <script>
 (function(){
-var ENDPOINT=''; // Paste the same deployed Google Apps Script Web App URL used by the evaluation form.
+var ENDPOINT='https://script.google.com/macros/s/AKfycbycFtyMMTmeB7x354T3W45y5GGOnjd1NK4q9xw4OufGvI4Te6YX9pGEbowwO6y53q85WA/exec'; // Paste the same deployed Google Apps Script Web App URL used by the evaluation form.
 var params=new URLSearchParams(location.search),token=params.get('token')||'',form=document.getElementById('signForm'),btn=document.getElementById('signBtn'),status=document.getElementById('status'),submitted=false;
 document.getElementById('token').value=token;
 if(ENDPOINT&&token){form.action=ENDPOINT;btn.disabled=false;status.textContent='Review the acknowledgment and submit only if you are authorized to sign for the organization.';}
