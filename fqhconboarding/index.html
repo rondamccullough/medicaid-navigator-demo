@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Request a no-charge 14-day Radiant Motive Navigator evaluation for your FQHC and participating clinic locations.">
+<title>FQHC Evaluation Request | Radiant Motive Navigator</title>
+<style>
+:root{--navy:#17324d;--teal:#147d78;--gold:#d5ad55;--ink:#24313d;--muted:#617181;--line:#d9e1e7;--paper:#fff;--bg:#f2f5f7;--pale:#eaf4f3}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Arial,Helvetica,sans-serif}
+header{background:linear-gradient(120deg,#102a43,#214a68);color:#fff;padding:34px 20px 42px}
+.wrap{max-width:980px;margin:auto}
+.brand{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#c9e2e3;font-weight:700}
+h1{font-size:clamp(30px,5vw,46px);line-height:1.08;margin:12px 0}
+header p{max-width:760px;color:#e4edf2;margin:0;font-size:18px}
+main{max-width:980px;margin:-18px auto 50px;padding:0 16px}
+.layout{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(260px,.8fr);gap:20px;align-items:start}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:clamp(20px,4vw,34px);box-shadow:0 10px 28px rgba(16,42,67,.08)}
+h2{color:var(--navy);margin:0 0 8px;font-size:24px}
+.intro{color:var(--muted);margin:0 0 22px}
+label{display:block;font-weight:700;color:var(--navy);font-size:14px;margin:0 0 6px}
+input,select,textarea{width:100%;font:inherit;color:var(--ink);border:1px solid #b9c6d0;border-radius:7px;padding:11px 12px;background:#fff}
+input:focus,select:focus,textarea:focus{outline:3px solid #b7dcd8;border-color:var(--teal)}
+textarea{min-height:118px;resize:vertical}
+.field{margin-bottom:16px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.hint{font-size:12px;color:var(--muted);margin-top:5px}
+button{width:100%;border:0;border-radius:8px;padding:14px 18px;background:var(--teal);color:#fff;font-weight:700;font-size:16px;cursor:pointer}
+button:disabled{opacity:.6;cursor:wait}
+.notice{border-left:4px solid var(--gold);background:#fbf7eb;padding:13px 15px;border-radius:4px;font-size:14px;margin:18px 0}
+.side{position:sticky;top:18px}
+.step{display:flex;gap:12px;margin:18px 0}
+.number{flex:0 0 30px;height:30px;border-radius:50%;background:var(--pale);color:var(--teal);font-weight:700;display:grid;place-items:center}
+.step strong{display:block;color:var(--navy)}
+.step p{margin:2px 0 0;color:var(--muted);font-size:14px}
+.pill{display:inline-block;border-radius:20px;background:var(--pale);color:var(--teal);font-size:12px;font-weight:700;padding:5px 10px;margin-bottom:12px}
+#result{display:none;margin-top:18px;padding:16px;border-radius:8px;background:var(--pale);border:1px solid #b7dcd8}
+#result a{color:#075f61;font-weight:700}
+.error{background:#fff0ef;border-color:#e8b8b2;color:#8c2f25}
+.small{font-size:12px;color:var(--muted)}
+footer{max-width:980px;margin:0 auto;padding:0 20px 34px;color:var(--muted);font-size:12px}
+.hp{position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden}
+@media(max-width:760px){.layout{grid-template-columns:1fr}.side{position:static}.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap">
+  <div class="brand">Radiant Motive LLC · Radiant Motive Navigator</div>
+  <h1>Bring clearer navigation to every clinic in your network.</h1>
+  <p>Request a no-charge 14-day evaluation of Radiant Motive Navigator for your FQHC and participating clinic locations.</p>
+ </div>
+</header>
+<main>
+ <div class="layout">
+  <section class="card">
+   <span class="pill">FQHC evaluation request</span>
+   <h2>Tell us about your organization</h2>
+   <p class="intro">This intake is for organizational and business-contact information only. Please do not submit patient names, Medicaid IDs, diagnoses, medical details, or documents.</p>
+   <form id="requestForm">
+    <div class="field">
+     <label for="organizationName">FQHC / organization name *</label>
+     <input id="organizationName" name="organizationName" required maxlength="180" autocomplete="organization">
+    </div>
+    <div class="grid">
+     <div class="field">
+      <label for="website">Organization website</label>
+      <input id="website" name="website" type="url" placeholder="https://">
+     </div>
+     <div class="field">
+      <label for="state">Primary state *</label>
+      <input id="state" name="state" required maxlength="80" placeholder="Maryland or South Carolina">
+     </div>
+    </div>
+    <div class="field">
+     <label for="headquarters">Headquarters / main office</label>
+     <input id="headquarters" name="headquarters" maxlength="250" placeholder="City, State">
+    </div>
+    <div class="grid">
+     <div class="field">
+      <label for="contactName">Decision-maker / primary contact *</label>
+      <input id="contactName" name="contactName" required maxlength="120" autocomplete="name">
+     </div>
+     <div class="field">
+      <label for="contactTitle">Title / role *</label>
+      <input id="contactTitle" name="contactTitle" required maxlength="120" placeholder="CEO, COO, VP of Operations, etc.">
+     </div>
+    </div>
+    <div class="grid">
+     <div class="field">
+      <label for="contactEmail">Work email *</label>
+      <input id="contactEmail" name="contactEmail" type="email" required maxlength="180" autocomplete="email">
+     </div>
+     <div class="field">
+      <label for="contactPhone">Business phone</label>
+      <input id="contactPhone" name="contactPhone" type="tel" maxlength="50" autocomplete="tel">
+     </div>
+    </div>
+    <div class="field">
+     <label for="clinicCount">Number of clinic locations in your network *</label>
+     <input id="clinicCount" name="clinicCount" type="number" min="1" max="500" required value="1">
+     <div class="hint">Enter the total number of locations in the organization. You can select the participating sites after evaluation.</div>
+    </div>
+    <div class="field">
+     <label for="clinicLocations">Clinic locations (one per line)</label>
+     <textarea id="clinicLocations" name="clinicLocations" maxlength="5000" required placeholder="Clinic name | City, State&#10;Clinic name | City, State"></textarea>
+     <div class="hint">Required: enter one line for every clinic location in the count above. Use a vertical bar between the clinic name and city/state. These become separate child clinic records under the parent FQHC.</div>
+    </div>
+    <div class="hp" aria-hidden="true">
+     <label for="companyFax">Leave this field blank</label>
+     <input id="companyFax" name="companyFax" tabindex="-1" autocomplete="off">
+    </div>
+    <div class="notice"><strong>What happens next:</strong> Your 14-day no-charge evaluation starts automatically after you submit this request. On day 7, the system emails your authorized representative a non-binding Letter of Interest for review and electronic acknowledgment. There is no purchase obligation, automatic conversion, or automatic billing.</div>
+    <button id="submitButton" type="submit">Request my FQHC evaluation</button>
+    <div id="result" role="status" aria-live="polite"></div>
+   </form>
+  </section>
+  <aside class="card side">
+   <h2>The process</h2>
+   <div class="step"><div class="number">1</div><div><strong>Submit organization details</strong><p>Identify the FQHC, primary contact, and clinic network.</p></div></div>
+   <div class="step"><div class="number">2</div><div><strong>Begin the 14-day evaluation</strong><p>Your evaluation starts automatically when this request is submitted. Start/end dates and reminders are emailed.</p></div></div>
+   <div class="step"><div class="number">3</div><div><strong>Receive the non-binding LOI</strong><p>On day 7, the authorized representative receives the LOI to record interest. Signing does not restart the evaluation or create a purchase obligation.</p></div></div>
+   <div class="step"><div class="number">4</div><div><strong>Choose participating clinics</strong><p>After evaluation, confirm the number of sites. Proposed ongoing pricing is $200 per participating clinic per month.</p></div></div>
+   <div class="step"><div class="number">5</div><div><strong>Optional Stripe checkout</strong><p>Continue only if your organization chooses to subscribe. No automatic conversion or billing.</p></div></div>
+   <div class="notice"><strong>Product boundary:</strong> Radiant Motive Navigator is a non-clinical navigation guide. It does not determine eligibility, certify exemptions, submit applications, or replace official systems or clinic staff.</div>
+   <p class="small">Questions? <a href="mailto:Contact@radiantmotivenavigator.com">Contact@radiantmotivenavigator.com</a></p>
+  </aside>
+ </div>
+</main>
+<footer>Radiant Motive LLC · Radiant Motive Navigator · Access Exists. Navigating Access is the Challenge.</footer>
+<script>
+(function(){
+ const form=document.getElementById("requestForm");
+ const button=document.getElementById("submitButton");
+ const result=document.getElementById("result");
+ form.addEventListener("submit",async function(event){
+  event.preventDefault();
+  result.style.display="none";
+  button.disabled=true;
+  button.textContent="Submitting securely…";
+  const data=Object.fromEntries(new FormData(form).entries());
+  data.clinicCount=Number(data.clinicCount);
+  try{
+   const response=await fetch("/.netlify/functions/fqhc-api",{
+    method:"POST",
+    headers:{"Content-Type":"application/json"},
+    body:JSON.stringify(Object.assign({action:"create_inquiry"},data))
+   });
+   const payload=await response.json();
+   if(!response.ok||!payload.ok) throw new Error(payload.error||"We could not submit the request. Please try again.");
+   result.className="";
+   result.innerHTML="<strong>Your 14-day evaluation has started.</strong><p>"+(payload.message||"Your request has been saved. The non-binding LOI will be emailed automatically on day 7.")+"</p>";
+   result.style.display="block";
+   form.reset();
+  }catch(error){
+   result.className="error";
+   result.textContent=error.message;
+   result.style.display="block";
+  }finally{
+   button.disabled=false;
+   button.textContent="Request my FQHC evaluation";
+  }
+ });
+})();
+</script>
+</body>
+</html>
