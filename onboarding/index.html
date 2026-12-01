@@ -60,7 +60,7 @@ footer{max-width:1080px;margin:auto;padding:0 20px 32px;color:#667784;font-size:
 <script>
 (function(){
 'use strict';
-var ENDPOINT=''; // Paste the deployed Google Apps Script Web App URL ending in /exec.
+var ENDPOINT='https://script.google.com/macros/s/AKfycbycFtyMMTmeB7x354T3W45y5GGOnjd1NK4q9xw4OufGvI4Te6YX9pGEbowwO6y53q85WA/exec'; // Paste the deployed Google Apps Script Web App URL ending in /exec.
 var form=document.getElementById('evaluationForm'),btn=document.getElementById('submitBtn'),status=document.getElementById('setupStatus'),submitted=false;
 if(ENDPOINT){form.action=ENDPOINT;btn.disabled=false;status.className='status';status.textContent='Secure intake is connected. Your information will be used only to administer the organization evaluation.';}
 document.getElementById('brandLabel').addEventListener('input',function(){document.getElementById('previewName').textContent=(this.value||'YOUR ORGANIZATION').toUpperCase()});
