@@ -39,6 +39,7 @@ function getStatePageUrl(state) {
 }
 function renderPrograms() {
   const container = $("program-cards");
+  if (!container) return;
   container.replaceChildren();
   programData.programs.forEach((program) => {
     const card = makeElement("article", "program-card " + (program.status === "active" ? "program-active" : "program-preview"));

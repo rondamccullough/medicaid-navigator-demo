@@ -213,3 +213,6 @@ main{max-width:1200px;margin:auto;padding:0 clamp(18px,3vw,32px)}
 }
 .status-badge.not-applicable{background:#eaf2fa;color:#416c91}
 .group-card.not_applicable{background:#f4f8fc;border-color:#d6e3ef}
+
+/* Clearly labeled, responsive advertising inventory; kept separate from tools and controls. */
+.ad-slot{display:block;box-sizing:border-box;width:100%;max-width:1100px;min-height:118px;margin:28px auto;padding:14px 18px;border:1px solid #d8dee5;border-radius:12px;background:#f7f9fb;text-align:center;color:#536273}.ad-slot>span{display:block;margin-bottom:10px;font-size:10px;font-weight:800;letter-spacing:.16em;color:#6c7784}.ad-slot>div{min-height:68px;display:flex;align-items:center;justify-content:center;font-size:13px;color:#687687}@media(max-width:640px){.ad-slot{min-height:100px;margin:20px auto;padding:12px 10px}.ad-slot>div{min-height:52px}}
