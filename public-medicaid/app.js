@@ -1,6 +1,5 @@
 const $ = (id) => document.getElementById(id);
 let stateData = null;
-let programData = null;
 
 const statusLabels = {
   announced: { label: "State announced participation", className: "announced", detail: "The state has publicly announced that it plans to use the optional CMS hold-harmless period. An announcement is not the same as confirmed CMS approval. The state still assesses applicable individuals; an approved period may pause certain denials or disenrollments based solely on community-engagement noncompliance." },
@@ -36,28 +35,6 @@ function addLink(parent, href, label, className = "resource-link") {
 }
 function getStatePageUrl(state) {
   return state.cms_state_page_url || ("https://www.medicaid.gov/renew-info/" + state.code.toLowerCase());
-}
-function renderPrograms() {
-  const container = $("program-cards");
-  container.replaceChildren();
-  programData.programs.forEach((program) => {
-    const card = makeElement("article", "program-card " + (program.status === "active" ? "program-active" : "program-preview"));
-    const top = makeElement("div", "program-card-top");
-    top.appendChild(makeElement("span", "program-status " + program.status, program.statusLabel));
-    top.appendChild(makeElement("span", "program-icon", program.icon));
-    card.appendChild(top);
-    card.appendChild(makeElement("h3", "", program.name));
-    card.appendChild(makeElement("p", "", program.description));
-    const links = makeElement("div", "program-links");
-    if (program.status === "active") addLink(links, program.primaryUrl, "Use the interactive tools →");
-    else {
-      addLink(links, program.primaryUrl, program.primaryLabel || "Open official program resources ↗");
-      card.appendChild(makeElement("p", "program-note", "Official resources are available now. Radiant Motive's guided tools for this program are planned for a later release."));
-    }
-    if (program.secondaryUrl) addLink(links, program.secondaryUrl, program.secondaryLabel || "More official information ↗");
-    card.appendChild(links);
-    container.appendChild(card);
-  });
 }
 function appendStateChips(parent, states) {
   const list = makeElement("div", "chip-list");
@@ -210,10 +187,9 @@ function calculateDeadline() {
 }
 async function init() {
   try {
-    const [stateResponse, programResponse] = await Promise.all([fetch("./state-status.json", { cache: "no-store" }), fetch("./programs.json", { cache: "no-store" })]);
-    if (!stateResponse.ok || !programResponse.ok) throw new Error("Could not load the guide data.");
+    const stateResponse = await fetch("./state-status.json", { cache: "no-store" });
+    if (!stateResponse.ok) throw new Error("Could not load the Medicaid state tracker.");
     stateData = await stateResponse.json();
-    programData = await programResponse.json();
     const select = $("state-select");
     stateData.states.slice().sort((a, b) => a.name.localeCompare(b.name)).forEach((state) => {
       const option = makeElement("option", "", state.name);
@@ -221,7 +197,6 @@ async function init() {
       select.appendChild(option);
     });
     $("reviewed-date").textContent = "State tracker last reviewed: " + new Date(stateData.last_reviewed + "T12:00:00").toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" }) + ". Status can change.";
-    renderPrograms();
     renderStateGroups();
     const params = new URLSearchParams(window.location.search);
     const initialState = params.get("state");
@@ -236,8 +211,7 @@ async function init() {
     $("print-hours").addEventListener("click", () => window.print());
     $("calculate-deadline").addEventListener("click", calculateDeadline);
   } catch (error) {
-    $("program-cards").replaceChildren(makeElement("p", "validation-message", "Program guides could not be loaded. Please refresh the page or use the official resources linked in the guide library."));
-    $("state-result").replaceChildren(makeElement("p", "validation-message", "State information could not be loaded. Use the official Medicaid agency directory while we restore the tracker."));
+    $("state-result").replaceChildren(makeElement("p", "validation-message", "Medicaid state information could not be loaded. Use the official Medicaid agency directory while we restore the tracker."));
     $("reviewed-date").textContent = "State tracker temporarily unavailable.";
   }
 }
