@@ -68,6 +68,7 @@
         .clinic-sales p, .clinic-sales li { color:#e2e8f0; font-size:13px; line-height:1.6; }
         .clinic-sales ul, .clinic-sales ol { padding-left:20px; }
         .clinic-sales .cta { margin-top:12px; }
+        #clinic-inquiry-form label{display:block;color:#e2e8f0;font-size:13px;margin:10px 0}#clinic-inquiry-form input,#clinic-inquiry-form textarea{display:block;width:100%;box-sizing:border-box;margin-top:5px;padding:10px;border:1px solid #64748b;border-radius:6px;background:#0f172a;color:#fff;font:inherit}#clinic-inquiry-form button{width:100%;border:0;cursor:pointer}
     </style>
 </head>
 <body style="background-color: #0f172a; color: #f8fafc; font-family: sans-serif; padding: 20px; margin: 0;">
@@ -520,8 +521,8 @@ const ES = {
                     '<p><strong>How a clinic can use it</strong></p><ol><li>Share the clinic-branded web link through an existing text, portal, email or QR workflow.</li><li>The patient follows a guided path using the available language controls; some detailed content remains in English and is flagged in the interface.</li><li>The guide points the patient to Maryland Health Connection, the relevant notice, or local enrollment assistance.</li><li>Clinic staff can use the same pathway as a consistent reference when questions come in.</li></ol>' +
                     '<p><strong>What the current preview includes</strong></p><ul><li>Guided member pathways for notices, possible exceptions, work/activity information, renewals, proof instructions and appeals.</li><li>Maryland official-resource handoffs and a 24-county assistance directory.</li><li>A clinic-branded preview route; no EHR integration is required for this link-based preview.</li></ul>' +
                     '<p><strong>Important boundaries</strong></p><ul><li>It does not determine eligibility, diagnose medical frailty, certify an exception, submit forms, or replace Maryland Health Connection.</li><li>The guide has no fields for names, Medicaid IDs, diagnoses or document uploads. The website host may process standard technical logs as described in the privacy notice. Do not enter patient information.</li><li>Automated SMS delivery, patient-level tracking, reporting dashboards and EHR integrations are not included in this preview.</li></ul>' +
-                    '<p><strong>Proposed pilot and launch pricing</strong></p><p>30 days with up to three agreed clinic sites, with no charge during the design pilot and no automatic conversion. The proposed introductory license is $200 per site per month ($2,400 per site annually), subject to a separate written agreement. The pilot is designed to test patient comprehension, staff usability, referral handoffs and operational fit. No patient-level data is needed for the pilot evaluation.</p>' +
-                    '<a class="cta" href="mailto:Contact@radiantmotivenavigator.com?subject=Maryland%20clinic%20pilot%20inquiry">Request a clinic pilot discussion</a></div>' +
+                    '<p><strong>Proposed 14-day evaluation and launch pricing</strong></p><p>14 days with up to three agreed clinic sites, at no charge during the evaluation and with no automatic conversion. The proposed introductory license is $200 per site per month ($2,400 per site annually), subject to a separate written agreement. The evaluation is designed to test patient comprehension, staff usability, referral handoffs and operational fit. No patient-level data is needed for the evaluation.</p>' +
+                    '<button class="cta" type="button" onclick="openClinicInquiry()">Start a 14-day clinic evaluation</button><div id="clinic-inquiry-form" hidden style="margin-top:14px;padding:14px;background:#102b3f;border:1px solid #d89d43;border-radius:8px"><h4 style="margin:0 0 10px;color:#fff">Clinic evaluation request</h4><p style="margin:0 0 12px">Provide organizational and work-contact details only. Do not enter patient information.</p><form id="clinicInquiryForm"><label>Organization name *<input name="organizationName" required maxlength="180"></label><label>Organization website<input name="website" type="url" maxlength="250"></label><label>Headquarters / city<input name="headquarters" maxlength="250"></label><label>State *<input name="state" value="Maryland" required maxlength="80"></label><label>Contact name *<input name="contactName" required maxlength="120"></label><label>Contact title<input name="contactTitle" maxlength="120"></label><label>Work email *<input name="contactEmail" type="email" required maxlength="180"></label><label>Work phone<input name="contactPhone" type="tel" maxlength="50"></label><label>Number of clinic sites *<input name="clinicCount" type="number" min="1" max="500" required></label><label>Clinic locations (optional)<textarea name="clinicLocations" rows="3" maxlength="5000"></textarea></label><input type="text" name="companyFax" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true"><button class="cta" type="submit" id="clinicInquirySubmit">Submit evaluation request</button><p id="clinicInquiryStatus" role="status" aria-live="polite"></p></form></div></div>' +
                     acc([
                         ['Maryland policy update for clinic teams', 'Maryland delayed enforcement of the new federal Medicaid work requirements through June 30, 2027. Members may still be asked to verify whether they meet the rule or qualify for an exception. Other eligibility and enrollment changes scheduled for January 1, 2027 are not delayed. Clinics should direct patients to their own official notices and Maryland Health Connection.'],
                         ['What clinics can do now', '<ul><li>Share the state’s official Check-In resources.</li><li>Place the Navigator link in existing patient communications if approved by your organization.</li><li>Use the guide as a consistent education and referral aid—not as a clinical or eligibility decision tool.</li><li>Ask your compliance team to review the data-flow and privacy fact sheet before a live deployment.</li></ul>'],
@@ -901,5 +902,21 @@ const ES = {
 })();
 </script>
 
+<script>
+function openClinicInquiry(){var f=document.getElementById('clinic-inquiry-form');if(f){f.hidden=false;f.scrollIntoView({behavior:'smooth',block:'start'});}}
+document.addEventListener('submit',async function(e){
+  if(e.target.id!=='clinicInquiryForm')return;
+  e.preventDefault();
+  var form=e.target,button=document.getElementById('clinicInquirySubmit'),status=document.getElementById('clinicInquiryStatus');
+  button.disabled=true;button.textContent='Submitting...';status.textContent='Sending your request...';
+  var data=Object.fromEntries(new FormData(form).entries());data.action='create_inquiry';data.clinicCount=Number(data.clinicCount);
+  try{
+    var response=await fetch('/.netlify/functions/fqhc-api',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
+    var result=await response.json();
+    if(!response.ok||result.ok===false)throw new Error(result.error||'Your request could not be submitted. Please try again.');
+    form.innerHTML='<div class="answer"><h2>Request received</h2><p>Your clinic evaluation request has been submitted. Watch your work email for the next onboarding step.</p></div>';
+  }catch(err){status.textContent=err.message||'Submission failed. Please try again.';button.disabled=false;button.textContent='Submit evaluation request';}
+});
+</script>
 </body>
 </html>
