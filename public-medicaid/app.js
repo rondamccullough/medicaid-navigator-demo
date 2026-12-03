@@ -135,19 +135,54 @@ function renderPlan() {
   const card = makeElement("div", "plan-card");
   const heading = makeElement("div", "plan-heading");
   heading.appendChild(makeElement("p", "eyebrow", "Your starting point · " + state.name));
-  heading.appendChild(makeElement("h2", "", selectedPlan.title));
-  heading.appendChild(makeElement("p", "plan-intro", selectedPlan.intro));
+  const isNotApplicable = state.status === "not_applicable";
+  heading.appendChild(makeElement("h2", "", isNotApplicable ? "The new 80-hour rule does not apply here" : selectedPlan.title));
+  heading.appendChild(makeElement("p", "plan-intro", isNotApplicable
+    ? (state.name === "Mississippi" ? "CMS confirms that this new rule does not apply to Mississippi Health Benefits. You do not need to track 80 work hours each month for this rule." : state.summary)
+    : selectedPlan.intro));
   card.appendChild(heading);
-  const list = document.createElement("ol");
-  selectedPlan.steps.forEach((step) => list.appendChild(makeElement("li", "", step)));
-  card.appendChild(list);
+
+  if (isNotApplicable) {
+    card.appendChild(makeElement("h3", "", "What this means for you"));
+    const facts = state.name === "Mississippi"
+      ? ["You do not have to report 80 work hours a month under this new federal rule.", "Stay enrolled and keep using your Mississippi Health Benefits as usual.", "Tell Mississippi Medicaid if your income, household, or contact information changes.", "This does not change other Medicaid rules. Follow any renewal or other notice you receive."]
+      : ["This new federal 80-hour rule does not apply to the Medicaid coverage named in the official CMS state update.", "You do not need to track hours for this rule.", "Keep following regular renewal and reporting rules. This does not cancel other Medicaid requirements."];
+    const factsList = document.createElement("ul");
+    facts.forEach((fact) => factsList.appendChild(makeElement("li", "", fact)));
+    card.appendChild(factsList);
+  } else {
+    const list = document.createElement("ol");
+    selectedPlan.steps.forEach((step) => list.appendChild(makeElement("li", "", step)));
+    card.appendChild(list);
+  }
+
+  const exemptions = makeElement("details", "plan-exemptions");
+  exemptions.appendChild(makeElement("summary", "", "See the official federal exemptions and who is not covered"));
+  exemptions.appendChild(makeElement("p", "", "These rules matter only in a state and Medicaid coverage group subject to the new requirement. They do not make every person with Medicaid subject to the 80-hour rule."));
+  const exemptionItems = [
+    "You are under age 19, age 65 or older, pregnant, or entitled to or enrolled in Medicare Part A or Part B.",
+    "You qualify for Medicaid through a mandatory coverage group other than the adult expansion group. This includes many children, pregnant people, parents and caretaker relatives, and people who qualify based on blindness or disability.",
+    "You are a former foster care youth covered through the Medicaid foster-care pathway up to age 26.",
+    "You are an American Indian or Alaska Native person who meets the statutory exemption.",
+    "You are medically frail or have a qualifying health condition or special medical need under the federal definition.",
+    "You are a parent, guardian, or caretaker of a dependent child age 13 or younger, or you are a caretaker for a person with a disability.",
+    "You are a veteran with a total disability rating, or you meet another veteran exemption in the law.",
+    "You are participating in qualifying substance-use treatment, or meet the statutory exemption for a person who is an inmate or recently released from a public institution.",
+    "You qualify for the law's exemption based on certain SNAP or TANF work-rule status."
+  ];
+  const exemptionList = document.createElement("ul");
+  exemptionItems.forEach((item) => exemptionList.appendChild(makeElement("li", "", item)));
+  exemptions.appendChild(exemptionList);
+  exemptions.appendChild(makeElement("p", "", "Some exemptions depend on exact legal definitions and state verification. Ask the state to review the specific exemption that fits you. Do not assume you are covered by a rule just because you received a general notice."));
+  card.appendChild(exemptions);
+
   const resources = makeElement("div", "plan-resources");
   resources.appendChild(makeElement("h3", "", "Official resources for " + state.name));
   addLink(resources, getStatePageUrl(state), "CMS state-specific Medicaid update ↗");
   addLink(resources, "https://www.medicaid.gov/about-us/where-can-people-get-help-medicaid-chip", "Find the state Medicaid agency ↗");
   addLink(resources, stateData.federal_source, "Read the federal CMS guidance ↗");
   card.appendChild(resources);
-  card.appendChild(makeElement("p", "plan-disclaimer", "This plan is general educational guidance. It does not determine whether a requirement applies to you or replace the instructions in an official notice."));
+  card.appendChild(makeElement("p", "plan-disclaimer", "This guide explains federal rules in plain language. Your official Medicaid notice and state agency control your case. If a notice seems to conflict with this page, contact the agency promptly and follow the notice deadline."));
   const print = makeElement("button", "button secondary", "Print this plan");
   print.type = "button";
   print.addEventListener("click", () => window.print());
