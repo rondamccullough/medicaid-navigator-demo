@@ -11,6 +11,7 @@
 <meta property="og:description" content="Medicaid 2027 is coming. Are you ready? Find answers and official resources.">
 <meta property="og:url" content="https://radiantmotivenavigator.com/">
 <link rel="stylesheet" href="./styles.css"><link rel="stylesheet" href="./components.css">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3511813244755014" crossorigin="anonymous"></script>
 <style>
 :root{--rm-navy:#102b3f;--rm-teal:#087e78;--rm-gold:#d39b42}
 body{background:#fff;color:#263f4e}
@@ -63,7 +64,7 @@ body{background:#fff;color:#263f4e}
 <a class="skip-link" href="#main-content">Skip to content</a>
 <header class="site-header">
 <a class="brand" href="./" aria-label="Radiant Motive Navigator home"><span class="brand-mark">RM</span><span><b>RADIANT MOTIVE</b><small>MEDICAID NAVIGATOR</small></span></a>
-<nav aria-label="Main navigation"><a href="#topics">Find answers</a><a href="#state-guidance">State resources</a><a href="guides.html">Guides</a><a href="about.html">About</a><a href="mailto:Contact@radiantmotivenavigator.com">Contact</a></nav>
+<nav aria-label="Main navigation"><a href="#topics">Find answers</a><a href="#all-states">All states</a><a href="#tools">Free tools</a><a href="guides.html">Guides</a><a href="about.html">About</a><a href="mailto:Contact@radiantmotivenavigator.com">Contact</a></nav>
 </header>
 <main id="main-content">
 <section class="hero">
@@ -93,6 +94,32 @@ body{background:#fff;color:#263f4e}
 </div>
 </section>
 <div class="ad-panel" aria-label="Advertisement placement"><span class="ad-label">ADVERTISEMENT</span><strong>Connect with organizations serving Medicaid members and providers</strong><p>Interested in reaching this audience? <a href="mailto:Contact@radiantmotivenavigator.com?subject=Advertising%20inquiry">Ask about sponsored placement</a>.</p></div>
+<section class="section-shell" id="tools">
+<div class="section-heading"><p class="eyebrow">Free navigation tools</p><h2>Practical tools to help you prepare and stay organized.</h2><p>Use these browser-based resources to organize your next steps. Your entries are not submitted to a Medicaid agency.</p></div>
+<div class="topic-grid">
+<a class="topic-link" href="medicaid-renewal-checklist.html"><strong>Medicaid renewal checklist</strong><span>Prepare and print your checklist →</span></a>
+<a class="topic-link" href="medicaid-notice-action-planner.html"><strong>Notice response planner</strong><span>Organize the notice and questions →</span></a>
+<a class="topic-link" href="medicaid-call-prep.html"><strong>Agency call preparation</strong><span>Prepare questions before you call →</span></a>
+<a class="topic-link" href="medicaid-exemption-checklist.html"><strong>Exemption and exception checklist</strong><span>Organize questions to ask your state →</span></a>
+<a class="topic-link" href="medicaid-80-hour-tracker.html"><strong>Activity record organizer</strong><span>Keep a personal record if relevant →</span></a>
+<a class="topic-link" href="medicaid-state-resources.html"><strong>Find official state Medicaid help</strong><span>Locate your state agency →</span></a>
+</div>
+<p class="micro">Tools are organizational aids only. They do not determine eligibility, establish legal deadlines, confirm exemptions, or report information to a government agency.</p>
+</section>
+<section class="section-shell" id="guides">
+<div class="section-heading"><p class="eyebrow">Medicaid learning center</p><h2>Understand the process before you take the next step.</h2><p>Plain-language information for common Medicaid situations, with links to official government resources.</p></div>
+<div class="topic-grid">
+<a class="topic-link" href="medicaid-2027-overview.html"><strong>Medicaid 2027 overview</strong><span>Read the policy overview →</span></a>
+<a class="topic-link" href="medicaid-renewals-guide.html"><strong>Renewals and coverage reviews</strong><span>Understand the renewal process →</span></a>
+<a class="topic-link" href="medicaid-notices-guide.html"><strong>Letters, notices, and appeals</strong><span>Understand notices and next steps →</span></a>
+<a class="topic-link" href="guides.html"><strong>All Medicaid guides</strong><span>Explore the guide library →</span></a>
+</div>
+</section>
+<section class="section-shell" id="all-states">
+<div class="section-heading"><p class="eyebrow">Nationwide resource directory</p><h2>Medicaid resources for every state.</h2><p>Choose a state to open its CMS state page and find the official state Medicaid agency. The directory is a starting point; state agencies provide case-specific instructions.</p></div>
+<div id="state-directory" class="topic-grid" aria-live="polite"><p>Loading the 50-state directory…</p></div>
+</section>
+
 <section class="state-section" id="state-guidance"><div class="section-shell">
 <div class="section-heading"><p class="eyebrow">State-specific answers</p><h2>Get information that reflects your state.</h2><p>Choose your state, then select a topic to see practical steps and links to official sources.</p></div>
 <section class="card" aria-live="polite">
@@ -115,6 +142,7 @@ document.addEventListener("DOMContentLoaded",()=>{
  fetch("./state-status.json").then(r=>{if(!r.ok)throw Error("state data");return r.json()}).then(data=>(data.states||[]).sort((a,b)=>a.name.localeCompare(b.name)).forEach(st=>select.add(new Option(st.name,st.code)))).catch(()=>{});
  function openGuide(topic){const code=select.value;if(!code){select.focus();return}location.href="./?state="+encodeURIComponent(code)+"&topic="+encodeURIComponent(topic)+"#state-guidance"}
  document.getElementById("quick-state-go").addEventListener("click",()=>openGuide("contact"));
+ fetch("./state-status.json").then(r=>r.json()).then(data=>{const box=document.getElementById("state-directory");box.replaceChildren();(data.states||[]).sort((a,b)=>a.name.localeCompare(b.name)).forEach(st=>{const a=document.createElement("a");a.className="topic-link";a.href="./?state="+encodeURIComponent(st.code)+"&topic=contact#state-guidance";const strong=document.createElement("strong");strong.textContent=st.name+" Medicaid resources";const span=document.createElement("span");span.textContent="Open state guidance and official links →";a.append(strong,span);box.append(a)})}).catch(()=>{document.getElementById("state-directory").textContent="The state directory is temporarily unavailable. Use the official Medicaid agency directory linked in the state guidance."});
  document.querySelectorAll("[data-topic]").forEach(a=>a.addEventListener("click",e=>{e.preventDefault();const code=select.value;if(!code){select.focus();document.getElementById("quick-state-go").scrollIntoView({behavior:"smooth",block:"center"});return}openGuide(a.dataset.topic)}));
 });
 </script>
