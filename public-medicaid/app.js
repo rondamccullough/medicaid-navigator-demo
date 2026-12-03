@@ -24,5 +24,5 @@ const print=document.createElement("button");print.className="choice";print.text
 const u=new URL(location.href);u.searchParams.set("state",st.code);window.history.replaceState({}, "",u);
 }
 $("back").addEventListener("click",()=>{if(navHistory.length>1){navHistory.pop();show(navHistory[navHistory.length-1],false)}});
-fetch("./state-status.json").then(r=>{if(!r.ok)throw Error("State data unavailable");return r.json()}).then(data=>{states=data.states||[];federalSource=data.federal_source||"https://www.medicaid.gov/";const initial=new URLSearchParams(location.search).get("state");show("start");if(initial){history=[];show("member");history=[];show("state");const select=document.getElementById("state-choice");if(select)select.value=initial.toUpperCase();}});
+fetch("./state-status.json").then(r=>{if(!r.ok)throw Error("State data unavailable");return r.json()}).then(data=>{states=data.states||[];federalSource=data.federal_source||"https://www.medicaid.gov/";const initial=new URLSearchParams(location.search).get("state");show("start");if(initial){navHistory=[];show("member");navHistory=[];show("state");const select=document.getElementById("state-choice");if(select)select.value=initial.toUpperCase();}});
 document.addEventListener("DOMContentLoaded",()=>{});
