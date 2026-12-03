@@ -934,8 +934,10 @@ const ES = {
           '<input type="text" name="companyFax" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">' +
           '<button class="cta" type="submit" id="clinicInquirySubmit">Submit evaluation request</button>' +
           '<p id="clinicInquiryStatus" role="status" aria-live="polite"></p></form></div>';
+        // Keep the CTA inside the workflow's visible card. Placing it after the
+        // buttons container can leave it outside the rendered/visible flow on mobile.
         var appCard = document.getElementById('buttons-container');
-        if (appCard && appCard.parentNode) appCard.parentNode.insertBefore(existing, appCard.nextSibling);
+        if (appCard) appCard.appendChild(existing);
         var requestButton = existing.querySelector('#sc-evaluation-request-button');
         if (requestButton) requestButton.addEventListener('click', function () {
           var form = document.getElementById('clinic-inquiry-form');
