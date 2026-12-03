@@ -202,7 +202,7 @@ main{max-width:1200px;margin:auto;padding:0 clamp(18px,3vw,32px)}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 @media print{
   body{background:#fff;color:#111}
-  .site-header,.hero,.trust-strip,.programs-section,.how-section,.guide-section,.resource-band,.faq-section,.about-strip,.site-footer,.ad-slot,.start-card,.button{display:none!important}
+  .site-header,.hero,.trust-strip,.programs-section,.how-section,.guide-section,.resource-band,.faq-section,.about-strip,.site-footer,.start-card,.button{display:none!important}
   main{max-width:none;padding:0}
   .section{padding:0}
   .tool-grid{display:block}
@@ -213,3 +213,14 @@ main{max-width:1200px;margin:auto;padding:0 clamp(18px,3vw,32px)}
 }
 .status-badge.not-applicable{background:#eaf2fa;color:#416c91}
 .group-card.not_applicable{background:#f4f8fc;border-color:#d6e3ef}
+
+/* Visible direct-sold advertising inventory */
+.ad-slot{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;box-sizing:border-box;width:min(100% - 36px,1140px);margin:24px auto;padding:24px 18px;text-align:center;border:1px dashed #91aaa9;border-radius:12px;background:#f4f8f7;color:var(--navy);min-height:132px}
+.ad-slot .ad-label{font-size:9px;letter-spacing:1.6px;font-weight:900;color:#647b82}
+.ad-slot strong{font-size:clamp(15px,2vw,20px);color:var(--navy)}
+.ad-slot>span:not(.ad-label){font-size:12px;color:#607784}
+.ad-slot a{font-size:12px;font-weight:800;color:#087e78;text-decoration:underline}
+.ad-slot-banner{min-height:154px}
+.ad-slot-feature{min-height:190px;background:#edf5f3;border-style:solid}
+.contact-nav{display:inline-flex;align-items:center;justify-content:center;padding:9px 14px;border-radius:7px;background:#087e78;color:#fff!important;font-weight:800!important}
+@media(max-width:700px){.ad-slot{width:calc(100% - 28px);margin:18px auto;padding:20px 14px;min-height:126px}.ad-slot-feature{min-height:150px}.contact-nav{padding:7px 10px}}
