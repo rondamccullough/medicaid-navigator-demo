@@ -68,7 +68,7 @@
         .clinic-sales p, .clinic-sales li { color:#e2e8f0; font-size:13px; line-height:1.6; }
         .clinic-sales ul, .clinic-sales ol { padding-left:20px; }
         .clinic-sales .cta { margin-top:12px; }
-        #clinic-inquiry-form label{display:block;color:#e2e8f0;font-size:13px;margin:10px 0}#clinic-inquiry-form input,#clinic-inquiry-form textarea{display:block;width:100%;box-sizing:border-box;margin-top:5px;padding:10px;border:1px solid #64748b;border-radius:6px;background:#0f172a;color:#fff;font:inherit}#clinic-inquiry-form button{width:100%;border:0;cursor:pointer}
+        
     </style>
 </head>
 <body style="background-color: #0f172a; color: #f8fafc; font-family: sans-serif; padding: 20px; margin: 0;">
@@ -813,21 +813,6 @@ const ES = {
 
 
 
-<script>
-function openClinicInquiry(){var f=document.getElementById('clinic-inquiry-form');if(f){f.hidden=false;f.scrollIntoView({behavior:'smooth',block:'start'});}}
-document.addEventListener('submit',async function(e){
-  if(e.target.id!=='clinicInquiryForm')return;
-  e.preventDefault();
-  var form=e.target,button=document.getElementById('clinicInquirySubmit'),status=document.getElementById('clinicInquiryStatus');
-  button.disabled=true;button.textContent='Submitting...';status.textContent='Sending your request...';
-  var data=Object.fromEntries(new FormData(form).entries());data.action='create_inquiry';data.clinicCount=Number(data.clinicCount);
-  try{
-    var response=await fetch('/.netlify/functions/fqhc-api',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
-    var result=await response.json();
-    if(!response.ok||result.ok===false)throw new Error(result.error||'Your request could not be submitted. Please try again.');
-    form.innerHTML='<div class="answer"><h2>Request received</h2><p>Your organizational inquiry has been submitted. This is a request only; your evaluation has not started. A Radiant Motive Navigator representative will contact your designated work email to review the request, confirm participating clinic locations, agree on the 14-day start date, and provide access instructions. Please do not send patient information or documents.</p></div>';
-  }catch(err){status.textContent=err.message||'Submission failed. Please try again.';button.disabled=false;button.textContent='Submit evaluation request';}
-});
-</script>
+
 </body>
 </html>
