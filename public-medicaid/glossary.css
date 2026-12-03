@@ -1,0 +1,13 @@
+.glossary-term{display:inline;background:transparent;border:0;border-bottom:2px dotted #087f78;color:#075e5a;font:inherit;font-weight:750;padding:0 1px;cursor:pointer;text-decoration:none}
+.glossary-term:focus-visible,.glossary-launcher:focus-visible,.glossary-panel button:focus-visible{outline:3px solid #e0a52b;outline-offset:3px}
+.glossary-term:hover{text-decoration:underline}
+.glossary-launcher{position:fixed;z-index:900;right:16px;bottom:16px;border:0;border-radius:999px;padding:13px 18px;background:#102b3f;color:#fff;font-size:16px;font-weight:800;box-shadow:0 5px 22px #102b3f44;cursor:pointer}
+.glossary-panel{position:fixed;z-index:1000;right:16px;bottom:78px;width:min(440px,calc(100vw - 32px));max-height:min(70vh,520px);overflow:auto;background:#fff;border:2px solid #0b766f;border-radius:16px;padding:20px;box-shadow:0 12px 38px #102b3f40;color:#183448}
+.glossary-panel[hidden]{display:none}
+.glossary-panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;color:#08756f;font-size:13px;font-weight:850;letter-spacing:.06em}
+.glossary-panel-head button{width:38px;height:38px;border:0;border-radius:50%;background:#eaf4f2;color:#102b3f;font-size:27px;cursor:pointer}
+.glossary-panel h2{font-size:24px;line-height:1.2;margin:14px 0 10px;color:#102b3f}
+.glossary-panel p{font-size:19px;line-height:1.55;margin:0 0 16px}
+.glossary-panel a{font-size:17px;font-weight:800;color:#075e5a}
+@media(max-width:600px){.glossary-launcher{right:12px;bottom:12px;padding:12px 15px;font-size:15px}.glossary-panel{right:10px;bottom:68px;width:calc(100vw - 20px);padding:17px}.glossary-panel p{font-size:18px}}
+@media print{.glossary-launcher,.glossary-panel{display:none!important}.glossary-term{border:0;color:inherit}}
