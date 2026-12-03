@@ -1,40 +1,41 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#020617">
-<title>Radiant Motive Navigator | Medicaid Guidance</title>
-<meta name="description" content="A guided Medicaid navigation experience for members, applicants, clinics and employers. Choose your state and follow a clear path to official information.">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<title>Radiant Motive Navigator | Medicaid State Guides</title>
+<meta name="description" content="Choose your state, find Medicaid renewal and coverage guidance, and connect directly with official state Medicaid resources.">
 <link rel="canonical" href="https://radiantmotivenavigator.com/">
 <style>
-:root{color-scheme:dark;--bg:#0f172a;--panel:#1e293b;--deep:#020617;--line:#334155;--teal:#2dd4bf;--green:#10b981;--text:#f8fafc;--muted:#cbd5e1}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 Arial,sans-serif;padding:clamp(14px,3vw,28px)}.shell{max-width:850px;margin:auto}
-header{background:var(--deep);border:1px solid #1e293b;border-radius:12px;padding:18px;margin-bottom:20px}.brand{color:var(--green);font-weight:800;letter-spacing:.04em;font-size:16px}.sub{color:#94a3b8;font-size:12px;margin-top:6px}
-main{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:clamp(18px,4vw,30px);margin-bottom:20px}
-.badge{color:var(--teal);font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.1em}h1{font-size:clamp(25px,5vw,34px);line-height:1.2;margin:10px 0}h2{font-size:21px;margin:0 0 8px}p{color:var(--muted);margin:8px 0 16px}
-.explain{background:var(--deep);border:1px solid #1e293b;border-left:3px solid var(--teal);padding:14px;border-radius:8px;color:#cbd5e1;font-size:14px;margin:18px 0}
-button,.choice{font:inherit;cursor:pointer}.choice{display:block;width:100%;text-align:left;background:#0f172a;color:#f8fafc;border:1px solid var(--line);border-radius:9px;padding:15px;margin:10px 0;font-weight:650}.choice:hover,.choice:focus-visible{border-color:var(--teal);background:#134e4a;outline:2px solid transparent}
-.back,.lang{background:#0f172a;color:#cbd5e1;border:1px solid var(--line);border-radius:7px;padding:9px 12px}.back{margin-bottom:15px}.state-select{width:100%;background:#0f172a;color:#fff;border:1px solid #64748b;border-radius:8px;padding:14px;font:inherit;margin:8px 0 12px}
-.result{background:#022c22;border:1px solid var(--green);border-radius:10px;padding:16px;margin:14px 0}.result h2{color:#6ee7b7}.result li{margin:8px 0;color:#e2e8f0}.resource-link{display:block;color:#5eead4;margin:10px 0;overflow-wrap:anywhere}
-.ad-slot{min-height:90px;border:1px dashed #475569;border-radius:10px;margin:20px 0;padding:12px;text-align:center;color:#64748b;font-size:11px;display:flex;align-items:center;justify-content:center}
-.privacy{font-size:12px;color:#94a3b8;line-height:1.6;margin:16px 2px}.foot{font-size:12px;color:#64748b;text-align:center;padding:10px}.hidden{display:none!important}
-@media(min-width:700px){.choice{padding:17px;font-size:16px}}@media print{body{background:#fff;color:#111}.shell>header,.back,.ad-slot,.privacy,.foot{display:none!important}main{background:#fff;color:#111;border:0}.result{background:#fff;color:#111}.result li,p{color:#222}}
+:root{--navy:#102b3f;--ink:#173042;--muted:#5d7280;--teal:#087e78;--gold:#d39b42;--line:#dce6e9;--paper:#fff;--soft:#f4f8f8;--pale:#eaf5f2}
+*{box-sizing:border-box}body{margin:0;background:#fff;color:var(--ink);font:17px/1.65 Arial, sans-serif}.wrap{max-width:1080px;margin:auto;padding:0 22px}
+header{padding:20px 0;border-bottom:1px solid var(--line);background:#fff}.brand{font-weight:900;letter-spacing:.09em;color:var(--navy);font-size:16px}.brand span{color:var(--gold)}.tag{font-size:11px;color:var(--teal);letter-spacing:.12em;margin-top:4px}
+.ad-slot{min-height:118px;margin:22px auto;padding:18px;border:1px dashed #9eb6b6;border-radius:12px;background:#f7faf9;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:5px;color:#657b82}.ad-label{font-size:10px;letter-spacing:.16em;font-weight:800}.ad-slot strong{font-size:16px;color:var(--navy)}.ad-slot span:last-child{font-size:12px}
+main{padding:14px 0 28px}.card{max-width:850px;margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:18px;padding:clamp(22px,4vw,40px);box-shadow:0 12px 36px rgba(16,43,63,.07)}
+.badge{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--teal);font-weight:900}h1{font-size:clamp(28px,5vw,42px);line-height:1.15;letter-spacing:-.03em;color:var(--navy);margin:10px 0}h2{font-size:23px;color:var(--navy);margin:0 0 8px}h3{font-size:18px;color:var(--navy);margin:24px 0 8px}p{color:var(--muted);margin:8px 0 16px}
+.explain{background:var(--soft);border-left:4px solid var(--gold);padding:14px 16px;border-radius:8px;color:#435e6c;font-size:14px;margin:18px 0}
+.state-select{width:100%;padding:15px;border:1px solid #aebfc5;border-radius:9px;background:#fff;color:var(--ink);font:inherit;margin:8px 0 12px}
+.choice,.primary{display:block;width:100%;text-align:left;padding:15px 17px;margin:10px 0;border:1px solid #d2e0e3;border-radius:10px;background:#fff;color:var(--navy);font:700 16px/1.45 Arial,sans-serif;cursor:pointer}
+.choice:hover,.choice:focus-visible{border-color:var(--teal);background:var(--pale);outline:2px solid #8bdacb;outline-offset:2px}
+.primary{background:var(--teal);color:#fff;border-color:var(--teal);text-align:center}.primary:hover{background:#06665f}
+.back{border:1px solid var(--line);background:#fff;color:var(--teal);border-radius:8px;padding:9px 13px;margin-bottom:20px;cursor:pointer;font-weight:700}
+.result{margin-top:20px;padding:22px;background:#f8fbfb;border:1px solid var(--line);border-radius:12px}.result p,.result li{font-size:15px}.result li{margin:8px 0}.resource-link{display:block;color:var(--teal);font-weight:700;margin:12px 0;overflow-wrap:anywhere}
+.status-note{background:#fff8eb;border-left:4px solid var(--gold);padding:13px;border-radius:8px;color:#66502c;font-size:14px;margin:14px 0}
+.privacy{font-size:12px;color:#73848c;line-height:1.6;margin:18px auto;max-width:850px}.foot{text-align:center;font-size:11px;color:#778890;padding:8px 0 26px}.hidden{display:none!important}
+@media(min-width:700px){.choice{padding:17px 20px}}@media print{header,.ad-slot,.back,.privacy,.foot{display:none!important}body{color:#111}.card{border:0;box-shadow:none}.result{background:#fff}}
 </style>
 </head>
-<body><div class="shell">
-<header><div class="brand">✦ RADIANT MOTIVE NAVIGATOR</div><div class="sub">MEDICAID NAVIGATION • CLEAR STEPS. OFFICIAL SOURCES. YOUR STATE.</div></header>
-<div class="ad-slot" aria-label="Advertisement">ADVERTISEMENT</div>
-<main>
+<body>
+<header><div class="wrap"><div class="brand">✦ RADIANT MOTIVE <span>NAVIGATOR</span></div><div class="tag">MEDICAID GUIDANCE • CLEAR STEPS • OFFICIAL STATE RESOURCES</div></div></header>
+<div class="wrap"><div class="ad-slot ad-top" aria-label="Advertisement placement"><span class="ad-label">ADVERTISEMENT</span><strong>Advertising space available</strong><span>Connect with Medicaid-sector organizations and service providers.</span></div>
+<main><section class="card" aria-live="polite">
 <button id="back" class="back hidden" type="button">← Back</button>
-<div id="badge" class="badge">Start here</div>
-<h1 id="title">Who are you helping today?</h1>
-<p id="subtitle">Choose the path that best describes you. We will guide you one step at a time.</p>
-<div id="explain" class="explain">This guide provides general information. It does not decide Medicaid eligibility, replace your state agency, or ask for private health information.</div>
-<div id="choices"></div>
-<div id="result" class="result hidden" aria-live="polite"></div>
-</main>
-<div class="ad-slot" aria-label="Advertisement">ADVERTISEMENT</div>
-<p class="privacy">Privacy: This guide does not ask for your name, Medicaid ID, health details, or documents. Do not enter private information. Your state Medicaid agency makes all eligibility decisions and sets case deadlines. Website hosting may process standard technical logs.</p>
-<footer class="foot">Radiant Motive Navigator • Independent Medicaid information resource • Always confirm current instructions with your state Medicaid agency.</footer>
-</div>
+<div id="badge" class="badge">Start with your state</div><h1 id="title">Choose your state</h1>
+<p id="subtitle">Select the state where you receive Medicaid or are applying for coverage.</p>
+<div id="explain" class="explain">We’ll use your selection to guide you to relevant information and official Medicaid resources. You do not need to enter personal or health information.</div>
+<div id="choices"></div><div id="result" class="result hidden"></div>
+</section></main>
+<div class="ad-slot ad-bottom" aria-label="Advertisement placement"><span class="ad-label">ADVERTISEMENT</span><strong>Advertising space available</strong><span>Reach people looking for Medicaid-related information and support.</span></div>
+<p class="privacy">Privacy: This guide does not ask for your name, Medicaid ID, health details, or documents. Do not enter private information. Radiant Motive Navigator is an independent information resource; your state Medicaid agency makes eligibility decisions and controls official deadlines.</p>
+<footer class="foot">Radiant Motive Navigator • Independent Medicaid information resource • Confirm current instructions with your state Medicaid agency.</footer></div>
 <script src="./app.js" defer></script></body></html>
