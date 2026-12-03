@@ -105,7 +105,42 @@ function render(id,push){
  $('helpBox').textContent=n.help||'';$('helpBox').style.display='none';
  $('options').innerHTML='';(n.options||[]).forEach(function(o){var b=document.createElement('button');b.type='button';b.className='option';b.textContent=o.text;b.addEventListener('click',function(){render(o.next,true)});$('options').appendChild(b)});
  renderResult(id);
+ var cta=document.getElementById('scClinicEvaluationCta');
+ if(/^SC_STAFF_/.test(id)){
+   if(!cta){
+     cta=document.createElement('section');cta.id='scClinicEvaluationCta';
+     cta.style.cssText='margin-top:18px;padding:18px;border:1px solid #d89d43;border-radius:14px;background:#102b3f';
+     cta.innerHTML='<h2 style="color:#8ef0dc;margin:0 0 8px;font-size:20px">Bring this navigation workflow into your clinic</h2>'+
+       '<p>Clinic and CHW teams may request a branded 14-day organizational evaluation of the South Carolina Navigator. Requests and follow-ups are coordinated manually. The evaluation begins only after Radiant Motive confirms the organization, participating locations and start date.</p>'+
+       '<p><strong>Evaluation timeline:</strong> Days 1–9 evaluation; Day 10 optional, non-binding LOI invitation; Days 11–12 subscription proposal review; Days 13–14 separate license and payment instructions only if your organization elects to continue. No automatic conversion or charge. Proposed pricing: $200 per participating clinic location per month.</p>'+
+       '<button class="cta" type="button" id="scEvalRequestBtn">REQUEST A BRANDED 14-DAY EVALUATION</button>'+
+       '<form id="scEvalForm" hidden style="margin-top:14px">'+
+       '<label style="display:block;margin:10px 0">Organization name *<input name="organizationName" required maxlength="180" style="display:block;width:100%;padding:10px"></label>'+
+       '<label style="display:block;margin:10px 0">Organization website<input name="website" type="url" maxlength="250" style="display:block;width:100%;padding:10px"></label>'+
+       '<label style="display:block;margin:10px 0">City<input name="headquarters" maxlength="250" style="display:block;width:100%;padding:10px"></label>'+
+       '<label style="display:block;margin:10px 0">Contact name *<input name="contactName" required maxlength="120" style="display:block;width:100%;padding:10px"></label>'+
+       '<label style="display:block;margin:10px 0">Contact title<input name="contactTitle" maxlength="120" style="display:block;width:100%;padding:10px"></label>'+
+       '<label style="display:block;margin:10px 0">Work email *<input name="contactEmail" type="email" required maxlength="180" style="display:block;width:100%;padding:10px"></label>'+
+       '<label style="display:block;margin:10px 0">Work phone<input name="contactPhone" type="tel" maxlength="50" style="display:block;width:100%;padding:10px"></label>'+
+       '<label style="display:block;margin:10px 0">Number of clinic locations *<input name="clinicCount" type="number" min="1" max="500" required style="display:block;width:100%;padding:10px"></label>'+
+       '<label style="display:block;margin:10px 0">Participating locations<textarea name="clinicLocations" rows="3" maxlength="5000" style="display:block;width:100%;padding:10px"></textarea></label>'+
+       '<input type="hidden" name="state" value="South Carolina"><input type="text" name="companyFax" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px">'+
+       '<button class="cta" type="submit">Submit evaluation request</button><p id="scEvalStatus" role="status" aria-live="polite"></p>'+
+       '<p>Business contact information only. Do not enter patient information or documents.</p></form>';
+     $('options').after(cta);
+     $('scEvalRequestBtn').addEventListener('click',function(){$('scEvalForm').hidden=false;$('scEvalForm').scrollIntoView({behavior:'smooth',block:'start'})});
+   }
+ }else if(cta){cta.remove()}
 }
+document.addEventListener('submit',async function(e){
+ if(e.target.id!=='scEvalForm')return;
+ e.preventDefault();var form=e.target,button=form.querySelector('button[type="submit"]'),status=$('scEvalStatus');
+ button.disabled=true;button.textContent='Submitting...';status.textContent='Sending your request...';
+ var data=Object.fromEntries(new FormData(form).entries());data.action='create_inquiry';data.clinicCount=Number(data.clinicCount);
+ try{var response=await fetch('/.netlify/functions/fqhc-api',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});var result=await response.json();if(!response.ok||result.ok===false)throw Error(result.error||'Request could not be submitted.');
+ form.innerHTML='<div class="answer"><h2>Request received</h2><p>Your inquiry was received. Your evaluation has not started. A Radiant Motive representative will contact your work email to confirm participating locations and the 14-day start date. Please do not send patient information or documents.</p></div>';
+ }catch(err){status.textContent=err.message||'Submission failed. Please try again.';button.disabled=false;button.textContent='Submit evaluation request'}
+});
 function setLanguage(l){language=l==='es'?'es':'en';document.documentElement.lang=language;policy();render(current,false)}
 $('enBtn').addEventListener('click',function(){setLanguage('en')});
 $('esBtn').addEventListener('click',function(){setLanguage('es')});
