@@ -25,79 +25,79 @@
 <main id="main">
 <section class="hero">
   <div class="hero-copy"><p class="eyebrow">MEDICAID 2027 CHANGES</p><h1>Medicaid 2027 is coming.<br><em>Are you ready?</em></h1>
-    <p class="lead">Find out what is changing. Get ready to renew. Keep track of dates. Find help from your state.</p>
+    <p class="lead">See what may change. Get ready to renew. Keep track of due dates. Find help in your state.</p>
     <div class="hero-actions"><a class="button primary" href="#medicaid-tools">See the free tools <span aria-hidden="true">→</span></a><a class="button secondary-outline" href="#medicaid-tools">Explore Medicaid tools</a></div>
-    <p class="micro">This is a free help site. It is not run by the government. You do not need an account or upload papers.</p>
+    <p class="micro">This site is free. It is not a government site. You do not need to sign up or send us papers.</p>
   </div>
   <aside class="start-card" aria-labelledby="start-heading"><div class="start-card-top"><span class="pulse"></span> START HERE</div><h2 id="start-heading">What do you need help with?</h2>
     <label for="need-select">Pick what you need</label><select id="need-select"><option value="prepare">I want to get ready for changes</option><option value="notice">I got a letter about Medicaid</option><option value="renewal">I need to renew Medicaid</option><option value="applying">I want to apply for Medicaid</option><option value="unsure">I do not know if the changes affect me</option></select>
     <label for="state-select">Pick your state</label><select id="state-select"><option value="">Select a state…</option></select>
     <button id="build-plan" class="button primary full-width" type="button">Show me what to do <span aria-hidden="true">→</span></button>
-    <p class="start-card-foot">Your choices stay on this device. Do not enter private or health information.</p>
+    <p class="start-card-foot">Your choices stay on this device. Do not type in private or health details.</p>
   </aside>
 </section>
 <section id="plan-result" class="plan-result" aria-live="polite" hidden></section>
 <section class="ad-slot ad-slot-banner" data-ad-placement="top-banner" aria-label="Advertisement"><span class="ad-label">ADVERTISEMENT</span><strong>Reach people looking for Medicaid information</strong><span>Sponsored placement · Contact us to advertise</span><a href="mailto:contact@radiantmotivenavigator.com">Inquire about advertising</a></section>
 
-<section id="programs" class="section programs-section"><div class="section-heading"><p class="eyebrow">Medicaid information center</p><h2>Choose the help you need.</h2><p>Find simple guides and tools to help you with Medicaid.</p></div><div id="program-cards" class="program-grid" aria-live="polite"><p class="loading-note">Loading program guides…</p></div></section>
+<section id="programs" class="section programs-section"><div class="section-heading"><p class="eyebrow">Medicaid information center</p><h2>Choose the help you need.</h2><p>Get help with Medicaid. Use a tool or read a short guide.</p></div><div id="program-cards" class="program-grid" aria-live="polite"><p class="loading-note">Loading program guides…</p></div></section>
 <div class="ad-slot ad-slot-inline" data-ad-placement="between-programs-and-tools" aria-label="Advertisement"><span class="ad-label">ADVERTISEMENT</span><strong>Medicaid-aligned organizations</strong><span>Promote relevant services and resources to our audience.</span><a href="mailto:contact@radiantmotivenavigator.com">Advertising inquiries</a></div>
 
 <section id="medicaid-tools" class="section tools-section"><div class="section-heading"><p class="eyebrow">Featured utility · Medicaid 2027</p><h2>Tools to help you get ready.</h2><p>Use these tools to plan your next steps and get ready to talk with your state. These tools do not decide if you can get Medicaid.</p></div>
 <div class="tool-grid">
-  <article class="tool-card state-tool-card"><div class="tool-number">01 · STATE STATUS</div><h3>See what is changing in your state</h3><p>See what we know about your state. Check when we last looked. Use the state links to get the latest news.</p>
+  <article class="tool-card state-tool-card"><div class="tool-number">01 · STATE STATUS</div><h3>See what is changing in your state</h3><p>See what is new in your state. See when we checked. Use the links to read more.</p>
     <div id="state-result" class="state-result" aria-live="polite"><div class="empty-state"><span class="empty-icon">⌖</span><h4>Select a state above</h4><p>Your state's information will appear here when you build your plan.</p></div></div>
     <div id="state-groups" class="state-groups" aria-label="State announcement summary"></div><p id="reviewed-date" class="last-reviewed">Loading state review date…</p>
     <p class="micro">This is a guide to public state updates. “Not checked” does not mean your state has said no.</p>
   </article>
-  <article class="tool-card activity-card"><div class="tool-number">02 · MONTHLY ACTIVITY PLANNER</div><h3>Add up your hours for the month</h3><p>If a work or activity rule applies to you, use this tool to add up your hours.</p>
+  <article class="tool-card activity-card"><div class="tool-number">02 · MONTHLY ACTIVITY PLANNER</div><h3>Add up your hours for the month</h3><p>If you have to track work or other hours, use this tool to add them up.</p>
     <div class="activity-fields">
-      <label for="work-hours">Work (paid, in-kind, or unpaid)<input id="work-hours" type="number" min="0" max="744" step="0.5" inputmode="decimal" placeholder="0"></label>
+      <label for="work-hours">Work hours<input id="work-hours" type="number" min="0" max="744" step="0.5" inputmode="decimal" placeholder="0"></label>
       <label for="service-hours">Community service<input id="service-hours" type="number" min="0" max="744" step="0.5" inputmode="decimal" placeholder="0"></label>
-      <label for="training-hours">Qualifying work program / training<input id="training-hours" type="number" min="0" max="744" step="0.5" inputmode="decimal" placeholder="0"></label>
-      <label for="education-hours">Education hours (if less than half-time)<input id="education-hours" type="number" min="0" max="744" step="0.5" inputmode="decimal" placeholder="0"></label>
+      <label for="training-hours">Job training hours<input id="training-hours" type="number" min="0" max="744" step="0.5" inputmode="decimal" placeholder="0"></label>
+      <label for="education-hours">School hours (if you go less than half-time)<input id="education-hours" type="number" min="0" max="744" step="0.5" inputmode="decimal" placeholder="0"></label>
       <label for="monthly-earnings">Monthly earnings (optional)<span class="input-prefix"><span>$</span><input id="monthly-earnings" type="number" min="0" step="1" inputmode="decimal" placeholder="0"></span></label>
     </div>
-    <label class="checkbox-field"><input id="half-time-education" type="checkbox"> I am enrolled in an education program at least half-time (as defined by the school).</label>
+    <label class="checkbox-field"><input id="half-time-education" type="checkbox"> I go to school at least half-time.</label>
     <div class="progress-panel"><div class="progress-label"><span>Hours entered</span><strong id="hours-total">0 / 80</strong></div><div class="progress-track" role="progressbar" aria-label="Hours entered toward 80-hour planning reference" aria-valuemin="0" aria-valuemax="80" aria-valuenow="0" id="hours-progress"><span id="hours-progress-fill"></span></div>
       <p id="hours-message" class="result-message" aria-live="polite">Enter activity hours to see your monthly total.</p>
       <p id="earnings-message" class="earnings-message" aria-live="polite">A monthly income option may also count. The amount and rules can vary. Check with your state.</p>
       <p id="education-message" class="earnings-message" aria-live="polite">School may count in some cases. Ask your state if your classes count.</p>
     </div>
     <button id="print-hours" class="button secondary" type="button">Print my planning summary</button>
-    <p class="micro">This is a private, browser-only planning aid. It does not save or transmit your entries, verify qualifying activities, or determine compliance. State rules and verification instructions control.</p>
+    <p class="micro">Your entries stay in your browser. We do not save or send them. This tool cannot tell you if your hours count. Ask your state.</p>
   </article>
-  <article class="tool-card deadline-card"><div class="tool-number">03 · NOTICE & RENEWAL DEADLINE</div><h3>Count the days left</h3><p>Enter the date on your letter. We will count how many days are left.</p>
+  <article class="tool-card deadline-card"><div class="tool-number">03 · NOTICE & RENEWAL DEADLINE</div><h3>Count the days left</h3><p>Enter the due date on your letter. We will count the days left.</p>
     <label for="deadline-date">Date shown on your notice<input id="deadline-date" type="date"></label><button id="calculate-deadline" class="button secondary" type="button">Calculate days remaining</button>
     <div id="deadline-result" class="deadline-result" aria-live="polite">Your result will appear here. The date on your official notice controls.</div>
-    <p class="micro">This tool does not contact the agency or send reminders. If a deadline is close or unclear, contact the agency using the information on your notice.</p>
+    <p class="micro">This tool does not call your state or send reminders. If your due date is near, call the number on your letter.</p>
   </article>
 </div></section>
 
 <section id="more-tools" class="section guide-section">
-  <div class="section-heading"><p class="eyebrow">More free Medicaid utilities</p><h2>More free tools to help you plan.</h2><p>Pick a tool to help with one task. Your answers stay on your device.</p></div>
+  <div class="section-heading"><p class="eyebrow">More free Medicaid utilities</p><h2>More free tools to help you plan.</h2><p>Pick the tool you need. Your answers stay on your device.</p></div>
   <div class="guide-grid">
-    <a class="guide-card" href="medicaid-hours-converter.html"><span>HOURS CONVERTER</span><h3>Weekly-to-monthly hours calculator</h3><p>Convert weekly, biweekly, twice-monthly, or monthly activity hours into a monthly estimate.</p><b>Convert activity hours →</b></a>
-    <a class="guide-card" href="medicaid-income-converter.html"><span>INCOME CONVERTER</span><h3>Pay frequency to monthly income</h3><p>Convert weekly, every-other-week, twice-monthly, or annual pay into an estimated monthly amount.</p><b>Convert pay to monthly →</b></a>
+    <a class="guide-card" href="medicaid-hours-converter.html"><span>HOURS CONVERTER</span><h3>Weekly-to-monthly hours calculator</h3><p>Change your hours into a monthly total.</p><b>Convert activity hours →</b></a>
+    <a class="guide-card" href="medicaid-income-converter.html"><span>INCOME CONVERTER</span><h3>Pay frequency to monthly income</h3><p>Change your pay into a monthly amount.</p><b>Convert pay to monthly →</b></a>
     <a class="guide-card" href="medicaid-notice-action-planner.html"><span>NOTICE ORGANIZER</span><h3>Medicaid notice response planner</h3><p>Organize the type of notice, response date, questions, and general next steps.</p><b>Build a notice action plan →</b></a>
-    <a class="guide-card" href="medicaid-call-prep.html"><span>CALL PREPARATION</span><h3>Medicaid agency call preparation sheet</h3><p>Choose a topic and prepare questions before contacting your state agency or an assister.</p><b>Prepare for a call →</b></a>
+    <a class="guide-card" href="medicaid-call-prep.html"><span>CALL PREPARATION</span><h3>Medicaid agency call preparation sheet</h3><p>Get your questions ready before you call your state.</p><b>Prepare for a call →</b></a>
   </div>
 </section>
 
 <section class="ad-slot ad-slot-feature" data-ad-placement="mid-page-feature" aria-label="Advertisement"><span class="ad-label">ADVERTISEMENT</span><strong>Connect your organization with Medicaid audiences</strong><span>Featured sponsor placement</span><a href="mailto:contact@radiantmotivenavigator.com">Contact us to reserve this space</a></section>
 <div class="ad-slot ad-slot-inline" data-ad-placement="before-guides" aria-label="Advertisement"><span class="ad-label">ADVERTISEMENT</span><strong>Relevant resources from Medicaid-aligned organizations</strong><span>Sponsored placement</span><a href="mailto:contact@radiantmotivenavigator.com">Advertising inquiries</a></div>
 
-<section class="section guide-section"><div class="section-heading"><p class="eyebrow">Medicaid learning center</p><h2>Get answers before you act.</h2><p>Our guides explain the new rules, letters, and renewals. They also show you where to get official help.</p></div>
+<section class="section guide-section"><div class="section-heading"><p class="eyebrow">Medicaid learning center</p><h2>Get answers before you act.</h2><p>Learn about new rules, letters, and renewals. Find out where to get help.</p></div>
 <div class="guide-grid"><a class="guide-card" href="medicaid-80-hour-tracker.html"><span>MONTHLY ACTIVITY TOOL</span><h3>Medicaid 80-hour activity planner</h3><p>Organize work, community service, training, and education hours in a browser-only planner.</p><b>Open the planner →</b></a>
 <a class="guide-card" href="medicaid-renewal-checklist.html"><span>RENEWAL PREPARATION</span><h3>Interactive Medicaid renewal checklist</h3><p>Check off preparation steps and print your personal checklist.</p><b>Open the checklist →</b></a>
 <a class="guide-card" href="medicaid-notice-deadline-calculator.html"><span>DEADLINE TOOL</span><h3>Medicaid notice deadline calculator</h3><p>Count calendar days to the response date printed on your official notice.</p><b>Open the calculator →</b></a></div><p class="all-guides"><a href="guides.html">Visit the Medicaid policy and education guide library →</a></p></section>
 
-<section id="state-help" class="resource-band"><div><p class="eyebrow">Get help from your state</p><h2>Your state office handles Medicaid.</h2><p>We help you get ready. Your state office makes decisions and handles forms and due dates.</p></div><a class="button light" href="https://www.medicaid.gov/about-us/where-can-people-get-help-medicaid-chip" target="_blank" rel="noopener noreferrer">Find your state Medicaid agency ↗</a></section>
+<section id="state-help" class="resource-band"><div><p class="eyebrow">Get help from your state</p><h2>Your state office handles Medicaid.</h2><p>We help you get ready. Your state office makes the choices and handles your forms.</p></div><a class="button light" href="https://www.medicaid.gov/about-us/where-can-people-get-help-medicaid-chip" target="_blank" rel="noopener noreferrer">Find your state Medicaid agency ↗</a></section>
 
 <section class="section faq-section"><div class="section-heading"><p class="eyebrow">Frequently asked questions</p><h2>Good to know</h2></div>
 <details><summary>Does the 2027 Medicaid community-engagement requirement apply to everyone?</summary><p>No. It applies to defined groups of adults under the federal law, with exclusions and exceptions. Other Medicaid coverage groups are not automatically subject to it. Check the official notice and your state Medicaid agency.</p></details>
 <details><summary>Does 80 hours mean I must work 80 paid hours?</summary><p>No. The federal framework describes multiple qualifying activity pathways, including certain work, community service, work programs, and education. A monthly income option may also count. Which activities count and how they must be documented should be confirmed with your state.</p></details>
 <details><summary>Does a six-month hold-harmless period mean I can ignore Medicaid notices?</summary><p>No. The optional period relates to certain denials or disenrollments based solely on community-engagement noncompliance during an approved period. Other eligibility rules, renewals, and notice deadlines still matter.</p></details>
-<details><summary>Can Radiant Motive tell me whether I qualify or whether I am exempt?</summary><p>No. This website provides general education and navigation tools. It does not make eligibility determinations, assess personal exemptions, submit forms, or replace a state agency or qualified assister.</p></details>
+<details><summary>Can Radiant Motive tell me whether I qualify or whether I am exempt?</summary><p>No. This site shares general facts and tools. It cannot say if you can get Medicaid. It cannot fill out forms for you. Your state office makes that choice.</p></details>
 <details><summary>Is this the government Medicaid website?</summary><p>No. Radiant Motive LLC is independent and is not run by the government or any state Medicaid office. Use official agency links for applications, notices, deadlines, and decisions.</p></details></section>
 
 <section class="about-strip"><div><p class="eyebrow">About Radiant Motive</p><h2>Medicaid help should be easy to find.</h2><p>Radiant Motive makes tools that help people find their way through health and benefit programs.</p></div><a href="about.html" class="text-link">About this resource →</a></section>
