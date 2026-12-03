@@ -278,3 +278,47 @@ body{font-size:18px;line-height:1.7}
  .section{padding:52px 0}
  .tool-card>p,.guide-card p,.section-heading>p:last-child{font-size:17px}
 }
+
+/* Simple, easy-to-read layout */
+body{font-size:18px;line-height:1.65}
+.site-header{padding:14px clamp(16px,4vw,48px);min-height:72px}
+.site-header nav{gap:12px 22px}
+.site-header nav a{font-size:16px;padding:8px 2px}
+.brand b{font-size:15px}.brand small{font-size:11px}
+.eyebrow,.tool-number,.program-status,.guide-card span{font-size:13px;letter-spacing:.06em}
+.button{font-size:16px;padding:15px 20px;min-height:48px}
+.micro,.start-card-foot{font-size:14px;line-height:1.55}
+.start-card label,.start-card select{font-size:16px}
+.start-card select{min-height:50px}
+.lead{font-size:21px}
+.section-heading>p:last-child{font-size:18px}
+.program-card{min-height:0;padding:22px}
+.program-card h3,.guide-card h3{font-size:21px}
+.program-card>p,.guide-card p{font-size:17px;line-height:1.55}
+.program-status{font-size:12px}
+.tool-card{padding:24px}
+.tool-card>p,.state-summary,.result-message,.earnings-message,.deadline-result{font-size:16px;line-height:1.55}
+.tool-card h3{font-size:23px}
+.activity-fields label,.deadline-card label{font-size:16px}
+.activity-fields input,.deadline-card input{font-size:18px;min-height:48px}
+.progress-label{font-size:16px}
+.progress-label strong,.deadline-count{font-size:20px}
+.guide-card{padding:24px}
+.guide-card b{font-size:16px}
+.faq-section summary{font-size:18px}
+.faq-section details p{font-size:17px;line-height:1.6}
+.resource-band p{font-size:18px;line-height:1.55}
+.resource-band h2{font-size:28px}
+.site-footer p,.footer-links a,.site-footer small{font-size:15px;line-height:1.6}
+@media(max-width:760px){
+ .site-header{position:static;display:block}
+ .site-header nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 14px;margin-top:14px}
+ .site-header nav a{display:block;padding:10px 12px;background:#f2f7f7;border-radius:8px;font-size:16px}
+ .hero{grid-template-columns:1fr;padding:38px 0 28px;gap:24px}
+ .hero h1{font-size:clamp(36px,10vw,48px)}
+ .program-grid,.tool-grid,.guide-grid{grid-template-columns:1fr}
+ .section{padding:42px 0}
+ .resource-band{display:block;padding:24px}
+ .resource-band .button{margin-top:18px;white-space:normal}
+ .activity-fields{grid-template-columns:1fr}
+}
