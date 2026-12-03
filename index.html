@@ -135,13 +135,24 @@
             },
             "PROVIDER_HUB": {
                 "step": "", "name": "For Clinics and Healthcare Teams",
-                "title": "Give patients one clear path through changing Medicaid requirements.",
-                "subtitle": "Radiant Motive Navigator is a link-based, non-clinical guide that helps patients understand notices, review possible exception pathways, prepare for official follow-up and connect with Maryland assistance.",
-                "explanation": "This is a product preview for clinic evaluation. It does not make eligibility decisions, assess medical frailty, collect patient records or replace Maryland Health Connection.",
-                "help": "Clinic teams can share the guide through existing communication channels and use its consistent pathways as a common reference. The current preview does not include automated SMS, EHR integration or patient-level reporting.",
+                "title": "Bring a consistent Medicaid navigation resource into your clinic.",
+                "subtitle": "Choose the organizational evaluation information or open the separate staff guide for helping patients.",
+                "explanation": "The evaluation request is optional. Clinic staff can use the patient-assistance module without requesting an evaluation.",
+                "help": "The evaluation request collects organization and work-contact information only. Do not enter patient names, Medicaid IDs, health details or documents.",
                 "options": [
-                    { "text": "See the member navigation path", "next": "MEMBER_START" },
+                    { "text": "Open the clinic staff patient-assistance module", "next": "CLINIC_STAFF_ASSIST" },
                     { "text": "Choose a different path", "next": "WELCOME_SCREEN" }
+                ]
+            },
+            "CLINIC_STAFF_ASSIST": {
+                "step": "", "name": "Clinic Staff Patient Assistance",
+                "title": "Help patients navigate Medicaid questions with a consistent guide.",
+                "subtitle": "Use these staff resources as an education and referral aid. The state and its official systems make all eligibility and exception decisions.",
+                "explanation": "This module is separate from the organizational evaluation. It does not collect patient information or replace Maryland Health Connection.",
+                "help": "Select a topic below, or open the member navigation path to walk through the same guided experience patients can use.",
+                "options": [
+                    { "text": "Open the member navigation path", "next": "MEMBER_START" },
+                    { "text": "Back to clinic options", "next": "PROVIDER_HUB" }
                 ]
             },
             "EMPLOYER_HUB": {
@@ -514,6 +525,63 @@ const ES = {
                     cta: { text: 'Leer las instrucciones de apelación de Maryland', href: 'https://health.maryland.gov/mmcp/Pages/medicaid-appeal.aspx' }
                 }
             },
+            PROVIDER_HUB: { custom: function (p) {
+                p.innerHTML = '<section class="clinic-sales" style="background:#0b2239;border:1px solid #d89d43;border-radius:10px;padding:16px;margin-top:8px">' +
+                    '<button class="cta" type="button" id="md-eval-open" style="width:100%;border:0;cursor:pointer">REQUEST A BRANDED 14-DAY EVALUATION</button>' +
+                    '<div id="md-eval-details" hidden style="margin-top:16px;color:#e2e8f0">' +
+                    '<h3 style="color:#99f6e4">What your organization receives</h3>' +
+                    '<ul><li>A branded, link-based Medicaid navigation guide for your agreed participating clinic locations.</li><li>A 14-day organizational evaluation for your team to review the patient pathways, clarity of information, referral handoffs and operational fit.</li><li>Access instructions and a confirmed evaluation start date coordinated by Radiant Motive Navigator.</li></ul>' +
+                    '<h3 style="color:#99f6e4">Your 14-day timeline</h3>' +
+                    '<ol><li><strong>Request and confirmation:</strong> Submit the organization inquiry. We review your organization, confirm participating locations, agree on a start date and provide access instructions. The 14-day clock does not begin when you submit the form.</li>' +
+                    '<li><strong>Days 1–3 — Access and orientation:</strong> Your team receives access and becomes familiar with the guide.</li>' +
+                    '<li><strong>Days 4–9 — Evaluation:</strong> Your team reviews the workflow across the agreed clinic locations. Do not enter patient information or documents.</li>' +
+                    '<li><strong>Day 10 — Optional LOI:</strong> Your organization may review a non-binding Letter of Intent. It is not a purchase agreement and does not authorize payment.</li>' +
+                    '<li><strong>Days 11–12 — Proposal review:</strong> Review a proposed subscription based on participating clinic locations.</li>' +
+                    '<li><strong>Days 13–14 — Decision:</strong> If your organization elects to continue, a separate license agreement and payment instructions are provided. There is no automatic conversion or charge.</li></ol>' +
+                    '<h3 style="color:#99f6e4">Subscription</h3><p><strong>$200 per participating clinic location per month.</strong> For example, two locations would be $400 per month. Final terms are set out in a separate written agreement. The evaluation request itself is complimentary and creates no payment obligation.</p>' +
+                    '<p>Requests, confirmation, access and follow-ups are currently coordinated manually by a Radiant Motive Navigator representative.</p>' +
+                    '<h3 style="color:#99f6e4">Request your evaluation</h3><p>Provide organization and work-contact details only. Do not enter patient names, Medicaid IDs, health details or documents.</p>' +
+                    '<form id="mdClinicInquiryForm">' +
+                    '<label style="display:block;margin:9px 0">Organization name *<input name="organizationName" required maxlength="180" style="display:block;width:100%;box-sizing:border-box;padding:10px"></label>' +
+                    '<label style="display:block;margin:9px 0">Organization website<input name="website" type="url" maxlength="250" style="display:block;width:100%;box-sizing:border-box;padding:10px"></label>' +
+                    '<label style="display:block;margin:9px 0">Headquarters / city<input name="headquarters" maxlength="250" style="display:block;width:100%;box-sizing:border-box;padding:10px"></label>' +
+                    '<label style="display:block;margin:9px 0">State *<input name="state" value="Maryland" required maxlength="80" style="display:block;width:100%;box-sizing:border-box;padding:10px"></label>' +
+                    '<label style="display:block;margin:9px 0">Contact name *<input name="contactName" required maxlength="120" style="display:block;width:100%;box-sizing:border-box;padding:10px"></label>' +
+                    '<label style="display:block;margin:9px 0">Contact title<input name="contactTitle" maxlength="120" style="display:block;width:100%;box-sizing:border-box;padding:10px"></label>' +
+                    '<label style="display:block;margin:9px 0">Work email *<input name="contactEmail" type="email" required maxlength="180" style="display:block;width:100%;box-sizing:border-box;padding:10px"></label>' +
+                    '<label style="display:block;margin:9px 0">Work phone<input name="contactPhone" type="tel" maxlength="50" style="display:block;width:100%;box-sizing:border-box;padding:10px"></label>' +
+                    '<label style="display:block;margin:9px 0">Number of clinic locations *<input name="clinicCount" type="number" min="1" max="500" required style="display:block;width:100%;box-sizing:border-box;padding:10px"></label>' +
+                    '<label style="display:block;margin:9px 0">Participating clinic locations (optional)<textarea name="clinicLocations" rows="3" maxlength="5000" style="display:block;width:100%;box-sizing:border-box;padding:10px"></textarea></label>' +
+                    '<input type="text" name="companyFax" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">' +
+                    '<button class="cta" type="submit" id="mdClinicInquirySubmit" style="width:100%;border:0;cursor:pointer">SUBMIT EVALUATION REQUEST</button><p id="mdClinicInquiryStatus" role="status" aria-live="polite"></p></form></div></section>';
+                var openButton=document.getElementById('md-eval-open');
+                openButton.addEventListener('click',function(){
+                    var details=document.getElementById('md-eval-details');
+                    details.hidden=false;openButton.hidden=true;
+                    details.scrollIntoView({behavior:'smooth',block:'start'});
+                });
+                document.getElementById('mdClinicInquiryForm').addEventListener('submit',async function(e){
+                    e.preventDefault();
+                    var form=e.currentTarget,button=document.getElementById('mdClinicInquirySubmit'),status=document.getElementById('mdClinicInquiryStatus');
+                    button.disabled=true;button.textContent='Submitting...';status.textContent='Sending your request...';
+                    var data=Object.fromEntries(new FormData(form).entries());data.action='create_inquiry';data.clinicCount=Number(data.clinicCount);
+                    try{
+                        var response=await fetch('/.netlify/functions/fqhc-api',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
+                        var result=await response.json();
+                        if(!response.ok||result.ok===false)throw new Error(result.error||'Your request could not be submitted. Please try again.');
+                        form.innerHTML='<div class="answer"><h3>Request received</h3><p>Your organizational inquiry has been submitted. Your evaluation has not started. A Radiant Motive Navigator representative will contact your designated work email to confirm participating locations, agree on the 14-day start date and provide access instructions. Please do not send patient information or documents.</p></div>';
+                    }catch(err){status.textContent=err.message||'Submission failed. Please try again.';button.disabled=false;button.textContent='SUBMIT EVALUATION REQUEST';}
+                });
+            } },
+            CLINIC_STAFF_ASSIST: { custom: function (p) {
+                p.innerHTML = acc([
+                    ['Using the member navigation guide', 'Open the member navigation path to walk through the same guided questions and official handoffs available to patients. The guide is educational and does not determine eligibility.'],
+                    ['Notices, renewals and proof instructions', 'Help patients start with their own Maryland Health Connection notice or account. Encourage them to follow the exact instructions and due dates in the official notice. Do not collect or upload their documents through this preview.'],
+                    ['Possible exceptions and health-related questions', 'Maryland lists possible exception categories, including caregiving, pregnancy, disability-related circumstances and certain health conditions. The state decides whether an exception applies and what proof is required. Clinic staff should not certify an exception or assess medical frailty through this guide.'],
+                    ['Appeals and coverage ending', 'Direct patients to the appeal instructions on their official notice and the Maryland Medicaid appeal page. Deadlines depend on the decision; do not calculate or promise a deadline based on this demonstration.'],
+                    ['Official Maryland resources', '<ul><li><a href="https://www.marylandhealthconnection.gov/CheckIn/" target="_blank" rel="noopener noreferrer">Maryland Health Connection Check-In</a></li><li><a href="https://health.maryland.gov/mmcp/Pages/workrequirements-providers.aspx" target="_blank" rel="noopener noreferrer">Maryland Department of Health provider guidance</a></li><li><a href="https://health.maryland.gov/mmcp/Pages/medicaid-appeal.aspx" target="_blank" rel="noopener noreferrer">Maryland Medicaid appeal instructions</a></li><li>Maryland Health Connection: <a href="tel:8556428572">855-642-8572</a></li></ul>']
+                ]) + '<button class="cta" type="button" onclick="render(\'MEMBER_START\')">OPEN MEMBER NAVIGATION PATH</button>';
+            } },
             EMPLOYER_HUB: { custom: function (p) {
                 p.innerHTML = acc([
                     ['What the state is asking of employers', 'Businesses, especially those with lower-wage, part-time, or seasonal staff, may get questions from workers about work verification and paperwork. Employers are not responsible for deciding Medicaid eligibility. Maryland encourages you to guide staff to trusted information and local workforce development tools.'],
