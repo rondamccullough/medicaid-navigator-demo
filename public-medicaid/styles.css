@@ -224,3 +224,12 @@ main{max-width:1200px;margin:auto;padding:0 clamp(18px,3vw,32px)}
 .ad-slot-feature{min-height:190px;background:#edf5f3;border-style:solid}
 .contact-nav{display:inline-flex;align-items:center;justify-content:center;padding:9px 14px;border-radius:7px;background:#087e78;color:#fff!important;font-weight:800!important}
 @media(max-width:700px){.ad-slot{width:calc(100% - 28px);margin:18px auto;padding:20px 14px;min-height:126px}.ad-slot-feature{min-height:150px}.contact-nav{padding:7px 10px}}
+
+/* Make primary navigation links visibly clickable */
+.site-header nav{gap:10px;align-items:center}
+.site-header nav a:not(.contact-nav){display:inline-flex;align-items:center;justify-content:center;padding:9px 13px;border:1px solid #d4e1e3;border-radius:8px;background:#fff;box-shadow:0 2px 7px rgba(16,43,63,.10);color:#29495b;font-size:12px;font-weight:800;transition:transform .15s ease,box-shadow .15s ease,border-color .15s ease}
+.site-header nav a:not(.contact-nav):hover{border-color:#087e78;box-shadow:0 4px 11px rgba(16,43,63,.16);transform:translateY(-1px);color:#087e78}
+.site-header nav a.contact-nav{padding:10px 16px;border:1px solid #066d68;border-radius:8px;box-shadow:0 3px 9px rgba(8,126,120,.25);}
+.footer-links a{display:inline-flex;padding:7px 10px;border:1px solid rgba(210,225,229,.28);border-radius:6px;background:rgba(255,255,255,.06);}
+.footer-links a:hover{border-color:#8bdacb;background:rgba(255,255,255,.12)}
+@media(max-width:700px){.site-header nav{gap:8px}.site-header nav a:not(.contact-nav){padding:8px 10px;font-size:11px}}
