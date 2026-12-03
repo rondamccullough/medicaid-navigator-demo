@@ -843,7 +843,16 @@ const ES = {
 <script>
 (function () {
   var params = new URLSearchParams(window.location.search);
-  var path = window.location.pathname.replace(/\/+$/, '').toLowerCase();
+  // GitHub Pages project sites live below /<repository-name>/; custom domains live at /.
+  // Derive that prefix so state routes and JSON modules work in both environments.
+  var rawPath = window.location.pathname.replace(/\/+$/, '') || '/';
+  var isGitHubPages = /(^|\.)github\.io$/i.test(window.location.hostname);
+  var basePath = '';
+  if (isGitHubPages) {
+    var firstSegment = rawPath.split('/').filter(Boolean)[0] || '';
+    basePath = firstSegment ? '/' + firstSegment : '';
+  }
+  var path = rawPath.slice(basePath.length).replace(/\/+$/, '').toLowerCase() || '/';
   var isSC = path === '/sc' || path.indexOf('/sc/') === 0 || params.get('state') === 'sc';
   var header = document.querySelector('body > div');
   var headerTitle = Array.prototype.find.call(document.querySelectorAll('span'), function (el) {
@@ -852,7 +861,7 @@ const ES = {
   var switcher = document.createElement('nav');
   switcher.setAttribute('aria-label', 'Choose state demonstration');
   switcher.style.cssText = 'display:flex;gap:8px;flex-wrap:wrap;margin-top:10px';
-  switcher.innerHTML = '<a id="state-md-link" href="/" class="lang" style="text-decoration:none">MD Demo</a><a id="state-sc-link" href="/sc" class="lang" style="text-decoration:none">SC Demo</a>';
+  switcher.innerHTML = '<a id="state-md-link" href="' + (basePath || '') + '/" class="lang" style="text-decoration:none">MD Demo</a><a id="state-sc-link" href="' + (basePath || '') + '/sc" class="lang" style="text-decoration:none">SC Demo</a>';
   if (header) header.appendChild(switcher);
   var mdLink=document.getElementById('state-md-link'), scLink=document.getElementById('state-sc-link');
   if(mdLink)mdLink.setAttribute('aria-current',isSC?'false':'page');
@@ -876,9 +885,9 @@ const ES = {
     if (panel) panel.textContent = message;
   }
   Promise.all([
-    fetch('/data/sc/rules.json', {cache:'no-cache'}).then(function(r){if(!r.ok)throw new Error('rules');return r.json();}),
-    fetch('/data/sc/locales/en.json', {cache:'no-cache'}).then(function(r){if(!r.ok)throw new Error('en');return r.json();}),
-    fetch('/data/sc/locales/es.json', {cache:'no-cache'}).then(function(r){if(!r.ok)throw new Error('es');return r.json();})
+    fetch(basePath + '/data/sc/rules.json', {cache:'no-cache'}).then(function(r){if(!r.ok)throw new Error('rules');return r.json();}),
+    fetch(basePath + '/data/sc/locales/en.json', {cache:'no-cache'}).then(function(r){if(!r.ok)throw new Error('en');return r.json();}),
+    fetch(basePath + '/data/sc/locales/es.json', {cache:'no-cache'}).then(function(r){if(!r.ok)throw new Error('es');return r.json();})
   ]).then(function(data){
     var rules=data[0], en=data[1], es=data[2];
     Object.keys(navigationEngine).forEach(function(k){delete navigationEngine[k];});
