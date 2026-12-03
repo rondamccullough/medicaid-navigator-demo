@@ -60,7 +60,7 @@ function initDeadlineCalculator() {
   button.addEventListener("click", () => {
     output.replaceChildren();
     if (!field.value) {
-      output.textContent = "Choose the date printed on your official notice.";
+      output.textContent = "Choose the date shown on your Medicaid letter.";
       return;
     }
     const [year, month, day] = field.value.split("-").map(Number);
@@ -68,15 +68,15 @@ function initDeadlineCalculator() {
     const now = new Date();
     const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
     const days = Math.round((deadline - today) / 86400000);
-    const headline = days < 0 ? "Date has passed" : days === 0 ? "Date is today" : days + " days remaining";
+    const headline = days < 0 ? "This date has passed" : days === 0 ? "This date is today" : days + " days left";
     const body = days < 0
-      ? "The date you entered was " + Math.abs(days) + " calendar day(s) ago. Contact the agency promptly to ask what options remain."
+      ? "The date you entered was " + Math.abs(days) + " calendar day(s) ago. Call your Medicaid office now and ask what you can do."
       : days === 0
         ? "The date you entered is today. Contact the agency immediately if you have not completed the requested action."
-        : days + " calendar day(s) remain until the date you entered. Do not wait until the last day to contact the agency or submit information.";
+        : days + " calendar day(s) are left. Do not wait until the last day to call or send information.";
     output.appendChild(element("strong", "deadline-count", headline));
     output.appendChild(element("p", "", body));
-    output.appendChild(element("p", "micro", "This calculator counts calendar days only. The official notice controls; contact the agency if the date or deadline is unclear."));
+    output.appendChild(element("p", "micro", "This tool counts calendar days. Your Medicaid letter sets the real deadline. Call your state office if you are not sure."));
   });
   const print = document.querySelector("[data-print-deadline]");
   if (print) print.addEventListener("click", () => window.print());
