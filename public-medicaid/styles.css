@@ -322,3 +322,26 @@ body{font-size:18px;line-height:1.65}
  .resource-band .button{margin-top:18px;white-space:normal}
  .activity-fields{grid-template-columns:1fr}
 }
+
+/* Readability: larger sentence text and plain-language layout */
+body{font-size:21px;line-height:1.75}
+p,li,label,select,input,button,summary{font-size:20px;line-height:1.65}
+.hero .lead{font-size:24px;line-height:1.65;max-width:38em}
+.hero-copy .micro,.start-card-foot,.micro{font-size:18px;line-height:1.65}
+.section-heading>p:last-child{font-size:21px;line-height:1.7}
+.program-card>p,.tool-card>p,.guide-card p,.faq-section details p,.resource-band p{font-size:20px;line-height:1.7}
+.program-card h3,.tool-card h3,.guide-card h3{font-size:25px;line-height:1.3}
+.site-header nav a{font-size:18px}
+.button{font-size:19px;line-height:1.35;min-height:54px;padding:16px 22px}
+.start-card label{font-size:19px}
+.start-card select{font-size:19px;min-height:56px}
+.tool-number,.eyebrow,.guide-card span,.program-status,.ad-label{font-size:15px}
+.ad-slot strong,.ad-slot span,.ad-slot a{font-size:18px;line-height:1.5}
+.site-footer p,.footer-links a,.site-footer small{font-size:17px;line-height:1.65}
+@media(max-width:760px){
+ body{font-size:20px}
+ p,li,label,select,input,button,summary{font-size:19px}
+ .hero .lead{font-size:22px}
+ .program-card>p,.tool-card>p,.guide-card p,.faq-section details p,.resource-band p{font-size:19px}
+ .hero h1{line-height:1.12}
+}
