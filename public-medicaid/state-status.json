@@ -266,13 +266,15 @@
     {
       "name": "Mississippi",
       "code": "MS",
-      "status": "unverified",
+      "status": "not_applicable",
       "announcement_date": null,
       "source_url": null,
-      "summary": "No public state hold-harmless election has been verified in this independent tracker. This does not mean the state declined or that the federal community-engagement requirement applies to every Medicaid member in this state. Check the CMS state-specific page and your state Medicaid agency for current applicability and instructions.",
-      "reviewed_on": "2026-11-27",
+      "summary": "CMS says the new federal Medicaid community-engagement work requirement does not apply to Mississippi Health Benefits. Mississippi members do not need to track 80 hours a month for this rule. Stay enrolled, keep using benefits as usual, and report changes in income, household, or contact information to Mississippi Medicaid.",
+      "reviewed_on": "2026-12-03",
       "agency_directory_url": "https://www.medicaid.gov/about-us/where-can-people-get-help-medicaid-chip",
-      "cms_state_page_url": "https://www.medicaid.gov/renew-info/ms"
+      "cms_state_page_url": "https://www.medicaid.gov/renew-info/ms",
+      "cms_state_page_note": "CMS states: “The new Medicaid work requirement doesn't apply in your state.”",
+      "cms_state_page_reviewed_on": "2026-12-03"
     },
     {
       "name": "Missouri",
