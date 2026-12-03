@@ -111,13 +111,23 @@ function render(id,push){
      cta=document.createElement('section');cta.id='scClinicEvaluationCta';
      cta.style.cssText='margin-top:18px;padding:18px;border:1px solid #d89d43;border-radius:14px;background:#102b3f';
      cta.innerHTML='<h2 style="color:#8ef0dc;margin:0 0 8px;font-size:20px">Bring this navigation workflow into your clinic</h2>'+
-       '<p>Clinic and CHW teams may request a branded 14-day organizational evaluation of the South Carolina Navigator. Requests and follow-ups are coordinated manually. The evaluation begins only after Radiant Motive confirms the organization, participating locations and start date.</p>'+
-       '<p><strong>Evaluation timeline:</strong> Days 1–9 evaluation; Day 10 optional, non-binding LOI invitation; Days 11–12 subscription proposal review; Days 13–14 separate license and payment instructions only if your organization elects to continue. No automatic conversion or charge. Proposed pricing: $200 per participating clinic location per month.</p>'+
+       '<h3 style="color:#8ef0dc">What your organization receives</h3>'+
+       '<ul><li>A branded, link-based Medicaid navigation guide for your agreed participating clinic locations.</li><li>A 14-day organizational evaluation for your team to review the patient pathways, clarity of information, referral handoffs and operational fit.</li><li>Access instructions and a confirmed evaluation start date coordinated by Radiant Motive Navigator.</li></ul>'+
+       '<h3 style="color:#8ef0dc">Your 14-day timeline</h3>'+
+       '<ol><li><strong>Request and confirmation:</strong> Submit the organization inquiry. We review your organization, confirm participating locations, agree on a start date and provide access instructions. The 14-day clock does not begin when you submit the form.</li>'+
+       '<li><strong>Days 1–3 — Access and orientation:</strong> Your team receives access and becomes familiar with the guide.</li>'+
+       '<li><strong>Days 4–9 — Evaluation:</strong> Your team reviews the workflow across the agreed clinic locations. Do not enter patient information or documents.</li>'+
+       '<li><strong>Day 10 — Optional LOI:</strong> Your organization may review a non-binding Letter of Intent. It is not a purchase agreement and does not authorize payment.</li>'+
+       '<li><strong>Days 11–12 — Proposal review:</strong> Review a proposed subscription based on participating clinic locations.</li>'+
+       '<li><strong>Days 13–14 — Decision:</strong> If your organization elects to continue, a separate license agreement and payment instructions are provided. There is no automatic conversion or charge.</li></ol>'+
+       '<h3 style="color:#8ef0dc">Subscription</h3><p><strong>$200 per participating clinic location per month.</strong> For example, two locations would be $400 per month. Final terms are set out in a separate written agreement. The evaluation request itself is complimentary and creates no payment obligation.</p>'+
+       '<p>Requests, confirmation, access and follow-ups are currently coordinated manually by a Radiant Motive Navigator representative.</p>'+
+       '<h3 style="color:#8ef0dc">Request your evaluation</h3><p>Provide organization and work-contact details only. Do not enter patient names, Medicaid IDs, health details or documents.</p>'+
        '<button class="cta" type="button" id="scEvalRequestBtn">REQUEST A BRANDED 14-DAY EVALUATION</button>'+
        '<form id="scEvalForm" hidden style="margin-top:14px">'+
        '<label style="display:block;margin:10px 0">Organization name *<input name="organizationName" required maxlength="180" style="display:block;width:100%;padding:10px"></label>'+
        '<label style="display:block;margin:10px 0">Organization website<input name="website" type="url" maxlength="250" style="display:block;width:100%;padding:10px"></label>'+
-       '<label style="display:block;margin:10px 0">City<input name="headquarters" maxlength="250" style="display:block;width:100%;padding:10px"></label>'+
+       '<label style="display:block;margin:10px 0">Headquarters / city<input name="headquarters" maxlength="250" style="display:block;width:100%;padding:10px"></label>'+
        '<label style="display:block;margin:10px 0">Contact name *<input name="contactName" required maxlength="120" style="display:block;width:100%;padding:10px"></label>'+
        '<label style="display:block;margin:10px 0">Contact title<input name="contactTitle" maxlength="120" style="display:block;width:100%;padding:10px"></label>'+
        '<label style="display:block;margin:10px 0">Work email *<input name="contactEmail" type="email" required maxlength="180" style="display:block;width:100%;padding:10px"></label>'+
@@ -125,8 +135,7 @@ function render(id,push){
        '<label style="display:block;margin:10px 0">Number of clinic locations *<input name="clinicCount" type="number" min="1" max="500" required style="display:block;width:100%;padding:10px"></label>'+
        '<label style="display:block;margin:10px 0">Participating locations<textarea name="clinicLocations" rows="3" maxlength="5000" style="display:block;width:100%;padding:10px"></textarea></label>'+
        '<input type="hidden" name="state" value="South Carolina"><input type="text" name="companyFax" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px">'+
-       '<button class="cta" type="submit">Submit evaluation request</button><p id="scEvalStatus" role="status" aria-live="polite"></p>'+
-       '<p>Business contact information only. Do not enter patient information or documents.</p></form>';
+       '<button class="cta" type="submit">Submit evaluation request</button><p id="scEvalStatus" role="status" aria-live="polite"></p></form>';
      $('options').after(cta);
      $('scEvalRequestBtn').addEventListener('click',function(){$('scEvalForm').hidden=false;$('scEvalForm').scrollIntoView({behavior:'smooth',block:'start'})});
    }
