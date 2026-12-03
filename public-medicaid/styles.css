@@ -345,3 +345,17 @@ p,li,label,select,input,button,summary{font-size:20px;line-height:1.65}
  .program-card>p,.tool-card>p,.guide-card p,.faq-section details p,.resource-band p{font-size:19px}
  .hero h1{line-height:1.12}
 }
+
+
+/* State-first guide refresh */
+.state-demo-panel { max-width: 980px; margin: 0 auto; }
+.state-demo-card { background: #fff; border: 1px solid #d9e4e9; border-radius: 22px; padding: clamp(22px,4vw,42px); box-shadow: 0 14px 38px rgba(16,43,63,.08); }
+.state-demo-card h2 { margin: .2rem 0 1rem; font-size: clamp(1.8rem,4vw,2.5rem); color: #102b3f; }
+.state-demo-card h3 { margin: 1.6rem 0 .7rem; color: #16465b; }
+.state-demo-card li { margin: .65rem 0; line-height: 1.65; }
+.state-guidance-highlight { margin: 1.3rem 0; padding: 1.15rem 1.3rem; border-left: 5px solid #d39b42; border-radius: 10px; background: #f3f7f8; line-height: 1.7; font-weight: 600; }
+.state-official-links { display: grid; gap: .65rem; margin-top: 1.8rem; padding: 1.25rem; background: #f5f8fa; border-radius: 14px; }
+.state-official-links h3 { margin: 0 0 .35rem; }
+.state-official-links .resource-link { display: block; width: fit-content; font-weight: 700; }
+.state-demo-card .plan-disclaimer { margin-top: 1.4rem; }
+@media (max-width: 640px) { .state-demo-card { padding: 22px 18px; border-radius: 16px; } .state-official-links { padding: 1rem; } }
