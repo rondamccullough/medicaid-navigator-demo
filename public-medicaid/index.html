@@ -193,11 +193,13 @@ document.addEventListener("DOMContentLoaded",()=>{
 <script>
 document.addEventListener("DOMContentLoaded",()=>{
  const select=document.getElementById("quick-state");
- fetch("./state-status.json").then(r=>{if(!r.ok)throw Error("state data");return r.json()}).then(data=>(data.states||[]).sort((a,b)=>a.name.localeCompare(b.name)).forEach(st=>select.add(new Option(st.name,st.code)))).catch(()=>{});
- function openGuide(topic){const code=select.value;if(!code){select.focus();return}location.href="./?state="+encodeURIComponent(code)+"&topic="+encodeURIComponent(topic)+"#state-guidance"}
- document.getElementById("quick-state-go").addEventListener("click",()=>openGuide("contact"));
- fetch("./state-status.json").then(r=>r.json()).then(data=>{const box=document.getElementById("state-directory");box.replaceChildren();(data.states||[]).sort((a,b)=>a.name.localeCompare(b.name)).forEach(st=>{const a=document.createElement("a");a.className="topic-link";a.href="./?state="+encodeURIComponent(st.code)+"&topic=contact#state-guidance";const strong=document.createElement("strong");strong.textContent=st.name+" Medicaid resources";const span=document.createElement("span");span.textContent="Open state guidance and official links →";a.append(strong,span);box.append(a)})}).catch(()=>{document.getElementById("state-directory").textContent="The state directory is temporarily unavailable. Use the official Medicaid agency directory linked in the state guidance."});
- document.querySelectorAll("[data-topic]").forEach(a=>a.addEventListener("click",e=>{e.preventDefault();const code=select.value;if(!code){select.focus();document.getElementById("quick-state-go").scrollIntoView({behavior:"smooth",block:"center"});return}openGuide(a.dataset.topic)}));
+ document.querySelectorAll("[data-objective]").forEach(button=>button.addEventListener("click",()=>{
+   const error=document.getElementById("start-error");
+   if(!select.value){error.hidden=false;select.focus();return}
+   error.hidden=true;
+   const params=new URLSearchParams({state:select.value,topic:button.dataset.objective});
+   location.href="./?"+params.toString()+"#state-guidance";
+ }));
 });
 </script>
 </body></html>
