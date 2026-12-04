@@ -9,5 +9,34 @@ https://medicaid.radiantmotivenavigator.com/* https://radiantmotivenavigator.com
 # Short legacy path
 /medicaid-tools https://radiantmotivenavigator.com/medicaid/ 301!
 
+/404.html /404 301
+/about.html /about 301
+/editorial-policy.html /editorial-policy 301
+/guides.html /guides 301
+/index.html /index 301
+/medicaid-2027-overview.html /medicaid-2027-overview 301
+/medicaid-80-hour-tracker.html /medicaid-80-hour-tracker 301
+/medicaid-call-prep.html /medicaid-call-prep 301
+/medicaid-hours-converter.html /medicaid-hours-converter 301
+/medicaid-income-converter.html /medicaid-income-converter 301
+/medicaid-notice-action-planner.html /medicaid-notice-action-planner 301
+/medicaid-notice-deadline-calculator.html /medicaid-notice-deadline-calculator 301
+/medicaid-notices-guide.html /medicaid-notices-guide 301
+/medicaid-renewal-checklist.html /medicaid-renewal-checklist 301
+/medicaid-renewals-guide.html /medicaid-renewals-guide 301
+/medicaid-state-resources.html /medicaid-state-resources 301
+/privacy.html /privacy 301
+/state-az.html /state-az 301
+/state-ca.html /state-ca 301
+/state-co.html /state-co 301
+/state-ga.html /state-ga 301
+/state-md.html /state-md 301
+/state-nc.html /state-nc 301
+/state-oh.html /state-oh 301
+/state-pa.html /state-pa 301
+/state-sc.html /state-sc 301
+/state-va.html /state-va 301
+/terms.html /terms 301
+
 # Return a real 404 for paths that do not map to a published file.
 /* /404.html 404
