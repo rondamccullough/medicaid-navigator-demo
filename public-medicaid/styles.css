@@ -360,3 +360,17 @@ p,li,label,select,input,button,summary{font-size:20px;line-height:1.65}
 .state-official-links .resource-link { display: block; width: fit-content; font-weight: 700; }
 .state-demo-card .plan-disclaimer { margin-top: 1.4rem; }
 @media (max-width: 640px) { .state-demo-card { padding: 22px 18px; border-radius: 16px; } .state-official-links { padding: 1rem; } }
+
+/* Shared Carrd-inspired visual language for supporting pages */
+:root{--navy:#17145f;--ink:#17145f;--teal:#087e78;--gold:#d5a044;--paper:#ededed;--line:#e2e1eb}
+body{background:#ededed;color:#17145f;font-family:Inter,"Aptos",Arial,Helvetica,sans-serif}
+.site-header{position:static;max-width:980px;margin:28px auto 0;padding:26px clamp(24px,6vw,62px) 18px;background:#fff;border:0}
+.site-header nav a:not(.contact-button){border:0;border-radius:0;background:transparent;box-shadow:none;color:#17145f;padding:7px 0}
+.site-header nav a.contact-button{background:#17145f;border-radius:5px;box-shadow:none}
+.brand b{color:#17145f}.brand small{color:#087e78}
+.policy-page{max-width:980px;margin:0 auto;padding:52px clamp(24px,6vw,62px) 70px;background:#fff}
+.policy-page h1{font-size:clamp(42px,7vw,76px);letter-spacing:-.065em;line-height:1;color:#17145f}
+.policy-page h2{font-size:clamp(23px,3vw,30px);letter-spacing:-.04em;color:#17145f}
+.policy-page p,.policy-page li{font-size:17px;line-height:1.7;color:#55536f}
+.site-footer{max-width:980px;margin:0 auto 28px;padding:34px clamp(24px,6vw,62px);background:#17145f;border-radius:0}
+@media(max-width:700px){.site-header{margin:0 auto;padding:22px 22px 16px;display:block}.site-header nav{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:17px}.site-header nav a:not(.contact-button){padding:7px 0;font-size:14px}.site-header nav a.contact-button{padding:8px 13px;font-size:14px}.policy-page{padding:42px 22px 54px}.site-footer{margin:0 auto 18px;padding:28px 22px}}
