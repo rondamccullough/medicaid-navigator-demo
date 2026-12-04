@@ -374,3 +374,8 @@ body{background:#ededed;color:#17145f;font-family:Inter,"Aptos",Arial,Helvetica,
 .policy-page p,.policy-page li{font-size:17px;line-height:1.7;color:#55536f}
 .site-footer{max-width:980px;margin:0 auto 28px;padding:34px clamp(24px,6vw,62px);background:#17145f;border-radius:0}
 @media(max-width:700px){.site-header{margin:0 auto;padding:22px 22px 16px;display:block}.site-header nav{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:17px}.site-header nav a:not(.contact-button){padding:7px 0;font-size:14px}.site-header nav a.contact-button{padding:8px 13px;font-size:14px}.policy-page{padding:42px 22px 54px}.site-footer{margin:0 auto 18px;padding:28px 22px}}
+
+/* Improve Contact button text contrast */
+.site-header nav a.contact-button,
+.site-header nav a.contact-button:hover,
+.site-header nav a.contact-button:focus-visible{color:#b9e8ff!important}
