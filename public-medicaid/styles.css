@@ -21,6 +21,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,su
 .site-header nav{display:flex;gap:25px;flex-wrap:wrap}
 .site-header nav a,.footer-links a{color:#496171;text-decoration:none;font-size:12px;font-weight:700}
 .site-header nav a:hover,.footer-links a:hover,.text-link:hover{color:var(--teal)}
+.site-header nav a.contact-button{display:inline-flex;align-items:center;justify-content:center;padding:9px 15px;border-radius:8px;background:var(--teal);color:#fff;font-weight:800}.site-header nav a.contact-button:hover{background:var(--teal-dark);color:#fff;text-decoration:none}
 main{max-width:1200px;margin:auto;padding:0 clamp(18px,3vw,32px)}
 .hero{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(30px,6vw,76px);align-items:center;padding:72px 0 54px}
 .eyebrow{text-transform:uppercase;letter-spacing:.16em;font-size:10px;font-weight:850;color:var(--teal);margin:0 0 13px}
