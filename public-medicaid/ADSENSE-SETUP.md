@@ -30,8 +30,14 @@ The code's presence in GitHub does not prove that the latest branch is deployed,
 4. Review AdSense policy center and site review status. A code installation is not approval.
 5. Review Auto Ads preview on desktop and mobile. Disable placements that obscure navigation, interfere with interactive tools, or make official links appear to be ads.
 6. Confirm any required privacy messaging/consent configuration for the site's actual audience and traffic locations.
-7. Add an `ads.txt` file only using the exact seller record shown in the owner's AdSense account or Google's instructions. Do not guess the record.
+7. Confirm `https://radiantmotivenavigator.com/ads.txt` returns the Google seller record `google.com, pub-3511813244755014, DIRECT, f08c47fec0942fa0`.
 8. Test every navigation link, calculator, state selector, guide, and legal page after deployment.
+
+## Homepage advertising inventory (December 4, 2026)
+- Three homepage spaces are reserved for direct Medicaid-aligned advertisers.
+- Google AdSense Auto Ads code remains installed separately from the direct-sponsor spaces.
+- The homepage's redundant tool-card section was removed; the interactive Medicaid guide, concise learning-center links, and state directory remain.
+- All 50 states and Washington, D.C. have direct official agency URLs in the state directory data.
 
 ## Important safeguards
 - Do not state that Google approved the site until AdSense reports approval.
