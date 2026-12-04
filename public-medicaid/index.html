@@ -19,7 +19,7 @@ body{background:#fff;color:#263f4e}
 .site-header nav{display:flex;flex-wrap:wrap;gap:10px 22px}
 .site-header nav a{font-size:14px;font-weight:750;color:var(--rm-navy);text-decoration:none}
 .site-header nav a:hover{color:var(--rm-teal);text-decoration:underline}
-.hero{max-width:1180px;margin:auto;padding:66px 28px 48px;display:grid;grid-template-columns:1.2fr .8fr;gap:50px;align-items:center}
+.hero{max-width:980px;margin:auto;padding:42px 28px 36px;display:block}.hero-inner{max-width:820px;margin:0 auto}.start-flow{margin-top:22px;max-width:760px}.start-flow label{display:block;font-size:14px;font-weight:800;color:var(--rm-navy);margin-bottom:8px}.start-flow select{width:100%;min-height:48px;padding:10px 13px;border:1px solid #cbdadd;border-radius:7px;background:#fff;color:var(--rm-navy);font:inherit;font-size:16px}.start-intro{font-size:16px;line-height:1.6;color:#526875;margin:20px 0 8px}.start-instruction{font-size:14px;line-height:1.55;color:#617681;margin:0 0 12px}.objective-list{display:grid;gap:0;border-top:1px solid #e1e9e9}.objective-option{display:block;width:100%;padding:15px 4px;text-align:left;border:0;border-bottom:1px solid #e1e9e9;background:transparent;color:var(--rm-navy);font:inherit;font-size:15px;font-weight:700;line-height:1.45;cursor:pointer}.objective-option:hover,.objective-option:focus-visible{color:var(--rm-teal);background:#f6fbfa;outline:2px solid #9acfc6;outline-offset:-2px}.start-error{color:#9b2c2c;font-size:13px;font-weight:700;margin:10px 0 0}
 .hero .eyebrow{color:var(--rm-teal);font-size:12px;font-weight:850;letter-spacing:.14em;text-transform:uppercase}
 .hero h1{font-size:clamp(38px,5.3vw,66px);line-height:1.04;letter-spacing:-.035em;color:var(--rm-navy);margin:12px 0 20px}
 .hero .lead{font-size:clamp(21px,2.2vw,27px);line-height:1.35;color:var(--rm-teal);margin:0 0 16px}
@@ -57,7 +57,7 @@ body{background:#fff;color:#263f4e}
 .footer-links{display:flex;gap:10px 20px;flex-wrap:wrap;margin:18px 0}
 .footer-links a{color:#a9e4d8;font-size:13px;font-weight:750}
 .site-footer small{font-size:11px;color:#a9bdc4}
-@media(max-width:760px){.site-header{display:block;padding:16px 20px}.site-header nav{display:flex;gap:12px 18px;margin-top:15px}.site-header nav a{font-size:13px}.hero{grid-template-columns:1fr;padding:42px 20px 34px;gap:25px}.state-box{padding:23px}.section-shell{padding:38px 20px}.topic-grid{grid-template-columns:1fr}.topic-link{min-height:112px}.ad-panel{margin:18px 14px;padding:20px}.site-footer{padding:30px 20px}}
+@media(max-width:760px){.site-header{display:block;padding:16px 20px}.site-header nav{display:flex;gap:12px 18px;margin-top:15px}.site-header nav a{font-size:13px}.hero{padding:34px 20px 28px}.section-shell{padding:38px 20px}.topic-grid{grid-template-columns:1fr}.topic-link{min-height:112px}.ad-panel{margin:18px 14px;padding:20px}.site-footer{padding:30px 20px}}
 </style>
 </head>
 <body>
@@ -67,33 +67,84 @@ body{background:#fff;color:#263f4e}
 <nav aria-label="Main navigation"><a href="#topics">Find answers</a><a href="#all-states">All states</a><a href="#tools">Free tools</a><a href="guides.html">Guides</a><a href="about.html">About</a><a href="mailto:Contact@radiantmotivenavigator.com">Contact</a></nav>
 </header>
 <main id="main-content">
-<section class="hero">
-<div>
+<section class="hero" id="start">
+<div class="hero-inner">
 <p class="eyebrow">Independent Medicaid information & resource navigation</p>
 <h1>MEDICAID 2027 CHANGES</h1>
-<p class="lead"><strong>Medicaid 2027 is coming. Are you ready?</strong></p>
-<p class="hero-copy">Find straightforward answers to common Medicaid questions and follow direct links to official state and federal resources. Choose the issue you are dealing with to see practical next steps.</p>
+<div class="start-flow">
+<label for="quick-state">First, select your state</label>
+<select id="quick-state" aria-label="Select your state"><option value="">Choose your state</option><option value="AL">Alabama</option><option value="AK">Alaska</option><option value="AZ">Arizona</option><option value="AR">Arkansas</option><option value="CA">California</option><option value="CO">Colorado</option><option value="CT">Connecticut</option><option value="DE">Delaware</option><option value="DC">District of Columbia</option><option value="FL">Florida</option><option value="GA">Georgia</option><option value="HI">Hawaii</option><option value="ID">Idaho</option><option value="IL">Illinois</option><option value="IN">Indiana</option><option value="IA">Iowa</option><option value="KS">Kansas</option><option value="KY">Kentucky</option><option value="LA">Louisiana</option><option value="ME">Maine</option><option value="MD">Maryland</option><option value="MA">Massachusetts</option><option value="MI">Michigan</option><option value="MN">Minnesota</option><option value="MS">Mississippi</option><option value="MO">Missouri</option><option value="MT">Montana</option><option value="NE">Nebraska</option><option value="NV">Nevada</option><option value="NH">New Hampshire</option><option value="NJ">New Jersey</option><option value="NM">New Mexico</option><option value="NY">New York</option><option value="NC">North Carolina</option><option value="ND">North Dakota</option><option value="OH">Ohio</option><option value="OK">Oklahoma</option><option value="OR">Oregon</option><option value="PA">Pennsylvania</option><option value="RI">Rhode Island</option><option value="SC">South Carolina</option><option value="SD">South Dakota</option><option value="TN">Tennessee</option><option value="TX">Texas</option><option value="UT">Utah</option><option value="VT">Vermont</option><option value="VA">Virginia</option><option value="WA">Washington</option><option value="WV">West Virginia</option><option value="WI">Wisconsin</option><option value="WY">Wyoming</option></select>
+<p class="start-intro">Choose the path closest to your situation. This guide explains public program information and next steps; it does not determine eligibility or submit an application.</p>
+<p class="start-instruction">Select one objective to open a short set of navigation questions. Do not enter names, Medicaid IDs, diagnoses, bills or other personal details.</p>
+<div class="objective-list" role="group" aria-label="Choose your objective">
+<button type="button" class="objective-option" data-objective="bills">I have recent medical bills or need help understanding Medicaid coverage.</button>
+<button type="button" class="objective-option" data-objective="dual">I have questions about my Medicare + Medicaid coverage, D-SNP plan, or waiver.</button>
+<button type="button" class="objective-option" data-objective="clinic">I am a clinic staff member or Community Health Worker (CHW)</button>
+<button type="button" class="objective-option" data-objective="benefits">I need help with SNAP, housing, or Veterans benefits</button>
+<button type="button" class="objective-option" data-objective="rule">I heard about an 80-hour Medicaid requirement</button>
 </div>
-<aside class="state-box">
-<p class="eyebrow">Start with your state</p><h2>Find resources where you live.</h2>
-<p>State Medicaid agencies administer coverage and provide case-specific instructions. Select your state to open the relevant guidance.</p>
-<label for="quick-state">Your state</label><select id="quick-state"><option value="">Choose your state</option></select>
-<button id="quick-state-go" type="button">Open state resources →</button>
-</aside>
-</section>
-
-<section class="section-shell" id="topics">
-<div class="section-heading"><p class="eyebrow">What do you need help with?</p><h2>Choose a topic to see practical next steps and official state resources.</h2><p>Select one of the questions below. You’ll be guided to plain-language information and relevant resources.</p></div>
-<div class="topic-grid">
-<a class="topic-link" data-topic="renewal" href="#state-guidance"><strong>I need help with a Medicaid renewal</strong><span>View answers and resources →</span></a>
-<a class="topic-link" data-topic="notice" href="#state-guidance"><strong>I received a letter or notice</strong><span>View answers and resources →</span></a>
-<a class="topic-link" data-topic="changes" href="#state-guidance"><strong>I want to understand eligibility or coverage changes</strong><span>View answers and resources →</span></a>
-<a class="topic-link" data-topic="appeal" href="#state-guidance"><strong>My Medicaid was denied or ended</strong><span>View answers and resources →</span></a>
-<a class="topic-link" data-topic="contact" href="#state-guidance"><strong>I need official Medicaid contact information</strong><span>View answers and resources →</span></a>
-<a class="topic-link" data-topic="rule" href="#state-guidance"><strong>I want to understand the 2027 community-engagement rule</strong><span>View answers and resources →</span></a>
+<p id="start-error" class="start-error" role="alert" hidden>Please select your state before choosing an objective.</p>
+</div>
 </div>
 </section>
 <div hidden class="ad-panel" aria-label="Advertisement"><span class="ad-label">ADVERTISEMENT</span></div>
+<div hidden class="ad-panel" aria-label="Advertisement"><span class="ad-label">ADVERTISEMENT</span><strong>Connect with organizations serving Medicaid members and providers</strong></div>
+<section class="section-shell" id="tools">
+<div class="section-heading"><p class="eyebrow">Free navigation tools</p><h2>Practical tools to help you prepare and stay organized.</h2><p>Use these browser-based resources to organize your next steps. Your entries are not submitted to a Medicaid agency.</p></div>
+<div class="topic-grid">
+<a class="topic-link" href="medicaid-renewal-checklist.html"><strong>Medicaid renewal checklist</strong><span>Prepare and print your checklist →</span></a>
+<a class="topic-link" href="medicaid-notice-action-planner.html"><strong>Notice response planner</strong><span>Organize the notice and questions →</span></a>
+<a class="topic-link" href="medicaid-call-prep.html"><strong>Agency call preparation</strong><span>Prepare questions before you call →</span></a>
+<a class="topic-link" href="https://www.medicaid.gov/"><strong>Federal Medicaid guidance</strong><span>Review official federal information →</span></a>
+<a class="topic-link" href="medicaid-80-hour-tracker.html"><strong>Activity record organizer</strong><span>Keep a personal record if relevant →</span></a>
+<a class="topic-link" href="medicaid-state-resources.html"><strong>Find official state Medicaid help</strong><span>Locate your state agency →</span></a>
+</div>
+<p class="micro">Tools are organizational aids only. They do not determine eligibility, establish legal deadlines, confirm exemptions, or report information to a government agency.</p>
+</section>
+<section class="section-shell" id="guides">
+<div class="section-heading"><p class="eyebrow">Medicaid learning center</p><h2>Understand the process before you take the next step.</h2><p>Plain-language information for common Medicaid situations, with links to official government resources.</p></div>
+<div class="topic-grid">
+<a class="topic-link" href="medicaid-2027-overview.html"><strong>Medicaid 2027 overview</strong><span>Read the policy overview →</span></a>
+<a class="topic-link" href="medicaid-renewals-guide.html"><strong>Renewals and coverage reviews</strong><span>Understand the renewal process →</span></a>
+<a class="topic-link" href="medicaid-notices-guide.html"><strong>Letters, notices, and appeals</strong><span>Understand notices and next steps →</span></a>
+<a class="topic-link" href="guides.html"><strong>All Medicaid guides</strong><span>Explore the guide library →</span></a>
+</div>
+</section>
+<section class="section-shell" id="all-states">
+<div class="section-heading"><p class="eyebrow">Nationwide resource directory</p><h2>Medicaid resources for every state.</h2><p>Choose a state to open its CMS state page and find the official state Medicaid agency. The directory is a starting point; state agencies provide case-specific instructions.</p></div>
+<div id="state-directory" class="topic-grid" aria-live="polite"><a class="topic-link" href="https://www.medicaid.gov/renew-info/al"><strong>Alabama Medicaid</strong><span>Official CMS state resources →</span></a><a class="topic-link" href="https://www.medicaid.gov/renew-info/ak"><strong>Alaska Medicaid</strong><span>Official CMS state resources →</span></a><a class="topic-link" href="state-az"><strong>Arizona Medicaid</strong><span>Official CMS state resources →</span></a><a class="topic-link" href="https://www.medicaid.gov/renew-info/ar"><strong>Arkansas Medicaid</strong><span>Official CMS state resources →</span></a><a class="topic-link" href="state-ca"><strong>California Medicaid</strong><span>Official CMS state resources →</span></a><a class="topic-link" href="state-co"><strong>Colorado Medicaid</strong><span>Official CMS state resources →</span></a><a class="topic-link" href="https://www.medicaid.gov/renew-info/ct"><strong>Connecticut Medicaid</strong><span>Official CMS state resources →</span></a><a class="topic-link" href="https://www.medicaid.gov/renew-info/de"><strong>Delaware Medicaid</strong><span>Official CMS state resources →</span></a><a class="topic-link" href="https://www.medicaid.gov/renew-info/dc"><strong>District of Columbia Medicaid</strong><span>Official CMS state resources →</span></a><a class="topic-link" href="https://www.medicaid.gov/renew-info/fl"><strong>Florida Medicaid</strong><span>Official CMS state resources →</span></a><a class="topic-link" href="state-ga"><strong>Georgia Medicaid</strong><span>Official CMS state resources →</span></a><a class="topic-link" href="https://www.medicaid.gov/renew-info/hi"><strong>Hawaii Medicaid</strong><span>Official CMS state resources →</span></a><a class="topic-link" href="https://www.medicaid.gov/renew-info/id"><strong>Idaho Medicaid</strong><span>Official CMS state resources →</span></a><a class="topic-link" href="https://www.medicaid.gov/renew-info/il"><strong>Illinois Medicaid</strong><span>Official CMS state resources →</span></a><a class="topic-link" href="https://www.medicaid.gov/renew-info/in"><strong>Indiana Medicaid</strong><span>Official CMS state resources →</span></a><a class="topic-link" href="https://www.medicaid.gov/renew-info/ia"><strong>Iowa Medicaid</strong><span>Official CMS state resources →</span></a><a class="topic-link" href="https://www.medicaid.gov/renew-info/ks"><strong>Kansas Medicaid</strong><span>Official CMS state resources →</span></a><a class="topic-link" href="https://www.medicaid.gov/renew-info/ky"><strong>Kentucky Medicaid</strong><span>Official CMS state resources →</span></a><a class="topic-link" href="https://www.medicaid.gov/renew-info/la"><strong>Louisiana Medicaid</strong><span>Official CMS state resources →</span></a><a class="topic-link" href="https://www.medicaid.gov/renew-info/me"><strong>Maine Medicaid</strong><span>Official CMS state resources →</span></a><a class="topic-link" href="state-md"><strong>Maryland Medicaid</strong><span>Official CMS state resources →</span></a><a class="topic-link" href="https://www.medicaid.gov/renew-info/ma"><strong>Massachusetts Medicaid</strong><span>Official CMS state resources →</span></a><a class="topic-link" href="https://www.medicaid.gov/renew-info/mi"><strong>Michigan Medicaid</strong><span>Official CMS state resources →</span></a><a class="topic-link" href="https://www.medicaid.gov/renew-info/mn"><strong>Minnesota Medicaid</strong><span>Official CMS state resources →</span></a><a class="topic-link" href="https://www.medicaid.gov/renew-info/ms"><strong>Mississippi Medicaid</strong><span>Official CMS state resources →</span></a><a class="topic-link" href="https://www.medicaid.gov/renew-info/mo"><strong>Missouri Medicaid</strong><span>Official CMS state resources →</span></a><a class="topic-link" href="https://www.medicaid.gov/renew-info/mt"><strong>Montana Medicaid</strong><span>Official CMS state resources →</span></a><a class="topic-link" href="https://www.medicaid.gov/renew-info/ne"><strong>Nebraska Medicaid</strong><span>Official CMS state resources →</span></a><a class="topic-link" href="https://www.medicaid.gov/renew-info/nv"><strong>Nevada Medicaid</strong><span>Official CMS state resources →</span></a><a class="topic-link" href="https://www.medicaid.gov/renew-info/nh"><strong>New Hampshire Medicaid</strong><span>Official CMS state resources →</span></a><a class="topic-link" href="https://www.medicaid.gov/renew-info/nj"><strong>New Jersey Medicaid</strong><span>Official CMS state resources →</span></a><a class="topic-link" href="https://www.medicaid.gov/renew-info/nm"><strong>New Mexico Medicaid</strong><span>Official CMS state resources →</span></a><a class="topic-link" href="https://www.medicaid.gov/renew-info/ny"><strong>New York Medicaid</strong><span>Official CMS state resources →</span></a><a class="topic-link" href="state-nc"><strong>North Carolina Medicaid</strong><span>Official CMS state resources →</span></a><a class="topic-link" href="https://www.medicaid.gov/renew-info/nd"><strong>North Dakota Medicaid</strong><span>Official CMS state resources →</span></a><a class="topic-link" href="state-oh"><strong>Ohio Medicaid</strong><span>Official CMS state resources →</span></a><a class="topic-link" href="https://www.medicaid.gov/renew-info/ok"><strong>Oklahoma Medicaid</strong><span>Official CMS state resources →</span></a><a class="topic-link" href="https://www.medicaid.gov/renew-info/or"><strong>Oregon Medicaid</strong><span>Official CMS state resources →</span></a><a class="topic-link" href="state-pa"><strong>Pennsylvania Medicaid</strong><span>Official CMS state resources →</span></a><a class="topic-link" href="https://www.medicaid.gov/renew-info/ri"><strong>Rhode Island Medicaid</strong><span>Official CMS state resources →</span></a><a class="topic-link" href="state-sc"><strong>South Carolina Medicaid</strong><span>Official CMS state resources →</span></a><a class="topic-link" href="https://www.medicaid.gov/renew-info/sd"><strong>South Dakota Medicaid</strong><span>Official CMS state resources →</span></a><a class="topic-link" href="https://www.medicaid.gov/renew-info/tn"><strong>Tennessee Medicaid</strong><span>Official CMS state resources →</span></a><a class="topic-link" href="https://www.medicaid.gov/renew-info/tx"><strong>Texas Medicaid</strong><span>Official CMS state resources →</span></a><a class="topic-link" href="https://www.medicaid.gov/renew-info/ut"><strong>Utah Medicaid</strong><span>Official CMS state resources →</span></a><a class="topic-link" href="https://www.medicaid.gov/renew-info/vt"><strong>Vermont Medicaid</strong><span>Official CMS state resources →</span></a><a class="topic-link" href="state-va"><strong>Virginia Medicaid</strong><span>Official CMS state resources →</span></a><a class="topic-link" href="https://www.medicaid.gov/renew-info/wa"><strong>Washington Medicaid</strong><span>Official CMS state resources →</span></a><a class="topic-link" href="https://www.medicaid.gov/renew-info/wv"><strong>West Virginia Medicaid</strong><span>Official CMS state resources →</span></a><a class="topic-link" href="https://www.medicaid.gov/renew-info/wi"><strong>Wisconsin Medicaid</strong><span>Official CMS state resources →</span></a><a class="topic-link" href="https://www.medicaid.gov/renew-info/wy"><strong>Wyoming Medicaid</strong><span>Official CMS state resources →</span></a></div>
+</section>
+
+<section class="state-section" id="state-guidance"><div class="section-shell">
+<div class="section-heading"><p class="eyebrow">State-specific answers</p><h2>Get information that reflects your state.</h2><p>Choose your state, then select a topic to see practical steps and links to official sources.</p></div>
+<section class="card" aria-live="polite">
+<button id="back" class="back hidden" type="button">← Back</button><div id="badge" class="badge">Start with your state</div><h2 id="title">Choose your state</h2>
+<p id="subtitle">Select the state where you receive Medicaid or are applying for coverage.</p>
+<div id="explain" class="explain">You do not need to enter personal or health information to explore these resources.</div>
+<div id="choices"></div><div id="result" class="result hidden"></div>
+</section></div></section>
+</main>
+<footer class="site-footer">
+<h2>Radiant Motive Navigator</h2>
+<p>Access Exists. Navigating Access Is the Challenge. An independent Medicaid information resource from Radiant Motive LLC. We are not a government agency, health plan, or eligibility decision-maker. Always confirm personal coverage decisions, instructions, and deadlines with your official state Medicaid agency.</p>
+<nav class="footer-links" aria-label="Footer links"><a href="about.html">About</a><a href="guides.html">Medicaid guides</a><a href="editorial-policy.html">Editorial standards</a><a href="privacy.html">Privacy notice</a><a href="terms.html">Terms & disclaimer</a><a href="mailto:Contact@radiantmotivenavigator.com">Contact</a></nav>
+<small>© 2026 Radiant Motive LLC. Independent educational resource. Not affiliated with CMS or any state Medicaid agency.</small>
+</footer>
+<script src="./app.js" defer></script>
+<script>
+document.addEventListener("DOMContentLoaded",()=>{
+ const select=document.getElementById("quick-state");
+ document.querySelectorAll("[data-objective]").forEach(button=>button.addEventListener("click",()=>{
+   const error=document.getElementById("start-error");
+   if(!select.value){error.hidden=false;select.focus();return}
+   error.hidden=true;
+   const params=new URLSearchParams({state:select.value,topic:button.dataset.objective});
+   location.href="./?"+params.toString()+"#state-guidance";
+ }));
+ fetch("./state-status.json").then(r=>r.json()).then(data=>{const box=document.getElementById("state-directory");box.replaceChildren();(data.states||[]).sort((a,b)=>a.name.localeCompare(b.name)).forEach(st=>{const a=document.createElement("a");a.className="topic-link";a.href="./?state="+encodeURIComponent(st.code)+"&topic=contact#state-guidance";const strong=document.createElement("strong");strong.textContent=st.name+" Medicaid resources";const span=document.createElement("span");span.textContent="Open state guidance and official links →";a.append(strong,span);box.append(a)})}).catch(()=>{document.getElementById("state-directory").textContent="The state directory is temporarily unavailable. Use the official Medicaid agency directory linked in the state guidance."});
+});
+</script>
+</body></html<div hidden class="ad-panel" aria-label="Advertisement"><span class="ad-label">ADVERTISEMENT</span></div>
 <div hidden class="ad-panel" aria-label="Advertisement"><span class="ad-label">ADVERTISEMENT</span><strong>Connect with organizations serving Medicaid members and providers</strong></div>
 <section class="section-shell" id="tools">
 <div class="section-heading"><p class="eyebrow">Free navigation tools</p><h2>Practical tools to help you prepare and stay organized.</h2><p>Use these browser-based resources to organize your next steps. Your entries are not submitted to a Medicaid agency.</p></div>
