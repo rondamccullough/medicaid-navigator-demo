@@ -3,13 +3,13 @@
 A public-facing utility website separate from the paid FQHC Clinic Track. Medicaid is the first interactive program module. The program registry is configuration-driven so SNAP, Housing Choice Vouchers (Section 8), veterans' benefits, and additional public programs can be added over time.
 
 ## Current architecture
-- index.html: responsive public utility homepage, guided next-step builder, state selector, activity planner, deadline calculator, and program directory.
+- index.html: responsive public Medicaid homepage, guided next-step builder, state selector, concise guide links, nationwide state directory, and reserved advertising placements.
 - programs.json: program registry, official resource links, and rollout status. Add future programs here without rebuilding the homepage layout.
-- state-status.json: state-level Medicaid announcement records, source links, summaries, and review dates.
+- state-status.json: state-level Medicaid announcement records, source links, summaries, review dates, and direct official agency URLs for all 50 states plus Washington, D.C.
 - app.js: homepage rendering and Medicaid next-step builder. No backend, user account, or patient data store.
 - tool-pages.js: browser-only logic for the original activity planner, renewal checklist, and notice deadline calculator.
 - extra-tools.js: browser-only logic for the weekly-to-monthly hours converter, income frequency converter, notice response planner, and agency call preparation sheet.
-- AdSense publisher code: exact snippet for `ca-pub-3511813244755014` is installed directly in the `<head>` of all 12 public-benefits content pages; the old `adsense-loader.js` file is unused.
+- AdSense publisher code for `ca-pub-3511813244755014` is installed on eligible content pages. Three homepage ad spaces are reserved for direct sponsors; Google Auto Ads can operate separately. The `ads.txt` seller record is included at the public-site root; the old `adsense-loader.js` file is unused.
 - Focused search landing pages: `medicaid-80-hour-tracker.html`, `medicaid-renewal-checklist.html`, `medicaid-notice-deadline-calculator.html`, `medicaid-hours-converter.html`, `medicaid-income-converter.html`, `medicaid-notice-action-planner.html`, and `medicaid-call-prep.html`.
 - styles.css and components.css: responsive visual system, accessible controls, and print layout.
 - guides.html: original Medicaid educational content and official references.
