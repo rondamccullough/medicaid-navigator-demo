@@ -18,10 +18,10 @@ body{background:#fff;color:#263f4e;font-family:Arial,Helvetica,sans-serif;font-s
 .site-header{position:relative;max-width:1240px;margin:auto;padding:18px 28px;display:flex;justify-content:space-between;align-items:center;gap:24px}
 .site-header nav{display:flex;flex-wrap:wrap;gap:10px 22px}
 .site-header nav a{font-size:14px;font-weight:750;color:var(--rm-navy);text-decoration:none}
-.site-header nav a:hover{color:var(--rm-teal);text-decoration:underline}
+.site-header nav a:hover{color:var(--rm-teal);text-decoration:underline}.site-header nav a.contact-button{display:inline-flex;align-items:center;justify-content:center;padding:10px 17px;border-radius:8px;background:var(--rm-teal);color:#fff;font-weight:800}.site-header nav a.contact-button:hover{background:#066a65;color:#fff;text-decoration:none}
 .hero{max-width:980px;margin:auto;padding:42px 28px 36px;display:block}.hero-inner{max-width:820px;margin:0 auto}.start-flow{margin-top:22px;max-width:760px}.start-flow label{display:block;font-size:18px;font-weight:800;color:var(--rm-navy);margin-bottom:10px}.start-flow select{width:100%;min-height:56px;padding:12px 15px;border:2px solid #b9d1d3;border-radius:12px;background:#fff;color:var(--rm-navy);font:inherit;font-size:18px}.start-intro{font-size:17px;line-height:1.5;color:#344f5c;margin:18px 0 8px}.start-instruction{font-size:16px;line-height:1.5;color:#526875;margin:0 0 14px}.objective-list{display:grid;grid-template-columns:1fr;gap:10px;border:0}.objective-option{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:64px;padding:16px 18px;text-align:left;border:1px solid #cbdcde;border-left:6px solid var(--rm-teal);border-radius:13px;background:linear-gradient(110deg,#f7fbfb,#fff);color:var(--rm-navy);font:inherit;font-size:18px;font-weight:750;line-height:1.35;cursor:pointer;box-shadow:0 3px 10px rgba(16,43,63,.07);transition:transform .15s,box-shadow .15s,border-color .15s}.objective-option:hover,.objective-option:focus-visible{border-color:var(--rm-teal);background:#edf8f6;box-shadow:0 7px 18px rgba(16,43,63,.12);transform:translateY(-1px);outline:3px solid #b4ded6;outline-offset:1px}.objective-option::after{content:"→";flex:0 0 auto;color:var(--rm-teal);font-size:24px;font-weight:900}.start-error{color:#9b2c2c;font-size:16px;font-weight:750;margin:10px 0 0}
 .hero .eyebrow{color:var(--rm-teal);font-size:12px;font-weight:850;letter-spacing:.14em;text-transform:uppercase}
-.hero h1{font-size:clamp(38px,5.3vw,66px);line-height:1.04;letter-spacing:-.035em;color:var(--rm-navy);margin:12px 0 20px}
+.hero h1{font-size:clamp(38px,5.3vw,66px);line-height:1.04;letter-spacing:-.035em;color:var(--rm-navy);margin:12px 0 20px;text-transform:uppercase}.hero h1 span{display:inline-block;color:var(--rm-teal);font-size:.82em;letter-spacing:.015em;margin-top:9px}
 .hero .lead{font-size:clamp(21px,2.2vw,27px);line-height:1.35;color:var(--rm-teal);margin:0 0 16px}
 .hero-copy{font-size:17px;line-height:1.7;max-width:650px;color:#526875}
 .state-box{background:var(--rm-navy);color:#fff;padding:30px;border-radius:18px;box-shadow:0 16px 38px rgba(16,43,63,.13)}
@@ -67,18 +67,17 @@ body{background:#fff;color:#263f4e;font-family:Arial,Helvetica,sans-serif;font-s
 <a class="skip-link" href="#main-content">Skip to content</a>
 <header class="site-header">
 <a class="brand" href="./" aria-label="Radiant Motive Navigator home"><span class="brand-mark">RM</span><span><b>RADIANT MOTIVE</b><small>MEDICAID NAVIGATOR</small></span></a>
-<nav aria-label="Main navigation"><a href="#topics">Find answers</a><a href="#all-states">All states</a><a href="#tools">Free tools</a><a href="guides.html">Guides</a><a href="about.html">About</a><a href="mailto:Contact@radiantmotivenavigator.com">Contact</a></nav>
+<nav aria-label="Main navigation"><a href="about.html">About</a><a class="contact-button" href="mailto:contact@radiantmotivenavigator.com">Contact</a><a href="privacy.html">Privacy</a></nav>
 </header>
 <main id="main-content">
 <section class="hero" id="start">
 <div class="hero-inner">
-<p class="eyebrow">Independent Medicaid information & resource navigation</p>
-<h1>MEDICAID 2027 CHANGES</h1>
+<p class="hero-copy">This guide gives simple information and next steps. It does not decide if you qualify or apply for you.</p>
+<h1>MEDICAID 2027 CHANGES.<br><span>ARE YOU READY?</span></h1>
 <div class="start-flow">
 <label for="quick-state">First, select your state</label>
 <select id="quick-state" aria-label="Select your state"><option value="">Choose your state</option><option value="AL">Alabama</option><option value="AK">Alaska</option><option value="AZ">Arizona</option><option value="AR">Arkansas</option><option value="CA">California</option><option value="CO">Colorado</option><option value="CT">Connecticut</option><option value="DE">Delaware</option><option value="DC">District of Columbia</option><option value="FL">Florida</option><option value="GA">Georgia</option><option value="HI">Hawaii</option><option value="ID">Idaho</option><option value="IL">Illinois</option><option value="IN">Indiana</option><option value="IA">Iowa</option><option value="KS">Kansas</option><option value="KY">Kentucky</option><option value="LA">Louisiana</option><option value="ME">Maine</option><option value="MD">Maryland</option><option value="MA">Massachusetts</option><option value="MI">Michigan</option><option value="MN">Minnesota</option><option value="MS">Mississippi</option><option value="MO">Missouri</option><option value="MT">Montana</option><option value="NE">Nebraska</option><option value="NV">Nevada</option><option value="NH">New Hampshire</option><option value="NJ">New Jersey</option><option value="NM">New Mexico</option><option value="NY">New York</option><option value="NC">North Carolina</option><option value="ND">North Dakota</option><option value="OH">Ohio</option><option value="OK">Oklahoma</option><option value="OR">Oregon</option><option value="PA">Pennsylvania</option><option value="RI">Rhode Island</option><option value="SC">South Carolina</option><option value="SD">South Dakota</option><option value="TN">Tennessee</option><option value="TX">Texas</option><option value="UT">Utah</option><option value="VT">Vermont</option><option value="VA">Virginia</option><option value="WA">Washington</option><option value="WV">West Virginia</option><option value="WI">Wisconsin</option><option value="WY">Wyoming</option></select>
-<p class="start-intro">This guide gives simple information and next steps. It does not decide if you qualify or apply for you.</p>
-<p class="start-instruction">Choose one topic. Do not enter personal or medical details.</p>
+
 <div class="objective-list" role="group" aria-label="Choose your objective">
 <button type="button" class="objective-option" data-objective="bills">I have recent medical bills or need help understanding Medicaid coverage.</button>
 <button type="button" class="objective-option" data-objective="dual">I have questions about my Medicare + Medicaid coverage, D-SNP plan, or waiver.</button>
