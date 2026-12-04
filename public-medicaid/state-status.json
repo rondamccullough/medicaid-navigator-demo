@@ -12,7 +12,8 @@
       "summary": "No public state hold-harmless election has been verified in this independent tracker. This does not mean the state declined or that the federal community-engagement requirement applies to every Medicaid member in this state. Check the CMS state-specific page and your state Medicaid agency for current applicability and instructions.",
       "reviewed_on": "2026-11-27",
       "agency_directory_url": "https://www.medicaid.gov/about-us/where-can-people-get-help-medicaid-chip",
-      "cms_state_page_url": "https://www.medicaid.gov/renew-info/al"
+      "cms_state_page_url": "https://www.medicaid.gov/renew-info/al",
+      "agency_url": "https://medicaid.alabama.gov/"
     },
     {
       "name": "Alaska",
@@ -23,7 +24,8 @@
       "summary": "No public state hold-harmless election has been verified in this independent tracker. This does not mean the state declined or that the federal community-engagement requirement applies to every Medicaid member in this state. Check the CMS state-specific page and your state Medicaid agency for current applicability and instructions.",
       "reviewed_on": "2026-11-27",
       "agency_directory_url": "https://www.medicaid.gov/about-us/where-can-people-get-help-medicaid-chip",
-      "cms_state_page_url": "https://www.medicaid.gov/renew-info/ak"
+      "cms_state_page_url": "https://www.medicaid.gov/renew-info/ak",
+      "agency_url": "https://health.alaska.gov/dpa/Pages/default.aspx"
     },
     {
       "name": "Arizona",
@@ -34,7 +36,8 @@
       "summary": "No public state hold-harmless election has been verified in this independent tracker. This does not mean the state declined or that the federal community-engagement requirement applies to every Medicaid member in this state. Check the CMS state-specific page and your state Medicaid agency for current applicability and instructions.",
       "reviewed_on": "2026-11-27",
       "agency_directory_url": "https://www.medicaid.gov/about-us/where-can-people-get-help-medicaid-chip",
-      "cms_state_page_url": "https://www.medicaid.gov/renew-info/az"
+      "cms_state_page_url": "https://www.medicaid.gov/renew-info/az",
+      "agency_url": "https://azahcccs.gov/"
     },
     {
       "name": "Arkansas",
