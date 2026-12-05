@@ -386,3 +386,7 @@ body{background:#ededed;color:#17145f;font-family:Inter,"Aptos",Arial,Helvetica,
 .sponsor-slot a{color:#087e78;font-size:15px;font-weight:800;text-decoration:none}
 .sponsor-slot a:hover,.sponsor-slot a:focus-visible{color:#17145f;text-decoration:underline}
 @media(max-width:700px){.sponsor-slot{min-height:68px;margin:20px 0;padding:14px 15px;display:grid;gap:6px}.sponsor-slot a{font-size:14px}}
+
+/* Ensure the agency action remains properly hidden until a state is selected */
+.state-directory-button[hidden]{display:none!important}
+.state-directory-picker select{appearance:auto;-webkit-appearance:menulist;pointer-events:auto;touch-action:manipulation}
