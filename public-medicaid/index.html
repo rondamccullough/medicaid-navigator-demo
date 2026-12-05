@@ -194,8 +194,59 @@ main{max-width:980px;margin:0 auto;padding:0 clamp(24px,6vw,62px);background:#ff
 <div class="section-heading"><p class="eyebrow">Nationwide resource directory</p><h2>Medicaid resources for every state.</h2><p>Select your state to go directly to its official Medicaid agency website.</p></div>
 <div class="state-directory-picker" id="state-directory" aria-live="polite">
 <label for="agency-state">Choose your state</label>
-<select id="agency-state" name="agency-state">
+<select id="agency-state" name="agency-state" autocomplete="address-level1">
 <option value="">Select a state</option>
+<option value="https://medicaid.alabama.gov/">Alabama</option>
+<option value="https://health.alaska.gov/dpa/Pages/default.aspx">Alaska</option>
+<option value="https://azahcccs.gov/">Arizona</option>
+<option value="https://humanservices.arkansas.gov/divisions-shared-services/county-operations/health-care-programs/">Arkansas</option>
+<option value="https://www.dhcs.ca.gov/">California</option>
+<option value="https://www.healthfirstcolorado.gov/">Colorado</option>
+<option value="https://health.ct.gov/">Connecticut</option>
+<option value="https://dhss.delaware.gov/dmma/">Delaware</option>
+<option value="https://districtdirect.dc.gov/ua/">District of Columbia</option>
+<option value="https://ahca.myflorida.com/">Florida</option>
+<option value="https://dch.georgia.gov/">Georgia</option>
+<option value="https://medquest.hawaii.gov/">Hawaii</option>
+<option value="https://healthandwelfare.idaho.gov/">Idaho</option>
+<option value="https://hfs.illinois.gov/">Illinois</option>
+<option value="https://www.in.gov/fssa/dfr/">Indiana</option>
+<option value="https://hhs.iowa.gov/">Iowa</option>
+<option value="https://www.kancare.ks.gov/">Kansas</option>
+<option value="https://www.chfs.ky.gov/Pages/index.aspx">Kentucky</option>
+<option value="https://www.myplan.healthy.la.gov/en">Louisiana</option>
+<option value="https://www.maine.gov/dhhs/">Maine</option>
+<option value="https://health.maryland.gov/mmcp/">Maryland</option>
+<option value="https://www.mass.gov/topics/masshealth">Massachusetts</option>
+<option value="https://www.michigan.gov/mdhhs/">Michigan</option>
+<option value="https://mn.gov/dhs/">Minnesota</option>
+<option value="https://www.medicaid.ms.gov/">Mississippi</option>
+<option value="https://dss.mo.gov/">Missouri</option>
+<option value="https://dphhs.mt.gov/">Montana</option>
+<option value="https://dhhs.ne.gov/Pages/default.aspx">Nebraska</option>
+<option value="https://www.dhs.nv.gov/">Nevada</option>
+<option value="https://www.dhhs.nh.gov/">New Hampshire</option>
+<option value="https://www.nj.gov/humanservices/">New Jersey</option>
+<option value="https://www.hca.nm.gov/">New Mexico</option>
+<option value="https://www.health.ny.gov/health_care/medicaid/">New York</option>
+<option value="https://medicaid.ncdhhs.gov/">North Carolina</option>
+<option value="https://www.hhs.nd.gov/">North Dakota</option>
+<option value="https://medicaid.ohio.gov/">Ohio</option>
+<option value="https://oklahoma.gov/ohca.html">Oklahoma</option>
+<option value="https://one.oregon.gov/">Oregon</option>
+<option value="https://www.pa.gov/agencies/dhs">Pennsylvania</option>
+<option value="https://eohhs.ri.gov/">Rhode Island</option>
+<option value="https://www.scdhhs.gov/">South Carolina</option>
+<option value="https://dss.sd.gov/">South Dakota</option>
+<option value="https://www.tn.gov/health.html">Tennessee</option>
+<option value="https://www.hhs.texas.gov/">Texas</option>
+<option value="https://medicaid.utah.gov/">Utah</option>
+<option value="https://dvha.vermont.gov/">Vermont</option>
+<option value="https://www.dmas.virginia.gov/">Virginia</option>
+<option value="https://www.hca.wa.gov/">Washington</option>
+<option value="https://dhhr.wv.gov/Pages/default.aspx">West Virginia</option>
+<option value="https://www.dhs.wisconsin.gov/">Wisconsin</option>
+<option value="https://health.wyo.gov/">Wyoming</option>
 </select>
 <a id="agency-state-link" class="state-directory-button" href="#" target="_blank" rel="noopener noreferrer" hidden>Visit official Medicaid website →</a>
 </div>
@@ -212,7 +263,7 @@ main{max-width:980px;margin:0 auto;padding:0 clamp(24px,6vw,62px);background:#ff
 <nav class="footer-links" aria-label="Footer links"><a href="about.html">About</a><a href="guides.html">Medicaid guides</a><a href="editorial-policy.html">Editorial standards</a><a href="privacy.html">Privacy notice</a><a href="terms.html">Terms & disclaimer</a><a href="mailto:Contact@radiantmotivenavigator.com">Contact</a></nav>
 <small>© 2026 Radiant Motive LLC. Independent educational resource. Not affiliated with CMS or any state Medicaid agency.</small>
 </footer>
-<script src="./app.js" defer></script>
+<script src="./app.js?v=20261205-2" defer></script>
 <script>
 document.addEventListener("DOMContentLoaded",()=>{
  const select=document.getElementById("quick-state");
@@ -223,14 +274,17 @@ document.addEventListener("DOMContentLoaded",()=>{
    const params=new URLSearchParams({state:select.value,topic:button.dataset.objective});
    location.href="./?"+params.toString()+"#state-guidance";
  }));
- const agencySelect=document.getElementById("agency-state");const agencyLink=document.getElementById("agency-state-link");
- fetch("./state-status.json").then(r=>{if(!r.ok)throw new Error("Directory unavailable");return r.json()}).then(data=>{
-  (data.states||[]).sort((a,b)=>a.name.localeCompare(b.name)).forEach(st=>{
-   if(!st.agency_url)return;
-   const option=document.createElement("option");option.value=st.agency_url;option.textContent=st.name;agencySelect.append(option);
-  });
-  agencySelect.addEventListener("change",()=>{if(agencySelect.value){agencyLink.href=agencySelect.value;agencyLink.hidden=false}else{agencyLink.hidden=true;agencyLink.removeAttribute("href")}});
- }).catch(()=>{agencySelect.disabled=true;agencySelect.innerHTML='<option value="">State directory temporarily unavailable</option>'});
+ const agencySelect=document.getElementById("agency-state");
+ const agencyLink=document.getElementById("agency-state-link");
+ function updateAgencyLink(){
+  const destination=agencySelect.value;
+  if(destination){agencyLink.href=destination;agencyLink.hidden=false;agencyLink.setAttribute("aria-hidden","false")}
+  else{agencyLink.hidden=true;agencyLink.setAttribute("aria-hidden","true");agencyLink.removeAttribute("href")}
+ }
+ agencySelect.addEventListener("change",updateAgencyLink);
+ agencySelect.addEventListener("input",updateAgencyLink);
+ agencySelect.onchange=updateAgencyLink;
+ updateAgencyLink();
 });
 </script>
 </body>
