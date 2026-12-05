@@ -89,28 +89,42 @@ const stateScenarioOverrides={
   clinic:{
    "Medicare + Medicaid, D-SNP, or long-term services":{
     title:"Arizona clinic pathway: Medicare + AHCCCS",
-    subtitle:"Coordinate the member's Medicare coverage with the correct AHCCCS program and health plan.",
+    subtitle:"Identify the member's Medicare payer, AHCCCS program, and the correct claims or authorization contact.",
     steps:[
-     "Verify AHCCCS eligibility and the member's assigned plan for the date of service through the AHCCCS Online Provider Portal.",
-     "Confirm the Medicare coverage type: Original Medicare or Medicare Advantage/D-SNP. If the member has a D-SNP, identify the exact plan and verify its network and authorization requirements.",
-     "For an ALTCS-EPD member enrolled in a D-SNP, confirm the aligned ALTCS-EPD plan. AHCCCS uses exclusively aligned enrollment for specified D-SNP/ALTCS-EPD combinations; do not assume the ACC plan rules apply to ALTCS.",
-     "Bill the Medicare payer first for Medicare-covered services. For Medicare Advantage, follow that plan's claim and authorization rules.",
-     "For AHCCCS fee-for-service claims, check the Medicare remittance advice: paid Medicare claims generally cross over automatically; denied or adjusted claims may require a separate AHCCCS submission with the Medicare RA/EOMB and applicable appeal documentation.",
-     "For QMB members, do not bill the member for Medicare deductibles, coinsurance, or copayments for covered services. Confirm the member's QMB category and applicable AHCCCS plan/provider rules before billing."
+     "Verify AHCCCS eligibility and the member's assigned plan for the date of service in AHCCCS Online. For phone verification, AHCCCS lists 602-417-7200 for Maricopa County and 1-800-331-5090 elsewhere in Arizona.",
+     "Identify Original Medicare versus Medicare Advantage/D-SNP, then verify the exact plan, network, authorization rules, and claim submission route. For AHCCCS managed-care claims, contact the member's AHCCCS health plan—not the AHCCCS FFS claims unit.",
+     "If the member is enrolled in ALTCS-EPD and a D-SNP, verify the aligned ALTCS-EPD plan. AHCCCS has exclusive alignment rules for specified D-SNP/ALTCS-EPD combinations; do not assume ordinary ACC rules apply.",
+     "For AHCCCS fee-for-service (FFS), bill Medicare first when Medicare is primary. For ordinary paid Medicare crossover claims, AHCCCS says not to submit a duplicate FFS claim. Denied or adjusted Medicare claims do not automatically cross over; submit the AHCCCS claim with required Medicare remittance/explanation documents and reason-code pages, within the applicable filing period.",
+     "FQHC/RHC exception: do not apply the ordinary crossover instruction without checking the separate AHCCCS FQHC/RHC addendum. For Medicare-primary FQHC/RHC claims, the addendum instructs the clinic to void the electronic crossover claim and submit the specified 1500 claim with AHCCCS coding and the EOMB; Medicare deductible, coinsurance, and copayment totals are reported on the T1015 line in the designated Medicare fields. Follow the current addendum exactly.",
+     "Check the member's QMB category before billing cost sharing. QMB protections prohibit billing the member for Medicare deductibles, coinsurance, and copayments for Medicare-covered services. Confirm the applicable QMB/Medicaid category and plan requirements; do not treat QMB Only, QMB Dual, and non-QMB dual categories as interchangeable.",
+     "Before closing the account, reconcile the Medicare remittance, AHCCCS/plan remittance, authorization status, and any denial or dispute deadline. Keep the claim control number and submit each claim with its own required remittance documentation."
     ],
     links:[
-     ["AHCCCS Online Provider Portal — verify eligibility","https://ao.azahcccs.gov/"],
-     ["AHCCCS Medicare and other insurance liability — Provider Billing Manual, Chapter 9","https://www.azahcccs.gov/PlansProviders/Downloads/FFSProviderManual/FFS_Chap09Medicare.pdf"],
-     ["AHCCCS dual eligible member coordination","https://www.azahcccs.gov/AHCCCS/Initiatives/CareCoordination/duals.html"],
+     ["AHCCCS Online Provider Portal — eligibility, enrollment and FFS claim status","https://ao.azahcccs.gov/"],
+     ["AHCCCS provider contacts — Provider Services 602-417-7670 / 1-800-794-6862","https://www.azahcccs.gov/shared/AHCCCScontacts.html"],
+     ["AHCCCS Claims Customer Service — FFS claims and claim disputes","https://www.azahcccs.gov/PlansProviders/FeeForServiceHealthPlans/claimscustomerservice.html"],
+     ["AHCCCS FFS Provider Billing Manual, Chapter 9 — Medicare and other insurance","https://www.azahcccs.gov/PlansProviders/Downloads/FFSProviderManual/FFS_Chap09Medicare.pdf"],
+     ["AHCCCS FFS Provider Billing Manual, Chapter 10 Addendum — FQHC/RHC","https://www.azahcccs.gov/PlansProviders/Downloads/FFSProviderManual/FFS_Chap_10AddendumFQHC.pdf"],
+     ["AHCCCS FQHC/RHC rates and provider information","https://www.azahcccs.gov/PlansProviders/RatesAndBilling/FFS/FQHC-RHC.html"],
+     ["AHCCCS dual eligible coordination","https://www.azahcccs.gov/AHCCCS/Initiatives/CareCoordination/duals.html"],
      ["AHCCCS ALTCS-EPD / D-SNP alignment FAQ","https://www.azahcccs.gov/Members/Downloads/ALTCS_EDP_DSNP_Alignment_FAQ.pdf"],
-     ["AHCCCS provider resources and plan contacts","https://www.azahcccs.gov/AHCCCS/Initiatives/AHCCCSCompleteCare/ACC_Provider_Resources.html"]
+     ["AHCCCS ACC provider resources and health-plan contacts","https://www.azahcccs.gov/AHCCCS/Initiatives/AHCCCSCompleteCare/ACC_Provider_Resources.html"]
     ],
-    note:"Important distinction: AHCCCS fee-for-service billing instructions do not replace the contract, claims, and authorization rules of a member's AHCCCS managed-care plan. Confirm the responsible payer and provider requirements for the member's actual enrollment."
+    contact:{
+     name:"AHCCCS Provider Services (provider/clinic inquiries)",
+     phone:"602-417-7670",
+     tollFree:"1-800-794-6862",
+     hours:"Monday–Friday, 8:00 a.m.–5:00 p.m.",
+     address:"AHCCCS Administration, 150 N. 18th Ave., Phoenix, AZ 85007",
+     email:"No general Provider Services email is published on the AHCCCS contact page. Use the AHCCCS Solutions Center for a written provider inquiry.",
+     portal:"https://www.azahcccs.gov/PlansProviders/ProviderServices/OnlineInquiries.html",
+     ask:"For an FFS claim, give the representative the claim reference number (CRN/ICN) and ask whether the claim is FFS or managed care, whether Medicare crossover occurred, which remittance pages are required, and the applicable filing or dispute deadline. For an MCO claim, contact the plan shown in the member's enrollment record."
+    },
+    note:"Scope: these FFS billing instructions apply to providers billing AHCCCS FFS. They do not override an AHCCCS managed-care organization's contract, claims, network, or authorization rules. Confirm the actual payer and plan for the date of service. The FQHC/RHC addendum is a separate billing pathway and must be followed by FQHCs/RHCs."
    }
   }
  }
 };
-
 function showScenarioMenu(key,push=true){
  if(push)historyStack.push(currentScreen);
  currentScreen=key+"-scenarios";
@@ -145,7 +159,7 @@ function renderGuide(key,question){const st=selectedState,t=topicCopy[key],box=$
    const cmsLink=document.createElement("a");cmsLink.href=cmsUrl;cmsLink.target="_blank";cmsLink.rel="noopener noreferrer";cmsLink.textContent="CMS "+st.name+" state-specific page";p.append(document.createTextNode(" Check the "));p.append(cmsLink);
    const agencyLink=document.createElement("a");agencyLink.href=agencyUrl;agencyLink.target="_blank";agencyLink.rel="noopener noreferrer";agencyLink.textContent=st.agency_url?"official state Medicaid agency":"state Medicaid agency directory";p.append(document.createTextNode(" and your "));p.append(agencyLink);p.append(document.createTextNode(" for current applicability and instructions."));
  }
- const h3=document.createElement("h3");h3.textContent="Your next steps";box.append(h3);const ul=document.createElement("ul");(question&&question.steps?question.steps:t.steps).forEach(x=>{const li=document.createElement("li");li.textContent=x;ul.append(li)});box.append(ul);
+ const h3=document.createElement("h3");h3.textContent="Your Next Steps";box.append(h3);const ul=document.createElement("ul");(question&&question.steps?question.steps:t.steps).forEach(x=>{const li=document.createElement("li");li.textContent=x;ul.append(li)});box.append(ul);
  if(key==="rule"){const n=document.createElement("div");n.className="status-note";n.textContent=st.status==="not_applicable"?"CMS currently states that the new community-engagement requirement does not apply in this state. This statement is limited to that federal rule; continue to follow all other Medicaid notices and renewal requirements.":st.status==="announced"||st.status==="intent"?"A state announcement about a temporary federal option is recorded in this guide. An announcement is not the same as final CMS approval. Confirm current details with the state agency.":st.status==="declined"?"The state has not selected the optional temporary period according to the tracker. This does not mean the requirement applies to every Medicaid member. Coverage group and exceptions matter.":"No verified state-specific implementation decision is recorded in this guide. That does not mean the state declined or that the rule applies to every member.";box.append(n);if(federalSummary){const fs=document.createElement("p");fs.textContent="CMS says states may ask for a temporary pause on certain denials through June 30, 2027. A state must still check who is covered by the rule and who may be excused.";box.append(fs)}}
  const links=document.createElement("div");links.className="official-links";const lh=document.createElement("h3");lh.textContent="Official sources";links.append(lh);
  addLink(links,cmsUrl,"CMS "+st.name+" state-specific Medicaid page");
@@ -153,9 +167,9 @@ function renderGuide(key,question){const st=selectedState,t=topicCopy[key],box=$
  if(key==="rule")addLink(links,federalSource,"Federal CMS guidance on the 2027 requirement");
  if(st.source_url)addLink(links,st.source_url,"State announcement referenced in this tracker");
  box.append(links);
- if(question&&question.links&&question.links.length){const section=document.createElement("div");section.className="official-links";const heading=document.createElement("h3");heading.textContent="Arizona official resources";section.append(heading);question.links.forEach(([label,url])=>addLink(section,url,label));box.append(section)}
+ if(question&&question.links&&question.links.length){const section=document.createElement("div");section.className="official-links";const heading=document.createElement("h3");heading.textContent="Official Arizona resources";section.append(heading);question.links.forEach(([label,url])=>addLink(section,url,label));box.append(section)}
  if(question&&question.note){const note=document.createElement("p");note.className="plan-disclaimer";note.textContent=question.note;box.append(note)}
- const d=document.createElement("p");d.className="plan-disclaimer";d.textContent="For case-specific coverage, authorization, and payment decisions, confirm the member's current enrollment and applicable plan rules with AHCCCS or the responsible health plan.";box.append(d);
+ if(question&&question.contact){const c=question.contact;const section=document.createElement("section");section.className="official-links";const heading=document.createElement("h3");heading.textContent="Who to contact";section.append(heading);const name=document.createElement("p");name.textContent=c.name;section.append(name);const details=document.createElement("ul");[["Phone",c.phone],["Toll-free",c.tollFree],["Hours",c.hours],["Mailing address",c.address],["Email",c.email]].forEach(([label,value])=>{if(value){const li=document.createElement("li");li.textContent=label+": "+value;details.append(li)}});section.append(details);if(c.portal)addLink(section,c.portal,"Submit a written provider inquiry through the AHCCCS Solutions Center");if(c.ask){const ask=document.createElement("p");ask.textContent="What to ask: "+c.ask;section.append(ask)}box.append(section)}else{const d=document.createElement("p");d.className="plan-disclaimer";d.textContent="For case-specific decisions, use the contact details on the official notice or member/provider card and confirm which state program or health plan is responsible.";box.append(d)}
  const again=document.createElement("button");again.className="primary";again.textContent="Choose another topic";again.addEventListener("click",()=>showTopics(false));box.append(again);const print=document.createElement("button");print.className="primary";print.textContent="Print this guide";print.addEventListener("click",()=>window.print());box.append(print);
 }
 $("back").addEventListener("click",()=>{if(!historyStack.length)return;const prev=historyStack.pop();if(prev==="state"){selectedState=null;showState(false)}else if(prev==="topics"){showTopics(false)}else if(prev.endsWith("-scenarios")){showScenarioMenu(prev.replace("-scenarios",""),false)}else if(prev.endsWith("-result")){showScenarioMenu(prev.replace("-result",""),false)}else showTopic(prev,false)});
