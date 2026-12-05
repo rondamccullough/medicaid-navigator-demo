@@ -36,7 +36,7 @@ const scenarioPaths={
   ["Medicaid renewal or verification notice",["Ask whether the person has received an official renewal or verification notice.","Help them identify the action requested and the deadline printed on the notice.","Direct them to the state portal or agency contact listed below; do not submit credentials or documents through this guide.","Encourage the person to keep copies and confirmation of anything submitted."]],
   ["Coverage denied, ended, or interrupted",["Ask the person to locate the official decision notice.","Identify the appeal or review instructions and deadline exactly as printed.","Connect the person with the state agency or a qualified assister promptly.","Do not calculate a deadline or promise reinstatement; the agency decides the case."]],
   ["Medicare + Medicaid, D-SNP, or long-term services",["Confirm whether the question concerns Medicare, Medicaid, a D-SNP, or long-term services and supports.","Use the plan card and official agency contacts to identify the responsible organization.","Ask both plans how benefits, provider networks, authorizations, and services coordinate.","For independent Medicare counseling, use the official SHIP directory."]],
-  ["Food, housing, or Veterans benefits referral",["Identify whether the referral is for SNAP, housing assistance, or Veterans benefits.","Use the official federal or state directory links below to locate the responsible agency.","Explain that each program has its own application and eligibility process.","Do not collect or enter personal identifiers in this Navigator."]],
+  ["Food, housing, or Veterans benefits referral",["Identify whether the referral is for SNAP, housing assistance, or Veterans benefits.","Use the official federal or state directory links below to locate the responsible agency.","Explain that each program has its own application and eligibility process.",""]],
   ["2027 community-engagement rule question",["Confirm the person's Medicaid coverage group with the state agency; the federal rule does not apply to everyone.","Ask whether the state has issued current implementation instructions or an approved transition period.","If the rule applies, ask which activities count, how to report them, and what exceptions may apply.","Continue following all existing renewal and reporting notices."]]
  ],
  bills:[
@@ -52,7 +52,7 @@ const scenarioPaths={
  benefits:[
   ["SNAP / food assistance",["Open the USDA state SNAP agency directory.","Select the state and use its official application or local office information.","Ask the agency what documents and deadlines apply.","Keep application confirmations and notices."]],
   ["Housing assistance / Section 8",["Use HUD's Public Housing Agency directory to find the local housing authority.","Ask whether the Housing Choice Voucher or public-housing waitlist is open.","Confirm application requirements and waitlist status directly with the housing authority.","Use only official housing authority instructions."]],
-  ["Veterans benefits",["Visit VA.gov to review benefit categories and official application routes.","For help with a claim, use an accredited Veterans Service Organization representative or VA-accredited professional.","Keep copies of submissions and follow VA notices.","Do not share service or identifying records in this guide."]]
+  ["Veterans benefits",["Visit VA.gov to review benefit categories and official application routes.","For help with a claim, use an accredited Veterans Service Organization representative or VA-accredited professional.","Keep copies of submissions and follow VA notices.",""]]
  ],
  rule:[
   ["I want to know whether the rule applies to me",["Ask the state Medicaid agency which coverage group you are enrolled in.","Ask whether your group is included, excluded, or covered by an exception.","Ask when the state will begin applying the requirement and how it will notify members.","Keep following all existing Medicaid notices and renewal requirements."]],
@@ -76,7 +76,7 @@ const scenarioPaths={
  ],
  contact:[
   ["I need to apply or check eligibility",["Use the official state Medicaid agency website linked below.","Find the state's application portal or local enrollment assistance.","Ask the agency which program and application route fit your situation.","The state—not this guide—makes eligibility decisions."]],
-  ["I need help with an existing case",["Use the phone number or secure portal listed on your official notice or member card.","Have the notice available when contacting the agency, but do not enter its details here.","Ask for the status, requested action, and any applicable deadline.","Record the date and outcome of the contact."]]
+  ["I need help with an existing case",["Use the phone number or secure portal listed on your official notice or member card.","Have the notice available when contacting the agency.","Ask for the status, requested action, and any applicable deadline.","Record the date and outcome of the contact."]]
  ],
  changes:[
   ["I want to understand a new state or federal rule",["Review the official state Medicaid agency information and CMS reference links below.","Ask whether the rule applies to your specific Medicaid coverage group.","Confirm the effective date and any state transition or exception instructions.","Follow official notices for your own case."]],
@@ -115,7 +115,7 @@ function showScenarioMenu(key,push=true){
  if(push)historyStack.push(currentScreen);
  currentScreen=key+"-scenarios";
  const paths=scenarioPaths[key]||[];
- setScreen({badge:selectedState.name+" • Guided pathway",title:"Which situation best describes your question?",subtitle:"Choose an option to see a focused set of next steps.",explain:"You do not need to enter names, Medicaid IDs, health details, bills, or documents.",items:paths.map((x,i)=>[x[0],()=>showScenarioResult(key,i)])});
+ setScreen({badge:selectedState.name+" • Guided pathway",title:"Which situation best describes your question?",subtitle:"Choose an option to see a focused set of next steps.",explain:"Choose the situation that best matches the question.",items:paths.map((x,i)=>[x[0],()=>showScenarioResult(key,i)])});
 }
 function showScenarioResult(key,index){
  historyStack.push(currentScreen);
