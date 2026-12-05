@@ -1,0 +1,737 @@
+{
+  "schema_version": "1.0",
+  "state": "AL",
+  "program": "Alabama Medicaid",
+  "reviewed_on": "2026-12-05",
+  "default_route": "/",
+  "state_route": "/al",
+  "tagline": "A clearer path through Alabama Medicaid and related access questions.",
+  "notice": "Alabama Medicaid has multiple eligibility pathways; the rules, income limits and application routes differ by category. This guide helps you identify the right official pathway—it does not determine eligibility.",
+  "privacy": "Privacy: This demonstration does not request or store personal health information or documents.",
+  "nodes": {
+    "WELCOME_SCREEN": {
+      "step": "Start here",
+      "title": "Alabama Medicaid: what do you need help navigating?",
+      "subtitle": "Choose the path closest to your situation. This guide provides state-specific next steps and official handoffs.",
+      "explanation": "Do not enter names, Medicaid IDs, diagnoses, bills or other personal information.",
+      "help": "Alabama Medicaid has distinct pathways for children, pregnant women, parents/caretaker relatives, aged/blind/disabled people, nursing-facility care, waivers and Medicare Savings Programs.",
+      "options": [
+        {
+          "text": "I am applying for Medicaid or checking which program may fit.",
+          "next": "MEMBER_CATEGORY"
+        },
+        {
+          "text": "I already have Medicaid and need help with renewal, a notice or coverage.",
+          "next": "MEMBER_COVERAGE"
+        },
+        {
+          "text": "I have Medicare and need help paying premiums or understanding dual coverage.",
+          "next": "MEDICARE_START"
+        },
+        {
+          "text": "I need nursing-home or home- and community-based waiver information.",
+          "next": "LTSS_START"
+        },
+        {
+          "text": "I am clinic, FQHC, RHC or CHW staff.",
+          "next": "CLINIC_START"
+        },
+        {
+          "text": "I heard about the 80-hour Medicaid community-engagement rule.",
+          "next": "WORK_START"
+        },
+        {
+          "text": "I need SNAP, housing or Veterans benefit referrals.",
+          "next": "OTHER_BENEFITS"
+        }
+      ]
+    },
+    "MEMBER_CATEGORY": {
+      "step": "Applicant pathway",
+      "title": "Which description best fits the person applying?",
+      "subtitle": "Alabama uses separate eligibility groups. Selecting a category helps identify the right application route.",
+      "explanation": "This is not a screening or eligibility decision. Income limits, household rules, age rules and resource tests differ by program.",
+      "help": "Alabama Medicaid states that each program has its own requirements. Do not assume that a denial under one category means no other category is available.",
+      "options": [
+        {
+          "text": "Pregnant, or recently gave birth",
+          "next": "PREGNANCY_RESULT"
+        },
+        {
+          "text": "Child under 19",
+          "next": "CHILD_RESULT"
+        },
+        {
+          "text": "Parent or caretaker relative of a child under 19",
+          "next": "PARENT_RESULT"
+        },
+        {
+          "text": "Age 65+, blind or disabled",
+          "next": "ABD_RESULT"
+        },
+        {
+          "text": "Need nursing-facility care",
+          "next": "NURSING_RESULT"
+        },
+        {
+          "text": "Need help paying Medicare premiums or cost-sharing",
+          "next": "MSP_RESULT"
+        },
+        {
+          "text": "Family planning services only / Plan First",
+          "next": "PLAN_FIRST_RESULT"
+        },
+        {
+          "text": "Not sure / another situation",
+          "next": "APPLY_RESULT"
+        }
+      ]
+    },
+    "MEMBER_COVERAGE": {
+      "step": "Current member pathway",
+      "title": "What is happening with your Alabama Medicaid coverage?",
+      "subtitle": "The action depends on whether you have a renewal, missing information, a coverage end date or a claim question.",
+      "explanation": "Use the deadline and instructions printed on your official notice. The guide cannot view your account.",
+      "help": "My Medicaid can show application status, change information, request a replacement card and show eligibility. Recipient Call Center: 800-362-1504, Monday–Friday, 8 a.m.–4:30 p.m.",
+      "options": [
+        {
+          "text": "I received a renewal or verification request",
+          "next": "RENEWAL_RESULT"
+        },
+        {
+          "text": "My coverage ended or I missed a renewal deadline",
+          "next": "LAPSE_RESULT"
+        },
+        {
+          "text": "I need to update my address, phone or household information",
+          "next": "UPDATE_RESULT"
+        },
+        {
+          "text": "I am not sure whether my coverage is active",
+          "next": "STATUS_RESULT"
+        },
+        {
+          "text": "A provider or pharmacy says a claim was denied",
+          "next": "MEMBER_CLAIM_RESULT"
+        },
+        {
+          "text": "I disagree with an eligibility decision or notice",
+          "next": "APPEAL_RESULT"
+        }
+      ]
+    },
+    "MEDICARE_START": {
+      "step": "Medicare pathway",
+      "title": "What kind of Medicare help are you looking for?",
+      "subtitle": "Alabama lists QMB, SLMB, QI-1 and QDWI Medicare Savings Programs. Some pay Medicare cost-sharing; others pay the Part B premium.",
+      "explanation": "Program limits are updated periodically. Confirm current income and resource treatment with Alabama Medicaid before relying on a figure.",
+      "help": "Alabama's 2026 eligibility grid lists QMB, SLMB, QI-1 and QDWI. It notes that Alabama disregards resources for the Medicare-related categories and may average fluctuating income; ask the agency to confirm your category.",
+      "options": [
+        {
+          "text": "Help paying Medicare Part A or Part B premiums and Medicare cost-sharing",
+          "next": "MSP_RESULT"
+        },
+        {
+          "text": "I have both Medicare and full Medicaid",
+          "next": "DUAL_RESULT"
+        },
+        {
+          "text": "I do not know which Medicare Savings Program applies",
+          "next": "MSP_RESULT"
+        }
+      ]
+    },
+    "LTSS_START": {
+      "step": "Long-term services pathway",
+      "title": "Which long-term care pathway are you exploring?",
+      "subtitle": "Alabama has institutional Medicaid and several Home- and Community-Based Services waivers. Financial, medical and slot requirements may apply.",
+      "explanation": "A waiver inquiry is not an approval. Ask about level-of-care criteria, waiting/slot status, application steps and whether a less restrictive service option exists.",
+      "help": "Alabama lists Elderly & Disabled, SAIL, Intellectual Disabilities, Alabama Community Transition, Technology Assisted and Living at Home waiver pathways. Program availability and criteria differ.",
+      "options": [
+        {
+          "text": "Nursing-facility Medicaid",
+          "next": "NURSING_RESULT"
+        },
+        {
+          "text": "Elderly & Disabled or another HCBS waiver",
+          "next": "WAIVER_RESULT"
+        },
+        {
+          "text": "I am unsure which level of care or waiver applies",
+          "next": "LTSS_CONTACT_RESULT"
+        }
+      ]
+    },
+    "CLINIC_START": {
+      "step": "Clinic / provider pathway",
+      "title": "Which operational issue are you working through?",
+      "subtitle": "Select the issue to open a clinic-specific checklist for Alabama Medicaid.",
+      "explanation": "Use approved internal systems for patient-specific data. Do not enter patient names, Medicaid IDs, diagnoses or claim details here.",
+      "help": "Alabama's FQHC chapter distinguishes encounter billing, ACHN referral rules and prior authorization. FQHCs and RHCs have specific payment treatment under ACHN.",
+      "options": [
+        {
+          "text": "FQHC / RHC enrollment, encounter rate or change in scope",
+          "next": "FQHC_RESULT"
+        },
+        {
+          "text": "Eligibility, enrollment or coverage status at intake",
+          "next": "CLINIC_ELIGIBILITY_RESULT"
+        },
+        {
+          "text": "ACHN participation, PCP attribution or referral requirements",
+          "next": "ACHN_RESULT"
+        },
+        {
+          "text": "Claims, denials, remittance or electronic billing",
+          "next": "CLAIMS_RESULT"
+        },
+        {
+          "text": "Medical or DME prior authorization",
+          "next": "PA_RESULT"
+        },
+        {
+          "text": "Provider enrollment or contact information",
+          "next": "PROVIDER_ENROLLMENT_RESULT"
+        },
+        {
+          "text": "Medicare crossover or dual-eligible billing",
+          "next": "CROSSOVER_RESULT"
+        }
+      ]
+    },
+    "WORK_START": {
+      "step": "Federal policy pathway",
+      "title": "The 80-hour rule: what should an Alabama member or clinic do?",
+      "subtitle": "Federal law establishes a community-engagement requirement for certain adults beginning January 1, 2027, unless an exception applies. Do not assume every Alabama Medicaid member is subject.",
+      "explanation": "The federal rule generally concerns non-pregnant adults ages 19–64 who are not entitled to or enrolled in Medicare and are in specified Medicaid eligibility groups. State implementation details and notices matter.",
+      "help": "CMS says states generally must implement no later than Jan. 1, 2027. CMS also announced an optional hold-harmless period through June 30, 2027. Do not treat the transition period as an exemption from reporting or notices.",
+      "options": [
+        {
+          "text": "I am a member or applicant and want to understand whether I may be affected",
+          "next": "WORK_MEMBER_RESULT"
+        },
+        {
+          "text": "I am clinic or community staff preparing to help members",
+          "next": "WORK_CLINIC_RESULT"
+        },
+        {
+          "text": "I need the official federal rule and current Alabama confirmation",
+          "next": "WORK_STATUS_RESULT"
+        }
+      ]
+    },
+    "OTHER_BENEFITS": {
+      "step": "Other benefits",
+      "title": "Which additional program should you start with?",
+      "subtitle": "Medicaid, SNAP, housing and Veterans benefits use separate agencies, rules and application systems.",
+      "explanation": "This Navigator provides referral direction, not eligibility decisions for these programs.",
+      "help": "Keep each agency's notices and deadlines separate. An application or approval under one program does not automatically establish eligibility for another.",
+      "options": [
+        {
+          "text": "SNAP / food assistance",
+          "next": "SNAP_RESULT"
+        },
+        {
+          "text": "Public housing / Housing Choice Voucher",
+          "next": "HOUSING_RESULT"
+        },
+        {
+          "text": "Veterans health care or VA benefits",
+          "next": "VA_RESULT"
+        }
+      ]
+    }
+  },
+  "results": {
+    "PREGNANCY_RESULT": {
+      "head": "Your next steps: pregnancy and postpartum Medicaid",
+      "steps": [
+        "Alabama lists pregnancy as a separate eligibility category. The state says postpartum coverage continues for 12 months after pregnancy ends, effective October 1, 2022.",
+        "Use the official Alabama Medicaid eligibility page to review the current income limit and application instructions. Do not rely on an older income chart.",
+        "Apply through the state-listed route for pregnant women. If the online application has an error, Alabama's FAQ directs applicants to 888-373-5437 for application help.",
+        "After applying, use My Medicaid or call 800-362-1504 to check status. Keep your application reference and all notices."
+      ],
+      "cta": {
+        "text": "Review Alabama eligibility categories",
+        "href": "https://medicaid.alabama.gov/content/3.0_Apply/3.2_Qualifying.aspx"
+      },
+      "extraCta": {
+        "text": "Open My Medicaid",
+        "href": "https://medicaidhcp.alabamaservices.org/Default.aspx?alias=medicaidhcp.alabamaservices.org/Recipient",
+        "secondary": true
+      }
+    },
+    "CHILD_RESULT": {
+      "head": "Your next steps: child coverage",
+      "steps": [
+        "Alabama Medicaid covers children through its child eligibility pathway; ALL Kids is a separate state program for qualifying children who do not qualify for Medicaid.",
+        "Review the current income limits and program comparison on the official state eligibility page.",
+        "Use the state application route for children. If you encounter an online application error, Alabama lists 888-373-5437 for application assistance.",
+        "Track the application through My Medicaid or the recipient call center. Respond to every request by the date on the notice."
+      ],
+      "cta": {
+        "text": "Review eligibility and child programs",
+        "href": "https://medicaid.alabama.gov/content/3.0_Apply/3.2_Qualifying.aspx"
+      },
+      "extraCta": {
+        "text": "Open My Medicaid",
+        "href": "https://medicaidhcp.alabamaservices.org/Default.aspx?alias=medicaidhcp.alabamaservices.org/Recipient",
+        "secondary": true
+      }
+    },
+    "PARENT_RESULT": {
+      "head": "Your next steps: parent or caretaker relative",
+      "steps": [
+        "Alabama has a separate Medicaid category for parents and other caretaker relatives of a dependent child under 19 who lives with them.",
+        "The state's March 2026 eligibility grid describes this group as having a very low income threshold. Do not apply another category's income limit to this group.",
+        "Review the current eligibility rules and submit through the official application route. If you may qualify under another category, ask Medicaid to review that category too.",
+        "Call 800-362-1504 for application status or help identifying the correct eligibility worker."
+      ],
+      "cta": {
+        "text": "Review Alabama eligibility categories",
+        "href": "https://medicaid.alabama.gov/content/3.0_Apply/3.2_Qualifying.aspx"
+      }
+    },
+    "ABD_RESULT": {
+      "head": "Your next steps: aged, blind or disabled Medicaid",
+      "steps": [
+        "Alabama has separate pathways for SSI-related eligibility, aged/blind/disabled applicants, nursing-facility care and HCBS waivers. The income, resource and medical criteria are not interchangeable.",
+        "If you are applying based on SSI, Alabama directs applicants to apply with the Social Security Administration for SSI. Other ABD categories may require a Medicaid application and additional verification.",
+        "Use the current 2026 eligibility chart only as a guide; verify the applicable category, resource rules and income calculation with the state.",
+        "Ask whether a Medicare Savings Program or HCBS waiver should also be reviewed."
+      ],
+      "cta": {
+        "text": "Review eligibility categories and current limits",
+        "href": "https://medicaid.alabama.gov/content/3.0_Apply/3.2_Qualifying.aspx"
+      },
+      "extraCta": {
+        "text": "Alabama Medicaid contact information",
+        "href": "https://medicaid.alabama.gov/content/10.0_contact/10.1_Medicaid_Contacts.aspx",
+        "secondary": true
+      }
+    },
+    "NURSING_RESULT": {
+      "head": "Your next steps: nursing-facility Medicaid",
+      "steps": [
+        "Alabama lists a separate institutional / nursing-home Medicaid category. Financial eligibility and the required level of care must both be assessed.",
+        "The 2026 state income-limit document lists an institutional income limit of $2,982 per month and a $2,000 resource limit as of the first day of the month. These are 2026 figures and must be rechecked for the application month.",
+        "Ask the facility's Medicaid eligibility worker or Alabama Medicaid which application and medical documentation are required, and whether a Qualified Income Trust is relevant.",
+        "Call the Recipient Call Center at 800-362-1504 or the district office serving the applicant's county."
+      ],
+      "cta": {
+        "text": "Review current nursing-home eligibility information",
+        "href": "https://medicaid.alabama.gov/content/3.0_Apply/3.2_Qualifying.aspx"
+      },
+      "extraCta": {
+        "text": "Find Alabama Medicaid district offices",
+        "href": "https://medicaid.alabama.gov/content/10.0_contact/10.1_Medicaid_Contacts/10.1.1_Medicaid_Locations.aspx",
+        "secondary": true
+      }
+    },
+    "MSP_RESULT": {
+      "head": "Your next steps: Medicare Savings Programs",
+      "steps": [
+        "Alabama lists QMB, SLMB, QI-1 and QDWI. The programs do not provide identical benefits: QMB includes Medicare cost-sharing protections; SLMB and QI-1 generally help with the Part B premium; QDWI has separate eligibility criteria.",
+        "Alabama's March 2026 eligibility grid lists QMB income below 100% FPL, SLMB 100–120% FPL and QI-1 120–135% FPL, with published 2026 dollar figures. Confirm the current figures and the state's less-restrictive calculation methods before applying.",
+        "Ask Alabama Medicaid to identify the correct Medicare Savings Program and whether you also qualify for full Medicaid. Do not assume Medicare enrollment automatically creates full Medicaid eligibility.",
+        "Call 800-362-1504 and ask for the Medicare Savings Program / eligibility unit."
+      ],
+      "cta": {
+        "text": "Alabama Medicare Savings Program information",
+        "href": "https://medicaid.alabama.gov/content/3.0_Apply/3.2.6_Help_Paying_for_Medicare.aspx"
+      },
+      "extraCta": {
+        "text": "Open Alabama Medicaid contacts",
+        "href": "https://medicaid.alabama.gov/content/10.0_contact/10.1_Medicaid_Contacts.aspx",
+        "secondary": true
+      }
+    },
+    "PLAN_FIRST_RESULT": {
+      "head": "Your next steps: Plan First",
+      "steps": [
+        "Plan First is Alabama's limited family-planning Medicaid pathway; it is not comprehensive health coverage.",
+        "The state lists eligibility criteria by age, sex and income. Confirm the current category-specific criteria before relying on an older handout.",
+        "Use the official Plan First program page and application instructions. Ask the agency which services are covered and which are not.",
+        "For application questions call 800-362-1504."
+      ],
+      "cta": {
+        "text": "Review Plan First and eligibility categories",
+        "href": "https://medicaid.alabama.gov/content/3.0_Apply/3.2_Qualifying.aspx"
+      }
+    },
+    "APPLY_RESULT": {
+      "head": "Your next steps: find the correct Alabama application pathway",
+      "steps": [
+        "Alabama Medicaid says each program has its own income, age and other requirements. Review the category list before applying.",
+        "The state lists children, parents/caretakers, pregnant women, aged/blind/disabled people, nursing-home residents, Plan First and Medicare Savings Programs.",
+        "The Recipient Call Center can help identify the correct worker or office: 800-362-1504, Monday–Friday, 8 a.m.–4:30 p.m.",
+        "After applying, use My Medicaid to check status, update information or request a replacement card."
+      ],
+      "cta": {
+        "text": "Alabama application and eligibility guide",
+        "href": "https://medicaid.alabama.gov/content/3.0_Apply/default.aspx"
+      },
+      "extraCta": {
+        "text": "My Medicaid portal",
+        "href": "https://medicaidhcp.alabamaservices.org/Default.aspx?alias=medicaidhcp.alabamaservices.org/Recipient",
+        "secondary": true
+      }
+    },
+    "RENEWAL_RESULT": {
+      "head": "Your next steps: renewal or verification notice",
+      "steps": [
+        "Read every page of the notice and identify the exact due date, requested information and submission method. The date on your notice controls your case.",
+        "Use My Medicaid to review eligibility status and update contact information. Do not assume that a renewal is complete until the state confirms it.",
+        "Submit only the items requested, using the official method on the notice. Keep a copy and proof of submission.",
+        "If the deadline is close or the instructions are unclear, call 800-362-1504 or contact the district office handling your case."
+      ],
+      "cta": {
+        "text": "Open My Medicaid",
+        "href": "https://medicaidhcp.alabamaservices.org/Default.aspx?alias=medicaidhcp.alabamaservices.org/Recipient"
+      },
+      "extraCta": {
+        "text": "Find district offices",
+        "href": "https://medicaid.alabama.gov/content/10.0_contact/10.1_Medicaid_Contacts/10.1.1_Medicaid_Locations.aspx",
+        "secondary": true
+      }
+    },
+    "LAPSE_RESULT": {
+      "head": "Your next steps: missed renewal or ended coverage",
+      "steps": [
+        "Alabama's public FAQ says the response depends on how long ago coverage expired. If it was within the last month, contact your worker or call 800-362-1504 and ask whether the record can be updated.",
+        "The same FAQ says that if coverage lapsed more than 6–8 weeks ago, you may need to reapply. Confirm your specific timeline with the agency; do not rely on this general FAQ in place of your notice.",
+        "If you reapply, use the official application portal and keep the submission confirmation.",
+        "If you believe the state ended coverage incorrectly, read the appeal instructions and act within the deadline on the notice."
+      ],
+      "cta": {
+        "text": "Alabama Medicaid eligibility FAQ",
+        "href": "https://medicaid.alabama.gov/content/9.0_Resources/9.5_FAQ_Pages/9.5.5_FAQ_Other_Eligibility.aspx"
+      },
+      "extraCta": {
+        "text": "Apply / review program categories",
+        "href": "https://medicaid.alabama.gov/content/3.0_Apply/default.aspx",
+        "secondary": true
+      }
+    },
+    "UPDATE_RESULT": {
+      "head": "Your next steps: update contact or household information",
+      "steps": [
+        "Use My Medicaid to change personal information and check eligibility status. The portal requires an email address to register.",
+        "Alabama also lists Form 295 and district-office / recipient call-center routes for certain updates. Follow the instructions that apply to your eligibility group.",
+        "If you receive SSI, Alabama's address guidance says to update your address with Social Security as well.",
+        "Call 800-362-1504 if you need help confirming that the change was received."
+      ],
+      "cta": {
+        "text": "My Medicaid portal",
+        "href": "https://medicaidhcp.alabamaservices.org/Default.aspx?alias=medicaidhcp.alabamaservices.org/Recipient"
+      },
+      "extraCta": {
+        "text": "Alabama address update instructions",
+        "href": "https://medicaid.alabama.gov/content/11.0_Recipient/11.10_Update_Address.aspx",
+        "secondary": true
+      }
+    },
+    "STATUS_RESULT": {
+      "head": "Your next steps: verify current coverage",
+      "steps": [
+        "Create or sign in to My Medicaid to check eligibility status and view available account information.",
+        "If you cannot access the portal, call the Recipient Call Center at 800-362-1504, Monday–Friday, 8 a.m.–4:30 p.m.",
+        "For an upcoming appointment, ask the provider to verify eligibility through its approved provider tools; a printed card alone may not show current status.",
+        "If the portal and provider response differ, ask Alabama Medicaid which eligibility record and effective dates control."
+      ],
+      "cta": {
+        "text": "Open My Medicaid",
+        "href": "https://medicaidhcp.alabamaservices.org/Default.aspx?alias=medicaidhcp.alabamaservices.org/Recipient"
+      },
+      "extraCta": {
+        "text": "Recipient contacts",
+        "href": "https://medicaid.alabama.gov/content/10.0_contact/10.2_Applicant_Contacts.aspx",
+        "secondary": true
+      }
+    },
+    "MEMBER_CLAIM_RESULT": {
+      "head": "Your next steps: bill, pharmacy or claim question",
+      "steps": [
+        "Ask the provider or pharmacy for the claim date, service description and the exact denial or rejection reason. Do not share those details in this public guide.",
+        "If the service was covered, ask the provider whether the claim was submitted to the correct Alabama Medicaid payer and whether eligibility and authorization were verified for the date of service.",
+        "For member coverage questions call 800-362-1504. Pharmacy prior authorization / overrides: 800-748-0130, extension 2020.",
+        "If you receive a bill, ask the provider to explain whether it is a Medicaid-covered service, a copayment or a noncovered service before paying."
+      ],
+      "cta": {
+        "text": "Alabama Medicaid contact directory",
+        "href": "https://medicaid.alabama.gov/content/10.0_contact/10.1_Medicaid_Contacts.aspx"
+      }
+    },
+    "APPEAL_RESULT": {
+      "head": "Your next steps: challenge an eligibility decision",
+      "steps": [
+        "Read the notice and locate the appeal / fair-hearing instructions. The type of decision and the agency that made it can affect the correct review route.",
+        "Alabama Medicaid lists Fair Hearings at 334-242-5741. Ask which deadline applies to your notice, where the request must be filed and whether continued benefits can be requested.",
+        "The state Form 248 fair-hearing request form states a 60-day filing period after the effective date of the original agency action; it also describes a shorter 10-day window for continued benefits in specified termination or liability situations. Confirm current rules and your notice before relying on these periods.",
+        "Keep the notice, appeal request and proof of delivery. If another agency made the decision, follow that agency's appeal instructions."
+      ],
+      "cta": {
+        "text": "Alabama Medicaid Fair Hearings and contacts",
+        "href": "https://medicaid.alabama.gov/content/10.0_contact/10.1_Medicaid_Contacts.aspx"
+      },
+      "extraCta": {
+        "text": "Review Form 248",
+        "href": "https://medicaid.alabama.gov/documents/9.0_Resources/9.4_Forms_Library/9.4.12_Legal_Forms/9.4.12_Form_248_Fair_Hearings.pdf",
+        "secondary": true
+      }
+    },
+    "DUAL_RESULT": {
+      "head": "Your next steps: Medicare and full Medicaid coordination",
+      "steps": [
+        "Ask Alabama Medicaid to confirm whether you have full Medicaid or a Medicare Savings Program only. These categories provide different benefits.",
+        "If you have QMB, tell Medicare providers and pharmacies that you have QMB. Federal protections generally prohibit billing QMB members for Medicare deductibles, coinsurance and copayments for Medicare-covered services.",
+        "If you are enrolled in a Medicare Advantage or D-SNP plan, contact the plan and Alabama Medicaid to confirm network, Medicaid MCO / primary care arrangements and which payer handles each service.",
+        "For Medicare Savings Program questions call 800-362-1504."
+      ],
+      "cta": {
+        "text": "Alabama Medicare Savings Program information",
+        "href": "https://medicaid.alabama.gov/content/3.0_Apply/3.2.6_Help_Paying_for_Medicare.aspx"
+      }
+    },
+    "WAIVER_RESULT": {
+      "head": "Your next steps: Alabama HCBS waiver inquiry",
+      "steps": [
+        "Alabama lists multiple waivers, including Elderly & Disabled, SAIL, Intellectual Disabilities, Alabama Community Transition, Technology Assisted and Living at Home.",
+        "Ask the relevant waiver program about level-of-care criteria, financial eligibility, current slot availability, waiting-list process, assessment steps and covered services.",
+        "Ask whether the individual should also apply for aged/blind/disabled Medicaid or another category. A waiver inquiry does not itself establish Medicaid eligibility.",
+        "Start with Alabama Medicaid's HCBS waiver page and call 800-362-1504 for routing."
+      ],
+      "cta": {
+        "text": "Alabama HCBS waiver information",
+        "href": "https://medicaid.alabama.gov/content/3.0_Apply/3.2.Qualifying/3.2.7_Home_and_Community_Based_Waivers.aspx"
+      },
+      "extraCta": {
+        "text": "Medicaid contacts and district offices",
+        "href": "https://medicaid.alabama.gov/content/10.0_contact/10.1_Medicaid_Contacts.aspx",
+        "secondary": true
+      }
+    },
+    "LTSS_CONTACT_RESULT": {
+      "head": "Your next steps: identify the right long-term-care route",
+      "steps": [
+        "Ask the Alabama Medicaid eligibility worker whether the need is institutional nursing-home Medicaid or a Home- and Community-Based Services waiver.",
+        "Ask who conducts the functional / level-of-care assessment, what financial documents are required, whether a waiver slot is available and how to request a status update.",
+        "If the person is already receiving services, ask the case manager which program and waiver authority currently supports those services.",
+        "Call 800-362-1504 and ask to be routed to the appropriate elderly/disabled or long-term-care eligibility unit."
+      ],
+      "cta": {
+        "text": "Alabama Medicaid eligibility and waiver information",
+        "href": "https://medicaid.alabama.gov/content/3.0_Apply/3.2_Qualifying.aspx"
+      }
+    },
+    "FQHC_RESULT": {
+      "head": "Your next steps: Alabama FQHC / RHC operations",
+      "steps": [
+        "Use Alabama Medicaid Provider Billing Manual Chapter 16 (FQHCs) and the current RHC chapter as the controlling operational references. The April 2026 FQHC chapter describes an all-inclusive encounter rate for FQHC services and satellite centers.",
+        "The FQHC manual says FQHC procedure codes generally do not require prior authorization; services outside those codes may require PA. For recipients enrolled in ACHN, check Chapter 40 to determine whether a PCP referral is required.",
+        "For a change-in-scope request, the FQHC chapter describes a submission to the Managed Care Operations Division and a deadline no later than 180 days after fiscal-year end, with a narrative, current HRSA Forms 5A/5B/5C as applicable, Notice of Award where applicable and a Medicaid cost report.",
+        "Provider Assistance Center: 800-688-7989. Provider enrollment: 888-223-3630. Provider manuals and current updates are on the official provider page."
+      ],
+      "cta": {
+        "text": "FQHC program and provider manual",
+        "href": "https://medicaid.alabama.gov/content/4.0_programs/4.4_Medical_Facilities/4.4.3_FQHCs.aspx"
+      },
+      "extraCta": {
+        "text": "Current Alabama provider manuals",
+        "href": "https://medicaid.alabama.gov/content/7.0_Providers/7.6_Manuals.aspx",
+        "secondary": true
+      }
+    },
+    "CLINIC_ELIGIBILITY_RESULT": {
+      "head": "Your next steps: clinic intake and eligibility verification",
+      "steps": [
+        "Use the provider's approved eligibility verification workflow before service and again when required by clinic policy. Do not rely solely on a patient's physical Medicaid card.",
+        "For member-facing assistance, direct the person to My Medicaid to check application / eligibility status, update information or request a replacement card.",
+        "For a member's eligibility case, use the Recipient Call Center at 800-362-1504 or the district office serving the member's county.",
+        "Keep patient-level details inside approved clinic systems; this public navigation guide is not an eligibility transaction or case-management record."
+      ],
+      "cta": {
+        "text": "My Medicaid recipient portal",
+        "href": "https://medicaidhcp.alabamaservices.org/Default.aspx?alias=medicaidhcp.alabamaservices.org/Recipient"
+      },
+      "extraCta": {
+        "text": "Provider contact directory",
+        "href": "https://medicaid.alabama.gov/content/10.0_Contact/10.3_Provider_Contacts.aspx",
+        "secondary": true
+      }
+    },
+    "ACHN_RESULT": {
+      "head": "Your next steps: ACHN and PCP referral workflow",
+      "steps": [
+        "Review the current Alabama Medicaid ACHN provider manual, including member attribution, PCP referral requirements, referral exceptions and provider responsibilities.",
+        "The FQHC manual directs providers to Chapter 40 to determine whether services for an ACHN-enrolled recipient require a referral from the PCP.",
+        "The October 2026 ACHN manual states FQHCs and RHCs are excluded from the higher ACHN participation rate because they continue to receive encounter rates; it describes separate bonus-payment treatment.",
+        "For an individual referral or attribution issue, contact the assigned ACHN / PCP group and Provider Assistance Center at 800-688-7989."
+      ],
+      "cta": {
+        "text": "Current ACHN provider manual",
+        "href": "https://medicaid.alabama.gov/content/7.0_Providers/7.6_Manuals.aspx"
+      },
+      "extraCta": {
+        "text": "Alabama provider contacts",
+        "href": "https://medicaid.alabama.gov/content/10.0_Contact/10.3_Provider_Contacts.aspx",
+        "secondary": true
+      }
+    },
+    "CLAIMS_RESULT": {
+      "head": "Your next steps: claims, denials and remittance",
+      "steps": [
+        "Identify the claim type, date of service, billing provider NPI, taxonomy, authorization/referral status and exact EOB / remittance reason inside your secure billing system.",
+        "Check the current Alabama Provider Billing Manual chapter for the service type, timely filing, coding, modifiers, attachments, crossover and adjustment instructions. Alabama advises providers to review manuals periodically.",
+        "Provider Assistance Center: 800-688-7989. Electronic Media Claims Helpdesk: 800-456-1242. Provider Relations: 855-523-9170 plus the six-digit extension.",
+        "For claims-related mail, Alabama lists Gainwell Technologies, P.O. Box 244032, Montgomery, AL 36124. Verify the correct address and claim form in the current manual before mailing."
+      ],
+      "cta": {
+        "text": "Alabama provider manuals",
+        "href": "https://medicaid.alabama.gov/content/7.0_Providers/7.6_Manuals.aspx"
+      },
+      "extraCta": {
+        "text": "Provider contacts and mailing details",
+        "href": "https://medicaid.alabama.gov/content/10.0_Contact/10.3_Provider_Contacts.aspx",
+        "secondary": true
+      }
+    },
+    "PA_RESULT": {
+      "head": "Your next steps: Alabama medical prior authorization",
+      "steps": [
+        "Check whether the service / procedure code requires prior authorization and whether a referral is also required. An approved PA does not override NCCI edits.",
+        "Effective January 1, 2026, Alabama says standard medical (non-pharmacy) PA requests are to be decided within seven calendar days and expedited requests within 72 hours when urgent clinical conditions justify expedited handling and required documentation is included.",
+        "When additional documentation is requested, Alabama's provider alert gives providers up to 14 calendar days to submit it; missing documentation can result in denial.",
+        "Medical / DME PA: Acentra Health 800-426-7259. Pharmacy PA / overrides: 800-748-0130. Review the current manual and portal instructions before submission."
+      ],
+      "cta": {
+        "text": "Alabama prior authorization program",
+        "href": "https://medicaid.alabama.gov/content/7.0_Providers/7.7_Prior_Authorization.aspx"
+      },
+      "extraCta": {
+        "text": "PA timelines and metrics",
+        "href": "https://medicaid.alabama.gov/content/2.0_Newsroom/2.9_CMS_Required_Reports/2.9.1_Prior_Authorization_Metrics.aspx",
+        "secondary": true
+      }
+    },
+    "PROVIDER_ENROLLMENT_RESULT": {
+      "head": "Your next steps: provider enrollment and support",
+      "steps": [
+        "For provider enrollment, Alabama lists Gainwell Technologies at 888-223-3630.",
+        "For general provider assistance, claims status, billing procedures and remittance questions, call 800-688-7989.",
+        "For electronic claim transmission support, call 800-456-1242. Provider Relations: 855-523-9170 plus the six-digit extension for the assigned representative.",
+        "Gainwell Technologies lists its main address as 301 Technacenter Drive, Montgomery, AL 36117. Claims-related mail uses P.O. Box 244032, Montgomery, AL 36124; verify the correct destination for the specific submission."
+      ],
+      "cta": {
+        "text": "Alabama provider contacts",
+        "href": "https://medicaid.alabama.gov/content/10.0_Contact/10.3_Provider_Contacts.aspx"
+      }
+    },
+    "CROSSOVER_RESULT": {
+      "head": "Your next steps: Medicare crossover and dual-eligible claims",
+      "steps": [
+        "Confirm whether the member has full Medicaid or a Medicare Savings Program only, and identify Original Medicare versus Medicare Advantage coverage.",
+        "For FQHCs, Alabama's April 2026 manual says Medicaid pays Medicare coinsurance up to the Medicaid-established encounter rate. Confirm the applicable FQHC claim instructions and crossover edits in the current manual.",
+        "Use the correct Medicare crossover process and claim form for the claim type. Check the current billing manual for electronic submission, exceptions and required attachments.",
+        "Provider Assistance Center: 800-688-7989. Claims-related mailing address: P.O. Box 244032, Montgomery, AL 36124."
+      ],
+      "cta": {
+        "text": "Alabama provider billing manuals",
+        "href": "https://medicaid.alabama.gov/content/7.0_Providers/7.6_Manuals.aspx"
+      }
+    },
+    "WORK_MEMBER_RESULT": {
+      "head": "Your next steps: member preparation for the federal rule",
+      "steps": [
+        "The federal rule generally concerns certain non-pregnant adults ages 19–64 who are not entitled to or enrolled in Medicare and are in specified Medicaid eligibility groups. Other exclusions and exceptions apply.",
+        "CMS describes qualifying activities including work, approved work programs, community service and at least half-time education; the general standard is 80 hours monthly or the specified earnings threshold. Do not assume your group is subject without state confirmation.",
+        "Read every Alabama Medicaid notice. Ask the state whether your eligibility group is covered, what it has already verified, which exceptions apply and how to submit proof.",
+        "CMS announced an optional hold-harmless transition through June 30, 2027. This does not mean you should ignore notices or skip renewals. Keep contact details current and respond by the notice deadline."
+      ],
+      "cta": {
+        "text": "CMS community-engagement rule overview",
+        "href": "https://www.cms.gov/newsroom/fact-sheets/medicaid-community-engagement-requirement-certain-individuals-interim-final-rule-comment-period-cms"
+      },
+      "extraCta": {
+        "text": "Alabama Medicaid recipient contacts",
+        "href": "https://medicaid.alabama.gov/content/10.0_contact/10.1_Medicaid_Contacts.aspx",
+        "secondary": true
+      }
+    },
+    "WORK_CLINIC_RESULT": {
+      "head": "Your next steps: clinic readiness checklist",
+      "steps": [
+        "Do not assume every Medicaid patient is subject. The federal rule applies to defined groups and exceptions; verify the person's eligibility group and official notice before advising action.",
+        "Create a non-PHI workflow to help staff identify notices, explain official proof routes, document a referral to a benefits navigator and remind members to meet notice deadlines.",
+        "Train staff to distinguish federal community-engagement requirements from Alabama's existing eligibility and renewal rules. Do not promise an exemption or eligibility outcome.",
+        "Use CMS guidance and Alabama Medicaid updates as the policy sources; route member-specific questions to 800-362-1504."
+      ],
+      "cta": {
+        "text": "CMS rule overview",
+        "href": "https://www.cms.gov/newsroom/fact-sheets/medicaid-community-engagement-requirement-certain-individuals-interim-final-rule-comment-period-cms"
+      },
+      "extraCta": {
+        "text": "Alabama Medicaid notices and contacts",
+        "href": "https://medicaid.alabama.gov/",
+        "secondary": true
+      }
+    },
+    "WORK_STATUS_RESULT": {
+      "head": "Your next steps: verify Alabama's implementation status",
+      "steps": [
+        "Federal CMS guidance establishes the general requirement and implementation deadline, but state operational details, exclusions and any transition election must be confirmed from current Alabama notices.",
+        "Do not infer Alabama's launch or enforcement date from another state's status page. Check Alabama Medicaid alerts and CMS state implementation guidance before giving members a state-specific deadline.",
+        "If you are affected, follow the date and instructions in your own official notice. If no notice has arrived, do not assume you are exempt or that no action is required.",
+        "For an Alabama member's case, call 800-362-1504. For policy and provider questions, use the Alabama Medicaid contact directory."
+      ],
+      "cta": {
+        "text": "Alabama Medicaid official website",
+        "href": "https://medicaid.alabama.gov/"
+      },
+      "extraCta": {
+        "text": "CMS federal rule overview",
+        "href": "https://www.cms.gov/newsroom/fact-sheets/medicaid-community-engagement-requirement-certain-individuals-interim-final-rule-comment-period-cms",
+        "secondary": true
+      }
+    },
+    "SNAP_RESULT": {
+      "head": "Your next steps: Alabama SNAP / food assistance",
+      "steps": [
+        "SNAP is administered separately from Alabama Medicaid. Medicaid approval does not automatically approve SNAP.",
+        "Start with the Alabama Department of Human Resources (DHR) official benefits and county office resources. Review application, interview and verification instructions from DHR.",
+        "Keep the DHR case number and all notices. Use the deadline on the SNAP notice, not a Medicaid deadline.",
+        "If a clinic is referring a patient, provide the official DHR route and offer a warm handoff to a local benefits navigator."
+      ],
+      "cta": {
+        "text": "Alabama Department of Human Resources",
+        "href": "https://dhr.alabama.gov/"
+      }
+    },
+    "HOUSING_RESULT": {
+      "head": "Your next steps: public housing and Housing Choice Voucher",
+      "steps": [
+        "Housing Choice Vouchers and public housing are administered by local Public Housing Agencies (PHAs), not Alabama Medicaid.",
+        "Use HUD's official PHA directory to identify the authority serving the person's city or county. Ask whether its waitlist is open, how to apply and how it handles reasonable accommodations.",
+        "Keep application confirmation and update contact details with each housing authority. Waitlist rules and deadlines vary by PHA.",
+        "Do not assume a Medicaid or SNAP application creates a housing application."
+      ],
+      "cta": {
+        "text": "HUD Public Housing Agency directory",
+        "href": "https://www.hud.gov/program_offices/public_indian_housing/pha/contacts"
+      }
+    },
+    "VA_RESULT": {
+      "head": "Your next steps: Veterans health care and benefits",
+      "steps": [
+        "VA health care enrollment and VA benefits are administered by the U.S. Department of Veterans Affairs, separately from Alabama Medicaid.",
+        "Use VA.gov to review health-care eligibility, disability compensation, pension and other benefit pathways. A Veteran may have both VA and Medicaid coverage, but the programs have different rules.",
+        "For health-care enrollment, use the VA's official application and contact routes. For urgent crisis support, use the Veterans Crisis Line rather than a general benefits referral.",
+        "A clinic navigator can offer a referral to an accredited Veterans Service Organization or VA-accredited representative for claims assistance."
+      ],
+      "cta": {
+        "text": "U.S. Department of Veterans Affairs",
+        "href": "https://www.va.gov/"
+      }
+    }
+  }
+}
