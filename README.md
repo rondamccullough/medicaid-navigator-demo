@@ -67,7 +67,7 @@ The project is configured for Netlify static hosting. The production branch is `
 ## State routing
 
 - Maryland remains the default experience at `/`; its existing policy/navigation content remains in the root application.
-- South Carolina loads as a parallel module at `/sc` or `/?state=sc`.
+- South Carolina loads as a parallel module at `/sc` or `/?state=sc`.\n- Alabama loads as a separate state experience at `/al`; its navigation content is stored in `data/al/rules.json`, with a separate Spanish-language interface file at `data/al/locales/es.json` and official source register at `data/al/SOURCES.md`. Maryland at `/` and South Carolina at `/sc` remain separate and unchanged.
 - South Carolina content is stored separately in `data/sc/rules.json`, `data/sc/locales/en.json`, and `data/sc/locales/es.json`.
 - The repository did not contain a `data/md/` JSON module before this work; the existing Maryland rules and localization are embedded in the root `index.html`. They were not copied, moved, or rewritten as part of the SC module.
 - Netlify's existing catch-all rewrite serves `index.html` for `/sc`; no redirect or rewrite change was needed.

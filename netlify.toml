@@ -1,13 +1,13 @@
 [functions]
   directory = "netlify/functions"
 
-# Keep the generic South Carolina demo available at /sc.
+# Serve the dedicated South Carolina experience at /sc; keep the Maryland/FQHC homepage at /
 [[redirects]]
   from = "/sc"
   to = "/sc/index.html"
   status = 200
 
-# Serve index.html for clinic slugs like /chase-brexton (real files and functions still win).
+# Serve index.html for clinic slugs like /chase-brexton (real files and functions still win)
 [[redirects]]
   from = "/*"
   to = "/index.html"
