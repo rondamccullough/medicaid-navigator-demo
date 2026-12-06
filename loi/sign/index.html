@@ -1,0 +1,45 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#102b3f"><title>Letter of Interest | Radiant Motive Navigator</title>
+<style>
+:root{--navy:#102b3f;--teal:#147d78;--gold:#d89d43;--ink:#24313d;--muted:#5d6b78;--line:#d9e1e7}*{box-sizing:border-box}
+body{margin:0;background:#f2f5f7;color:var(--ink);font:16px/1.6 Inter,system-ui,Arial,sans-serif}
+header{background:var(--navy);color:#fff;padding:28px 20px;border-bottom:4px solid var(--gold)}.head,main,footer{max-width:850px;margin:auto}.brand{font-size:13px;letter-spacing:.14em;font-weight:800;color:#b9d9df}h1{font-size:clamp(28px,4vw,38px);margin:10px 0}
+main{padding:24px 16px 48px}.sheet{background:#fff;border:1px solid var(--line);border-radius:12px;padding:clamp(20px,4vw,40px);box-shadow:0 5px 22px #17324d0d}.notice{background:#eaf4f3;border-left:5px solid var(--teal);padding:14px 16px;border-radius:5px;margin-bottom:18px}
+h2{color:var(--navy);font-size:21px}h3{color:var(--navy);font-size:16px;margin:22px 0 5px}
+label{display:block;font-weight:700;font-size:13px;margin:15px 0 6px}input[type=text],input[type=email]{width:100%;min-height:46px;border:1px solid #cbd7df;border-radius:7px;padding:10px 12px;font:inherit}
+.check{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:13px;color:#465765}.check input{margin-top:5px}
+button{background:var(--teal);color:white;border:0;border-radius:7px;padding:13px 18px;font-size:15px;font-weight:800;cursor:pointer;margin-top:16px}button:disabled{opacity:.5}
+.status{margin-top:14px;font-size:13px;color:#6b4d1d;background:#fff6e8;padding:12px;border-radius:8px}.status.ok{background:#eaf7f4;color:#17574f}
+footer{padding:0 20px 30px;color:var(--muted);font-size:12px}
+</style></head><body>
+<header><div class="head"><div class="brand">RADIANT MOTIVE LLC · RADIANT MOTIVE NAVIGATOR</div><h1>Nonbinding Letter of Interest</h1><div>Organizational evaluation acknowledgment</div></div></header>
+<main><section class="sheet">
+<div class="notice"><strong>Purpose:</strong> This document records interest in further exploratory discussion only. It is not a purchase order, contract, pilot agreement, endorsement, or commitment to use or pay for the Navigator.</div>
+<h2>Exploratory interest in reviewing Radiant Motive Navigator</h2>
+<p>Radiant Motive Navigator is a non-clinical, browser-based navigation guide designed to organize public healthcare and public-benefit information into clear steps and direct individuals to official resources and enrollment assistance.</p>
+<p>The current demonstration is an evaluation preview. It does not determine eligibility, diagnose medical conditions, certify exemptions, submit applications or documents, access patient accounts, or replace official agencies or clinic staff.</p>
+<h3>Nonbinding acknowledgment</h3>
+<p>By signing below, the representative confirms only that the organization is open to further exploratory discussion with Radiant Motive LLC. This acknowledgment does not require a purchase, payment, pilot, deployment, staff time, data sharing, integration, or operational support. Any future evaluation or deployment requires separate written agreements and the organization's applicable legal, privacy, security, compliance, and procurement review.</p>
+<p>Either party may end exploratory discussions at any time. Neither party may use the other's name or logo publicly without separate written permission.</p>
+<form id="signForm" method="post" target="rmnSignFrame">
+<input type="hidden" name="action" value="signLOI"><input type="hidden" name="token" id="token">
+<label for="organization">Organization</label><input id="organization" name="organization" type="text" maxlength="120" required>
+<label for="signer">Authorized representative — printed name</label><input id="signer" name="signer_name" type="text" maxlength="100" required>
+<label for="title">Title</label><input id="title" name="signer_title" type="text" maxlength="100" required>
+<label for="signerEmail">Work email</label><input id="signerEmail" name="signer_email" type="email" maxlength="180" required>
+<label class="check"><input type="checkbox" name="electronic_signature_consent" value="yes" required><span>I intend my typed name to serve as my electronic signature for this nonbinding acknowledgment. I understand that this is not a contract, purchase commitment, or agreement to proceed with a pilot or paid license.</span></label>
+<button id="signBtn" type="submit" disabled>Submit signed nonbinding acknowledgment</button>
+<div class="status" id="status">The signature page must be connected to the evaluation system before it can accept a signature.</div>
+</form><iframe name="rmnSignFrame" title="Signature submission response" style="width:0;height:0;border:0;position:absolute"></iframe>
+</section></main>
+<footer>Radiant Motive LLC · Contact@radiantmotivenavigator.com<br>Do not enter patient information, Medicaid identifiers, diagnoses, or other sensitive personal information.</footer>
+<script>
+(function(){
+var ENDPOINT='https://script.google.com/macros/s/AKfycbycFtyMMTmeB7x354T3W45y5GGOnjd1NK4q9xw4OufGvI4Te6YX9pGEbowwO6y53q85WA/exec'; // Paste the same deployed Google Apps Script Web App URL used by the evaluation form.
+var params=new URLSearchParams(location.search),token=params.get('token')||'',form=document.getElementById('signForm'),btn=document.getElementById('signBtn'),status=document.getElementById('status'),submitted=false;
+document.getElementById('token').value=token;
+if(ENDPOINT&&token){form.action=ENDPOINT;btn.disabled=false;status.textContent='Review the acknowledgment and submit only if you are authorized to sign for the organization.';}
+else if(!token){status.textContent='This invitation link is incomplete. Please use the unique link in your evaluation invitation email.';}
+form.addEventListener('submit',function(e){if(!ENDPOINT||!token||submitted){e.preventDefault();return;}submitted=true;btn.disabled=true;btn.textContent='Submitting…';status.textContent='Recording your acknowledgment…';});
+window.addEventListener('message',function(e){if(!e.data||e.data.type!=='RMN_LOI_SIGNED')return;status.className='status ok';status.textContent='Your nonbinding acknowledgment has been received. A PDF copy will be sent to your work email.';btn.textContent='Acknowledgment received';});
+})();
+</script></body></html>

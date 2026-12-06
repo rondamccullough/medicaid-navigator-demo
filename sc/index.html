@@ -15,7 +15,7 @@
 <style>
 :root{color-scheme:dark;--navy:#102b3f;--deep:#0b1d2d;--panel:#142c40;--panel2:#1b3449;--gold:#d89d43;--teal:#2dd4bf;--text:#f8fafc;--muted:#b8c7d5;--line:#355066}
 *{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#0b1d2d,#102b3f 55%,#0d2537);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.55}
-.shell{max-width:900px;margin:0 auto;padding:24px 16px 48px}.top{background:var(--navy);border:1px solid var(--gold);border-radius:18px;padding:22px;box-shadow:0 18px 40px #0004}
+.shell{max-width:900px;margin:0 auto;padding:24px 16px 100px}.top{background:var(--navy);border:1px solid var(--gold);border-radius:18px;padding:22px;box-shadow:0 18px 40px #0004}
 .brand{font-weight:900;letter-spacing:.11em;font-size:clamp(20px,4vw,27px)}.brand strong{color:var(--gold)}.subbrand{color:var(--teal);font-size:11px;font-weight:800;letter-spacing:.18em;margin-top:4px}
 .topline{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}.languages{display:flex;gap:8px;flex-wrap:wrap}.pill,.lang{display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:999px;padding:8px 13px;color:var(--text);background:#0d2234;text-decoration:none;font-size:13px;cursor:pointer}.lang[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#062b2a;font-weight:800}
 .tagline{margin:18px 0 0;color:#e5edf4;font-size:14px}.notice{margin:16px 0 20px;padding:15px 17px;border:1px solid #4e718b;border-left:4px solid var(--gold);border-radius:12px;background:#102a43;color:#e6edf4;font-size:14px}.notice summary{font-weight:800;cursor:pointer;color:#fff}.notice details>div{padding-top:10px}
@@ -27,7 +27,8 @@ h1{font-size:clamp(23px,4.5vw,34px);line-height:1.2;margin:10px 0;color:#fff}#su
 .privacy{margin:18px 2px;color:#aab9c7;font-size:12px}.foot{border-top:1px solid var(--line);margin-top:28px;padding-top:18px;color:#9fb0bf;font-size:12px}.foot a{color:var(--teal)}.error{background:#431f27;border:1px solid #a34d5d;padding:15px;border-radius:10px;color:#ffe5e9}
 @media(max-width:540px){.shell{padding:14px 12px 32px}.top{padding:17px}.topline{display:block}.languages{margin-top:15px}.option{font-size:14px}}
 @media print{body{background:#fff;color:#111}.top,.notice,.help,.privacy,.foot,.back,.languages{display:none!important}.shell{max-width:none;padding:0}.card,.answer{background:#fff;color:#111;border:1px solid #aaa;box-shadow:none}.answer h2,.answer li{color:#111}.cta{display:none}}
-</style>
+
+.rmn-eval-bar{position:fixed;z-index:9999;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap:wrap;padding:12px 18px;background:#102b3f;border-top:2px solid #d89d43;box-shadow:0 -8px 28px rgba(0,0,0,.22);color:#f8fafc;font:14px/1.4 Arial,sans-serif}.rmn-eval-bar strong{color:#fff}.rmn-eval-bar a{display:inline-block;background:#2dd4bf;color:#082f2e;text-decoration:none;font-weight:800;border-radius:7px;padding:10px 16px}@media(max-width:520px){.rmn-eval-bar{gap:7px;padding:9px 12px;font-size:12px}.rmn-eval-bar a{padding:8px 12px}}</style>
 </head>
 <body>
 <div class="shell">
@@ -64,6 +65,7 @@ h1{font-size:clamp(23px,4.5vw,34px);line-height:1.2;margin:10px 0;color:#fff}#su
   </div>
 </main>
 <p class="privacy" id="privacy">Privacy: This public demonstration does not request or store names, Medicaid IDs, diagnoses, bills, documents, or patient-level information. Do not enter personal or protected health information.</p>
+<div class="rmn-eval-bar" role="region" aria-label="Organization evaluation"><strong>For clinics and healthcare organizations</strong><a href="/onboarding/">Request a 14-day evaluation</a></div>
 <footer class="foot">
   <strong>Radiant Motive Navigator</strong> • South Carolina coverage navigation • General information only.
   This guide does not determine eligibility, submit applications, interpret an individual's case, or replace SCDHHS, CMS, Medicare, a plan, or a qualified counselor. Confirm current rules, notices, and deadlines with the responsible agency. South Carolina determines Healthy Connections eligibility.
