@@ -763,6 +763,77 @@
         "href": "https://www.scdhhs.gov/members/where-go-help",
         "text": "Encontrar ayuda oficial para miembros de Healthy Connections"
       }
+    },
+    "SC_WORK_REQUIREMENT_SC_RESULT": {
+      "head": "CMS indica que el nuevo requisito federal de Medicaid de 80 horas no se aplica a la cobertura regular de South Carolina Healthy Connections.",
+      "steps": [
+        "Según la guía específica de CMS para South Carolina, el requisito federal de participación comunitaria de 2027 no crea una nueva condición de 80 horas para los beneficios actuales de South Carolina Healthy Connections.",
+        "Esto es independiente de Palmetto Pathways to Independence, una propuesta de exención de la Sección 1115 de South Carolina que crearía una nueva vía de cobertura para ciertos padres y familiares cuidadores e incluiría su propia condición propuesta de 80 horas. CMS clasifica la exención como Pendiente, sin fecha de aprobación ni de entrada en vigor.",
+        "Si está inscrito/a en Healthy Connections regular, continúe usando sus beneficios y siga las instrucciones vigentes de renovación, verificación y notificación de cambios. Informe a SCDHHS los cambios en ingresos, circunstancias del hogar o información de contacto.",
+        "Si cree que podría pertenecer al grupo propuesto para Palmetto Pathways, revise la información de esa propuesta por separado. No suponga que está vigente ni que sus reglas propuestas se aplican actualmente a usted."
+      ],
+      "cta": {
+        "href": "https://www.medicaid.gov/renew-info/sc",
+        "text": "Leer la actualización de CMS sobre South Carolina Healthy Connections"
+      },
+      "extraCta": {
+        "href": "https://www.scdhhs.gov/CEwaiver",
+        "text": "Leer sobre la propuesta separada de Palmetto Pathways"
+      }
+    },
+    "SC_WORK_REQUIREMENT_NOTICE_RESULT": {
+      "head": "Si recibió un aviso que menciona 80 horas, verifique qué agencia, programa y estado lo emitió antes de actuar.",
+      "steps": [
+        "La página de Medicaid de CMS específica para South Carolina indica actualmente que el nuevo requisito federal de participación comunitaria de 80 horas no se aplica a South Carolina Healthy Connections.",
+        "Lea el encabezado del aviso e identifique la agencia y el programa que lo emitieron. Un aviso sobre SNAP, el programa Medicaid de otro estado, servicios de empleo u otro beneficio puede tener reglas diferentes.",
+        "Si el aviso afirma que se requieren 80 horas para mantener South Carolina Healthy Connections, llame a Healthy Connections al 888-549-0820 o use la página oficial de ayuda de SCDHHS para confirmar qué significa el aviso.",
+        "No ignore el aviso. Cumpla cualquier otra fecha límite de renovación, verificación o respuesta que incluya. No ingrese detalles del aviso, números de Medicaid ni información personal en Navigator.",
+        "Hay dos asuntos distintos en South Carolina: CMS indica que el requisito federal de 2027 no se aplica a Healthy Connections regular; por separado, Palmetto Pathways es una propuesta estatal de exención pendiente con una condición propuesta de 80 horas para un grupo nuevo y limitado. Verifique qué programa menciona el aviso."
+      ],
+      "cta": {
+        "href": "https://www.scdhhs.gov/members/where-go-help",
+        "text": "Comunicarse con South Carolina Healthy Connections"
+      },
+      "extraCta": {
+        "href": "https://www.scdhhs.gov/CEwaiver",
+        "text": "Consultar la propuesta de Palmetto Pathways"
+      }
+    },
+    "SC_WORK_REQUIREMENT_OTHER_STATE_RESULT": {
+      "head": "La respuesta para South Carolina se aplica a la cobertura de South Carolina Healthy Connections, no automáticamente a la cobertura de Medicaid emitida por otro estado.",
+      "steps": [
+        "Si está inscrito/a en Medicaid de otro estado, comuníquese con la agencia de Medicaid del estado que administra su cobertura. Pregunte si su grupo de elegibilidad está sujeto al requisito federal de participación comunitaria.",
+        "La regla federal se aplica solo a poblaciones definidas, no a todas las personas inscritas en Medicaid. CMS describe las actividades calificadas y las exclusiones en su guía nacional.",
+        "Si se mudó, pregunte a ambas agencias estatales cómo informar el cambio de residencia y evitar una interrupción o una inscripción duplicada. No suponga que vivir en South Carolina cambia las reglas de la cobertura emitida por otro estado.",
+        "No ingrese números de Medicaid, avisos ni información personal en Navigator."
+      ],
+      "cta": {
+        "href": "https://www.medicaid.gov/renew-info/sc",
+        "text": "Leer la guía de CMS específica para South Carolina"
+      },
+      "extraCta": {
+        "href": "https://www.cms.gov/newsroom/fact-sheets/medicaid-community-engagement-requirement-certain-individuals-interim-final-rule-comment-period-cms",
+        "text": "Leer la descripción nacional de CMS sobre participación comunitaria"
+      }
+    },
+    "SC_WORK_REQUIREMENT_PALMETTO_RESULT": {
+      "head": "Palmetto Pathways propone una condición separada de 80 horas mensuales de participación comunitaria para una nueva vía limitada de cobertura. Todavía no está vigente.",
+      "steps": [
+        "ESTADO: South Carolina presentó la solicitud de exención de la Sección 1115 el 23 de junio de 2025. Al 23 de noviembre de 2026, CMS clasifica Palmetto Pathways to Independence como Pendiente, sin fecha de aprobación ni fecha de entrada en vigor. Hasta que CMS la apruebe y SCDHHS anuncie su implementación, la propuesta no es un requisito de cobertura activo.",
+        "A QUIÉNES CUBRIRÍA LA PROPUESTA: Adultos de 19 a 64 años que cumplan la definición de padre, madre o familiar cuidador (PCR) y tengan ingresos superiores al 67% y hasta el 95% del nivel federal de pobreza, con un descuento del 5% (efectivamente hasta el 100% del FPL). La solicitud indica que se consideraría a las personas para esta nueva vía solo si no son elegibles para otra categoría de Medicaid con beneficios completos y manifiestan que desean ser consideradas.",
+        "QUÉ ACTIVIDADES ENUMERA LA PROPUESTA COMO CALIFICADAS: La solicitud enumera empleo durante al menos 80 horas al mes; educación secundaria para adultos y capacitación vocacional calificadas; estudios superiores calificados para obtener un título o certificado; cumplimiento de los requisitos de búsqueda de empleo del seguro de desempleo durante las primeras 16 semanas de beneficios; cumplimiento de las normas de participación comunitaria de SNAP/TANF para participantes inscritos en ambos programas; y tratamiento médicamente necesario para trastornos por consumo de sustancias. También describe actividades adicionales para miembros de la Nación Catawba. La solicitud establece criterios específicos de participación para la educación y la capacitación; no debe interpretarse que todas las actividades enumeradas se cuentan simplemente hora por hora.",
+        "CUÁNDO SE EXIGIRÍAN LAS HORAS: La solicitud propone que la persona cumpla el requisito de actividad durante el mes anterior a la solicitud y continúe con actividades calificadas para mantener la inscripción. La propuesta también describe un límite de 11,400 participantes. Estos términos son propuestos y podrían cambiar durante la revisión federal o la planificación de implementación.",
+        "QUÉ NO SIGNIFICA: La propuesta es una nueva vía de cobertura limitada; la solicitud indica que no modificaría otros componentes del programa actual de Medicaid y CHIP de South Carolina. No significa que todos los miembros actuales de Healthy Connections deban comenzar a registrar 80 horas.",
+        "QUÉ HACER AHORA: No suspenda, cambie ni retrase acciones relacionadas con su cobertura actual debido a esta propuesta pendiente. Siga las instrucciones vigentes de renovación y notificación de cambios de Healthy Connections. Consulte la página oficial de SCDHHS sobre Palmetto Pathways y el estado de la exención en CMS antes de depender de cualquier regla de elegibilidad o actividad propuesta."
+      ],
+      "cta": {
+        "href": "https://www.scdhhs.gov/CEwaiver",
+        "text": "Leer la información oficial de SCDHHS sobre Palmetto Pathways"
+      },
+      "extraCta": {
+        "href": "https://www.medicaid.gov/medicaid/section-1115-demo/demonstration-and-waiver-list/182266",
+        "text": "Consultar el estado oficial de la exención en CMS"
+      }
     }
   }
 }
