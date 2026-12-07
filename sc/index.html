@@ -99,14 +99,16 @@ function nodeFor(id){
  // destination IDs from the canonical rules registry so every button
  // remains visible and navigable in either language.
  var merged=Object.assign({},base,translated);
- if(Array.isArray(translated.options)){
-   merged.options=translated.options.map(function(option,index){
-     var canonical=base.options && base.options[index];
-     if(typeof option==='string')return {text:option,next:canonical && canonical.next};
-     if(option && typeof option==='object')return Object.assign({},canonical||{},option,{next:option.next || (canonical && canonical.next)});
-     return canonical || option;
-   });
- }
+ // Keep the canonical route definitions authoritative. A locale may supply
+ // translated labels, but it must never remove the answer buttons or routes.
+ var canonicalOptions=Array.isArray(base.options)?base.options:[];
+ var translatedOptions=Array.isArray(translated.options)?translated.options:[];
+ merged.options=canonicalOptions.map(function(canonical,index){
+   var label=translatedOptions[index];
+   if(typeof label==='string')return {text:label,next:canonical.next};
+   if(label && typeof label==='object')return Object.assign({},canonical,label,{next:canonical.next});
+   return canonical;
+ });
  return merged;
 }
 function resultFor(id){var base=rules.results[id];if(!base)return null;if(language==='es' && es.results && es.results[id])return es.results[id];if(language==='es' && base.es)return base.es;return base}
@@ -126,7 +128,30 @@ function render(id,push){
  $('step').textContent=id==='WELCOME_SCREEN'?(language==='es'?'Comience aquí':'Start here'):(language==='es'?'Su siguiente paso':'Your next step');
  $('title').textContent=n.title||'';$('subtitle').textContent=n.subtitle||'';$('explanation').textContent=n.explanation||'';
  $('helpBox').textContent=n.help||'';$('helpBox').style.display='none';
- $('options').innerHTML='';(n.options||[]).forEach(function(o){var b=document.createElement('button');b.type='button';b.className='option';b.textContent=o.text;b.addEventListener('click',function(){render(o.next,true)});$('options').appendChild(b)});
+ $('options').innerHTML='';
+ // Always render from the canonical route list; translated text is optional.
+ // This prevents a missing/empty locale option array from creating a dead end.
+ var routeOptions=(rules.nodes[id] && Array.isArray(rules.nodes[id].options))?rules.nodes[id].options:[];
+ var displayOptions=Array.isArray(n.options)?n.options:[];
+ routeOptions.forEach(function(route,index){
+   var display=displayOptions[index];
+   var label=(display && typeof display==='object' && display.text)?display.text:
+             (typeof display==='string'?display:route.text);
+   if(!route.next || !label)return;
+   var b=document.createElement('button');b.type='button';b.className='option';
+   b.textContent=label;
+   b.addEventListener('click',function(){render(route.next,true)});
+   $('options').appendChild(b);
+ });
+ if(routeOptions.length && !$('options').children.length){
+   var fallback=document.createElement('p');fallback.className='error';
+   fallback.textContent=language==='es'?'No se pudieron mostrar las respuestas. Vuelva al inicio e inténtelo de nuevo.':'The answer choices could not be displayed. Return to the beginning and try again.';
+   $('options').appendChild(fallback);
+   var restart=document.createElement('button');restart.type='button';restart.className='option';
+   restart.textContent=language==='es'?'Volver al inicio':'Return to the beginning';
+   restart.addEventListener('click',function(){render('WELCOME_SCREEN',true)});
+   $('options').appendChild(restart);
+ }
  renderResult(id);
 
  var cta=document.getElementById('scClinicEvaluationCta');
