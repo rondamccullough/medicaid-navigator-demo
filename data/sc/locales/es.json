@@ -712,6 +712,57 @@
         "href": "https://www.scdhhs.gov/",
         "text": "Visit South Carolina DHHS"
       }
+    },
+    "SC_MANAGED_NO_LTSS_RESULT": {
+      "head": "Indicó que solo tiene Medicaid y que no recibe los servicios de atención a largo plazo mencionados.",
+      "steps": [
+        "Esta transición específica de la Fase II de South Carolina se refiere a ciertos servicios de exención basados en el hogar y la comunidad, atención en centros de enfermería y hospicio. Según su respuesta, es posible que esa transición no afecte los servicios que utiliza actualmente.",
+        "Para la cobertura regular de Healthy Connections Medicaid, revise su tarjeta de miembro o aviso oficial para identificar su organización de atención administrada (MCO), si está inscrito/a en una.",
+        "Para preguntas sobre servicios cubiertos, proveedores, referencias o un aviso del plan, comuníquese con la MCO usando el número de su tarjeta. Para preguntas sobre elegibilidad, inscripción o el estado de su caso, llame a Healthy Connections al 888-549-0820.",
+        "No cambie de plan ni suponga que un servicio está afectado por esta guía general. Siga cualquier aviso oficial y confirme su situación con SCDHHS o su plan."
+      ],
+      "cta": {
+        "href": "https://www.scdhhs.gov/members/where-go-help",
+        "text": "Encontrar ayuda oficial para miembros de Healthy Connections"
+      },
+      "extraCta": {
+        "href": "https://www.scdhhs.gov/members/managed-care-plan-information",
+        "text": "Consultar información de atención administrada de Medicaid"
+      }
+    },
+    "SC_MANAGED_LTSS_YES_RESULT": {
+      "head": "Indicó que recibe uno de los servicios de atención a largo plazo mencionados.",
+      "steps": [
+        "Su servicio podría estar relacionado con la transición planificada de la Fase II de South Carolina, que incluye ciertos servicios de exención, atención en centros de enfermería y hospicio.",
+        "SCDHHS ha indicado julio de 2027 como fecha objetivo para la Fase II. El calendario sigue sujeto a las aprobaciones necesarias y a la preparación operativa; no lo considere una fecha de transición personal confirmada.",
+        "Comuníquese con su administrador/a de casos y proveedor de servicios. Pregunte si su servicio específico está incluido, si recibirá un aviso individual y cómo se mantendrán la atención, los proveedores, las autorizaciones y los servicios.",
+        "No cambie de plan ni de proveedor basándose únicamente en esta guía. Siga los avisos oficiales y confirme los detalles con SCDHHS."
+      ],
+      "cta": {
+        "href": "https://www.scdhhs.gov/partners/managed-care/managed-care-initiatives/phase-ii-progress",
+        "text": "Consultar las actualizaciones oficiales de la Fase II de SCDHHS"
+      },
+      "extraCta": {
+        "href": "https://www.scdhhs.gov/members/where-go-help",
+        "text": "Encontrar ayuda oficial para miembros de Healthy Connections"
+      }
+    },
+    "SC_MANAGED_LTSS_UNSURE_RESULT": {
+      "head": "Si no está seguro/a de si sus servicios están incluidos, confirme con su administrador/a de casos o proveedor.",
+      "steps": [
+        "Los servicios relevantes para esta pregunta son Community Choices, las exenciones HIV/AIDS o Mechanical Ventilator Dependent; la atención en centros de enfermería; y el hospicio.",
+        "No necesita indicar un diagnóstico en esta guía. Comuníquese con su administrador/a de casos o proveedor y pregunte si el servicio que recibe pertenece a una de estas categorías.",
+        "SCDHHS ha indicado julio de 2027 como fecha objetivo para la Fase II, sujeto a aprobaciones y preparación operativa. Pregunte si hay algún aviso o medida oficial que se aplique a usted.",
+        "No cambie de plan ni de proveedor basándose únicamente en esta guía. Confirme su situación con su administrador/a de casos, plan o SCDHHS."
+      ],
+      "cta": {
+        "href": "https://www.scdhhs.gov/partners/managed-care/managed-care-initiatives/phase-ii-progress",
+        "text": "Consultar las actualizaciones oficiales de la Fase II de SCDHHS"
+      },
+      "extraCta": {
+        "href": "https://www.scdhhs.gov/members/where-go-help",
+        "text": "Encontrar ayuda oficial para miembros de Healthy Connections"
+      }
     }
   }
 }
