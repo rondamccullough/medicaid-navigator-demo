@@ -122,7 +122,25 @@ function renderResult(id){
  var print=document.createElement('button');print.type='button';print.className='cta secondary';print.textContent=language==='es'?'Imprimir o guardar esta lista':'Print or save this checklist';print.onclick=function(){window.print()};box.appendChild(print);
 }
 function render(id,push){
- var n=nodeFor(id);if(!n){$('options').innerHTML='';$('result').innerHTML='';return}
+ var n=nodeFor(id);
+ // Result destinations are separate screens, not content appended beneath the
+ // question that produced them. Hide the question chrome while a result is active.
+ var isResult=!!(rules.results && rules.results[id]);
+ $('title').style.display=isResult?'none':'';
+ $('subtitle').style.display=isResult?'none':'';
+ $('explanation').style.display=isResult?'none':'';
+ $('helpBtn').parentElement.style.display=isResult?'none':'';
+ $('options').style.display=isResult?'none':'';
+ $('result').style.display=isResult?'block':'';
+if(!n && isResult){
+   if(push!==false){if(id==='WELCOME_SCREEN')history=[];history.push(id)}
+   current=id;$('backBtn').hidden=history.length<2;
+   $('step').textContent=language==='es'?'Su orientación':'Your guidance';
+   $('options').innerHTML='';
+   renderResult(id);
+   return;
+ }
+ if(!n){$('options').innerHTML='';$('result').innerHTML='';return}
  if(push!==false){if(id==='WELCOME_SCREEN')history=[];history.push(id)}
  current=id;$('backBtn').hidden=history.length<2;
  $('step').textContent=id==='WELCOME_SCREEN'?(language==='es'?'Comience aquí':'Start here'):(language==='es'?'Su siguiente paso':'Your next step');
