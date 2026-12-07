@@ -85,7 +85,25 @@ function policy(){
   $('esBtn').setAttribute('aria-pressed',String(language==='es'));
   $('helpBtn').textContent=language==='es'?'💡 ¿Por qué me preguntan esto?':'💡 Why am I being asked this?';
 }
-function nodeFor(id){return language==='es' && es.nodes && es.nodes[id] ? es.nodes[id] : rules.nodes[id]}
+function nodeFor(id){
+ var base=rules.nodes[id];
+ if(language!=='es' || !es.nodes || !es.nodes[id])return base;
+ var translated=es.nodes[id];
+ if(!base)return translated;
+ // Spanish locale files store option labels as strings. Preserve the
+ // destination IDs from the canonical rules registry so every button
+ // remains visible and navigable in either language.
+ var merged=Object.assign({},base,translated);
+ if(Array.isArray(translated.options)){
+   merged.options=translated.options.map(function(option,index){
+     var canonical=base.options && base.options[index];
+     if(typeof option==='string')return {text:option,next:canonical && canonical.next};
+     if(option && typeof option==='object')return Object.assign({},canonical||{},option,{next:option.next || (canonical && canonical.next)});
+     return canonical || option;
+   });
+ }
+ return merged;
+}
 function resultFor(id){var base=rules.results[id];if(!base)return null;if(language==='es' && es.results && es.results[id])return es.results[id];if(language==='es' && base.es)return base.es;return base}
 function renderResult(id){
  var r=resultFor(id),box=$('result');box.innerHTML='';if(!r)return;
