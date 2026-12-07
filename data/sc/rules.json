@@ -126,15 +126,15 @@
       "options": [
         {
           "text": "Yes",
-          "next": "SC_MANAGED_RESULT"
+          "next": "SC_MANAGED_LTSS_YES_RESULT"
         },
         {
           "text": "No",
-          "next": "SC_MANAGED_RESULT"
+          "next": "SC_MANAGED_NO_LTSS_RESULT"
         },
         {
           "text": "Not sure",
-          "next": "SC_MANAGED_RESULT"
+          "next": "SC_MANAGED_LTSS_UNSURE_RESULT"
         }
       ]
     },
@@ -1416,6 +1416,57 @@
           "href": "https://www.medicaid.gov/medicaid/section-1115-demo/demonstration-and-waiver-list/182266",
           "text": "Consultar el estado oficial de la exención en CMS"
         }
+      }
+    },
+    "SC_MANAGED_NO_LTSS_RESULT": {
+      "head": "You indicated that you have Medicaid only and do not receive the listed long-term-care services.",
+      "steps": [
+        "This particular South Carolina Phase II transition concerns specified home- and community-based waiver services, nursing-facility care and hospice. Based on your answer, that transition may not affect the services you currently use.",
+        "For ordinary Healthy Connections Medicaid coverage, check the member card or official notice to identify your current Medicaid managed-care organization (MCO), if you are enrolled in one.",
+        "For questions about covered services, providers, referrals or a plan notice, contact the MCO using the number on your member card. For eligibility, enrollment or case-status questions, contact Healthy Connections at 888-549-0820.",
+        "Do not change plans or assume a service is affected based on this general guide. Follow any official notice and confirm your individual situation with SCDHHS or your plan."
+      ],
+      "cta": {
+        "href": "https://www.scdhhs.gov/members/where-go-help",
+        "text": "Find official Healthy Connections member help"
+      },
+      "extraCta": {
+        "href": "https://www.scdhhs.gov/members/managed-care-plan-information",
+        "text": "Review South Carolina Medicaid managed-care information"
+      }
+    },
+    "SC_MANAGED_LTSS_YES_RESULT": {
+      "head": "You indicated that you receive a listed long-term-care service.",
+      "steps": [
+        "Your service may be relevant to South Carolina's planned Phase II transition involving specified waiver services, nursing-facility care and hospice.",
+        "SCDHHS has described July 2027 as a target for Phase II. The schedule remains subject to required approvals and operational readiness; do not treat the target date as a confirmed personal transition date.",
+        "Contact your current case manager and service provider. Ask whether your specific service is included, whether you will receive an individual notice, and how continuity of care, providers, authorizations and services will be handled.",
+        "Do not change plans or providers based only on this guide. Follow official notices and confirm details with SCDHHS."
+      ],
+      "cta": {
+        "href": "https://www.scdhhs.gov/partners/managed-care/managed-care-initiatives/phase-ii-progress",
+        "text": "Review official SCDHHS Phase II updates"
+      },
+      "extraCta": {
+        "href": "https://www.scdhhs.gov/members/where-go-help",
+        "text": "Find official Healthy Connections member help"
+      }
+    },
+    "SC_MANAGED_LTSS_UNSURE_RESULT": {
+      "head": "If you are unsure whether your services are included, confirm with your case manager or provider.",
+      "steps": [
+        "The services relevant to this question are Community Choices, HIV/AIDS or Mechanical Ventilator Dependent waiver services; nursing-facility care; and hospice.",
+        "You do not need to identify a diagnosis in this guide. Contact your case manager or provider and ask whether the service you receive falls into one of these categories.",
+        "SCDHHS has described July 2027 as a target for Phase II, subject to approvals and operational readiness. Ask whether any official notice or action applies to you.",
+        "Do not change plans or providers based only on this guide. Confirm your situation with your case manager, plan or SCDHHS."
+      ],
+      "cta": {
+        "href": "https://www.scdhhs.gov/partners/managed-care/managed-care-initiatives/phase-ii-progress",
+        "text": "Review official SCDHHS Phase II updates"
+      },
+      "extraCta": {
+        "href": "https://www.scdhhs.gov/members/where-go-help",
+        "text": "Find official Healthy Connections member help"
       }
     }
   }
