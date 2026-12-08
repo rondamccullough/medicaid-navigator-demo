@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "state": "AL",
   "program": "Alabama Medicaid",
-  "reviewed_on": "2026-12-05",
+  "reviewed_on": "2026-12-08",
   "default_route": "/",
   "state_route": "/al",
   "tagline": "A clearer path through Alabama Medicaid and related access questions.",
@@ -14,7 +14,7 @@
       "title": "Alabama Medicaid: what do you need help navigating?",
       "subtitle": "Choose the path closest to your situation. This guide provides state-specific next steps and official handoffs.",
       "explanation": "Do not enter names, Medicaid IDs, diagnoses, bills or other personal information.",
-      "help": "Alabama Medicaid has distinct pathways for children, pregnant women, parents/caretaker relatives, aged/blind/disabled people, nursing-facility care, waivers and Medicare Savings Programs.",
+      "help": "Alabama has distinct pathways for children, pregnant women, parents/caretaker relatives, aged/blind/disabled people, nursing-facility care, waivers and Medicare Savings Programs. CMS currently states that the new federal Medicaid community-engagement/work requirement does not apply in Alabama.",
       "options": [
         {
           "text": "I am applying for Medicaid or checking which program may fit.",
@@ -200,22 +200,22 @@
       ]
     },
     "WORK_START": {
-      "step": "Federal policy pathway",
-      "title": "The 80-hour rule: what should an Alabama member or clinic do?",
-      "subtitle": "Federal law establishes a community-engagement requirement for certain adults beginning January 1, 2027, unless an exception applies. Do not assume every Alabama Medicaid member is subject.",
-      "explanation": "The federal rule generally concerns non-pregnant adults ages 19–64 who are not entitled to or enrolled in Medicare and are in specified Medicaid eligibility groups. State implementation details and notices matter.",
-      "help": "CMS says states generally must implement no later than Jan. 1, 2027. CMS also announced an optional hold-harmless period through June 30, 2027. Do not treat the transition period as an exemption from reporting or notices.",
+      "step": "Alabama policy update",
+      "title": "Does the new Medicaid community-engagement requirement apply in Alabama?",
+      "subtitle": "CMS's current Alabama-specific Medicaid page says: “No New Work Requirement for Alabama Medicaid.” The new federal work requirement does not apply in Alabama according to that current CMS state page.",
+      "explanation": "Do not tell Alabama Medicaid members that they must complete 80 hours per month under this new requirement. This state-specific status is based on the current CMS Alabama page checked December 8, 2026. Follow any individual Alabama Medicaid notice and check CMS and Alabama Medicaid again before relying on a later update.",
+      "help": "CMS state-specific status: https://www.medicaid.gov/renew-info/al. Alabama Medicaid's official site remains the source for Alabama eligibility, renewal and case-specific instructions.",
       "options": [
         {
-          "text": "I am a member or applicant and want to understand whether I may be affected",
+          "text": "I am an Alabama Medicaid member or applicant",
           "next": "WORK_MEMBER_RESULT"
         },
         {
-          "text": "I am clinic or community staff preparing to help members",
+          "text": "I work at a clinic or community organization",
           "next": "WORK_CLINIC_RESULT"
         },
         {
-          "text": "I need the official federal rule and current Alabama confirmation",
+          "text": "I want to see the official sources and status",
           "next": "WORK_STATUS_RESULT"
         }
       ]
@@ -641,56 +641,56 @@
       }
     },
     "WORK_MEMBER_RESULT": {
-      "head": "Your next steps: member preparation for the federal rule",
+      "head": "Alabama: no new Medicaid work requirement currently applies",
       "steps": [
-        "The federal rule generally concerns certain non-pregnant adults ages 19–64 who are not entitled to or enrolled in Medicare and are in specified Medicaid eligibility groups. Other exclusions and exceptions apply.",
-        "CMS describes qualifying activities including work, approved work programs, community service and at least half-time education; the general standard is 80 hours monthly or the specified earnings threshold. Do not assume your group is subject without state confirmation.",
-        "Read every Alabama Medicaid notice. Ask the state whether your eligibility group is covered, what it has already verified, which exceptions apply and how to submit proof.",
-        "CMS announced an optional hold-harmless transition through June 30, 2027. This does not mean you should ignore notices or skip renewals. Keep contact details current and respond by the notice deadline."
+        "CMS's current Alabama-specific page states: “No New Work Requirement for Alabama Medicaid.” Based on that current CMS notice, Alabama Medicaid members should not be told to complete 80 hours per month under this new federal requirement.",
+        "Continue to use Alabama Medicaid benefits as usual. Keep your contact information current and report changes in income, household or contact information to Alabama Medicaid as instructed.",
+        "If you receive an individual notice that appears to conflict with this statewide status, do not ignore it. Read the notice and contact Alabama Medicaid at 800-362-1504 to confirm what action, if any, is required in your case.",
+        "This status can change. Check the CMS Alabama page and Alabama Medicaid's official website for updates before acting on later information."
       ],
       "cta": {
-        "text": "CMS community-engagement rule overview",
-        "href": "https://www.cms.gov/newsroom/fact-sheets/medicaid-community-engagement-requirement-certain-individuals-interim-final-rule-comment-period-cms"
+        "text": "Read CMS's Alabama-specific status",
+        "href": "https://www.medicaid.gov/renew-info/al"
       },
       "extraCta": {
-        "text": "Alabama Medicaid recipient contacts",
-        "href": "https://medicaid.alabama.gov/content/10.0_contact/10.1_Medicaid_Contacts.aspx",
+        "text": "Visit Alabama Medicaid",
+        "href": "https://www.medicaid.alabama.gov/",
         "secondary": true
       }
     },
     "WORK_CLINIC_RESULT": {
-      "head": "Your next steps: clinic readiness checklist",
+      "head": "Alabama clinic readiness: do not apply the new work requirement",
       "steps": [
-        "Do not assume every Medicaid patient is subject. The federal rule applies to defined groups and exceptions; verify the person's eligibility group and official notice before advising action.",
-        "Create a non-PHI workflow to help staff identify notices, explain official proof routes, document a referral to a benefits navigator and remind members to meet notice deadlines.",
-        "Train staff to distinguish federal community-engagement requirements from Alabama's existing eligibility and renewal rules. Do not promise an exemption or eligibility outcome.",
-        "Use CMS guidance and Alabama Medicaid updates as the policy sources; route member-specific questions to 800-362-1504."
+        "CMS's current Alabama-specific Medicaid page says the new federal Medicaid work requirement does not apply in Alabama.",
+        "Do not create an 80-hour tracking checklist or tell Alabama Medicaid members they must document qualifying hours under this new requirement based on generic federal summaries.",
+        "Continue ordinary Medicaid renewal and eligibility support: help members read their own notices, update contact information, identify requested documents, use official submission channels and contact Alabama Medicaid when a case-specific question arises.",
+        "Recheck the CMS Alabama status page and Alabama Medicaid announcements before changing clinic scripts or workflows. A member-specific notice should be verified with the agency rather than disregarded."
       ],
       "cta": {
-        "text": "CMS rule overview",
-        "href": "https://www.cms.gov/newsroom/fact-sheets/medicaid-community-engagement-requirement-certain-individuals-interim-final-rule-comment-period-cms"
+        "text": "CMS Alabama-specific Medicaid status",
+        "href": "https://www.medicaid.gov/renew-info/al"
       },
       "extraCta": {
-        "text": "Alabama Medicaid notices and contacts",
-        "href": "https://medicaid.alabama.gov/",
+        "text": "Alabama Medicaid official website",
+        "href": "https://www.medicaid.alabama.gov/",
         "secondary": true
       }
     },
     "WORK_STATUS_RESULT": {
-      "head": "Your next steps: verify Alabama's implementation status",
+      "head": "Official status: Alabama is listed as not subject to the new work requirement",
       "steps": [
-        "Federal CMS guidance establishes the general requirement and implementation deadline, but state operational details, exclusions and any transition election must be confirmed from current Alabama notices.",
-        "Do not infer Alabama's launch or enforcement date from another state's status page. Check Alabama Medicaid alerts and CMS state implementation guidance before giving members a state-specific deadline.",
-        "If you are affected, follow the date and instructions in your own official notice. If no notice has arrived, do not assume you are exempt or that no action is required.",
-        "For an Alabama member's case, call 800-362-1504. For policy and provider questions, use the Alabama Medicaid contact directory."
+        "CMS's Alabama-specific page currently displays: “No New Work Requirement for Alabama Medicaid.” It states that the new Medicaid work requirement does not apply in Alabama.",
+        "This is a state-specific CMS status, not an inference from the federal rule and not a conclusion that all Medicaid rules or renewal obligations are suspended.",
+        "For Alabama Medicaid eligibility, renewals, changes and case-specific questions, use Alabama Medicaid's official website and Recipient Call Center at 800-362-1504.",
+        "The CMS state page can change. Recheck it before publication updates or future member communications."
       ],
       "cta": {
-        "text": "Alabama Medicaid official website",
-        "href": "https://medicaid.alabama.gov/"
+        "text": "Open CMS Alabama status page",
+        "href": "https://www.medicaid.gov/renew-info/al"
       },
       "extraCta": {
-        "text": "CMS federal rule overview",
-        "href": "https://www.cms.gov/newsroom/fact-sheets/medicaid-community-engagement-requirement-certain-individuals-interim-final-rule-comment-period-cms",
+        "text": "Open Alabama Medicaid",
+        "href": "https://www.medicaid.alabama.gov/",
         "secondary": true
       }
     },
