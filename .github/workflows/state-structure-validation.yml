@@ -1,0 +1,26 @@
+name: State structure validation
+
+on:
+  push:
+    branches:
+      - 50-state-parity-build
+  pull_request:
+    branches:
+      - 50-state-parity-build
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate-state-structure:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Validate state registry and workflows
+        run: node scripts/validate-states.mjs
