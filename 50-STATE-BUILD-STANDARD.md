@@ -38,7 +38,7 @@ Use one shared state-demo shell and one consistent rules/workflow schema. State-
 - result/checklist content and official action links;
 - policy notices and caveats;
 - source register and review date;
-- translations only where complete, reviewed translations are available.
+- translations are optional future enhancements; English is the required baseline for all state modules.
 
 The shared shell must preserve the Maryland/South Carolina visual language: navy/teal/gold palette, branded header, compact language controls where supported, focused card layout, clear back navigation, result/checklist panel, contextual help, privacy notice, and mobile-responsive behavior.
 
@@ -49,7 +49,7 @@ A state is not complete until:
 - every result has actionable steps and relevant official links;
 - all external links are checked against official state/federal sources;
 - no placeholder, copied generic policy, or unverified eligibility claim remains;
-- keyboard navigation, mobile layout, back navigation, and language controls (if offered) work;
+- keyboard navigation, mobile layout, back navigation, and English content and browser-translation-compatible semantic HTML work; additional translated language controls are optional and are not a release blocker;
 - the module passes automated schema/link checks and a manual end-to-end walkthrough;
 - its source register records the official references and review date.
 
@@ -58,3 +58,10 @@ Maryland and South Carolina are the design and workflow references. Preserve the
 ## Status discipline
 
 Track every state as Not started, Researching, Building, Testing, or Verified. Never label a state or the 50-state site complete based only on a page existing.
+
+
+## Language rollout decision (December 8, 2026)
+- English is the required and complete baseline language for all 50 state modules.
+- Spanish and other translations are deferred until after the English state modules are complete and verified.
+- Browser translation may be used by visitors where their browser supports it. Build with semantic HTML, selectable text, meaningful headings, labels, and accessible controls; do not promise that browser translation is available or accurate on every device.
+- A module must not be held from completion solely because a complete Spanish translation is not yet available.
