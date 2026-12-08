@@ -27,26 +27,26 @@
       "official_agency_url": "https://health.alaska.gov/dpa/Pages/medicaid.aspx",
       "official_application_or_enrollment_url": "https://health.alaska.gov/en/services/division-of-public-assistance-dpa-services/apply-for-medicaid/",
       "official_contact_phone": "800-478-7778",
-      "build_status": "building",
+      "build_status": "testing",
       "workflow_verified": false,
       "policy_reviewed": false,
       "links_verified": false,
       "last_reviewed": "2026-12-08",
-      "enrollment_route_status": "verified_route_pending_module_tests"
+      "enrollment_route_status": "module_refined_pending_tests"
     },
     {
       "code": "AZ",
       "name": "Arizona",
       "program": "Arizona Health Care Cost Containment System (AHCCCS)",
       "official_agency_url": "https://www.azahcccs.gov/",
-      "official_application_or_enrollment_url": null,
+      "official_application_or_enrollment_url": "https://www.healthearizonaplus.gov/",
       "official_contact_phone": "800-654-8713",
-      "build_status": "researching",
+      "build_status": "testing",
       "workflow_verified": false,
       "policy_reviewed": false,
       "links_verified": false,
       "last_reviewed": "2026-12-08",
-      "enrollment_route_status": "research_in_progress"
+      "enrollment_route_status": "route_researched_module_built_pending_tests"
     },
     {
       "code": "AR",
