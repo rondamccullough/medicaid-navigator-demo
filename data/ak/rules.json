@@ -126,15 +126,19 @@
       "help": "Alaska's Application for Services includes Medicaid for aged, blind and disabled people and Long-Term Care. The agency may require additional assessments and documents outside this guide.",
       "options": [
         {
-          "text": "Aged, blind or disabled Medicaid.",
+          "text": "Aged, blind or disabled Medicaid eligibility.",
           "next": "NONMAGI_RESULT"
         },
         {
-          "text": "Nursing facility or Long-Term Care Medicaid.",
+          "text": "Home- and community-based services or personal care at home.",
+          "next": "HCBS_RESULT"
+        },
+        {
+          "text": "Nursing facility or institutional long-term care.",
           "next": "LTC_RESULT"
         },
         {
-          "text": "I need help identifying the correct office or application.",
+          "text": "I need help identifying the correct long-term-care program.",
           "next": "CATEGORY_HELP_RESULT"
         }
       ]
@@ -194,13 +198,18 @@
     "LTC_RESULT": {
       "head": "Use Alaska's Long-Term Care application pathway.",
       "steps": [
-        "Alaska's 2026 Application for Services includes Long-Term Care as a selectable program. Long-term-care eligibility may involve financial and functional criteria and additional assessment; this guide does not assess either.",
-        "Contact DPA before submitting if you need help selecting the correct Long-Term Care pathway or coordinating an application with a facility or provider.",
-        "Use the DPA Long-Term Care secure document upload only when DPA or the responsible office instructs you to submit documents. Do not send documents through this Navigator."
+        "Alaska DPA's Application for Services includes a Long-Term Care Medicaid option. DPA determines Medicaid financial eligibility; this is not the same as the SDS assessment for a home- and community-based waiver or CFC/PCS services.",
+        "For nursing-facility placement, ask the facility and DPA which financial application and pre-admission steps apply. For home- and community-based services, the SDS Assessment Unit may need to determine nursing-facility level of care.",
+        "ALI, APDD and CCMC waiver applications use NFLOC-04; CFC uses CFC-06. Do not use an outdated universal form; Alaska's approved forms page identifies the current forms.",
+        "Contact DPA for financial eligibility and SDS for assessment or service-pathway questions. Do not submit records through this Navigator."
       ],
       "cta": {
         "text": "Open Alaska DPA services and Long-Term Care resources",
         "href": "https://health.alaska.gov/en/division-of-public-assistance/"
+      },
+      "extraCta": {
+        "text": "SDS assessment and long-term-care pathway",
+        "href": "https://health.alaska.gov/en/senior-and-disabilities-services/assessment/"
       }
     },
     "CATEGORY_HELP_RESULT": {
@@ -328,7 +337,8 @@
       "steps": [
         "Ask which broad pathway is relevant without recording sensitive details in this tool: MAGI (children, pregnant people, parents/caretakers and expansion adults), aged/blind/disabled, or Long-Term Care.",
         "Direct applicants to the Alaska Medicaid information page and Alaska Connect. The 2026 Application for Services includes MAGI Medicaid, Aged/Blind/Disabled Medicaid and Long-Term Care options.",
-        "For a case-specific question or uncertainty about the correct route, contact DPA. Do not submit or retain patient documents through this Navigator."
+        "For a case-specific question or uncertainty about the correct route, contact DPA. Do not submit or retain patient documents through this Navigator.",
+        "For home- and community-based services, distinguish DPA financial eligibility from SDS level-of-care assessment. Current application forms include NFLOC-04 for ALI/APDD/CCMC and CFC-06 for Community First Choice."
       ],
       "cta": {
         "text": "Alaska Medicaid application information",
@@ -361,6 +371,23 @@
       "cta": {
         "text": "Alaska H.R. 1 Medicaid FAQ",
         "href": "https://health.alaska.gov/en/education/hr-1-ak-impacts/hr-1-medicaid-frequently-asked-questions/"
+      }
+    },
+    "HCBS_RESULT": {
+      "head": "Alaska uses separate assessment and Medicaid financial-eligibility steps for home and community-based services.",
+      "steps": [
+        "Alaska's Senior and Disabilities Services (SDS) Assessment Unit assesses nursing-facility level of care for Adults Living Independently (ALI), Adults with Physical and Developmental Disabilities (APDD), and Community First Choice (CFC) and Personal Care Services (PCS).",
+        "For ALI, APDD or CCMC waiver applications, review the NFLOC-04 application and instructions. For CFC, review the CFC-06 application. These are distinct from the Medicaid financial eligibility application handled by DPA.",
+        "The person must meet the applicable financial and resource rules through DPA and the program's medical/functional level-of-care requirements through SDS. Contact an Aging and Disability Resource Center (ADRC) or Developmental Disabilities Resource Connection (DDRC) for help with the first steps.",
+        "Do not send medical records or personal documents through this Navigator. Use only the official agency's secure instructions."
+      ],
+      "cta": {
+        "text": "SDS assessment and level-of-care information",
+        "href": "https://health.alaska.gov/en/senior-and-disabilities-services/assessment/"
+      },
+      "extraCta": {
+        "text": "Alaska approved SDS forms (NFLOC-04 and CFC-06)",
+        "href": "https://health.alaska.gov/en/resources/approved-sds-forms/"
       }
     }
   }
