@@ -27,12 +27,12 @@
       "official_agency_url": "https://health.alaska.gov/dpa/Pages/medicaid.aspx",
       "official_application_or_enrollment_url": null,
       "official_contact_phone": "800-478-7778",
-      "build_status": "not_started",
+      "build_status": "researching",
       "workflow_verified": false,
       "policy_reviewed": false,
       "links_verified": false,
-      "last_reviewed": null,
-      "enrollment_route_status": "not_yet_verified"
+      "last_reviewed": "2026-12-08",
+      "enrollment_route_status": "research_in_progress"
     },
     {
       "code": "AZ",
@@ -41,12 +41,12 @@
       "official_agency_url": "https://www.azahcccs.gov/",
       "official_application_or_enrollment_url": null,
       "official_contact_phone": "800-654-8713",
-      "build_status": "not_started",
+      "build_status": "researching",
       "workflow_verified": false,
       "policy_reviewed": false,
       "links_verified": false,
-      "last_reviewed": null,
-      "enrollment_route_status": "not_yet_verified"
+      "last_reviewed": "2026-12-08",
+      "enrollment_route_status": "research_in_progress"
     },
     {
       "code": "AR",
@@ -55,12 +55,12 @@
       "official_agency_url": "https://humanservices.arkansas.gov/divisions-shared-services/medical-services/",
       "official_application_or_enrollment_url": null,
       "official_contact_phone": "800-482-8988",
-      "build_status": "not_started",
+      "build_status": "researching",
       "workflow_verified": false,
       "policy_reviewed": false,
       "links_verified": false,
-      "last_reviewed": null,
-      "enrollment_route_status": "not_yet_verified"
+      "last_reviewed": "2026-12-08",
+      "enrollment_route_status": "research_in_progress"
     },
     {
       "code": "CA",
@@ -69,12 +69,12 @@
       "official_agency_url": "https://www.dhcs.ca.gov/",
       "official_application_or_enrollment_url": null,
       "official_contact_phone": "800-541-5555",
-      "build_status": "not_started",
+      "build_status": "researching",
       "workflow_verified": false,
       "policy_reviewed": false,
       "links_verified": false,
-      "last_reviewed": null,
-      "enrollment_route_status": "not_yet_verified"
+      "last_reviewed": "2026-12-08",
+      "enrollment_route_status": "research_in_progress"
     },
     {
       "code": "CO",
@@ -83,12 +83,12 @@
       "official_agency_url": "https://www.healthfirstcolorado.com/",
       "official_application_or_enrollment_url": null,
       "official_contact_phone": "800-221-3943",
-      "build_status": "not_started",
+      "build_status": "researching",
       "workflow_verified": false,
       "policy_reviewed": false,
       "links_verified": false,
-      "last_reviewed": null,
-      "enrollment_route_status": "not_yet_verified"
+      "last_reviewed": "2026-12-08",
+      "enrollment_route_status": "research_in_progress"
     },
     {
       "code": "CT",
