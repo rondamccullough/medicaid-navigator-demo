@@ -1,0 +1,396 @@
+{
+  "schema_version": "1.0",
+  "state": "AZ",
+  "program": "Arizona Health Care Cost Containment System (AHCCCS)",
+  "reviewed_on": "2026-12-08",
+  "default_route": "/",
+  "state_route": "/az",
+  "notes": [
+    "General information only. Arizona DES and AHCCCS make eligibility and program determinations.",
+    "Health-e-Arizona Plus (HEAplus) is the online route for most AHCCCS Medical Assistance applications, renewals and case changes.",
+    "ALTCS is a separate long-term-care pathway with both financial and medical/level-of-care requirements. It may support services at home or in an assisted-living setting; residence in a nursing facility is not required.",
+    "Standard AHCCCS renewals are generally annual. ALTCS renewals may require a financial interview when electronic data cannot establish continued eligibility. Follow the member's own notice.",
+    "Arizona's 2027 community-engagement implementation must be checked against current AHCCCS notices and guidance. Do not infer applicability, exemption or reporting requirements from age alone.",
+    "Do not enter names, AHCCCS IDs, Social Security numbers, diagnoses, financial documents or other personal information in this guide."
+  ],
+  "nodes": {
+    "WELCOME_SCREEN": {
+      "step": "Start here",
+      "title": "Arizona Medicaid: what do you need help navigating?",
+      "subtitle": "Which situation best describes your question?",
+      "explanation": "This guide provides general information and official handoffs. Do not enter personal or health information.",
+      "help": "Arizona's Medicaid program is AHCCCS. DES determines eligibility for many Medical Assistance applicants; ALTCS has a distinct long-term-care process.",
+      "options": [
+        {
+          "text": "I am applying for AHCCCS health insurance.",
+          "next": "APPLY_Q1"
+        },
+        {
+          "text": "I need Arizona Long Term Care System (ALTCS) services.",
+          "next": "ALTCS_Q1"
+        },
+        {
+          "text": "I already have AHCCCS and need renewal or case-change help.",
+          "next": "MEMBER_Q1"
+        },
+        {
+          "text": "I have a question about 2027 Medicaid changes.",
+          "next": "POLICY_Q1"
+        },
+        {
+          "text": "I am clinic or community staff helping someone navigate.",
+          "next": "STAFF_Q1"
+        }
+      ]
+    },
+    "APPLY_Q1": {
+      "step": "1 of 2",
+      "name": "Application routing",
+      "title": "Which description best fits the person seeking coverage?",
+      "subtitle": "Choose the closest pathway; this guide does not decide eligibility.",
+      "explanation": "Do not enter personal details or financial information.",
+      "help": "AHCCCS and DES list different application routes for most households and for some aged, blind, disabled or Medicare-related categories.",
+      "options": [
+        {
+          "text": "Adult, parent/caretaker, pregnant person or child applying for regular AHCCCS.",
+          "next": "MAGI_RESULT"
+        },
+        {
+          "text": "Age 65+, blind, disabled, working person with a disability, or seeking Medicare cost-sharing help.",
+          "next": "NONMAGI_RESULT"
+        },
+        {
+          "text": "I am not sure which application category applies.",
+          "next": "HELP_RESULT"
+        }
+      ]
+    },
+    "ALTCS_Q1": {
+      "step": "1 of 2",
+      "name": "Long-term-care pathway",
+      "title": "What type of long-term-care help is being explored?",
+      "subtitle": "ALTCS requires both financial and medical eligibility review.",
+      "explanation": "Do not enter diagnoses, care needs or financial details here.",
+      "help": "ALTCS can cover eligible services in a person's own home, assisted living or a nursing facility.",
+      "options": [
+        {
+          "text": "Home- and community-based services or assisted living.",
+          "next": "ALTCS_RESULT"
+        },
+        {
+          "text": "Nursing-facility care or transition planning.",
+          "next": "ALTCS_RESULT"
+        },
+        {
+          "text": "I need help starting an ALTCS application.",
+          "next": "ALTCS_RESULT"
+        }
+      ]
+    },
+    "MEMBER_Q1": {
+      "step": "1 of 2",
+      "name": "Member renewal and case maintenance",
+      "title": "What do you need to do?",
+      "subtitle": "Follow the deadline and instructions in the official notice.",
+      "explanation": "Do not upload or share a notice, member ID or case details here.",
+      "help": "HEAplus supports renewals and reporting changes. Member-specific contact details and notice instructions take priority.",
+      "options": [
+        {
+          "text": "Renew my AHCCCS coverage.",
+          "next": "RENEW_RESULT"
+        },
+        {
+          "text": "Report an address, income, household or other case change.",
+          "next": "CHANGE_RESULT"
+        },
+        {
+          "text": "Check an application or eligibility status.",
+          "next": "STATUS_RESULT"
+        },
+        {
+          "text": "I received a denial or termination notice.",
+          "next": "APPEAL_RESULT"
+        }
+      ]
+    },
+    "POLICY_Q1": {
+      "step": "1 of 2",
+      "name": "2027 policy changes",
+      "title": "Which issue are you asking about?",
+      "subtitle": "Federal changes can apply to defined populations and may have state-specific implementation steps.",
+      "explanation": "Do not share employment, health, disability, tribal or immigration details in this guide.",
+      "help": "The Navigator does not determine whether a person is subject to a rule or qualifies for an exemption.",
+      "options": [
+        {
+          "text": "Community-engagement or work requirements.",
+          "next": "WCE_RESULT"
+        },
+        {
+          "text": "Renewal timing or a notice about coverage.",
+          "next": "RENEWAL_POLICY_RESULT"
+        },
+        {
+          "text": "I received a letter and do not understand what action is required.",
+          "next": "NOTICE_RESULT"
+        }
+      ]
+    },
+    "STAFF_Q1": {
+      "step": "1 of 2",
+      "name": "Clinic and community staff",
+      "title": "What is the primary navigation need?",
+      "subtitle": "Choose a workflow to open a focused staff checklist.",
+      "explanation": "Do not enter patient names, AHCCCS IDs, diagnoses, documents or case details.",
+      "help": "Use agency-approved secure channels for patient-specific information. This Navigator is not an eligibility or case-management system.",
+      "options": [
+        {
+          "text": "Route a new AHCCCS application.",
+          "next": "STAFF_APPLY_RESULT"
+        },
+        {
+          "text": "Support an ALTCS referral or application.",
+          "next": "STAFF_ALTCS_RESULT"
+        },
+        {
+          "text": "Help a member with renewal or case changes.",
+          "next": "STAFF_RENEW_RESULT"
+        },
+        {
+          "text": "Explain 2027 policy changes without making a case determination.",
+          "next": "STAFF_POLICY_RESULT"
+        }
+      ]
+    }
+  },
+  "results": {
+    "MAGI_RESULT": {
+      "head": "Start with Health-e-Arizona Plus for most AHCCCS applications.",
+      "steps": [
+        "Arizona's AHCCCS application page directs most adults, pregnant people, families and children to Health-e-Arizona Plus (HEAplus). One application can be used for eligible household members.",
+        "Applicants can use HEAplus online or get help from a Community Assistor organization. AHCCCS lists more than 150 Community Partner organizations statewide.",
+        "Follow the application prompts and submit only documents requested by DES. Keep the confirmation and watch for notices or requests for information."
+      ],
+      "cta": {
+        "text": "Open Health-e-Arizona Plus",
+        "href": "https://www.healthearizonaplus.gov/"
+      },
+      "extraCta": {
+        "text": "Find an AHCCCS Community Assistor / application guidance",
+        "href": "https://www.azahcccs.gov/Members/GetCovered/Apply.html"
+      }
+    },
+    "NONMAGI_RESULT": {
+      "head": "Use the category-specific AHCCCS application route.",
+      "steps": [
+        "AHCCCS directs people age 65 or older, blind or disabled, working people with disabilities seeking Freedom to Work, and people seeking Medicare cost-sharing help to the applicable non-MAGI application route.",
+        "The AHCCCS application page provides the DE-103 application for certain aged, blind, disabled and Medicare Savings Program applicants. The ALTCS process is separate and must be used when long-term-care services are needed.",
+        "If unsure which route applies, contact AHCCCS or DES before submitting. Do not assume the general household application covers every non-MAGI or long-term-care category."
+      ],
+      "cta": {
+        "text": "Review AHCCCS application routes",
+        "href": "https://www.azahcccs.gov/Members/GetCovered/Apply.html"
+      },
+      "extraCta": {
+        "text": "Call HEAplus: 1-855-432-7587",
+        "href": "tel:18554327587"
+      }
+    },
+    "HELP_RESULT": {
+      "head": "Ask AHCCCS or a Community Assistor to identify the correct route.",
+      "steps": [
+        "Explain that you need help identifying the right Medical Assistance category. Do not send personal documents through this Navigator.",
+        "AHCCCS lists Community Partner organizations that can help people complete an application through HEAplus.",
+        "For portal and application questions, call HEAplus at 1-855-432-7587, Monday through Friday, 8 a.m. to 5 p.m."
+      ],
+      "cta": {
+        "text": "Find application help through AHCCCS",
+        "href": "https://www.azahcccs.gov/Members/GetCovered/Apply.html"
+      },
+      "extraCta": {
+        "text": "Call HEAplus: 1-855-432-7587",
+        "href": "tel:18554327587"
+      }
+    },
+    "ALTCS_RESULT": {
+      "head": "Start the separate Arizona Long Term Care System (ALTCS) process.",
+      "steps": [
+        "ALTCS serves people who meet both financial requirements and a medical/functional requirement for a nursing-facility level of care. A person may receive eligible services at home or in an assisted-living setting; nursing-facility residence is not required.",
+        "Register an ALTCS application in HEAplus or call the ALTCS toll-free line at 1-888-621-6880. AHCCCS conducts both a financial and a medical review after the application is registered.",
+        "Gather only the documents requested by ALTCS and follow its interview and assessment instructions. Another person may act on the applicant's behalf using the agency's authorized-representative process.",
+        "Do not use the general DE-103 route as a substitute for an ALTCS application when long-term-care services are being requested."
+      ],
+      "cta": {
+        "text": "Read AHCCCS instructions for applying to ALTCS",
+        "href": "https://www.azahcccs.gov/Members/GetCovered/Apply.html"
+      },
+      "extraCta": {
+        "text": "Call ALTCS: 1-888-621-6880",
+        "href": "tel:18886216880"
+      }
+    },
+    "RENEW_RESULT": {
+      "head": "Complete the renewal by the date in the AHCCCS notice.",
+      "steps": [
+        "AHCCCS describes an annual renewal process. When available electronic information confirms continued eligibility, a renewal may be completed without a response; if more information is needed, the member receives a pre-populated renewal and a request for information.",
+        "Sign in to HEAplus and follow the exact notice instructions. Submit requested information by the due date and keep confirmation of the submission.",
+        "ALTCS renewals are also generally annual, but an ALTCS financial interview may be required when electronic data cannot establish continued eligibility. Follow the ALTCS-specific notice."
+      ],
+      "cta": {
+        "text": "Sign in to Health-e-Arizona Plus",
+        "href": "https://www.healthearizonaplus.gov/"
+      },
+      "extraCta": {
+        "text": "AHCCCS renewal and eligibility information",
+        "href": "https://www.azahcccs.gov/Members/AlreadyCovered/EligibilityInformation.html"
+      }
+    },
+    "CHANGE_RESULT": {
+      "head": "Report case changes through the official HEAplus channel.",
+      "steps": [
+        "AHCCCS identifies residential or mailing address, job/income and contact information as changes members can report through HEAplus.",
+        "Sign in and follow the prompts for the change. If you cannot use the portal or need help, call HEAplus at 1-855-432-7587.",
+        "Respond to any follow-up request by the date shown. Keep a confirmation and use the secure agency channel for any requested documents."
+      ],
+      "cta": {
+        "text": "Open Health-e-Arizona Plus",
+        "href": "https://www.healthearizonaplus.gov/"
+      },
+      "extraCta": {
+        "text": "Call HEAplus: 1-855-432-7587",
+        "href": "tel:18554327587"
+      }
+    },
+    "STATUS_RESULT": {
+      "head": "Check application status through HEAplus or the responsible agency.",
+      "steps": [
+        "Sign in to HEAplus to review available case and application information.",
+        "If the status is unclear or a request is pending, contact HEAplus and ask what information is outstanding and the deadline to respond.",
+        "Keep the confirmation number and copies of notices. Do not share account credentials or member information through this Navigator."
+      ],
+      "cta": {
+        "text": "Open Health-e-Arizona Plus",
+        "href": "https://www.healthearizonaplus.gov/"
+      },
+      "extraCta": {
+        "text": "Call HEAplus: 1-855-432-7587",
+        "href": "tel:18554327587"
+      }
+    },
+    "APPEAL_RESULT": {
+      "head": "Use the written notice to understand appeal rights and deadlines.",
+      "steps": [
+        "Read the full eligibility or termination notice, including the reason, effective date, hearing instructions and any deadline.",
+        "If the instructions are unclear, contact the agency promptly. Do not rely on this guide to calculate an appeal deadline or determine whether benefits continue during an appeal.",
+        "Keep the notice and proof of any appeal request. Submit appeal materials only through the official channel stated in the notice."
+      ],
+      "cta": {
+        "text": "AHCCCS member contact and assistance",
+        "href": "https://www.azahcccs.gov/shared/AHCCCScontacts.html"
+      }
+    },
+    "WCE_RESULT": {
+      "head": "Check current AHCCCS guidance before acting on 2027 community-engagement rules.",
+      "steps": [
+        "Federal law establishes community-engagement requirements for certain Medicaid expansion adults, with defined exemptions and exceptions. The rule does not automatically apply to every AHCCCS member.",
+        "AHCCCS materials available during 2026 describe implementation planning, including exemptions for American Indians and Alaska Natives. Some public materials are explicitly preliminary; do not treat planning slides as final member instructions.",
+        "Do not infer whether a member is subject to the rule or exempt. Check the current AHCCCS member guidance and any individual notice, and ask the agency what documentation or action is required."
+      ],
+      "cta": {
+        "text": "Check current AHCCCS member updates",
+        "href": "https://www.azahcccs.gov/Members/"
+      },
+      "extraCta": {
+        "text": "AHCCCS official contacts",
+        "href": "https://www.azahcccs.gov/shared/AHCCCScontacts.html"
+      }
+    },
+    "RENEWAL_POLICY_RESULT": {
+      "head": "AHCCCS describes annual renewals; follow any updated notice you receive.",
+      "steps": [
+        "AHCCCS's published member guidance describes annual renewals, generally prepared about 60 days before the end of the 12th month.",
+        "Some renewals can be completed using available electronic data. If AHCCCS needs more information, it sends a pre-populated form and a request for information with a due date.",
+        "Because federal Medicaid changes may affect particular populations or renewal processes in 2027, check current AHCCCS guidance and follow the member-specific notice."
+      ],
+      "cta": {
+        "text": "AHCCCS renewal and eligibility information",
+        "href": "https://www.azahcccs.gov/Members/AlreadyCovered/EligibilityInformation.html"
+      },
+      "extraCta": {
+        "text": "Health-e-Arizona Plus",
+        "href": "https://www.healthearizonaplus.gov/"
+      }
+    },
+    "NOTICE_RESULT": {
+      "head": "The notice—not a general summary—controls the next action.",
+      "steps": [
+        "Identify the notice type, action requested, effective date and response deadline. A request for information, renewal form, informational letter and final eligibility decision are not interchangeable.",
+        "Sign in to HEAplus or contact the agency using the contact details on the notice. Ask what must be submitted, where to submit it and by what date.",
+        "Keep the notice and proof of response. Do not upload the notice to this Navigator."
+      ],
+      "cta": {
+        "text": "AHCCCS contacts",
+        "href": "https://www.azahcccs.gov/shared/AHCCCScontacts.html"
+      },
+      "extraCta": {
+        "text": "Health-e-Arizona Plus",
+        "href": "https://www.healthearizonaplus.gov/"
+      }
+    },
+    "STAFF_APPLY_RESULT": {
+      "head": "Staff checklist: route standard AHCCCS applications through HEAplus.",
+      "steps": [
+        "Identify whether the request is standard household Medical Assistance or a non-MAGI category such as aged, blind, disabled or Medicare cost-sharing assistance.",
+        "Direct most adults, pregnant people, families and children to HEAplus. Offer the AHCCCS Community Assistor directory for application support.",
+        "Use the AHCCCS application page to confirm whether a category-specific paper route applies. Do not collect patient documents in this Navigator."
+      ],
+      "cta": {
+        "text": "AHCCCS application routing",
+        "href": "https://www.azahcccs.gov/Members/GetCovered/Apply.html"
+      }
+    },
+    "STAFF_ALTCS_RESULT": {
+      "head": "Staff checklist: distinguish ALTCS from standard AHCCCS applications.",
+      "steps": [
+        "ALTCS requires both financial eligibility and a medical/functional determination for nursing-facility level of care.",
+        "Applicants can register through HEAplus or call ALTCS at 1-888-621-6880. A financial and medical interview/review follows registration.",
+        "Do not refer a person to the general DE-103 route as a substitute for ALTCS. Do not collect medical records or financial documents through this Navigator."
+      ],
+      "cta": {
+        "text": "ALTCS application information",
+        "href": "https://www.azahcccs.gov/Members/GetCovered/Apply.html"
+      },
+      "extraCta": {
+        "text": "Call ALTCS: 1-888-621-6880",
+        "href": "tel:18886216880"
+      }
+    },
+    "STAFF_RENEW_RESULT": {
+      "head": "Staff checklist: support renewal and case maintenance.",
+      "steps": [
+        "Remind members to keep contact information current and review mail from AHCCCS.",
+        "Direct members to HEAplus for renewals and reporting residential, income, job or contact changes.",
+        "Encourage members to follow the exact deadline and document-submission channel in the notice. Do not retain member IDs or notices in this Navigator."
+      ],
+      "cta": {
+        "text": "Health-e-Arizona Plus",
+        "href": "https://www.healthearizonaplus.gov/"
+      }
+    },
+    "STAFF_POLICY_RESULT": {
+      "head": "Staff checklist: communicate policy changes without making eligibility determinations.",
+      "steps": [
+        "Explain that federal community-engagement rules affect defined groups, not every AHCCCS member.",
+        "Use current AHCCCS member guidance rather than preliminary planning slides or generic summaries to explain current requirements.",
+        "Refer individual questions about applicability, exemptions, reporting or deadlines to AHCCCS and the member's own notice. Do not record sensitive facts in this Navigator."
+      ],
+      "cta": {
+        "text": "AHCCCS member updates",
+        "href": "https://www.azahcccs.gov/Members/"
+      },
+      "extraCta": {
+        "text": "AHCCCS contacts",
+        "href": "https://www.azahcccs.gov/shared/AHCCCScontacts.html"
+      }
+    }
+  }
+}
