@@ -1,0 +1,367 @@
+{
+  "schema_version": "1.0",
+  "state": "AK",
+  "program": "Alaska Medicaid",
+  "reviewed_on": "2026-12-08",
+  "default_route": "/",
+  "state_route": "/ak",
+  "notes": [
+    "General information only. Alaska Division of Public Assistance (DPA) makes Medicaid eligibility decisions.",
+    "Alaska identifies MAGI groups including children, pregnant people, parents/caretakers, young adults and the Medicaid expansion group. Aged, blind and disabled pathways are non-MAGI and require separate routing.",
+    "Alaska's official H.R. 1 FAQ describes six-month renewals beginning January 1, 2027 for many adults in the Medicaid expansion group, with exclusions including children under 19, Alaska Native and American Indian individuals in the expansion group, and traditional Medicaid groups such as aged, disabled or pregnant people. Review schedule and exemptions are individual-specific.",
+    "Alaska's official H.R. 1 FAQ describes community-engagement rules for certain adults ages 19–64 beginning January 2027, with exemptions, exceptions and temporary hardship provisions. Do not infer applicability from age alone.",
+    "Some immigration-status changes began October 1, 2026. DPA reviews affected cases individually; a notice does not itself mean coverage has ended.",
+    "Do not request names, Medicaid IDs, immigration documents, diagnoses, bills or other personal information in this guide."
+  ],
+  "nodes": {
+    "WELCOME_SCREEN": {
+      "step": "Start here",
+      "title": "Alaska Medicaid: what do you need help navigating?",
+      "subtitle": "Choose the situation closest to your question to see Alaska-specific next steps.",
+      "explanation": "This guide provides general information and official handoffs. Do not enter personal or health information.",
+      "help": "Alaska Medicaid has separate MAGI, aged/blind/disabled and long-term-care pathways. DPA determines eligibility and provides case-specific notices.",
+      "options": [
+        {
+          "text": "I am applying for Alaska Medicaid or trying to identify the right pathway.",
+          "next": "APPLY_Q1"
+        },
+        {
+          "text": "I already have Medicaid and need help with renewal, a notice or a change.",
+          "next": "RENEW_Q1"
+        },
+        {
+          "text": "I have questions about the 2027 work/community-engagement rules.",
+          "next": "WCER_Q1"
+        },
+        {
+          "text": "I need aged, disability, nursing-home or long-term-care information.",
+          "next": "LTSS_Q1"
+        },
+        {
+          "text": "I am clinic or community staff helping someone navigate Medicaid.",
+          "next": "STAFF_Q1"
+        }
+      ]
+    },
+    "APPLY_Q1": {
+      "step": "1 of 3",
+      "name": "Identify the pathway",
+      "title": "Which description best fits the person seeking coverage?",
+      "subtitle": "Choose the closest group. This guide does not determine eligibility.",
+      "explanation": "Do not enter age, income, diagnosis, immigration status or identifying details.",
+      "help": "MAGI Medicaid and non-MAGI pathways have different rules. Alaska's official application system allows applicants to select the programs they want to apply for.",
+      "options": [
+        {
+          "text": "Child, pregnant person, parent/caretaker, young adult or adult under 65 seeking income-based coverage.",
+          "next": "MAGI_RESULT"
+        },
+        {
+          "text": "Age 65 or older, blind, or a person with a disability.",
+          "next": "NONMAGI_RESULT"
+        },
+        {
+          "text": "Nursing-facility care or Long-Term Care Medicaid.",
+          "next": "LTC_RESULT"
+        },
+        {
+          "text": "I am not sure which category applies.",
+          "next": "CATEGORY_HELP_RESULT"
+        }
+      ]
+    },
+    "RENEW_Q1": {
+      "step": "1 of 3",
+      "name": "Renewal and case notices",
+      "title": "What are you trying to do?",
+      "subtitle": "Select the issue that best matches the notice or account task.",
+      "explanation": "Use the deadline and instructions in the official notice. Do not upload or share the notice here.",
+      "help": "Alaska Connect can be used to renew benefits, update contact details, report changes and upload documents requested by DPA.",
+      "options": [
+        {
+          "text": "Complete a renewal or respond to a request for information.",
+          "next": "RENEW_RESULT"
+        },
+        {
+          "text": "Update my mailing address, phone number or report a change.",
+          "next": "UPDATE_RESULT"
+        },
+        {
+          "text": "I received a citizenship or immigration-status notice.",
+          "next": "STATUS_RESULT"
+        },
+        {
+          "text": "I disagree with a denial or termination notice.",
+          "next": "APPEAL_RESULT"
+        }
+      ]
+    },
+    "WCER_Q1": {
+      "step": "1 of 3",
+      "name": "2027 policy changes",
+      "title": "Which change are you asking about?",
+      "subtitle": "Alaska's published guidance distinguishes community-engagement rules from six-month renewals.",
+      "explanation": "Do not share employment, health, disability or immigration details in this guide.",
+      "help": "DPA must review applicable exclusions, exceptions and temporary hardships. The official FAQ is updated as implementation details change.",
+      "options": [
+        {
+          "text": "Community-engagement or work requirement.",
+          "next": "WCER_RESULT"
+        },
+        {
+          "text": "Six-month Medicaid renewals.",
+          "next": "SIXMONTH_RESULT"
+        },
+        {
+          "text": "I received a letter and do not know what it means.",
+          "next": "NOTICE_RESULT"
+        }
+      ]
+    },
+    "LTSS_Q1": {
+      "step": "1 of 3",
+      "name": "Aged, disability and long-term care",
+      "title": "Which service pathway do you need?",
+      "subtitle": "Choose the closest program area.",
+      "explanation": "Do not enter diagnoses, medical records or personal details.",
+      "help": "Alaska's Application for Services includes Medicaid for aged, blind and disabled people and Long-Term Care. The agency may require additional assessments and documents outside this guide.",
+      "options": [
+        {
+          "text": "Aged, blind or disabled Medicaid.",
+          "next": "NONMAGI_RESULT"
+        },
+        {
+          "text": "Nursing facility or Long-Term Care Medicaid.",
+          "next": "LTC_RESULT"
+        },
+        {
+          "text": "I need help identifying the correct office or application.",
+          "next": "CATEGORY_HELP_RESULT"
+        }
+      ]
+    },
+    "STAFF_Q1": {
+      "step": "1 of 3",
+      "name": "Clinic and community staff",
+      "title": "What is the primary navigation need?",
+      "subtitle": "Choose the issue to open a focused staff checklist.",
+      "explanation": "Do not enter patient names, dates of birth, Medicaid IDs, diagnoses or case details.",
+      "help": "Use the agency's secure channels for patient-specific information. This Navigator is not an eligibility or case-management system.",
+      "options": [
+        {
+          "text": "New application or category routing.",
+          "next": "STAFF_APPLY_RESULT"
+        },
+        {
+          "text": "Renewal, verification request or address update.",
+          "next": "STAFF_RENEW_RESULT"
+        },
+        {
+          "text": "2027 community-engagement or renewal changes.",
+          "next": "STAFF_POLICY_RESULT"
+        }
+      ]
+    }
+  },
+  "results": {
+    "MAGI_RESULT": {
+      "head": "Start with Alaska's official Medicaid application route.",
+      "steps": [
+        "Alaska identifies children, pregnant people, parents/caretakers, young adults and the Medicaid expansion group among MAGI Medicaid populations. The agency makes the final category and eligibility decision.",
+        "Alaska's Medicaid page directs applicants to HealthCare.gov and also provides an Alaska Connect application route. Use the state portal if you need to apply for or manage Alaska public-assistance benefits.",
+        "Before submitting, review the official eligibility pre-screening information and follow any document request and deadline issued by DPA."
+      ],
+      "cta": {
+        "text": "Open Alaska Medicaid application information",
+        "href": "https://health.alaska.gov/en/services/division-of-public-assistance-dpa-services/apply-for-medicaid/"
+      },
+      "extraCta": {
+        "text": "Open Alaska Connect",
+        "href": "https://health.alaska.gov/en/division-of-public-assistance/"
+      }
+    },
+    "NONMAGI_RESULT": {
+      "head": "Use the aged, blind and disabled Medicaid pathway.",
+      "steps": [
+        "Alaska states that MAGI Medicaid does not cover people qualifying because they are age 65 or older or because of blindness or disability. These applicants need the appropriate non-MAGI route.",
+        "The Alaska Connect Application for Services includes Medicaid for Aged, Blind and Disabled applicants. Select the relevant program and follow DPA's case-specific requests.",
+        "If you receive SSI or have Medicare, tell DPA or a qualified counselor which benefits you already receive so they can direct you to the applicable Medicaid and Medicare Savings Program pathways. Do not enter those details into this Navigator."
+      ],
+      "cta": {
+        "text": "Open Alaska Connect / DPA services",
+        "href": "https://health.alaska.gov/en/division-of-public-assistance/"
+      }
+    },
+    "LTC_RESULT": {
+      "head": "Use Alaska's Long-Term Care application pathway.",
+      "steps": [
+        "Alaska's 2026 Application for Services includes Long-Term Care as a selectable program. Long-term-care eligibility may involve financial and functional criteria and additional assessment; this guide does not assess either.",
+        "Contact DPA before submitting if you need help selecting the correct Long-Term Care pathway or coordinating an application with a facility or provider.",
+        "Use the DPA Long-Term Care secure document upload only when DPA or the responsible office instructs you to submit documents. Do not send documents through this Navigator."
+      ],
+      "cta": {
+        "text": "Open Alaska DPA services and Long-Term Care resources",
+        "href": "https://health.alaska.gov/en/division-of-public-assistance/"
+      }
+    },
+    "CATEGORY_HELP_RESULT": {
+      "head": "Ask Alaska DPA to identify the correct Medicaid category.",
+      "steps": [
+        "Eligibility groups have different rules and application handling. Explain that you need help identifying the correct route; do not assume that one income-based application pathway covers every aged, disabled or long-term-care situation.",
+        "DPA's Virtual Contact Center can explain how to proceed and whether a local office or additional application route is needed.",
+        "Keep the Navigator free of personal information. Share case details only through official DPA channels."
+      ],
+      "cta": {
+        "text": "Call Alaska DPA: 800-478-7778",
+        "href": "tel:8004787778"
+      },
+      "extraCta": {
+        "text": "View DPA office and service information",
+        "href": "https://health.alaska.gov/en/division-of-public-assistance/"
+      }
+    },
+    "RENEW_RESULT": {
+      "head": "Complete the renewal by the date on the DPA notice.",
+      "steps": [
+        "Sign in to Alaska Connect to review and renew benefits. DPA may first use information it already has; if it needs more information, it will send a notice or renewal form.",
+        "Read the entire notice and submit only the information requested through the channel and by the deadline shown. If you cannot obtain a document or need an interpreter, contact DPA promptly.",
+        "Keep a copy or confirmation of anything submitted. A six-month review does not automatically mean coverage ends every six months."
+      ],
+      "cta": {
+        "text": "Open Alaska Connect / DPA services",
+        "href": "https://health.alaska.gov/en/division-of-public-assistance/"
+      }
+    },
+    "UPDATE_RESULT": {
+      "head": "Keep your contact information current with DPA.",
+      "steps": [
+        "Use Alaska Connect to update contact information and report changes to your household or circumstances.",
+        "If you cannot use the portal, contact DPA's Virtual Contact Center or a local DPA office for available alternatives.",
+        "Watch for official notices and respond by the date shown. A change affecting one household member does not automatically determine every other member's eligibility."
+      ],
+      "cta": {
+        "text": "Open Alaska Connect / DPA services",
+        "href": "https://health.alaska.gov/en/division-of-public-assistance/"
+      },
+      "extraCta": {
+        "text": "Call DPA: 800-478-7778",
+        "href": "tel:8004787778"
+      }
+    },
+    "STATUS_RESULT": {
+      "head": "A status notice is not itself a final eligibility decision.",
+      "steps": [
+        "Alaska says federal citizenship and immigration-status changes began October 1, 2026. DPA reviews potentially affected cases individually and may first check records it already has.",
+        "A director's informational letter does not require a response. If DPA sends a renewal form or request for information, read it and reply by the date shown.",
+        "If you cannot obtain a requested document, contact DPA promptly. Ask whether records can be checked or another document or additional time may be available. DPA must send a written decision notice explaining any change and appeal rights."
+      ],
+      "cta": {
+        "text": "Read Alaska's official H.R. 1 Medicaid FAQ",
+        "href": "https://health.alaska.gov/en/education/hr-1-ak-impacts/hr-1-medicaid-frequently-asked-questions/"
+      },
+      "extraCta": {
+        "text": "Call DPA: 800-478-7778",
+        "href": "tel:8004787778"
+      }
+    },
+    "APPEAL_RESULT": {
+      "head": "Use the written notice to request a fair hearing.",
+      "steps": [
+        "Read the denial or termination notice carefully. Alaska says the notice explains the reason, effective date, how and when to request a fair hearing, and whether coverage may continue while the appeal is pending.",
+        "Contact DPA as soon as possible if the deadline or instructions are unclear. Do not rely on this guide to calculate your appeal deadline.",
+        "Keep the notice and proof of any appeal request. Share documents only through the official channel listed by DPA."
+      ],
+      "cta": {
+        "text": "Read Alaska's official H.R. 1 FAQ and appeal information",
+        "href": "https://health.alaska.gov/en/education/hr-1-ak-impacts/hr-1-medicaid-frequently-asked-questions/"
+      },
+      "extraCta": {
+        "text": "Call DPA: 800-478-7778",
+        "href": "tel:8004787778"
+      }
+    },
+    "WCER_RESULT": {
+      "head": "Alaska's community-engagement rules may affect certain adults beginning January 2027.",
+      "steps": [
+        "Alaska's published guidance says certain adults ages 19–64 may need to meet community-engagement requirements, subject to exclusions, exceptions and temporary hardship provisions.",
+        "Do not assume the rule applies to every adult or every Medicaid category. DPA must review whether an exclusion, exception or other way of meeting the rule applies to the individual.",
+        "Keep contact details current and respond to any DPA request by its stated deadline. Check the current state FAQ before acting because implementation details may change."
+      ],
+      "cta": {
+        "text": "Read Alaska's official Stay Covered guidance",
+        "href": "https://health.alaska.gov/en/education/stay-covered-by-medicaid/"
+      },
+      "extraCta": {
+        "text": "Read Alaska's H.R. 1 Medicaid FAQ",
+        "href": "https://health.alaska.gov/en/education/hr-1-ak-impacts/hr-1-medicaid-frequently-asked-questions/"
+      }
+    },
+    "SIXMONTH_RESULT": {
+      "head": "Six-month renewals apply to some Alaska Medicaid adults—not everyone.",
+      "steps": [
+        "Alaska's FAQ says many adults in the Medicaid expansion group move to six-month eligibility reviews beginning January 1, 2027. This does not apply to children under 19.",
+        "Alaska identifies exclusions from this renewal change, including Alaska Native and American Indian individuals in the expansion group and people in traditional Medicaid groups such as aged, disabled or pregnant individuals.",
+        "A six-month review does not necessarily require a form every six months. DPA may renew using information already available and will send a notice if it needs action. Follow the date on the notice."
+      ],
+      "cta": {
+        "text": "Read Alaska's official H.R. 1 Medicaid FAQ",
+        "href": "https://health.alaska.gov/en/education/hr-1-ak-impacts/hr-1-medicaid-frequently-asked-questions/"
+      }
+    },
+    "NOTICE_RESULT": {
+      "head": "Use the exact notice to determine what action is required.",
+      "steps": [
+        "Alaska's H.R. 1 FAQ covers several different changes, including noncitizen eligibility, six-month renewals and community-engagement rules. A letter about one topic does not automatically mean coverage is ending.",
+        "Read the notice title, requested action and due date. The FAQ says an informational letter from the Director does not require a response; a renewal form or request for information does.",
+        "If the notice is unclear, call DPA and ask what response is required and by when. Do not upload the notice here."
+      ],
+      "cta": {
+        "text": "Read Alaska's official H.R. 1 Medicaid FAQ",
+        "href": "https://health.alaska.gov/en/education/hr-1-ak-impacts/hr-1-medicaid-frequently-asked-questions/"
+      },
+      "extraCta": {
+        "text": "Call DPA: 800-478-7778",
+        "href": "tel:8004787778"
+      }
+    },
+    "STAFF_APPLY_RESULT": {
+      "head": "Staff checklist: route by Medicaid eligibility group.",
+      "steps": [
+        "Ask which broad pathway is relevant without recording sensitive details in this tool: MAGI (children, pregnant people, parents/caretakers and expansion adults), aged/blind/disabled, or Long-Term Care.",
+        "Direct applicants to the Alaska Medicaid information page and Alaska Connect. The 2026 Application for Services includes MAGI Medicaid, Aged/Blind/Disabled Medicaid and Long-Term Care options.",
+        "For a case-specific question or uncertainty about the correct route, contact DPA. Do not submit or retain patient documents through this Navigator."
+      ],
+      "cta": {
+        "text": "Alaska Medicaid application information",
+        "href": "https://health.alaska.gov/en/services/division-of-public-assistance-dpa-services/apply-for-medicaid/"
+      },
+      "extraCta": {
+        "text": "Alaska DPA services and contact details",
+        "href": "https://health.alaska.gov/en/division-of-public-assistance/"
+      }
+    },
+    "STAFF_RENEW_RESULT": {
+      "head": "Staff checklist: support a timely response to DPA.",
+      "steps": [
+        "Remind the member to keep mailing address, phone and email current in Alaska Connect.",
+        "Ask the member to read the complete notice and identify the action and due date. DPA may renew using existing records or request additional information.",
+        "The member should submit requested documents only through official DPA channels and retain proof of submission. Do not collect the notice or documents in this Navigator."
+      ],
+      "cta": {
+        "text": "Alaska Connect / DPA services",
+        "href": "https://health.alaska.gov/en/division-of-public-assistance/"
+      }
+    },
+    "STAFF_POLICY_RESULT": {
+      "head": "Staff checklist: distinguish the two 2027 changes.",
+      "steps": [
+        "Community-engagement requirements and six-month renewals are separate policy changes. Neither should be presented as applying to every Medicaid member.",
+        "Alaska's FAQ describes community-engagement rules for certain adults ages 19–64, subject to exclusions and exceptions. It describes six-month reviews for many adults in the expansion group, with separate exclusions.",
+        "Use the current Alaska FAQ and DPA notices for individual routing. Do not infer an exemption or requirement from a patient's diagnosis, age or other sensitive information in this tool."
+      ],
+      "cta": {
+        "text": "Alaska H.R. 1 Medicaid FAQ",
+        "href": "https://health.alaska.gov/en/education/hr-1-ak-impacts/hr-1-medicaid-frequently-asked-questions/"
+      }
+    }
+  }
+}
