@@ -1,6 +1,6 @@
 # Alabama module — official source register
 
-Content review date: December 5, 2026. This is a source register, not a substitute for checking current notices and manuals before release.
+Content review date: December 8, 2026. This is a source register, not a substitute for checking current notices and manuals before release.
 
 ## Member / applicant
 - Alabama Medicaid qualifying categories and current limits: https://medicaid.alabama.gov/content/3.0_Apply/3.2_Qualifying.aspx
@@ -26,6 +26,10 @@ Content review date: December 5, 2026. This is a source register, not a substitu
 - PA metrics and response timelines: https://medicaid.alabama.gov/content/2.0_Newsroom/2.9_CMS_Required_Reports/2.9.1_Prior_Authorization_Metrics.aspx
 - Provider alert on non-pharmacy PA process: https://medicaid.alabama.gov/alert_detail.aspx?ID=16662
 
+## Federal community engagement and Alabama-specific status
+- CMS Alabama-specific status page (checked December 8, 2026): https://www.medicaid.gov/renew-info/al — currently states “No New Work Requirement for Alabama Medicaid” and says the new Medicaid work requirement does not apply in Alabama. This state-specific status must take precedence over generic federal summaries when describing Alabama; recheck before publication because CMS may update the page.
+- Alabama Medicaid official homepage and current alerts: https://www.medicaid.alabama.gov/
+
 ## Federal community engagement
 - CMS June 1, 2026 interim final rule fact sheet: https://www.cms.gov/newsroom/fact-sheets/medicaid-community-engagement-requirement-certain-individuals-interim-final-rule-comment-period-cms
 - CMS Nov. 13, 2026 hold-harmless transition announcement: https://www.cms.gov/newsroom/press-releases/cms-announces-hold-harmless-period-strengthen-medicaid-work-requirement-systems-improve-beneficiary
@@ -39,5 +43,5 @@ Content review date: December 5, 2026. This is a source register, not a substitu
 - Alabama's eligibility categories are not interchangeable. The module intentionally avoids a single generic income limit.
 - The 2026 income and Medicare Savings Program figures are time-limited references; verify the current chart for the month of application.
 - The Alabama public renewal FAQ includes a generalized missed-renewal timeline. It is presented as a reason to contact the agency, not as a guarantee of reinstatement.
-- The federal community-engagement requirement applies only to defined groups and exceptions. This module does not state that Alabama has selected a specific enforcement or transition date; check current Alabama notices and CMS status before publishing a more definite statement.
+- CMS's Alabama-specific status page currently says the new federal Medicaid work requirement does not apply in Alabama. The module must not instruct Alabama Medicaid members to complete 80 hours per month under this new requirement. Recheck the CMS state page and Alabama Medicaid announcements before future publication updates.
 - The FQHC manual is dated April 2026; the provider should check the current manual revision before acting.
