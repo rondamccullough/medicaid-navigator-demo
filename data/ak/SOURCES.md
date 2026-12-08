@@ -21,3 +21,12 @@ Content review date: December 8, 2026. This is a navigation source register, not
 - Community-engagement requirements apply only to certain adults ages 19–64, subject to exclusions, exceptions and temporary hardship provisions. Do not infer applicability from age alone.
 - Alaska's noncitizen policy changes began Oct. 1, 2026. DPA reviews individual cases; an informational letter is not a final termination notice.
 - This module does not collect personal information, submit applications, determine eligibility, calculate deadlines or interpret an individual's notice. Users must follow official DPA instructions.
+
+
+## Home- and community-based services and long-term care (added December 8, 2026)
+- Alaska SDS Assessment Unit. Describes level-of-care assessment for ALI, APDD, CFC and PCS; distinguishes financial eligibility through DPA from functional assessment through SDS; lists CCMC for children with complex medical needs. https://health.alaska.gov/en/senior-and-disabilities-services/assessment/
+- Alaska Community First Choice. Describes CFC services and advises applicants to begin with an ADRC or DDRC. https://health.alaska.gov/en/services/community-first-choice/
+- Alaska Approved SDS Forms. Identifies current NFLOC-04 application for ALI/APDD/CCMC and CFC-06 application for Community First Choice; the page also identifies PCS forms. https://health.alaska.gov/en/resources/approved-sds-forms/
+
+## Routing caution
+- DPA determines Medicaid financial eligibility. SDS performs the relevant level-of-care assessment for HCBS/waiver services. These are related but separate determinations. Nursing-facility Medicaid and HCBS waiver/CFC/PCS routes should not be collapsed into one generic long-term-care application.
