@@ -1,0 +1,21 @@
+(function(){
+'use strict';
+const s=window.RMN_STATE;
+const $=id=>document.getElementById(id);
+const flows={
+ apply:{title:'I want to apply',intro:'Start with the state’s official application information. The state agency decides eligibility.',steps:['Open the official application or enrollment page below.','Read the instructions for the type of coverage you need. Some groups may use a different application route.','Follow the state’s instructions for submitting any requested information.','Save your confirmation or reference number, if one is provided.'],primary:'apply'},
+ renew:{title:'I need to renew my coverage',intro:'A renewal is sometimes called a review or redetermination. Do not assume coverage will renew automatically.',steps:['Read the renewal notice from your state carefully.','Check the due date and the ways the state says you can respond.','Use the official account or contact the agency if you need help.','Keep a copy or confirmation of what you submit.'],primary:'apply'},
+ notice:{title:'I received a letter or notice',intro:'The notice explains what the agency needs or what decision it made. The dates in your own notice matter.',steps:['Look for the response deadline and the reason for the notice.','Use the contact information printed on the notice if you have a question about your case.','If you disagree with a decision, read the notice for appeal or fair-hearing instructions and deadlines.','Do not miss a deadline while waiting for general information.'],primary:'agency'},
+ benefits:{title:'I have a question about coverage or benefits',intro:'Your state Medicaid agency or health plan can explain what is covered in your situation.',steps:['Open the official Medicaid program page below.','For a question about a specific service, contact the number on your Medicaid or health-plan card.','Ask whether the service needs approval before you receive it.','Keep the name of the person you speak with and any reference number.'],primary:'agency'},
+ help:{title:'I need to speak with someone',intro:'You can contact the state Medicaid agency for help with applications, renewals, eligibility, cards and coverage questions.',steps:['Call the state Medicaid contact number shown below.','If you already have a notice, keep it nearby when you call.','Ask what action is needed and when it is due.','If you cannot reach the agency, use the official state contact page below.'],primary:'agency'}
+};
+function link(url,label){const a=document.createElement('a');a.className='cta';a.href=url;a.target='_blank';a.rel='noopener noreferrer';a.textContent=label;return a}
+function show(key){const f=flows[key];$('options').innerHTML='';$('result').innerHTML='';$('title').textContent=f.title;$('subtitle').textContent=f.intro;$('backBtn').hidden=false;
+const box=document.createElement('div');box.className='answer';const h=document.createElement('h2');h.textContent='Your next steps';box.appendChild(h);const ol=document.createElement('ol');f.steps.forEach(x=>{const li=document.createElement('li');li.textContent=x;ol.appendChild(li)});box.appendChild(ol);
+box.appendChild(link(f.primary==='apply'?s.apply:s.agency,f.primary==='apply'?'Open official application / enrollment information':'Open official Medicaid agency website'));
+box.appendChild(link(s.contacts,'Open official state contact information'));
+const p=document.createElement('p');p.className='small';p.textContent='State Medicaid contact: '+s.phone+' (confirm current hours and options on the official agency website).';box.appendChild(p);
+$('result').appendChild(box);}
+function start(){$('title').textContent=s.name+' Medicaid Navigation';$('subtitle').textContent='Choose the option that best matches what you need help with.';$('backBtn').hidden=true;$('result').innerHTML='';$('options').innerHTML='';Object.keys(flows).forEach(k=>{const b=document.createElement('button');b.className='option';b.type='button';b.textContent=flows[k].title;b.addEventListener('click',()=>show(k));$('options').appendChild(b)});}
+$('backBtn').addEventListener('click',start);start();
+})();
