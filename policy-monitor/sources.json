@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "scope": [
+    "MD",
+    "SC",
+    "FEDERAL"
+  ],
+  "sources": [
+    {
+      "id": "CMS_MEDICAID_NEW_NOTABLE",
+      "state": "FEDERAL",
+      "category": "CMS Medicaid/CHIP announcements",
+      "url": "https://www.medicaid.gov/new-notable",
+      "cadence": "daily"
+    },
+    {
+      "id": "CMS_FEDERAL_POLICY_GUIDANCE",
+      "state": "FEDERAL",
+      "category": "CMS federal policy guidance",
+      "url": "https://www.medicaid.gov/federal-policy-guidance",
+      "cadence": "daily"
+    },
+    {
+      "id": "MD_MEDICAID_PUBLIC_NOTICES",
+      "state": "MD",
+      "category": "Maryland Medicaid public notices",
+      "url": "https://health.maryland.gov/mmcp/Pages/Public-Notices.aspx",
+      "cadence": "daily"
+    },
+    {
+      "id": "MD_MEDICAID_HOME",
+      "state": "MD",
+      "category": "Maryland Medicaid news and announcements",
+      "url": "https://health.maryland.gov/mmcp/Pages/Home.aspx",
+      "cadence": "daily"
+    },
+    {
+      "id": "SC_SCDHHS_COMMUNICATIONS",
+      "state": "SC",
+      "category": "South Carolina Medicaid communications and bulletins",
+      "url": "https://www.scdhhs.gov/communications",
+      "cadence": "daily"
+    },
+    {
+      "id": "SC_SCDHHS_HOME",
+      "state": "SC",
+      "category": "South Carolina Medicaid news and announcements",
+      "url": "https://www.scdhhs.gov/",
+      "cadence": "daily"
+    }
+  ]
+}
