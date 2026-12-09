@@ -81,7 +81,7 @@ def main():
             if found.get("total_count",0):
                 print(f"OPEN ISSUE ALREADY EXISTS: {source['id']}")
                 continue
-            issue=gh_request("POST",f"/repos/{repo}/issues",{"title":title+" ("+source["id"]+")","body":body_text,"labels":["policy-review"]})
+            issue=gh_request("POST",f"/repos/{repo}/issues",{"title":title+" ("+source["id"]+")","body":body_text})
             print("CREATED REVIEW ISSUE",issue.get("html_url"))
         except Exception as exc:
             errors.append((source,"Could not create GitHub review issue: "+str(exc)))
