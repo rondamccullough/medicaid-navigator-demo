@@ -1,0 +1,42 @@
+name: Maryland and South Carolina Medicaid policy monitor
+
+on:
+  schedule:
+    - cron: "15 12 * * 1-5"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: medicaid-policy-monitor
+  cancel-in-progress: false
+
+jobs:
+  monitor-official-sources:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out monitoring branch
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check official Medicaid sources and flag changes
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: python policy-monitor/monitor.py
+      - name: Save latest source snapshots
+        run: |
+          if git diff --quiet -- policy-monitor/state.json; then
+            echo "No source snapshot changes."
+          else
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add policy-monitor/state.json
+            git commit -m "Record Medicaid policy source check"
+            git push
+          fi
