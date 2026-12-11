@@ -52,10 +52,10 @@ check(/web beacons/i.test(privacy) && /IP addresses/i.test(privacy), 'Privacy no
 check(/How Google uses information from sites or apps/i.test(privacy), 'Privacy notice must link to Google data-use information.');
 check(/does not claim that a particular consent platform is installed/i.test(privacy), 'Privacy notice must not overstate consent configuration.');
 const contact = read('contact.html');
-check(/mailto:contact@radiantmotivenavigator\\.com/i.test(contact), 'Contact page must provide the public contact email.');
+check(/mailto:contact@radiantmotivenavigator\.com/i.test(contact), 'Contact page must provide the public contact email.');
 check(/do not include personal case details/i.test(contact), 'Contact page must warn against sending sensitive case details.');
 const stateDirectory = read('medicaid-state-resources.html');
-check(/fetch\\('./state-status\\.json'/i.test(stateDirectory), 'State directory must load the state registry.');
+check(/fetch\('./state-status\.json'/i.test(stateDirectory), 'State directory must load the state registry.');
 check(/states.length!==51/i.test(stateDirectory), 'State directory must guard against incomplete 50-state-plus-DC data.');
 check(/Official state agency/i.test(stateDirectory) && /CMS state information/i.test(stateDirectory), 'State directory must link to state agencies and CMS.');
 check(/not 51 completed state policy guides/i.test(stateDirectory), 'State directory must disclose that it is not a complete set of policy guides.');
