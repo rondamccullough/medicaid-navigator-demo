@@ -46,6 +46,19 @@ for (const name of ['index.html','about.html','contact.html','privacy.html','ter
     check(/<title>[^<]+<\/title>/i.test(html), name + ': missing title.');
   }
 }
+const privacy = read('privacy.html');
+check(/third parties may place and read cookies/i.test(privacy), 'Privacy notice must disclose third-party cookies.');
+check(/web beacons/i.test(privacy) && /IP addresses/i.test(privacy), 'Privacy notice must disclose web beacons and IP addresses.');
+check(/How Google uses information from sites or apps/i.test(privacy), 'Privacy notice must link to Google data-use information.');
+check(/does not claim that a particular consent platform is installed/i.test(privacy), 'Privacy notice must not overstate consent configuration.');
+const contact = read('contact.html');
+check(/mailto:contact@radiantmotivenavigator\\.com/i.test(contact), 'Contact page must provide the public contact email.');
+check(/do not include personal case details/i.test(contact), 'Contact page must warn against sending sensitive case details.');
+const stateDirectory = read('medicaid-state-resources.html');
+check(/fetch\\('./state-status\\.json'/i.test(stateDirectory), 'State directory must load the state registry.');
+check(/states.length!==51/i.test(stateDirectory), 'State directory must guard against incomplete 50-state-plus-DC data.');
+check(/Official state agency/i.test(stateDirectory) && /CMS state information/i.test(stateDirectory), 'State directory must link to state agencies and CMS.');
+check(/not 51 completed state policy guides/i.test(stateDirectory), 'State directory must disclose that it is not a complete set of policy guides.');
 const investor = read('investor-overview.html');
 check(/name=["']robots["'][^>]*content=["']noindex,follow["']/i.test(investor), 'Investor page should remain noindex until owner chooses to publish it in search.');
 check(/not the same as 50 completed state-specific Medicaid guides/i.test(investor), 'Investor page must distinguish directory coverage from completed policy guides.');
