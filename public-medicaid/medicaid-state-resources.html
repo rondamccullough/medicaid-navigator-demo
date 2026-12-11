@@ -37,6 +37,7 @@
  const root=document.getElementById('state-directory'),search=document.getElementById('state-search'),count=document.getElementById('state-count'),review=document.getElementById('directory-review');
  const statusLabels={announced:'State announcement recorded',intent:'Intent announced; approval not confirmed',unverified:'No election verified in this tracker',declined:'State reported no election',not_applicable:'CMS state page says not applicable'};
  let states=[];
+ const publishedGuides=new Set(['AZ','CA','CO','GA','MD','NC','OH','PA','SC','VA']);
  function render(){
   const q=search.value.trim().toLowerCase();
   const rows=states.filter(s=>s.name.toLowerCase().includes(q)||s.code.toLowerCase()===q||s.code.toLowerCase().includes(q));
@@ -51,6 +52,7 @@
    const links=document.createElement('div');links.className='state-links';
    const agency=document.createElement('a');agency.href=s.agency_url;agency.target='_blank';agency.rel='noopener noreferrer';agency.textContent='Official state agency ↗';links.append(agency);
    const cms=document.createElement('a');cms.href=s.cms_state_page_url;cms.target='_blank';cms.rel='noopener noreferrer';cms.textContent='CMS state information ↗';links.append(cms);
+   if(publishedGuides.has(s.code)){const guide=document.createElement('a');guide.href='state-'+s.code.toLowerCase();guide.textContent='Open Navigator state page';links.append(guide);}
    card.append(links);
    if(s.source_url){const src=document.createElement('p');src.className='review-note';const a=document.createElement('a');a.href=s.source_url;a.target='_blank';a.rel='noopener noreferrer';a.textContent='State announcement source ↗';src.append(a);card.append(src);}
    const date=document.createElement('p');date.className='review-note';date.textContent='Tracker record reviewed: '+(s.reviewed_on||'date not recorded')+'. This is a transition-status record, not a general Medicaid eligibility review.';card.append(date);
