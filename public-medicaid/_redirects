@@ -1,6 +1,9 @@
-# Legacy benefits hostname -> root canonical domain
+# Canonical host is the apex domain. Netlify domain settings must redirect www to this host.
+# Legacy benefits hostname -> canonical domain
 http://benefits.radiantmotivenavigator.com/* https://radiantmotivenavigator.com/:splat 301!
 https://benefits.radiantmotivenavigator.com/* https://radiantmotivenavigator.com/:splat 301!
+http://www.radiantmotivenavigator.com/* https://radiantmotivenavigator.com/:splat 301!
+https://www.radiantmotivenavigator.com/* https://radiantmotivenavigator.com/:splat 301!
 
 # Optional Medicaid-only host alias
 http://medicaid.radiantmotivenavigator.com/* https://radiantmotivenavigator.com/medicaid/:splat 301!
@@ -11,6 +14,7 @@ https://medicaid.radiantmotivenavigator.com/* https://radiantmotivenavigator.com
 
 /404.html /404 301
 /about.html /about 301
+/contact.html /contact 301
 /editorial-policy.html /editorial-policy 301
 /guides.html /guides 301
 /index.html /index 301
