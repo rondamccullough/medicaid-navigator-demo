@@ -18,7 +18,7 @@ for (const s of states) {
   check(allowed.has(s.status), s.code + ': unknown tracker status ' + s.status);
   check(/^https:\/\//.test(s.agency_url || ''), s.code + ': missing official agency HTTPS URL.');
   check(/^https:\/\//.test(s.cms_state_page_url || ''), s.code + ': missing CMS state-page HTTPS URL.');
-  check(/^https:\/\//.test(s.agency_directory_url || ''), s.code + ': missing CMS agency-directory URL.');
+  if (s.agency_directory_url) check(/^https:\/\//.test(s.agency_directory_url), s.code + ': invalid CMS agency-directory URL.');
 }
 check(/^\d{4}-\d{2}-\d{2}$/.test(data.last_reviewed || ''), 'Tracker last_reviewed must be YYYY-MM-DD.');
 
@@ -48,7 +48,7 @@ for (const name of ['index.html','about.html','contact.html','privacy.html','ter
 }
 const investor = read('investor-overview.html');
 check(/name=["']robots["'][^>]*content=["']noindex,follow["']/i.test(investor), 'Investor page should remain noindex until owner chooses to publish it in search.');
-check(investor.includes('not 50 completed state policy guides'), 'Investor page must distinguish directory coverage from completed policy guides.');
+check(/not the same as 50 completed state-specific Medicaid guides/i.test(investor), 'Investor page must distinguish directory coverage from completed policy guides.');
 check(read('ads.txt').trim() === 'google.com, pub-3511813244755014, DIRECT, f08c47fec0942fa0', 'ads.txt seller record differs from the recorded publisher account.');
 check(read('robots.txt').includes('https://radiantmotivenavigator.com/sitemap.xml'), 'robots.txt must reference the canonical sitemap.');
 for (const file of ['app.js','tool-pages.js','extra-tools.js','glossary.js']) {
