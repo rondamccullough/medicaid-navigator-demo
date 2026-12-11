@@ -1,21 +1,30 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-<url><loc>https://radiantmotivenavigator.com/</loc><lastmod>2026-12-04</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
-<url><loc>https://radiantmotivenavigator.com/medicaid/</loc><lastmod>2026-12-03</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-<url><loc>https://radiantmotivenavigator.com/guides.html</loc><lastmod>2026-12-03</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-<url><loc>https://radiantmotivenavigator.com/medicaid-2027-overview.html</loc><lastmod>2026-12-03</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-<url><loc>https://radiantmotivenavigator.com/medicaid-renewals-guide.html</loc><lastmod>2026-12-03</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-<url><loc>https://radiantmotivenavigator.com/medicaid-notices-guide.html</loc><lastmod>2026-12-03</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-<url><loc>https://radiantmotivenavigator.com/medicaid-state-resources.html</loc><lastmod>2026-12-03</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-<url><loc>https://radiantmotivenavigator.com/medicaid-80-hour-tracker.html</loc><lastmod>2026-12-03</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
-<url><loc>https://radiantmotivenavigator.com/medicaid-renewal-checklist.html</loc><lastmod>2026-12-03</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
-<url><loc>https://radiantmotivenavigator.com/medicaid-notice-deadline-calculator.html</loc><lastmod>2026-12-03</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
-<url><loc>https://radiantmotivenavigator.com/medicaid-hours-converter.html</loc><lastmod>2026-12-03</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
-<url><loc>https://radiantmotivenavigator.com/medicaid-income-converter.html</loc><lastmod>2026-12-03</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
-<url><loc>https://radiantmotivenavigator.com/medicaid-notice-action-planner.html</loc><lastmod>2026-12-03</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
-<url><loc>https://radiantmotivenavigator.com/medicaid-call-prep.html</loc><lastmod>2026-12-03</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
-<url><loc>https://radiantmotivenavigator.com/about.html</loc><lastmod>2026-12-04</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
-<url><loc>https://radiantmotivenavigator.com/editorial-policy.html</loc><lastmod>2026-12-03</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
-<url><loc>https://radiantmotivenavigator.com/privacy.html</loc><lastmod>2026-12-04</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
-<url><loc>https://radiantmotivenavigator.com/terms.html</loc><lastmod>2026-12-03</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://radiantmotivenavigator.com/</loc><lastmod>2026-12-11</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://radiantmotivenavigator.com/medicaid/</loc><lastmod>2026-12-11</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://radiantmotivenavigator.com/guides</loc><lastmod>2026-12-11</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://radiantmotivenavigator.com/medicaid-2027-overview</loc><lastmod>2026-12-11</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://radiantmotivenavigator.com/medicaid-renewals-guide</loc><lastmod>2026-12-11</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://radiantmotivenavigator.com/medicaid-notices-guide</loc><lastmod>2026-12-11</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://radiantmotivenavigator.com/medicaid-state-resources</loc><lastmod>2026-12-11</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://radiantmotivenavigator.com/medicaid-80-hour-tracker</loc><lastmod>2026-12-03</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://radiantmotivenavigator.com/medicaid-renewal-checklist</loc><lastmod>2026-12-03</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://radiantmotivenavigator.com/medicaid-notice-deadline-calculator</loc><lastmod>2026-12-03</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://radiantmotivenavigator.com/medicaid-hours-converter</loc><lastmod>2026-12-03</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://radiantmotivenavigator.com/medicaid-income-converter</loc><lastmod>2026-12-03</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://radiantmotivenavigator.com/medicaid-notice-action-planner</loc><lastmod>2026-12-03</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://radiantmotivenavigator.com/medicaid-call-prep</loc><lastmod>2026-12-03</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://radiantmotivenavigator.com/about</loc><lastmod>2026-12-04</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://radiantmotivenavigator.com/editorial-policy</loc><lastmod>2026-12-03</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://radiantmotivenavigator.com/privacy</loc><lastmod>2026-12-11</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://radiantmotivenavigator.com/terms</loc><lastmod>2026-12-03</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://radiantmotivenavigator.com/contact</loc><lastmod>2026-12-11</lastmod><changefreq>monthly</changefreq><priority>0.4</priority></url>
+  <url><loc>https://radiantmotivenavigator.com/state-az</loc><lastmod>2026-12-03</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://radiantmotivenavigator.com/state-ca</loc><lastmod>2026-12-03</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://radiantmotivenavigator.com/state-co</loc><lastmod>2026-12-03</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://radiantmotivenavigator.com/state-ga</loc><lastmod>2026-12-03</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://radiantmotivenavigator.com/state-nc</loc><lastmod>2026-12-03</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://radiantmotivenavigator.com/state-oh</loc><lastmod>2026-12-03</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://radiantmotivenavigator.com/state-pa</loc><lastmod>2026-12-03</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://radiantmotivenavigator.com/state-va</loc><lastmod>2026-12-03</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
 </urlset>
