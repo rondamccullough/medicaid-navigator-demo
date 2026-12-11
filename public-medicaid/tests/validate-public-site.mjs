@@ -1,0 +1,64 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import assert from 'node:assert/strict';
+
+const root = path.resolve('public-medicaid');
+const read = (name) => fs.readFileSync(path.join(root, name), 'utf8');
+const exists = (name) => fs.existsSync(path.join(root, name));
+const errors = [];
+const check = (condition, message) => { if (!condition) errors.push(message); };
+
+const data = JSON.parse(read('state-status.json'));
+const states = data.states || [];
+check(states.length === 51, 'Expected 50 states plus Washington, D.C.; found ' + states.length);
+check(new Set(states.map(s => s.code)).size === states.length, 'State codes must be unique.');
+const allowed = new Set(['unverified','announced','intent','declined','not_applicable']);
+for (const s of states) {
+  check(Boolean(s.name && s.code), 'State record is missing a name or code.');
+  check(allowed.has(s.status), s.code + ': unknown tracker status ' + s.status);
+  check(/^https:\/\//.test(s.agency_url || ''), s.code + ': missing official agency HTTPS URL.');
+  check(/^https:\/\//.test(s.cms_state_page_url || ''), s.code + ': missing CMS state-page HTTPS URL.');
+  check(/^https:\/\//.test(s.agency_directory_url || ''), s.code + ': missing CMS agency-directory URL.');
+}
+check(/^\d{4}-\d{2}-\d{2}$/.test(data.last_reviewed || ''), 'Tracker last_reviewed must be YYYY-MM-DD.');
+
+const sitemap = read('sitemap.xml');
+const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]);
+check(urls.length > 0, 'Sitemap contains no URLs.');
+check(new Set(urls).size === urls.length, 'Sitemap contains duplicate URLs.');
+for (const raw of urls) {
+  let u;
+  try { u = new URL(raw); } catch { errors.push('Invalid sitemap URL: ' + raw); continue; }
+  check(u.origin === 'https://radiantmotivenavigator.com', 'Non-canonical sitemap host: ' + raw);
+  const pathname = decodeURIComponent(u.pathname);
+  const relative = pathname === '/' ? 'index.html' : pathname.endsWith('/') ? path.join(pathname.slice(1), 'index.html') : pathname.slice(1);
+  const candidates = [relative, relative + '.html'];
+  check(candidates.some(exists), 'Sitemap route has no matching published file: ' + pathname);
+}
+check(!urls.some(u => u.includes('investor-overview')), 'Noindex investor page must not be in sitemap.');
+
+for (const name of ['index.html','about.html','contact.html','privacy.html','terms.html','editorial-policy.html','guides.html','404.html']) {
+  check(exists(name), 'Required public page missing: ' + name);
+  if (exists(name)) {
+    const html = read(name);
+    check(/<html[^>]+lang=["']en["']/i.test(html), name + ': missing English language declaration.');
+    check(/<meta[^>]+name=["']viewport["']/i.test(html), name + ': missing viewport metadata.');
+    check(/<title>[^<]+<\/title>/i.test(html), name + ': missing title.');
+  }
+}
+const investor = read('investor-overview.html');
+check(/name=["']robots["'][^>]*content=["']noindex,follow["']/i.test(investor), 'Investor page should remain noindex until owner chooses to publish it in search.');
+check(investor.includes('not 50 completed state policy guides'), 'Investor page must distinguish directory coverage from completed policy guides.');
+check(read('ads.txt').trim() === 'google.com, pub-3511813244755014, DIRECT, f08c47fec0942fa0', 'ads.txt seller record differs from the recorded publisher account.');
+check(read('robots.txt').includes('https://radiantmotivenavigator.com/sitemap.xml'), 'robots.txt must reference the canonical sitemap.');
+for (const file of ['app.js','tool-pages.js','extra-tools.js','glossary.js']) {
+  check(exists(file), 'Required browser script missing: ' + file);
+}
+
+if (errors.length) {
+  console.error('Public-site validation failed:');
+  for (const e of errors) console.error('- ' + e);
+  process.exitCode = 1;
+} else {
+  console.log('Public-site structural validation passed: ' + states.length + ' state/district records, ' + urls.length + ' sitemap URLs, required trust pages, investor disclosure, ads.txt, and browser scripts.');
+}
