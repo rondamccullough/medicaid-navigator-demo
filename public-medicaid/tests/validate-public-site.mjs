@@ -141,6 +141,8 @@ check(stateStatus.states.every(s => s.reviewed_on === '2026-12-13' && s.status_s
 check(stateStatus.states.filter(s => s.status === 'not_elected').length === 10, 'Ten jurisdictions must be identified as not electing hold-harmless in the MACPAC snapshot.');
 check(stateStatus.states.filter(s => s.status === 'unverified').length === 7, 'Seven jurisdictions must remain TBD rather than being mislabeled as declining hold-harmless.');
 check(stateStatus.states.filter(s => s.status === 'not_applicable').length === 7, 'Seven jurisdictions must be identified as no ACA expansion adult group.');
+check(stateStatus.states.filter(s => s.good_faith_effort_request === 'requested').length === 21, 'Twenty-one jurisdictions must be identified as having requested a good-faith effort exemption in the MACPAC snapshot.');
+check(/Good-faith implementation extension request/i.test(read('state-policy-2027.js')) && /A request is not an approval/i.test(read('state-policy-2027.js')), 'Policy page must distinguish a good-faith request from CMS approval.');
 for (const code of ['AK','CT','DE','MI','NJ','RI','MN','WA','VT','PA','NM']) {
   const record = stateStatus.states.find(s => s.code === code);
   check(Boolean(record && record.source_url && record.reviewed_on === '2026-12-13'), code + ': current hold-harmless status must have an official source and review date.');
