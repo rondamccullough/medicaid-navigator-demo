@@ -18,11 +18,11 @@
     {
       "name": "Alaska",
       "code": "AK",
-      "status": "unverified",
+      "status": "intent",
       "announcement_date": null,
-      "source_url": null,
-      "summary": "No public state hold-harmless election has been verified in this independent tracker. This does not mean the state declined or that the federal community-engagement requirement applies to every Medicaid member in this state. Check the CMS state-specific page and your state Medicaid agency for current applicability and instructions.",
-      "reviewed_on": "2026-11-27",
+      "source_url": "https://health.alaska.gov/en/education/hr-1-ak-impacts/hr-1-medicaid-frequently-asked-questions/",
+      "summary": "Alaska's official FAQ says the planned start remains January 1, 2027, but the state has asked the federal government for more implementation time. A later start is conditional on federal approval and is not confirmed. Six-month renewals are a separate change.",
+      "reviewed_on": "2026-12-13",
       "agency_directory_url": "https://www.medicaid.gov/about-us/where-can-people-get-help-medicaid-chip",
       "cms_state_page_url": "https://www.medicaid.gov/renew-info/ak",
       "agency_url": "https://health.alaska.gov/dpa/Pages/default.aspx"
