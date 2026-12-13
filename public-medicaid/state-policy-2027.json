@@ -584,16 +584,17 @@
       "expansion": "yes",
       "program": "New York Medicaid",
       "start": "2027-01-01",
-      "application_lookback": "1 month",
-      "renewal_lookback": "1 month",
-      "self_attestation": "yes",
+      "application_lookback": "one qualifying month in the month before application (state assister RFA describes this federal implementation standard)",
+      "renewal_lookback": "one qualifying month in one of the previous six months (state assister RFA describes this federal implementation standard)",
+      "self_attestation": "not published in the retrieved New York State Medicaid Update or assister RFA",
       "hardship_exemptions": "all four federal optional hardship exceptions",
       "quarterly_checks": "no",
       "state_source": "https://www.health.ny.gov/health_care/medicaid/",
       "primary_source_url": "https://www.health.ny.gov/health_care/medicaid/program/update/2026/no12_2026-10.htm",
       "primary_source_reviewed_on": "2026-12-13",
       "primary_source_review_status": "partial_source_review",
-      "primary_source_detail": "New York State Medicaid Update confirms January 1, 2027 start and directs members and providers to the NY State of Health toolkit. The retrieved state update does not expose enough detail to independently verify lookback, self-attestation, or hardship fields."
+      "primary_source_detail": "New York State Medicaid's October 2026 Update confirms January 1, 2027 start and links members to the NY State of Health screening questionnaire. The state's assister RFA describes the one-month application lookback, one qualifying month in the previous six months at renewal, and 80-hour requirement. The final state self-attestation and detailed hardship/verification procedures were not established in the retrieved state materials.",
+      "additional_primary_source_url": "https://healthweb-back.health.ny.gov/funding/rfa/20706/rfa.pdf"
     },
     {
       "code": "NC",
