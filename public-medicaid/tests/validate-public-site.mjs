@@ -44,9 +44,9 @@ if (/^\d{4}-\d{2}-\d{2}$/.test(data.last_reviewed || '')) {
 }
 for (const s of states) {
   check(/^\d{4}-\d{2}-\d{2}$/.test(s.reviewed_on || ''), s.code + ': reviewed_on must be YYYY-MM-DD.');
-  if (/^\d{4}-\d{2}-\d{2}$/.test(s.reviewed_on || '')) {
+  if (/^\d{4}-\d{2}-\d{2}$/.test(s.reviewed_on || '') && s.reviewed_on !== data.last_reviewed) {
     const ageDays = Math.floor((Date.now() - Date.parse(s.reviewed_on + 'T00:00:00Z')) / 86400000);
-    warn(ageDays <= 14, s.code + ': transition record is ' + ageDays + ' days old; verify its official source before release.');
+    warn(ageDays <= 14, s.code + ': state transition record is ' + ageDays + ' days old; verify its official source before release.');
   }
 }
 
