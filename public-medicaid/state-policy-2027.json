@@ -16,13 +16,18 @@
       "name": "Alaska",
       "expansion": "yes",
       "program": "DenaliCare",
-      "start": "2027-01-01",
+      "start": "2027-01-01 unless Alaska's request for additional implementation time is approved; no later date confirmed",
       "application_lookback": "1 month",
       "renewal_lookback": "1 month",
-      "self_attestation": "yes",
+      "self_attestation": "sometimes; only for specified facts when DPA policy permits",
       "hardship_exemptions": "not_published",
       "quarterly_checks": "no",
-      "state_source": "https://health.alaska.gov/en/education/hr-1-ak-impacts/hr-1-medicaid-frequently-asked-questions/"
+      "state_source": "https://health.alaska.gov/en/education/hr-1-ak-impacts/hr-1-medicaid-frequently-asked-questions/",
+      "primary_source_url": "https://health.alaska.gov/en/education/hr-1-ak-impacts/hr-1-medicaid-frequently-asked-questions/",
+      "primary_source_reviewed_on": "2026-12-13",
+      "primary_source_review_status": "verified_state_policy_source",
+      "primary_source_detail": "Alaska DPA confirms the expansion-group scope, planned January 1, 2027 start, separate six-month renewals, exclusions, temporary hardships, one-month prior-to-application qualifying period, data matching, conditional self-attestation, and appeal rights. Alaska has asked the federal government for more implementation time; a later date is not confirmed unless the request is approved.",
+      "note": "Alaska has asked the federal government for more implementation time. Until approval is confirmed, January 1, 2027 remains the published planned start. Six-month renewals are a separate rule and may still apply even if a person is excluded from the work/community requirement."
     },
     {
       "code": "AL",
@@ -403,7 +408,11 @@
       "self_attestation": "yes",
       "hardship_exemptions": "none reported in tracker",
       "quarterly_checks": "no",
-      "state_source": "https://dss.mo.gov/hr1"
+      "state_source": "https://dss.mo.gov/hr1",
+      "primary_source_url": "https://dss.mo.gov/hr1",
+      "primary_source_reviewed_on": "2026-12-13",
+      "primary_source_review_status": "partial_source_review",
+      "primary_source_detail": "Missouri DSS has an official H.R.1 Implementation Hub and timeline. The hub was accessible, but its extracted landing-page content did not expose enough detail to independently verify the work-rule lookback, self-attestation, or exception fields."
     },
     {
       "code": "MT",
