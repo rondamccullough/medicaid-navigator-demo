@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "data_as_of": "2026-12-10",
-  "compiled_from": "National Council for Mental Wellbeing H.R.1 State Implementation Tracker (updated 2026-12-04), CMS federal guidance, and linked state agency publications. A field marked not_published means no reliable public state value was identified in the cited tracker; it is not an assumption.",
+  "compiled_from": "The state-by-state comparison fields are transcribed from the National Council for Mental Wellbeing H.R.1 State Implementation Tracker (updated 2026-12-04), with federal baseline rules checked against CMS materials. Each jurisdiction has a linked state agency or state implementation source. The linked state page is a verification route; not every individual comparison field has been independently corroborated against a separate primary-source document. Unknown state values are left explicitly not_published.",
   "federal_baseline": {
     "general_start": "2027-01-01",
     "affected_group": "Certain nonpregnant adults ages 19-64 in the Medicaid expansion adult group or specified section 1115 coverage groups, who are not entitled to or enrolled in Medicare.",
@@ -657,7 +657,7 @@
       "title": "National Council for Mental Wellbeing H.R.1 State Implementation Tracker",
       "url": "https://hub.thenationalcouncil.org/hr1-resources/state-implementation-map/",
       "checked": "2026-12-13",
-      "note": "State comparison table updated December 4, 2026; secondary compilation of state-reported data. Values explicitly marked not_published remain unknown."
+      "note": "Secondary state-by-state compilation updated December 4, 2026. It provides a useful cross-state snapshot, but individual fields still require primary-source corroboration. The linked state agency page is provided for confirmation."
     },
     {
       "title": "CMS community-engagement guidance",
@@ -671,5 +671,11 @@
       "checked": "2026-12-13",
       "note": "Affected population, qualifying activities, exemptions, notice, and compliance process."
     }
+  ],
+  "review_limitations": [
+    "This is a dated policy comparison, not a complete Medicaid eligibility manual for each state.",
+    "State-specific lookback, self-attestation, hardship, and verification fields are based on the published comparison tracker unless the state source itself states the detail.",
+    "A state agency link does not by itself prove that every field in the comparison has been approved or finalized.",
+    "Before a person acts, check the current state notice and agency instructions. Before describing a field as legally final, confirm the underlying state plan amendment, waiver terms, regulation, or official agency publication."
   ]
 }
