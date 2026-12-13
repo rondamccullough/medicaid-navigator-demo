@@ -83,6 +83,11 @@ check(/third parties may place and read cookies/i.test(privacy), 'Privacy notice
 check(/web beacons/i.test(privacy) && /IP addresses/i.test(privacy), 'Privacy notice must disclose web beacons and IP addresses.');
 check(/How Google uses information from sites or apps/i.test(privacy), 'Privacy notice must link to Google data-use information.');
 check(/does not claim that a particular consent platform is installed/i.test(privacy), 'Privacy notice must not overstate consent configuration.');
+for (const name of ['privacy.html','terms.html','404.html']) {
+  check(!/<script[^>]+adsbygoogle\\.js/i.test(read(name)), name + ': legal and error pages must not load AdSense.');
+}
+check(/reviewAge>14/i.test(stateDirectory), 'State directory must visibly flag stale transition tracker records.');
+
 const contact = read('contact.html');
 check(contact.includes('mailto:contact@radiantmotivenavigator.com'), 'Contact page must provide the public contact email.');
 check(/do not include personal case details/i.test(contact), 'Contact page must warn against sending sensitive case details.');
