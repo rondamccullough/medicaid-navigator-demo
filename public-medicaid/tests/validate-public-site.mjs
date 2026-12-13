@@ -108,6 +108,7 @@ check(/id="medicaid-tools"/i.test(read('index.html')), 'Homepage must link direc
 check(/medicaid-retroactive-coverage-guide/i.test(read('guides.html')), 'Guide library must link to the retroactive coverage guide.');
 check(/community_engagement_start_date/i.test(read('state-status.json')), 'State tracker schema must support verified state-specific start dates.');
 const policyData = JSON.parse(read('state-policy-2027.json'));
+const stateStatus = JSON.parse(read('state-status.json'));
 check(policyData.states.length === 51, '2027 policy comparison must contain 50 states plus DC.');
 check(new Set(policyData.states.map(s => s.code)).size === 51, '2027 policy comparison must have unique jurisdiction codes.');
 check(policyData.states.every(s => s.name && s.program && s.expansion && s.start && s.state_source), 'Every jurisdiction must have a program/applicability record, implementation field, and state source link.');
@@ -125,7 +126,6 @@ check(/state-policy-2027/i.test(read('sitemap.xml')), 'Sitemap must include the 
 check(read('_redirects').includes('/state-policy-2027 /state-policy-2027.html 200!'), '2027 policy comparison must have a canonical route.');
 check(/state-policy-2027\.json/i.test(read('state-policy-2027.html')), '2027 policy comparison page must load the shared 50-state policy dataset.');
 
-const stateStatus = JSON.parse(read('state-status.json'));
 for (const code of ['NE','MT','IA']) {
   const record = stateStatus.states.find(s => s.code === code);
   check(Boolean(record && record.community_engagement_start_date && record.implementation_source_url), code + ': early implementation date must have an official source.');
