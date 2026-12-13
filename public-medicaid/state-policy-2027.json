@@ -599,22 +599,22 @@
       "code": "NC",
       "name": "North Carolina",
       "expansion": "yes",
-      "program": "NC Medicaid Expansion",
-      "start": "2027-01-01",
-      "application_lookback": "3 months",
-      "renewal_lookback": "3 months",
-      "self_attestation": "no",
-      "hardship_exemptions": "all four federal optional hardship exceptions",
+      "program": "NC Medicaid Expansion adult group",
+      "start": "2027-01-01 reporting begins; hold-harmless through 2027-06-30; full enforcement from 2027-07-01",
+      "application_lookback": "three consecutive months before application for applications on or after July 1, 2027",
+      "renewal_lookback": "three of the previous six months for renewals on or after July 1, 2027",
+      "self_attestation": "not stated in retrieved beneficiary page; keep proof and follow local DSS requests",
+      "hardship_exemptions": "recent inpatient care; extended travel for needed medical care; county with federal emergency/disaster declaration; county meeting federal high-unemployment threshold",
       "quarterly_checks": "no",
       "state_source": "https://medicaid.ncdhhs.gov/providers/federal-medicaid-changes-what-providers-need-know",
       "note": "North Carolina announced the optional six-month hold-harmless period through June 30, 2027; this is distinct from an exemption from the underlying rule.",
-      "hold_harmless_status": "Announced: North Carolina said it would use the optional six-month hold-harmless period through June 30, 2027.",
+      "hold_harmless_status": "Announced: North Carolina's grace period runs January 1 through June 30, 2027. Members should begin following the rule and may be asked to report, but will not lose coverage solely for noncompliance during the grace period. From July 1, 2027, renewal requires 3 of the previous 6 months and new applicants must meet 3 consecutive prior months.",
       "hold_harmless_end": "2027-06-30",
       "hold_harmless_source": "https://www.ncdhhs.gov/news/press-releases/2026/11/25/north-carolina-opts-federal-six-month-hold-harmless-grace-period-new-medicaid-expansion-work",
-      "primary_source_detail": "NC Medicaid's official federal-changes page links beneficiary materials, work/community requirements, and medically frail documentation; the separate state announcement covers the hold-harmless option.",
-      "primary_source_url": "https://medicaid.ncdhhs.gov/providers/federal-medicaid-changes-what-providers-need-know",
+      "primary_source_detail": "NC Medicaid's beneficiary page confirms the 80-hour/$580 routes, broad exclusions, short-term hardship exceptions, six-month renewals, and distinct lookbacks: three of six months for renewals and three consecutive months before applications after the June 2027 grace period. The state will not terminate coverage solely for noncompliance through June 30, 2027.",
+      "primary_source_url": "https://medicaid.ncdhhs.gov/beneficiaries/impact-hr-1-and-federal-changes-medicaid/work-and-community-engagement-requirement",
       "primary_source_reviewed_on": "2026-12-13",
-      "primary_source_review_status": "partial_source_review"
+      "primary_source_review_status": "verified_state_policy_source"
     },
     {
       "code": "ND",
@@ -942,6 +942,6 @@
     "State-specific lookback, self-attestation, hardship, and verification fields are based on the published comparison tracker unless the state source itself states the detail.",
     "A state agency link does not by itself prove that every field in the comparison has been approved or finalized.",
     "Before a person acts, check the current state notice and agency instructions. Before describing a field as legally final, confirm the underlying state plan amendment, waiver terms, regulation, or official agency publication.",
-    "Detailed state implementation pages are verified for 38 jurisdictions and partial for 5; 8 additional non-expansion jurisdictions have federal scope confirmed from the CMS Scorecard only. A partial record still needs fuller state-level detail."
+    "Detailed state implementation pages are verified for 39 jurisdictions and partial for 4; 8 additional non-expansion jurisdictions have federal scope confirmed from the CMS Scorecard only. A partial record still needs fuller state-level detail."
   ]
 }
