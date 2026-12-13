@@ -95,6 +95,9 @@ check(/states.length!==51/i.test(stateDirectory), 'State directory must guard ag
 check(/Official state agency/i.test(stateDirectory) && /CMS state information/i.test(stateDirectory), 'State directory must link to state agencies and CMS.');
 check(/not 51 completed state policy guides/i.test(stateDirectory), 'State directory must disclose that it is not a complete set of policy guides.');
 check(/reviewAge>14/i.test(stateDirectory), 'State directory must visibly flag stale transition tracker records.');
+const policyGuide = read('medicaid-2027-overview.html');
+check(/October 29, 2026/i.test(policyGuide) && /medically frail/i.test(policyGuide), '2027 policy guide must cover the October 2026 medically-frail court ruling.');
+check(policyGuide.includes('https://www.mass.gov/doc/mwr-district-court-ruling/download'), '2027 policy guide must link to the court decision source.');
 const investor = read('investor-overview.html');
 check(/name=["']robots["'][^>]*content=["']noindex,follow["']/i.test(investor), 'Investor page should remain noindex until owner chooses to publish it in search.');
 check(/not the same as 50 completed state-specific Medicaid guides/i.test(investor), 'Investor page must distinguish directory coverage from completed policy guides.');
