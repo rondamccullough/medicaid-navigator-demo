@@ -335,7 +335,9 @@
       "reviewed_on": "2026-11-27",
       "agency_directory_url": "https://www.medicaid.gov/about-us/where-can-people-get-help-medicaid-chip",
       "cms_state_page_url": "https://www.medicaid.gov/renew-info/ne",
-      "agency_url": "https://dhhs.ne.gov/Pages/default.aspx"
+      "agency_url": "https://dhhs.ne.gov/Pages/default.aspx",
+      "community_engagement_start_date": "2026-05-01",
+      "community_engagement_start_note": "CMS approved Nebraska SPA NE-26-0002 effective May 1, 2026. CMS identified implementation areas requiring alignment with federal rules; follow current Nebraska notices."
     },
     {
       "name": "Nevada",
