@@ -59,6 +59,7 @@
    const agency=document.createElement('a');agency.href=s.agency_url;agency.target='_blank';agency.rel='noopener noreferrer';agency.textContent='Official state agency ↗';links.append(agency);
    const cms=document.createElement('a');cms.href=s.cms_state_page_url;cms.target='_blank';cms.rel='noopener noreferrer';cms.textContent='CMS state information ↗';links.append(cms);
    const guide=document.createElement('a');guide.href='state-'+s.code.toLowerCase();guide.textContent='Open '+s.name+' navigation guide';links.append(guide);
+   const policy=document.createElement('a');policy.href='state-policy-2027?state='+encodeURIComponent(s.code);policy.textContent='2027 policy details';links.append(policy);
    card.append(links);
    if(s.source_url){const src=document.createElement('p');src.className='review-note';const a=document.createElement('a');a.href=s.source_url;a.target='_blank';a.rel='noopener noreferrer';a.textContent='State announcement source ↗';src.append(a);card.append(src);}
    const date=document.createElement('p');date.className='review-note';date.textContent='Tracker record reviewed: '+(s.reviewed_on||'date not recorded')+'. This is a transition-status record, not a general Medicaid eligibility review.';card.append(date);
