@@ -117,7 +117,7 @@ check(policyData.states.filter(s => s.primary_source_review_status === 'verified
 check(policyData.states.filter(s => s.primary_source_review_status === 'partial_source_review').length >= 3, 'Policy comparison must distinguish partial state-source reviews.');
 check(policyData.states.filter(s => s.primary_source_review_status === 'verified_federal_scope_only').length === 8, 'Eight non-expansion states must be identified as federal-scope-only checks.');
 check(policyData.states.every(s => s.primary_source_review_status), 'Every jurisdiction must have an explicit source-review status; no silent gaps.');
-check(/Federal scope verified in CMS data/i.test(read('state-policy-2027.html')), 'Policy comparison must distinguish non-expansion scope checks from detailed state policy verification.');
+check(/Federal scope verified in CMS data/i.test(read('state-policy-2027.js')), 'Policy comparison must distinguish non-expansion scope checks from detailed state policy verification.');
 
 
 check(policyData.states.some(s => s.code === 'RI' && /Pending CMS approval/i.test(s.hold_harmless_status || '')), 'Rhode Island delay must remain clearly marked pending CMS approval.');
