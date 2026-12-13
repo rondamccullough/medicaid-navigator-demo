@@ -556,11 +556,11 @@
     {
       "name": "Vermont",
       "code": "VT",
-      "status": "unverified",
-      "announcement_date": null,
-      "source_url": null,
-      "summary": "No public state hold-harmless election has been verified in this independent tracker. This does not mean the state declined or that the federal community-engagement requirement applies to every Medicaid member in this state. Check the CMS state-specific page and your state Medicaid agency for current applicability and instructions.",
-      "reviewed_on": "2026-11-27",
+      "status": "announced",
+      "announcement_date": "2026-12-02",
+      "source_url": "https://governor.vermont.gov/press-release/governor-phil-scott-announces-vermont-will-participate-federal-hold-harmless-period",
+      "summary": "Vermont announced it will participate in the federal six-month hold-harmless period from January 1 through June 30, 2027. Members who do not meet the new work requirements will keep coverage during this period, but work requirements still begin and members should continue responding to notices.",
+      "reviewed_on": "2026-12-13",
       "agency_directory_url": "https://www.medicaid.gov/about-us/where-can-people-get-help-medicaid-chip",
       "cms_state_page_url": "https://www.medicaid.gov/renew-info/vt",
       "agency_url": "https://dvha.vermont.gov/"
