@@ -107,6 +107,17 @@ check(/one month/i.test(retroGuide) && /two months/i.test(retroGuide), 'Recent m
 check(/id="medicaid-tools"/i.test(read('index.html')), 'Homepage must link directly to the tools section.');
 check(/medicaid-retroactive-coverage-guide/i.test(read('guides.html')), 'Guide library must link to the retroactive coverage guide.');
 check(/community_engagement_start_date/i.test(read('state-status.json')), 'State tracker schema must support verified state-specific start dates.');
+const stateStatus = JSON.parse(read('state-status.json'));
+for (const code of ['NE','MT','IA']) {
+  const record = stateStatus.states.find(s => s.code === code);
+  check(Boolean(record && record.community_engagement_start_date && record.implementation_source_url), code + ': early implementation date must have an official source.');
+}
+check(/medicaid-retroactive-coverage-guide\.html \/medicaid-retroactive-coverage-guide 301!/.test(read('_redirects')), 'New retroactive coverage guide must have a canonical redirect.');
+check(/\/index\.html \/ 301!/.test(read('_redirects')), 'Homepage index.html must redirect to the canonical root.');
+check(/id="medicaid-tools"/i.test(read('index.html')) && /medicaid-notice-action-planner\.html/i.test(read('index.html')), 'Homepage must expose core tools directly.');
+check(/medicaid-2027-overview/i.test(read('medicaid-80-hour-tracker.html')), '80-hour planner must link to the eligibility and exclusions guide.');
+check((read('index.html').match(/<aside class="sponsor-slot"/g) || []).length === 1, 'Homepage should contain one direct sponsor inquiry slot.');
+
 check(/October 29, 2026/i.test(policyGuide) && /medically frail/i.test(policyGuide), '2027 policy guide must cover the October 2026 medically-frail court ruling.');
 check(policyGuide.includes('https://litigationtracker.law.georgetown.edu/wp-content/uploads/2026/10/Commonwealth-of-Massachusetts_2026.10.29_ORDER-ON-MOTION-FOR-SUMMARY-JUDGMENT.pdf'), '2027 policy guide must link to the court decision source.');
 const investor = read('investor-overview.html');
