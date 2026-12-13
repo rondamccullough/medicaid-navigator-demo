@@ -544,7 +544,14 @@
       "self_attestation": "yes",
       "hardship_exemptions": "not_published",
       "quarterly_checks": "not_published",
-      "state_source": "https://www.hca.nm.gov/medicaid-changes"
+      "state_source": "https://www.hca.nm.gov/medicaid-changes",
+      "primary_source_url": "https://governor.nm.gov/newsroom/state-adopts-grace-period-for-federal-medicaid-work-rules-2269/",
+      "primary_source_reviewed_on": "2026-12-13",
+      "primary_source_review_status": "partial_source_review",
+      "primary_source_detail": "New Mexico Governor's Office announced December 8, 2026 that the state will use a six-month grace period from January 1 through June 30, 2027. Applicants and members must still provide information about work, qualifying activities, or an exemption when applying or renewing. Detailed lookback and verification procedures still need confirmation from HCA.",
+      "hold_harmless_status": "Announced: New Mexico adopted a six-month grace period from January 1 through June 30, 2027. Work rules and reporting begin January 1, but coverage will not be denied or ended solely for noncompliance until July 1, 2027.",
+      "hold_harmless_end": "2027-06-30",
+      "hold_harmless_source": "https://governor.nm.gov/newsroom/state-adopts-grace-period-for-federal-medicaid-work-rules-2269/"
     },
     {
       "code": "NY",
@@ -669,9 +676,13 @@
       "quarterly_checks": "no",
       "year_one_renewal": "keep scheduled renewal dates",
       "state_source": "https://www.pa.gov/agencies/dhs",
-      "primary_source_detail": "The current linked Pennsylvania DHS page is a general agency directory, not a specific community-engagement implementation page; state details remain unconfirmed.",
+      "primary_source_detail": "Pennsylvania DHS confirms work rules begin January 1, 2027 for certain expansion adults, six-month renewals, application and renewal reporting, automated data checks, a 30-day response period when more information is requested, and a hold-harmless period through June 30, 2027. Members must still complete renewals and respond to requests.",
       "primary_source_reviewed_on": "2026-12-13",
-      "primary_source_review_status": "source_attempted_not_sufficient"
+      "primary_source_review_status": "verified_state_policy_source",
+      "primary_source_url": "https://www.pa.gov/agencies/dhs/resources/medicaid/medicaid-changes",
+      "hold_harmless_status": "Announced: Pennsylvania opted into the federal hold-harmless period. Work rules start January 1, 2027, but expansion adults will not be denied or disenrolled solely for work-rule noncompliance through June 30, 2027. Members must still complete applications, renewals, and information requests.",
+      "hold_harmless_end": "2027-06-30",
+      "hold_harmless_source": "https://www.pa.gov/agencies/dhs/newsroom/shapiro-admin-opt-in-to-six-month-hold-harmless-to-help-medicaid"
     },
     {
       "code": "RI",
@@ -884,6 +895,6 @@
     "State-specific lookback, self-attestation, hardship, and verification fields are based on the published comparison tracker unless the state source itself states the detail.",
     "A state agency link does not by itself prove that every field in the comparison has been approved or finalized.",
     "Before a person acts, check the current state notice and agency instructions. Before describing a field as legally final, confirm the underlying state plan amendment, waiver terms, regulation, or official agency publication.",
-    "The primary-source review is complete for 33 jurisdictions and partial for 6 additional jurisdictions in this release; 12 jurisdictions still need individual primary-source verification or a sufficient state-specific implementation page. A checked URL is not the same as verified policy detail."
+    "The primary-source review is complete for 34 jurisdictions and partial for 7 additional jurisdictions in this release; 10 jurisdictions still need individual primary-source verification or a sufficient state-specific implementation page. A checked URL is not the same as verified policy detail."
   ]
 }
