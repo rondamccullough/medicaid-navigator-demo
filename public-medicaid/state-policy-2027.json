@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "data_as_of": "2026-12-10",
+  "data_as_of": "2026-12-13",
   "compiled_from": "The state-by-state comparison fields are transcribed from the National Council for Mental Wellbeing H.R.1 State Implementation Tracker (updated 2026-12-04), with federal baseline rules checked against CMS materials. Each jurisdiction has a linked state agency or state implementation source. The linked state page is a verification route; not every individual comparison field has been independently corroborated against a separate primary-source document. Unknown state values are left explicitly not_published.",
   "federal_baseline": {
     "general_start": "2027-01-01",
@@ -825,6 +825,6 @@
     "State-specific lookback, self-attestation, hardship, and verification fields are based on the published comparison tracker unless the state source itself states the detail.",
     "A state agency link does not by itself prove that every field in the comparison has been approved or finalized.",
     "Before a person acts, check the current state notice and agency instructions. Before describing a field as legally final, confirm the underlying state plan amendment, waiver terms, regulation, or official agency publication.",
-    "The primary-source review is complete for 17 jurisdictions and partial for 2 additional jurisdictions in this release; 32 jurisdictions still need individual primary-source verification or a sufficient state-specific implementation page. A checked URL is not the same as verified policy detail."
+    "The primary-source review is complete for 21 jurisdictions and partial for 4 additional jurisdictions in this release; 26 jurisdictions still need individual primary-source verification or a sufficient state-specific implementation page. A checked URL is not the same as verified policy detail."
   ]
 }
