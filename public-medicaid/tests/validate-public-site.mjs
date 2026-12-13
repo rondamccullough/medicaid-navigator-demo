@@ -111,6 +111,15 @@ const policyData = JSON.parse(read('state-policy-2027.json'));
 check(policyData.states.length === 51, '2027 policy comparison must contain 50 states plus DC.');
 check(new Set(policyData.states.map(s => s.code)).size === 51, '2027 policy comparison must have unique jurisdiction codes.');
 check(policyData.states.every(s => s.name && s.program && s.expansion && s.start && s.state_source), 'Every jurisdiction must have a program/applicability record, implementation field, and state source link.');
+check(policyData.states.filter(s => s.primary_source_reviewed_on === '2026-12-13').length >= 20, 'Policy comparison must record the current primary-source review work completed.');
+check(policyData.states.some(s => s.code === 'RI' && /Pending CMS approval/i.test(s.hold_harmless_status || '')), 'Rhode Island delay must remain clearly marked pending CMS approval.');
+check(policyData.states.some(s => s.code === 'NJ' && /January 1, 2027 through June 30, 2027/i.test(s.hold_harmless_status || '')), 'New Jersey grace period must be reflected in the policy comparison.');
+check(/Hold-harmless \/ grace-period status/i.test(read('state-policy-2027.html')), 'Policy comparison must display state grace-period status.');
+for (const code of ['DE','MI','NJ','RI']) {
+  const record = stateStatus.states.find(s => s.code === code);
+  check(Boolean(record && record.source_url && record.reviewed_on === '2026-12-13'), code + ': current hold-harmless status must have an official source and review date.');
+}
+
 check(/state-policy-2027/i.test(read('medicaid-state-resources.html')), 'State resource directory must link to the 2027 policy comparison.');
 check(/state-policy-2027/i.test(read('sitemap.xml')), 'Sitemap must include the 2027 policy comparison.');
 check(read('_redirects').includes('/state-policy-2027 /state-policy-2027.html 200!'), '2027 policy comparison must have a canonical route.');
