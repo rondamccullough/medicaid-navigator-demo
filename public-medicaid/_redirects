@@ -45,3 +45,5 @@ https://medicaid.radiantmotivenavigator.com/* https://radiantmotivenavigator.com
 
 # Return a real 404 for paths that do not map to a published file.
 /* /404.html 404
+
+/state-policy-2027 /state-policy-2027.html 200!

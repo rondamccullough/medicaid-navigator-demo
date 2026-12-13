@@ -30,3 +30,4 @@ jobs:
           node --check public-medicaid/tool-pages.js
           node --check public-medicaid/extra-tools.js
           node --check public-medicaid/glossary.js
+          node --check public-medicaid/state-policy-2027.js

@@ -29,7 +29,7 @@ for (const s of states) {
     check(/renew/i.test(html), s.code + ': state page must explain renewal steps.');
   }
 }
-const allowed = new Set(['unverified','announced','intent','declined','not_applicable']);
+const allowed = new Set(['unverified','announced','intent','declined','not_elected','not_applicable']);
 for (const s of states) {
   check(Boolean(s.name && s.code), 'State record is missing a name or code.');
   check(allowed.has(s.status), s.code + ': unknown tracker status ' + s.status);
@@ -107,7 +107,59 @@ check(/one month/i.test(retroGuide) && /two months/i.test(retroGuide), 'Recent m
 check(/id="medicaid-tools"/i.test(read('index.html')), 'Homepage must link directly to the tools section.');
 check(/medicaid-retroactive-coverage-guide/i.test(read('guides.html')), 'Guide library must link to the retroactive coverage guide.');
 check(/community_engagement_start_date/i.test(read('state-status.json')), 'State tracker schema must support verified state-specific start dates.');
+const policyData = JSON.parse(read('state-policy-2027.json'));
 const stateStatus = JSON.parse(read('state-status.json'));
+check(policyData.states.length === 51, '2027 policy comparison must contain 50 states plus DC.');
+check(new Set(policyData.states.map(s => s.code)).size === 51, '2027 policy comparison must have unique jurisdiction codes.');
+check(policyData.states.every(s => s.name && s.program && s.expansion && s.start && s.state_source), 'Every jurisdiction must have a program/applicability record, implementation field, and state source link.');
+check(policyData.states.filter(s => s.primary_source_reviewed_on === '2026-12-13').length >= 20, 'Policy comparison must record the current primary-source review work completed.');
+check(policyData.states.filter(s => s.primary_source_review_status === 'verified_state_policy_source').length >= 18, 'Policy comparison must preserve the number of verified primary state sources.');
+check(policyData.states.filter(s => s.primary_source_review_status === 'partial_source_review').length === 0, 'No state-source review may remain partial after the remaining primary-source records were resolved or unknown fields were marked not_published.');
+check(policyData.states.filter(s => s.primary_source_review_status === 'verified_federal_scope_only').length === 7, 'Seven non-expansion states without an identified waiver population must be identified as federal-scope-only checks.');
+check(policyData.states.every(s => s.primary_source_review_status), 'Every jurisdiction must have an explicit source-review status; no silent gaps.');
+check(/Federal scope verified in CMS data/i.test(read('state-policy-2027.js')), 'Policy comparison must distinguish non-expansion scope checks from detailed state policy verification.');
+check(/What to do next/i.test(read('state-policy-2027.js')) && /Keep copies of what you send/i.test(read('state-policy-2027.js')), 'Policy comparison must provide actionable plain-language next steps.');
+check(/30 calendar days/i.test(read('state-policy-2027.js')), 'Policy comparison must explain the federal response period after a noncompliance notice.');
+check(/Two different state options/i.test(read('state-policy-2027.html')) && /A state request alone is not approval/i.test(read('state-policy-2027.html')), 'Policy page must distinguish hold-harmless periods from good-faith exemption requests.');
+
+
+check(policyData.states.some(s => s.code === 'RI' && /Pending CMS approval/i.test(s.hold_harmless_status || '')), 'Rhode Island delay must remain clearly marked pending CMS approval.');
+check(policyData.states.some(s => s.code === 'MO' && s.notice_response_days === '35 calendar days'), 'Missouri state-specific 35-day response period must be recorded.');
+check(policyData.states.some(s => s.code === 'CT' && /subject to CMS approval/i.test(s.hold_harmless_status || '')), 'Connecticut hold-harmless status must remain conditional on CMS approval.');
+
+check(policyData.states.some(s => s.code === 'NJ' && /January 1, 2027 through June 30, 2027/i.test(s.hold_harmless_status || '')), 'New Jersey grace period must be reflected in the policy comparison.');
+check(/Current hold-harmless status/i.test(read('state-policy-2027.js')), 'Policy comparison must display state grace-period status.');
+for (const code of ['AL','FL','KS','MS','SC','TX','WY']) {
+  const record = stateStatus.states.find(s => s.code === code);
+  check(Boolean(record && record.status === 'not_applicable' && record.source_url), code + ': non-expansion scope must be distinguished from unverified hold-harmless status.');
+}
+const tnPolicy = policyData.states.find(s => s.code === 'TN');
+check(Boolean(tnPolicy && tnPolicy.expansion === 'waiver' && tnPolicy.primary_source_review_status === 'verified_state_policy_source'), 'Tennessee must retain its limited potentially affected waiver population rather than being classified as scope-only.');
+check(policyData.states.filter(s => s.primary_source_review_status === 'verified_state_policy_source').length === 44, 'Policy comparison must identify 44 state-source policy records verified.');
+const nhPolicy = policyData.states.find(s => s.code === 'NH');
+check(Boolean(nhPolicy && nhPolicy.application_lookback === '1 month immediately before application' && /quarterly/i.test(nhPolicy.renewal_lookback) && nhPolicy.self_attestation.startsWith('No')), 'New Hampshire state statute requirements must be accurately recorded.');
+check(stateStatus.states.every(s => s.reviewed_on === '2026-12-13' && s.status_source_url && s.status_source_as_of === '2026-12-09'), 'Every jurisdiction implementation-status record must carry the December 13 review date and MACPAC snapshot provenance.');
+check(stateStatus.states.filter(s => s.status === 'not_elected').length === 10, 'Ten jurisdictions must be identified as not electing hold-harmless in the MACPAC snapshot.');
+check(stateStatus.states.filter(s => s.status === 'unverified').length === 7, 'Seven jurisdictions must remain TBD rather than being mislabeled as declining hold-harmless.');
+check(stateStatus.states.filter(s => s.status === 'not_applicable').length === 7, 'Seven jurisdictions must be identified as no ACA expansion adult group.');
+check(stateStatus.states.filter(s => s.good_faith_effort_request === 'requested').length === 21, 'Twenty-one jurisdictions must be identified as having requested a good-faith effort exemption in the MACPAC snapshot.');
+check(/Good-faith implementation extension request/i.test(read('state-policy-2027.js')) && /A request is not an approval/i.test(read('state-policy-2027.js')), 'Policy page must distinguish a good-faith request from CMS approval.');
+for (const code of ['AK','CT','DE','MI','NJ','RI','MN','WA','VT','PA','NM']) {
+  const record = stateStatus.states.find(s => s.code === code);
+  check(Boolean(record && record.source_url && record.reviewed_on === '2026-12-13'), code + ': current hold-harmless status must have an official source and review date.');
+}
+
+check(/state-policy-2027/i.test(read('medicaid-state-resources.html')), 'State resource directory must link to the 2027 policy comparison.');
+check(/state-policy-2027\?state=/i.test(read('medicaid-state-resources.html')), 'Every state directory card must link directly to its selected 2027 policy record.');
+check(/new URLSearchParams\(location\.search\)/i.test(read('state-policy-2027.js')), 'State policy comparison must support direct state-specific links.');
+
+check(/state-policy-2027/i.test(read('sitemap.xml')), 'Sitemap must include the 2027 policy comparison.');
+check(read('_redirects').includes('/state-policy-2027 /state-policy-2027.html 200!'), '2027 policy comparison must have a canonical route.');
+check(/state-policy-2027\.js/i.test(read('state-policy-2027.js')), '2027 policy comparison page must load its external browser script.');
+check(/state-policy-2027\.json/i.test(read('state-policy-2027.js')), '2027 policy browser script must load the shared 50-state policy dataset.');
+check(/state-status\.json/i.test(read('state-policy-2027.js')), 'State policy guidance must load the refreshed implementation status tracker.');
+check(/not_elected/i.test(read('state-policy-2027.js')) && /TBD is not the same as a refusal/i.test(read('state-policy-2027.js')), 'State guidance must distinguish no hold-harmless election from an unresolved decision.');
+
 for (const code of ['NE','MT','IA']) {
   const record = stateStatus.states.find(s => s.code === code);
   check(Boolean(record && record.community_engagement_start_date && record.implementation_source_url), code + ': early implementation date must have an official source.');

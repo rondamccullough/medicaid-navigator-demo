@@ -20,6 +20,7 @@
 <div class="directory-intro"><p>Your state Medicaid agency handles applications, renewals, coverage decisions, notices, and many member questions. Choose your state below to open its official Medicaid agency website or CMS state information page.</p>
 <div class="notice-panel"><strong>Important:</strong> This is an official-resource directory, not 51 completed state policy guides. It does not determine eligibility or replace your notice. Income limits, resource rules, hearing deadlines, managed-care appeals, and long-term-care rules depend on your state and coverage group. Confirm instructions with your state agency.</div>
 </div>
+<p class="notice-panel"><strong>2027 state policy comparison:</strong> <a href="state-policy-2027">Compare community-engagement rules, implementation timing, lookback periods, and official sources for all 50 states and Washington, DC ↗</a></p>
 <label for="state-search"><strong>Search by state name or abbreviation</strong></label>
 <div class="directory-tools"><input id="state-search" type="search" placeholder="For example, North Carolina or NC" autocomplete="off" aria-describedby="state-count"><span class="directory-count" id="state-count" aria-live="polite">Loading state directory…</span></div>
 <div id="state-directory" class="state-grid" aria-live="polite"><p>Loading official resource links…</p></div>
@@ -35,7 +36,7 @@
 <script>
 (async function(){
  const root=document.getElementById('state-directory'),search=document.getElementById('state-search'),count=document.getElementById('state-count'),review=document.getElementById('directory-review');
- const statusLabels={announced:'State announcement recorded',intent:'Intent announced; approval not confirmed',unverified:'No election verified in this tracker',declined:'State reported no election',not_applicable:'CMS state page says not applicable'};
+ const statusLabels={announced:'Hold-harmless election listed by MACPAC',intent:'State intent announced; approval status is separate',unverified:'Hold-harmless decision listed as TBD',not_elected:'No hold-harmless election listed by MACPAC',declined:'State reported no election',not_applicable:'No ACA expansion adult group'};
  let states=[];
  
  function render(){
@@ -58,8 +59,9 @@
    const agency=document.createElement('a');agency.href=s.agency_url;agency.target='_blank';agency.rel='noopener noreferrer';agency.textContent='Official state agency ↗';links.append(agency);
    const cms=document.createElement('a');cms.href=s.cms_state_page_url;cms.target='_blank';cms.rel='noopener noreferrer';cms.textContent='CMS state information ↗';links.append(cms);
    const guide=document.createElement('a');guide.href='state-'+s.code.toLowerCase();guide.textContent='Open '+s.name+' navigation guide';links.append(guide);
+   const policy=document.createElement('a');policy.href='state-policy-2027?state='+encodeURIComponent(s.code);policy.textContent='2027 policy details';links.append(policy);
    card.append(links);
-   if(s.source_url){const src=document.createElement('p');src.className='review-note';const a=document.createElement('a');a.href=s.source_url;a.target='_blank';a.rel='noopener noreferrer';a.textContent='State announcement source ↗';src.append(a);card.append(src);}
+   if(s.source_url){const src=document.createElement('p');src.className='review-note';const a=document.createElement('a');a.href=s.source_url;a.target='_blank';a.rel='noopener noreferrer';a.textContent='State announcement / program source ↗';src.append(a);card.append(src);}if(s.status_source_url){const ss=document.createElement('p');ss.className='review-note';const a=document.createElement('a');a.href=s.status_source_url;a.target='_blank';a.rel='noopener noreferrer';a.textContent='National status cross-check (MACPAC) ↗';ss.append(a);const stamp=document.createElement('span');stamp.textContent=' · Snapshot '+(s.status_source_as_of||'date not stated');ss.append(stamp);card.append(ss);}
    const date=document.createElement('p');date.className='review-note';date.textContent='Tracker record reviewed: '+(s.reviewed_on||'date not recorded')+'. This is a transition-status record, not a general Medicaid eligibility review.';card.append(date);
    root.append(card);
   });
@@ -70,7 +72,7 @@
   if(states.length!==51)throw new Error('Expected 50 states plus Washington, D.C.');
   const reviewDate=data.last_reviewed||'date not recorded';
   const reviewAge=Number.isFinite(Date.parse(reviewDate))?Math.floor((Date.now()-Date.parse(reviewDate+'T00:00:00Z'))/86400000):Infinity;
-  const scopeNotice=' The tracker concerns the specific federal transition status described in the state records; it does not establish general Medicaid eligibility or confirm that a state policy guide is complete.';
+  const scopeNotice=' The hold-harmless status is cross-checked against MACPAC’s December 10, 2026 national snapshot (data as of December 9). “TBD” means no public election was identified, not that the state declined. This is not a general Medicaid eligibility review.';
   const staleNotice=reviewAge>14?' State transition labels may be out of date. Confirm the latest CMS and state announcements before relying on them.':'';
   review.textContent='Directory data last reviewed: '+reviewDate+'.'+scopeNotice+staleNotice;
   search.addEventListener('input',render);render();
