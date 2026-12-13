@@ -15,7 +15,10 @@
       "cms_state_page_url": "https://www.medicaid.gov/renew-info/al",
       "agency_url": "https://medicaid.alabama.gov/",
       "status_source_url": "https://www.macpac.gov/wp-content/uploads/2026/12/Work-Requirements-in-Medicaid.pdf",
-      "status_source_as_of": "2026-12-09"
+      "status_source_as_of": "2026-12-09",
+      "good_faith_effort_request": "not_indicated_in_snapshot",
+      "good_faith_request_as_of": "2026-12-09",
+      "good_faith_request_source_url": "https://www.macpac.gov/wp-content/uploads/2026/12/Work-Requirements-in-Medicaid.pdf"
     },
     {
       "name": "Alaska",
@@ -29,7 +32,10 @@
       "cms_state_page_url": "https://www.medicaid.gov/renew-info/ak",
       "agency_url": "https://health.alaska.gov/dpa/Pages/default.aspx",
       "status_source_url": "https://www.macpac.gov/wp-content/uploads/2026/12/Work-Requirements-in-Medicaid.pdf",
-      "status_source_as_of": "2026-12-09"
+      "status_source_as_of": "2026-12-09",
+      "good_faith_effort_request": "requested",
+      "good_faith_request_as_of": "2026-12-09",
+      "good_faith_request_source_url": "https://www.macpac.gov/wp-content/uploads/2026/12/Work-Requirements-in-Medicaid.pdf"
     },
     {
       "name": "Arizona",
@@ -43,7 +49,10 @@
       "cms_state_page_url": "https://www.medicaid.gov/renew-info/az",
       "agency_url": "https://azahcccs.gov/",
       "status_source_url": "https://www.macpac.gov/wp-content/uploads/2026/12/Work-Requirements-in-Medicaid.pdf",
-      "status_source_as_of": "2026-12-09"
+      "status_source_as_of": "2026-12-09",
+      "good_faith_effort_request": "not_indicated_in_snapshot",
+      "good_faith_request_as_of": "2026-12-09",
+      "good_faith_request_source_url": "https://www.macpac.gov/wp-content/uploads/2026/12/Work-Requirements-in-Medicaid.pdf"
     },
     {
       "name": "Arkansas",
@@ -57,7 +66,10 @@
       "cms_state_page_url": "https://www.medicaid.gov/renew-info/ar",
       "agency_url": "https://humanservices.arkansas.gov/divisions-shared-services/county-operations/health-care-programs/",
       "status_source_url": "https://www.macpac.gov/wp-content/uploads/2026/12/Work-Requirements-in-Medicaid.pdf",
-      "status_source_as_of": "2026-12-09"
+      "status_source_as_of": "2026-12-09",
+      "good_faith_effort_request": "not_indicated_in_snapshot",
+      "good_faith_request_as_of": "2026-12-09",
+      "good_faith_request_source_url": "https://www.macpac.gov/wp-content/uploads/2026/12/Work-Requirements-in-Medicaid.pdf"
     },
     {
       "name": "California",
@@ -70,7 +82,10 @@
       "cms_state_page_url": "https://www.medicaid.gov/renew-info/ca",
       "agency_url": "https://www.dhcs.ca.gov/",
       "status_source_url": "https://www.macpac.gov/wp-content/uploads/2026/12/Work-Requirements-in-Medicaid.pdf",
-      "status_source_as_of": "2026-12-09"
+      "status_source_as_of": "2026-12-09",
+      "good_faith_effort_request": "requested",
+      "good_faith_request_as_of": "2026-12-09",
+      "good_faith_request_source_url": "https://www.macpac.gov/wp-content/uploads/2026/12/Work-Requirements-in-Medicaid.pdf"
     },
     {
       "name": "Colorado",
@@ -84,7 +99,10 @@
       "cms_state_page_url": "https://www.medicaid.gov/renew-info/co",
       "agency_url": "https://www.healthfirstcolorado.gov/",
       "status_source_url": "https://www.macpac.gov/wp-content/uploads/2026/12/Work-Requirements-in-Medicaid.pdf",
-      "status_source_as_of": "2026-12-09"
+      "status_source_as_of": "2026-12-09",
+      "good_faith_effort_request": "requested",
+      "good_faith_request_as_of": "2026-12-09",
+      "good_faith_request_source_url": "https://www.macpac.gov/wp-content/uploads/2026/12/Work-Requirements-in-Medicaid.pdf"
     },
     {
       "name": "Connecticut",
@@ -97,7 +115,10 @@
       "cms_state_page_url": "https://www.medicaid.gov/renew-info/ct",
       "agency_url": "https://health.ct.gov/",
       "status_source_url": "https://www.macpac.gov/wp-content/uploads/2026/12/Work-Requirements-in-Medicaid.pdf",
-      "status_source_as_of": "2026-12-09"
+      "status_source_as_of": "2026-12-09",
+      "good_faith_effort_request": "not_indicated_in_snapshot",
+      "good_faith_request_as_of": "2026-12-09",
+      "good_faith_request_source_url": "https://www.macpac.gov/wp-content/uploads/2026/12/Work-Requirements-in-Medicaid.pdf"
     },
     {
       "name": "Delaware",
@@ -111,7 +132,10 @@
       "cms_state_page_url": "https://www.medicaid.gov/renew-info/de",
       "agency_url": "https://dhss.delaware.gov/dmma/",
       "status_source_url": "https://www.macpac.gov/wp-content/uploads/2026/12/Work-Requirements-in-Medicaid.pdf",
-      "status_source_as_of": "2026-12-09"
+      "status_source_as_of": "2026-12-09",
+      "good_faith_effort_request": "requested",
+      "good_faith_request_as_of": "2026-12-09",
+      "good_faith_request_source_url": "https://www.macpac.gov/wp-content/uploads/2026/12/Work-Requirements-in-Medicaid.pdf"
     },
     {
       "name": "District of Columbia",
@@ -125,7 +149,10 @@
       "cms_state_page_url": "https://www.medicaid.gov/renew-info/dc",
       "agency_url": "https://districtdirect.dc.gov/ua/",
       "status_source_url": "https://www.macpac.gov/wp-content/uploads/2026/12/Work-Requirements-in-Medicaid.pdf",
-      "status_source_as_of": "2026-12-09"
+      "status_source_as_of": "2026-12-09",
+      "good_faith_effort_request": "requested",
+      "good_faith_request_as_of": "2026-12-09",
+      "good_faith_request_source_url": "https://www.macpac.gov/wp-content/uploads/2026/12/Work-Requirements-in-Medicaid.pdf"
     },
     {
       "name": "Florida",
@@ -139,7 +166,10 @@
       "cms_state_page_url": "https://www.medicaid.gov/renew-info/fl",
       "agency_url": "https://ahca.myflorida.com/",
       "status_source_url": "https://www.macpac.gov/wp-content/uploads/2026/12/Work-Requirements-in-Medicaid.pdf",
-      "status_source_as_of": "2026-12-09"
+      "status_source_as_of": "2026-12-09",
+      "good_faith_effort_request": "not_indicated_in_snapshot",
+      "good_faith_request_as_of": "2026-12-09",
+      "good_faith_request_source_url": "https://www.macpac.gov/wp-content/uploads/2026/12/Work-Requirements-in-Medicaid.pdf"
     },
     {
       "name": "Georgia",
@@ -153,7 +183,10 @@
       "cms_state_page_url": "https://www.medicaid.gov/renew-info/ga",
       "agency_url": "https://dch.georgia.gov/",
       "status_source_url": "https://www.macpac.gov/wp-content/uploads/2026/12/Work-Requirements-in-Medicaid.pdf",
-      "status_source_as_of": "2026-12-09"
+      "status_source_as_of": "2026-12-09",
+      "good_faith_effort_request": "not_indicated_in_snapshot",
+      "good_faith_request_as_of": "2026-12-09",
+      "good_faith_request_source_url": "https://www.macpac.gov/wp-content/uploads/2026/12/Work-Requirements-in-Medicaid.pdf"
     },
     {
       "name": "Hawaii",
@@ -167,7 +200,10 @@
       "cms_state_page_url": "https://www.medicaid.gov/renew-info/hi",
       "agency_url": "https://medquest.hawaii.gov/",
       "status_source_url": "https://www.macpac.gov/wp-content/uploads/2026/12/Work-Requirements-in-Medicaid.pdf",
-      "status_source_as_of": "2026-12-09"
+      "status_source_as_of": "2026-12-09",
+      "good_faith_effort_request": "requested",
+      "good_faith_request_as_of": "2026-12-09",
+      "good_faith_request_source_url": "https://www.macpac.gov/wp-content/uploads/2026/12/Work-Requirements-in-Medicaid.pdf"
     },
     {
       "name": "Idaho",
@@ -181,7 +217,10 @@
       "cms_state_page_url": "https://www.medicaid.gov/renew-info/id",
       "agency_url": "https://healthandwelfare.idaho.gov/",
       "status_source_url": "https://www.macpac.gov/wp-content/uploads/2026/12/Work-Requirements-in-Medicaid.pdf",
-      "status_source_as_of": "2026-12-09"
+      "status_source_as_of": "2026-12-09",
+      "good_faith_effort_request": "not_indicated_in_snapshot",
+      "good_faith_request_as_of": "2026-12-09",
+      "good_faith_request_source_url": "https://www.macpac.gov/wp-content/uploads/2026/12/Work-Requirements-in-Medicaid.pdf"
     },
     {
       "name": "Illinois",
@@ -195,7 +234,10 @@
       "cms_state_page_url": "https://www.medicaid.gov/renew-info/il",
       "agency_url": "https://hfs.illinois.gov/",
       "status_source_url": "https://www.macpac.gov/wp-content/uploads/2026/12/Work-Requirements-in-Medicaid.pdf",
-      "status_source_as_of": "2026-12-09"
+      "status_source_as_of": "2026-12-09",
+      "good_faith_effort_request": "requested",
+      "good_faith_request_as_of": "2026-12-09",
+      "good_faith_request_source_url": "https://www.macpac.gov/wp-content/uploads/2026/12/Work-Requirements-in-Medicaid.pdf"
     },
     {
       "name": "Indiana",
@@ -209,7 +251,10 @@
       "cms_state_page_url": "https://www.medicaid.gov/renew-info/in",
       "agency_url": "https://www.in.gov/fssa/dfr/",
       "status_source_url": "https://www.macpac.gov/wp-content/uploads/2026/12/Work-Requirements-in-Medicaid.pdf",
-      "status_source_as_of": "2026-12-09"
+      "status_source_as_of": "2026-12-09",
+      "good_faith_effort_request": "not_indicated_in_snapshot",
+      "good_faith_request_as_of": "2026-12-09",
+      "good_faith_request_source_url": "https://www.macpac.gov/wp-content/uploads/2026/12/Work-Requirements-in-Medicaid.pdf"
     },
     {
       "name": "Iowa",
@@ -227,7 +272,10 @@
       "implementation_source_url": "https://hhs.iowa.gov/medicaid/plans-programs/iowa-health-wellness-plan/ihawp-community-engagement-requirements",
       "implementation_reviewed_on": "2026-12-13",
       "status_source_url": "https://www.macpac.gov/wp-content/uploads/2026/12/Work-Requirements-in-Medicaid.pdf",
-      "status_source_as_of": "2026-12-09"
+      "status_source_as_of": "2026-12-09",
+      "good_faith_effort_request": "not_indicated_in_snapshot",
+      "good_faith_request_as_of": "2026-12-09",
+      "good_faith_request_source_url": "https://www.macpac.gov/wp-content/uploads/2026/12/Work-Requirements-in-Medicaid.pdf"
     },
     {
       "name": "Kansas",
@@ -241,7 +289,10 @@
       "cms_state_page_url": "https://www.medicaid.gov/renew-info/ks",
       "agency_url": "https://www.kancare.ks.gov/",
       "status_source_url": "https://www.macpac.gov/wp-content/uploads/2026/12/Work-Requirements-in-Medicaid.pdf",
-      "status_source_as_of": "2026-12-09"
+      "status_source_as_of": "2026-12-09",
+      "good_faith_effort_request": "not_indicated_in_snapshot",
+      "good_faith_request_as_of": "2026-12-09",
+      "good_faith_request_source_url": "https://www.macpac.gov/wp-content/uploads/2026/12/Work-Requirements-in-Medicaid.pdf"
     },
     {
       "name": "Kentucky",
@@ -255,7 +306,10 @@
       "cms_state_page_url": "https://www.medicaid.gov/renew-info/ky",
       "agency_url": "https://www.chfs.ky.gov/Pages/index.aspx",
       "status_source_url": "https://www.macpac.gov/wp-content/uploads/2026/12/Work-Requirements-in-Medicaid.pdf",
-      "status_source_as_of": "2026-12-09"
+      "status_source_as_of": "2026-12-09",
+      "good_faith_effort_request": "not_indicated_in_snapshot",
+      "good_faith_request_as_of": "2026-12-09",
+      "good_faith_request_source_url": "https://www.macpac.gov/wp-content/uploads/2026/12/Work-Requirements-in-Medicaid.pdf"
     },
     {
       "name": "Louisiana",
@@ -269,7 +323,10 @@
       "cms_state_page_url": "https://www.medicaid.gov/renew-info/la",
       "agency_url": "https://www.myplan.healthy.la.gov/en",
       "status_source_url": "https://www.macpac.gov/wp-content/uploads/2026/12/Work-Requirements-in-Medicaid.pdf",
-      "status_source_as_of": "2026-12-09"
+      "status_source_as_of": "2026-12-09",
+      "good_faith_effort_request": "not_indicated_in_snapshot",
+      "good_faith_request_as_of": "2026-12-09",
+      "good_faith_request_source_url": "https://www.macpac.gov/wp-content/uploads/2026/12/Work-Requirements-in-Medicaid.pdf"
     },
     {
       "name": "Maine",
@@ -283,7 +340,10 @@
       "cms_state_page_url": "https://www.medicaid.gov/renew-info/me",
       "agency_url": "https://www.maine.gov/dhhs/",
       "status_source_url": "https://www.macpac.gov/wp-content/uploads/2026/12/Work-Requirements-in-Medicaid.pdf",
-      "status_source_as_of": "2026-12-09"
+      "status_source_as_of": "2026-12-09",
+      "good_faith_effort_request": "requested",
+      "good_faith_request_as_of": "2026-12-09",
+      "good_faith_request_source_url": "https://www.macpac.gov/wp-content/uploads/2026/12/Work-Requirements-in-Medicaid.pdf"
     },
     {
       "name": "Maryland",
@@ -296,7 +356,10 @@
       "cms_state_page_url": "https://www.medicaid.gov/renew-info/md",
       "agency_url": "https://health.maryland.gov/mmcp/",
       "status_source_url": "https://www.macpac.gov/wp-content/uploads/2026/12/Work-Requirements-in-Medicaid.pdf",
-      "status_source_as_of": "2026-12-09"
+      "status_source_as_of": "2026-12-09",
+      "good_faith_effort_request": "requested",
+      "good_faith_request_as_of": "2026-12-09",
+      "good_faith_request_source_url": "https://www.macpac.gov/wp-content/uploads/2026/12/Work-Requirements-in-Medicaid.pdf"
     },
     {
       "name": "Massachusetts",
@@ -309,7 +372,10 @@
       "cms_state_page_url": "https://www.medicaid.gov/renew-info/ma",
       "agency_url": "https://www.mass.gov/topics/masshealth",
       "status_source_url": "https://www.macpac.gov/wp-content/uploads/2026/12/Work-Requirements-in-Medicaid.pdf",
-      "status_source_as_of": "2026-12-09"
+      "status_source_as_of": "2026-12-09",
+      "good_faith_effort_request": "requested",
+      "good_faith_request_as_of": "2026-12-09",
+      "good_faith_request_source_url": "https://www.macpac.gov/wp-content/uploads/2026/12/Work-Requirements-in-Medicaid.pdf"
     },
     {
       "name": "Michigan",
@@ -323,7 +389,10 @@
       "cms_state_page_url": "https://www.medicaid.gov/renew-info/mi",
       "agency_url": "https://www.michigan.gov/mdhhs/",
       "status_source_url": "https://www.macpac.gov/wp-content/uploads/2026/12/Work-Requirements-in-Medicaid.pdf",
-      "status_source_as_of": "2026-12-09"
+      "status_source_as_of": "2026-12-09",
+      "good_faith_effort_request": "requested",
+      "good_faith_request_as_of": "2026-12-09",
+      "good_faith_request_source_url": "https://www.macpac.gov/wp-content/uploads/2026/12/Work-Requirements-in-Medicaid.pdf"
     },
     {
       "name": "Minnesota",
@@ -337,7 +406,10 @@
       "cms_state_page_url": "https://www.medicaid.gov/renew-info/mn",
       "agency_url": "https://mn.gov/dhs/",
       "status_source_url": "https://www.macpac.gov/wp-content/uploads/2026/12/Work-Requirements-in-Medicaid.pdf",
-      "status_source_as_of": "2026-12-09"
+      "status_source_as_of": "2026-12-09",
+      "good_faith_effort_request": "not_indicated_in_snapshot",
+      "good_faith_request_as_of": "2026-12-09",
+      "good_faith_request_source_url": "https://www.macpac.gov/wp-content/uploads/2026/12/Work-Requirements-in-Medicaid.pdf"
     },
     {
       "name": "Mississippi",
@@ -353,7 +425,10 @@
       "cms_state_page_reviewed_on": "2026-12-03",
       "agency_url": "https://www.medicaid.ms.gov/",
       "status_source_url": "https://www.macpac.gov/wp-content/uploads/2026/12/Work-Requirements-in-Medicaid.pdf",
-      "status_source_as_of": "2026-12-09"
+      "status_source_as_of": "2026-12-09",
+      "good_faith_effort_request": "not_indicated_in_snapshot",
+      "good_faith_request_as_of": "2026-12-09",
+      "good_faith_request_source_url": "https://www.macpac.gov/wp-content/uploads/2026/12/Work-Requirements-in-Medicaid.pdf"
     },
     {
       "name": "Missouri",
@@ -367,7 +442,10 @@
       "cms_state_page_url": "https://www.medicaid.gov/renew-info/mo",
       "agency_url": "https://dss.mo.gov/",
       "status_source_url": "https://www.macpac.gov/wp-content/uploads/2026/12/Work-Requirements-in-Medicaid.pdf",
-      "status_source_as_of": "2026-12-09"
+      "status_source_as_of": "2026-12-09",
+      "good_faith_effort_request": "not_indicated_in_snapshot",
+      "good_faith_request_as_of": "2026-12-09",
+      "good_faith_request_source_url": "https://www.macpac.gov/wp-content/uploads/2026/12/Work-Requirements-in-Medicaid.pdf"
     },
     {
       "name": "Montana",
@@ -385,7 +463,10 @@
       "implementation_source_url": "https://dphhs.mt.gov/News/2026/June/MT-Medicaid-Community-Engagement-July-1",
       "implementation_reviewed_on": "2026-12-13",
       "status_source_url": "https://www.macpac.gov/wp-content/uploads/2026/12/Work-Requirements-in-Medicaid.pdf",
-      "status_source_as_of": "2026-12-09"
+      "status_source_as_of": "2026-12-09",
+      "good_faith_effort_request": "not_indicated_in_snapshot",
+      "good_faith_request_as_of": "2026-12-09",
+      "good_faith_request_source_url": "https://www.macpac.gov/wp-content/uploads/2026/12/Work-Requirements-in-Medicaid.pdf"
     },
     {
       "name": "Nebraska",
@@ -403,7 +484,10 @@
       "implementation_source_url": "https://www.medicaid.gov/medicaid/spa/downloads/NE-26-0002.pdf",
       "implementation_reviewed_on": "2026-12-13",
       "status_source_url": "https://www.macpac.gov/wp-content/uploads/2026/12/Work-Requirements-in-Medicaid.pdf",
-      "status_source_as_of": "2026-12-09"
+      "status_source_as_of": "2026-12-09",
+      "good_faith_effort_request": "not_indicated_in_snapshot",
+      "good_faith_request_as_of": "2026-12-09",
+      "good_faith_request_source_url": "https://www.macpac.gov/wp-content/uploads/2026/12/Work-Requirements-in-Medicaid.pdf"
     },
     {
       "name": "Nevada",
@@ -417,7 +501,10 @@
       "cms_state_page_url": "https://www.medicaid.gov/renew-info/nv",
       "agency_url": "https://www.dhs.nv.gov/",
       "status_source_url": "https://www.macpac.gov/wp-content/uploads/2026/12/Work-Requirements-in-Medicaid.pdf",
-      "status_source_as_of": "2026-12-09"
+      "status_source_as_of": "2026-12-09",
+      "good_faith_effort_request": "requested",
+      "good_faith_request_as_of": "2026-12-09",
+      "good_faith_request_source_url": "https://www.macpac.gov/wp-content/uploads/2026/12/Work-Requirements-in-Medicaid.pdf"
     },
     {
       "name": "New Hampshire",
@@ -431,7 +518,10 @@
       "cms_state_page_url": "https://www.medicaid.gov/renew-info/nh",
       "agency_url": "https://www.dhhs.nh.gov/",
       "status_source_url": "https://www.macpac.gov/wp-content/uploads/2026/12/Work-Requirements-in-Medicaid.pdf",
-      "status_source_as_of": "2026-12-09"
+      "status_source_as_of": "2026-12-09",
+      "good_faith_effort_request": "not_indicated_in_snapshot",
+      "good_faith_request_as_of": "2026-12-09",
+      "good_faith_request_source_url": "https://www.macpac.gov/wp-content/uploads/2026/12/Work-Requirements-in-Medicaid.pdf"
     },
     {
       "name": "New Jersey",
@@ -445,7 +535,10 @@
       "cms_state_page_url": "https://www.medicaid.gov/renew-info/nj",
       "agency_url": "https://www.nj.gov/humanservices/",
       "status_source_url": "https://www.macpac.gov/wp-content/uploads/2026/12/Work-Requirements-in-Medicaid.pdf",
-      "status_source_as_of": "2026-12-09"
+      "status_source_as_of": "2026-12-09",
+      "good_faith_effort_request": "requested",
+      "good_faith_request_as_of": "2026-12-09",
+      "good_faith_request_source_url": "https://www.macpac.gov/wp-content/uploads/2026/12/Work-Requirements-in-Medicaid.pdf"
     },
     {
       "name": "New Mexico",
@@ -459,7 +552,10 @@
       "cms_state_page_url": "https://www.medicaid.gov/renew-info/nm",
       "agency_url": "https://www.hca.nm.gov/",
       "status_source_url": "https://www.macpac.gov/wp-content/uploads/2026/12/Work-Requirements-in-Medicaid.pdf",
-      "status_source_as_of": "2026-12-09"
+      "status_source_as_of": "2026-12-09",
+      "good_faith_effort_request": "requested",
+      "good_faith_request_as_of": "2026-12-09",
+      "good_faith_request_source_url": "https://www.macpac.gov/wp-content/uploads/2026/12/Work-Requirements-in-Medicaid.pdf"
     },
     {
       "name": "New York",
@@ -473,7 +569,10 @@
       "cms_state_page_url": "https://www.medicaid.gov/renew-info/ny",
       "agency_url": "https://www.health.ny.gov/health_care/medicaid/",
       "status_source_url": "https://www.macpac.gov/wp-content/uploads/2026/12/Work-Requirements-in-Medicaid.pdf",
-      "status_source_as_of": "2026-12-09"
+      "status_source_as_of": "2026-12-09",
+      "good_faith_effort_request": "requested",
+      "good_faith_request_as_of": "2026-12-09",
+      "good_faith_request_source_url": "https://www.macpac.gov/wp-content/uploads/2026/12/Work-Requirements-in-Medicaid.pdf"
     },
     {
       "name": "North Carolina",
@@ -486,7 +585,10 @@
       "cms_state_page_url": "https://www.medicaid.gov/renew-info/nc",
       "agency_url": "https://medicaid.ncdhhs.gov/",
       "status_source_url": "https://www.macpac.gov/wp-content/uploads/2026/12/Work-Requirements-in-Medicaid.pdf",
-      "status_source_as_of": "2026-12-09"
+      "status_source_as_of": "2026-12-09",
+      "good_faith_effort_request": "requested",
+      "good_faith_request_as_of": "2026-12-09",
+      "good_faith_request_source_url": "https://www.macpac.gov/wp-content/uploads/2026/12/Work-Requirements-in-Medicaid.pdf"
     },
     {
       "name": "North Dakota",
@@ -500,7 +602,10 @@
       "cms_state_page_url": "https://www.medicaid.gov/renew-info/nd",
       "agency_url": "https://www.hhs.nd.gov/",
       "status_source_url": "https://www.macpac.gov/wp-content/uploads/2026/12/Work-Requirements-in-Medicaid.pdf",
-      "status_source_as_of": "2026-12-09"
+      "status_source_as_of": "2026-12-09",
+      "good_faith_effort_request": "not_indicated_in_snapshot",
+      "good_faith_request_as_of": "2026-12-09",
+      "good_faith_request_source_url": "https://www.macpac.gov/wp-content/uploads/2026/12/Work-Requirements-in-Medicaid.pdf"
     },
     {
       "name": "Ohio",
@@ -514,7 +619,10 @@
       "cms_state_page_url": "https://www.medicaid.gov/renew-info/oh",
       "agency_url": "https://medicaid.ohio.gov/",
       "status_source_url": "https://www.macpac.gov/wp-content/uploads/2026/12/Work-Requirements-in-Medicaid.pdf",
-      "status_source_as_of": "2026-12-09"
+      "status_source_as_of": "2026-12-09",
+      "good_faith_effort_request": "not_indicated_in_snapshot",
+      "good_faith_request_as_of": "2026-12-09",
+      "good_faith_request_source_url": "https://www.macpac.gov/wp-content/uploads/2026/12/Work-Requirements-in-Medicaid.pdf"
     },
     {
       "name": "Oklahoma",
@@ -528,7 +636,10 @@
       "cms_state_page_url": "https://www.medicaid.gov/renew-info/ok",
       "agency_url": "https://oklahoma.gov/ohca.html",
       "status_source_url": "https://www.macpac.gov/wp-content/uploads/2026/12/Work-Requirements-in-Medicaid.pdf",
-      "status_source_as_of": "2026-12-09"
+      "status_source_as_of": "2026-12-09",
+      "good_faith_effort_request": "not_indicated_in_snapshot",
+      "good_faith_request_as_of": "2026-12-09",
+      "good_faith_request_source_url": "https://www.macpac.gov/wp-content/uploads/2026/12/Work-Requirements-in-Medicaid.pdf"
     },
     {
       "name": "Oregon",
@@ -541,7 +652,10 @@
       "cms_state_page_url": "https://www.medicaid.gov/renew-info/or",
       "agency_url": "https://one.oregon.gov/",
       "status_source_url": "https://www.macpac.gov/wp-content/uploads/2026/12/Work-Requirements-in-Medicaid.pdf",
-      "status_source_as_of": "2026-12-09"
+      "status_source_as_of": "2026-12-09",
+      "good_faith_effort_request": "requested",
+      "good_faith_request_as_of": "2026-12-09",
+      "good_faith_request_source_url": "https://www.macpac.gov/wp-content/uploads/2026/12/Work-Requirements-in-Medicaid.pdf"
     },
     {
       "name": "Pennsylvania",
@@ -555,7 +669,10 @@
       "cms_state_page_url": "https://www.medicaid.gov/renew-info/pa",
       "agency_url": "https://www.pa.gov/agencies/dhs",
       "status_source_url": "https://www.macpac.gov/wp-content/uploads/2026/12/Work-Requirements-in-Medicaid.pdf",
-      "status_source_as_of": "2026-12-09"
+      "status_source_as_of": "2026-12-09",
+      "good_faith_effort_request": "requested",
+      "good_faith_request_as_of": "2026-12-09",
+      "good_faith_request_source_url": "https://www.macpac.gov/wp-content/uploads/2026/12/Work-Requirements-in-Medicaid.pdf"
     },
     {
       "name": "Rhode Island",
@@ -569,7 +686,10 @@
       "cms_state_page_url": "https://www.medicaid.gov/renew-info/ri",
       "agency_url": "https://eohhs.ri.gov/",
       "status_source_url": "https://www.macpac.gov/wp-content/uploads/2026/12/Work-Requirements-in-Medicaid.pdf",
-      "status_source_as_of": "2026-12-09"
+      "status_source_as_of": "2026-12-09",
+      "good_faith_effort_request": "requested",
+      "good_faith_request_as_of": "2026-12-09",
+      "good_faith_request_source_url": "https://www.macpac.gov/wp-content/uploads/2026/12/Work-Requirements-in-Medicaid.pdf"
     },
     {
       "name": "South Carolina",
@@ -585,7 +705,10 @@
       "cms_state_page_reviewed_on": "2026-11-27",
       "agency_url": "https://www.scdhhs.gov/",
       "status_source_url": "https://www.macpac.gov/wp-content/uploads/2026/12/Work-Requirements-in-Medicaid.pdf",
-      "status_source_as_of": "2026-12-09"
+      "status_source_as_of": "2026-12-09",
+      "good_faith_effort_request": "not_indicated_in_snapshot",
+      "good_faith_request_as_of": "2026-12-09",
+      "good_faith_request_source_url": "https://www.macpac.gov/wp-content/uploads/2026/12/Work-Requirements-in-Medicaid.pdf"
     },
     {
       "name": "South Dakota",
@@ -599,7 +722,10 @@
       "cms_state_page_url": "https://www.medicaid.gov/renew-info/sd",
       "agency_url": "https://dss.sd.gov/",
       "status_source_url": "https://www.macpac.gov/wp-content/uploads/2026/12/Work-Requirements-in-Medicaid.pdf",
-      "status_source_as_of": "2026-12-09"
+      "status_source_as_of": "2026-12-09",
+      "good_faith_effort_request": "not_indicated_in_snapshot",
+      "good_faith_request_as_of": "2026-12-09",
+      "good_faith_request_source_url": "https://www.macpac.gov/wp-content/uploads/2026/12/Work-Requirements-in-Medicaid.pdf"
     },
     {
       "name": "Tennessee",
@@ -613,7 +739,10 @@
       "cms_state_page_url": "https://www.medicaid.gov/renew-info/tn",
       "agency_url": "https://www.tn.gov/health.html",
       "status_source_url": "https://www.macpac.gov/wp-content/uploads/2026/12/Work-Requirements-in-Medicaid.pdf",
-      "status_source_as_of": "2026-12-09"
+      "status_source_as_of": "2026-12-09",
+      "good_faith_effort_request": "not_indicated_in_snapshot",
+      "good_faith_request_as_of": "2026-12-09",
+      "good_faith_request_source_url": "https://www.macpac.gov/wp-content/uploads/2026/12/Work-Requirements-in-Medicaid.pdf"
     },
     {
       "name": "Texas",
@@ -627,7 +756,10 @@
       "cms_state_page_url": "https://www.medicaid.gov/renew-info/tx",
       "agency_url": "https://www.hhs.texas.gov/",
       "status_source_url": "https://www.macpac.gov/wp-content/uploads/2026/12/Work-Requirements-in-Medicaid.pdf",
-      "status_source_as_of": "2026-12-09"
+      "status_source_as_of": "2026-12-09",
+      "good_faith_effort_request": "not_indicated_in_snapshot",
+      "good_faith_request_as_of": "2026-12-09",
+      "good_faith_request_source_url": "https://www.macpac.gov/wp-content/uploads/2026/12/Work-Requirements-in-Medicaid.pdf"
     },
     {
       "name": "Utah",
@@ -641,7 +773,10 @@
       "cms_state_page_url": "https://www.medicaid.gov/renew-info/ut",
       "agency_url": "https://medicaid.utah.gov/",
       "status_source_url": "https://www.macpac.gov/wp-content/uploads/2026/12/Work-Requirements-in-Medicaid.pdf",
-      "status_source_as_of": "2026-12-09"
+      "status_source_as_of": "2026-12-09",
+      "good_faith_effort_request": "not_indicated_in_snapshot",
+      "good_faith_request_as_of": "2026-12-09",
+      "good_faith_request_source_url": "https://www.macpac.gov/wp-content/uploads/2026/12/Work-Requirements-in-Medicaid.pdf"
     },
     {
       "name": "Vermont",
@@ -655,7 +790,10 @@
       "cms_state_page_url": "https://www.medicaid.gov/renew-info/vt",
       "agency_url": "https://dvha.vermont.gov/",
       "status_source_url": "https://www.macpac.gov/wp-content/uploads/2026/12/Work-Requirements-in-Medicaid.pdf",
-      "status_source_as_of": "2026-12-09"
+      "status_source_as_of": "2026-12-09",
+      "good_faith_effort_request": "requested",
+      "good_faith_request_as_of": "2026-12-09",
+      "good_faith_request_source_url": "https://www.macpac.gov/wp-content/uploads/2026/12/Work-Requirements-in-Medicaid.pdf"
     },
     {
       "name": "Virginia",
@@ -669,7 +807,10 @@
       "cms_state_page_url": "https://www.medicaid.gov/renew-info/va",
       "agency_url": "https://www.dmas.virginia.gov/",
       "status_source_url": "https://www.macpac.gov/wp-content/uploads/2026/12/Work-Requirements-in-Medicaid.pdf",
-      "status_source_as_of": "2026-12-09"
+      "status_source_as_of": "2026-12-09",
+      "good_faith_effort_request": "requested",
+      "good_faith_request_as_of": "2026-12-09",
+      "good_faith_request_source_url": "https://www.macpac.gov/wp-content/uploads/2026/12/Work-Requirements-in-Medicaid.pdf"
     },
     {
       "name": "Washington",
@@ -683,7 +824,10 @@
       "cms_state_page_url": "https://www.medicaid.gov/renew-info/wa",
       "agency_url": "https://www.hca.wa.gov/",
       "status_source_url": "https://www.macpac.gov/wp-content/uploads/2026/12/Work-Requirements-in-Medicaid.pdf",
-      "status_source_as_of": "2026-12-09"
+      "status_source_as_of": "2026-12-09",
+      "good_faith_effort_request": "requested",
+      "good_faith_request_as_of": "2026-12-09",
+      "good_faith_request_source_url": "https://www.macpac.gov/wp-content/uploads/2026/12/Work-Requirements-in-Medicaid.pdf"
     },
     {
       "name": "West Virginia",
@@ -697,7 +841,10 @@
       "cms_state_page_url": "https://www.medicaid.gov/renew-info/wv",
       "agency_url": "https://dhhr.wv.gov/Pages/default.aspx",
       "status_source_url": "https://www.macpac.gov/wp-content/uploads/2026/12/Work-Requirements-in-Medicaid.pdf",
-      "status_source_as_of": "2026-12-09"
+      "status_source_as_of": "2026-12-09",
+      "good_faith_effort_request": "not_indicated_in_snapshot",
+      "good_faith_request_as_of": "2026-12-09",
+      "good_faith_request_source_url": "https://www.macpac.gov/wp-content/uploads/2026/12/Work-Requirements-in-Medicaid.pdf"
     },
     {
       "name": "Wisconsin",
@@ -711,7 +858,10 @@
       "cms_state_page_url": "https://www.medicaid.gov/renew-info/wi",
       "agency_url": "https://www.dhs.wisconsin.gov/",
       "status_source_url": "https://www.macpac.gov/wp-content/uploads/2026/12/Work-Requirements-in-Medicaid.pdf",
-      "status_source_as_of": "2026-12-09"
+      "status_source_as_of": "2026-12-09",
+      "good_faith_effort_request": "not_indicated_in_snapshot",
+      "good_faith_request_as_of": "2026-12-09",
+      "good_faith_request_source_url": "https://www.macpac.gov/wp-content/uploads/2026/12/Work-Requirements-in-Medicaid.pdf"
     },
     {
       "name": "Wyoming",
@@ -725,8 +875,11 @@
       "cms_state_page_url": "https://www.medicaid.gov/renew-info/wy",
       "agency_url": "https://health.wyo.gov/",
       "status_source_url": "https://www.macpac.gov/wp-content/uploads/2026/12/Work-Requirements-in-Medicaid.pdf",
-      "status_source_as_of": "2026-12-09"
+      "status_source_as_of": "2026-12-09",
+      "good_faith_effort_request": "not_indicated_in_snapshot",
+      "good_faith_request_as_of": "2026-12-09",
+      "good_faith_request_source_url": "https://www.macpac.gov/wp-content/uploads/2026/12/Work-Requirements-in-Medicaid.pdf"
     }
   ],
-  "status_methodology": "Current national cross-check: MACPAC, Medicaid Work Requirements—Monitoring updates on state implementation, dated December 10, 2026 (state hold-harmless election data as of December 9, 2026). State agency announcements remain linked where located. 'Unverified/TBD' means no public election was identified in that snapshot; it does not mean the state declined. 'Not elected' means MACPAC lists no hold-harmless election. This tracker concerns the optional hold-harmless election, not whether the state must implement the federal rule."
+  "status_methodology": "Current national cross-check: MACPAC, Medicaid Work Requirements—Monitoring updates on state implementation, dated December 10, 2026 (state hold-harmless election data as of December 9, 2026). State agency announcements remain linked where located. 'Unverified/TBD' means no public election was identified in that snapshot; it does not mean the state declined. 'Not elected' means MACPAC lists no hold-harmless election. This tracker concerns the optional hold-harmless election, not whether the state must implement the federal rule. MACPAC also identifies 21 jurisdictions that requested a good-faith effort exemption; a request is not the same as CMS approval. Other jurisdictions are marked not_indicated_in_snapshot, which is not proof that no request was made."
 }
