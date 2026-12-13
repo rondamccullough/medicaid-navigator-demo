@@ -388,11 +388,11 @@
     {
       "name": "New Mexico",
       "code": "NM",
-      "status": "unverified",
-      "announcement_date": null,
-      "source_url": null,
-      "summary": "No public state hold-harmless election has been verified in this independent tracker. This does not mean the state declined or that the federal community-engagement requirement applies to every Medicaid member in this state. Check the CMS state-specific page and your state Medicaid agency for current applicability and instructions.",
-      "reviewed_on": "2026-11-27",
+      "status": "announced",
+      "announcement_date": "2026-12-08",
+      "source_url": "https://governor.nm.gov/newsroom/state-adopts-grace-period-for-federal-medicaid-work-rules-2269/",
+      "summary": "New Mexico announced a six-month grace period from January 1 through June 30, 2027. Reporting still begins January 1, but coverage will not be denied or ended solely for work-rule noncompliance until July 1, 2027. Members must still answer application and renewal questions.",
+      "reviewed_on": "2026-12-13",
       "agency_directory_url": "https://www.medicaid.gov/about-us/where-can-people-get-help-medicaid-chip",
       "cms_state_page_url": "https://www.medicaid.gov/renew-info/nm",
       "agency_url": "https://www.hca.nm.gov/"
@@ -470,11 +470,11 @@
     {
       "name": "Pennsylvania",
       "code": "PA",
-      "status": "unverified",
+      "status": "announced",
       "announcement_date": null,
-      "source_url": null,
-      "summary": "No public state hold-harmless election has been verified in this independent tracker. This does not mean the state declined or that the federal community-engagement requirement applies to every Medicaid member in this state. Check the CMS state-specific page and your state Medicaid agency for current applicability and instructions.",
-      "reviewed_on": "2026-11-27",
+      "source_url": "https://www.pa.gov/agencies/dhs/newsroom/shapiro-admin-opt-in-to-six-month-hold-harmless-to-help-medicaid",
+      "summary": "Pennsylvania DHS announced it opted into the federal hold-harmless period through June 30, 2027. Work requirements and reporting still begin January 1, 2027, but expansion adults will not be denied or disenrolled solely for work-rule noncompliance during the period. Members must still complete renewals and respond to requests.",
+      "reviewed_on": "2026-12-13",
       "agency_directory_url": "https://www.medicaid.gov/about-us/where-can-people-get-help-medicaid-chip",
       "cms_state_page_url": "https://www.medicaid.gov/renew-info/pa",
       "agency_url": "https://www.pa.gov/agencies/dhs"
