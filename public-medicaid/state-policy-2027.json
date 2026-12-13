@@ -60,7 +60,8 @@
       "state_source": "https://keepmyahcccs.com/",
       "primary_source_detail": "AHCCCS confirms January 1, 2027 start, affected adult group, $580 or 80 hours, qualifying activities, and six-month renewals.",
       "primary_source_url": "https://keepmyahcccs.com/",
-      "primary_source_reviewed_on": "2026-12-13"
+      "primary_source_reviewed_on": "2026-12-13",
+      "primary_source_review_status": "verified_state_policy_source"
     },
     {
       "code": "CA",
@@ -80,7 +81,8 @@
       "hold_harmless_end": "2027-06-30 (subject to state election and CMS process)",
       "hold_harmless_source": "https://www.dhcs.ca.gov/news/dhcs-stakeholder-update-november-18-2026/",
       "primary_source_detail": "The linked DHCS page is a general Medi-Cal changes page; it does not itself provide the specific community-engagement policy details in the retrieved content. Do not rely on it for those fields.",
-      "primary_source_reviewed_on": "2026-12-13"
+      "primary_source_reviewed_on": "2026-12-13",
+      "primary_source_review_status": "source_attempted_not_sufficient"
     },
     {
       "code": "CO",
@@ -96,7 +98,8 @@
       "state_source": "https://hcpf.colorado.gov/hr1-resources",
       "note": "State tracker reports that members with severe mental illness or substance-use treatment needs should be considered under medically frail criteria; documentation may be requested if records are unavailable.",
       "primary_source_detail": "The linked Colorado HR1 page could not be retrieved during this review; retain its source link but do not treat the details as independently confirmed.",
-      "primary_source_reviewed_on": "2026-12-13"
+      "primary_source_reviewed_on": "2026-12-13",
+      "primary_source_review_status": "source_attempted_not_sufficient"
     },
     {
       "code": "CT",
@@ -116,7 +119,8 @@
       "hold_harmless_source": "https://portal.ct.gov/dss/all-programs/dss-benefits-and-hr1/hr1-for-members/hr1-work-rule-changes",
       "primary_source_detail": "Connecticut DSS publishes an H.R.1 work-rule toolkit and beneficiary prescreener; the state source is the current entry point for member-specific instructions.",
       "primary_source_url": "https://portal.ct.gov/dss/all-programs/dss-benefits-and-hr1/hr1-for-members/hr1-work-rule-changes",
-      "primary_source_reviewed_on": "2026-12-13"
+      "primary_source_reviewed_on": "2026-12-13",
+      "primary_source_review_status": "partial_source_review"
     },
     {
       "code": "DE",
@@ -135,7 +139,8 @@
       "hold_harmless_source": "https://dhss.delaware.gov/dmma/home/medicaid-engage/",
       "primary_source_detail": "Delaware DHSS confirms the expansion-group scope, $580 or 80 hours, one-month application lookback, six-month renewals, exemptions, and its hold-harmless announcement.",
       "primary_source_url": "https://dhss.delaware.gov/dmma/home/medicaid-engage/",
-      "primary_source_reviewed_on": "2026-12-13"
+      "primary_source_reviewed_on": "2026-12-13",
+      "primary_source_review_status": "verified_state_policy_source"
     },
     {
       "code": "DC",
@@ -173,7 +178,8 @@
       "note": "Do not treat Georgia as a non-expansion state with no affected population; its waiver coverage is relevant to federal applicability.",
       "primary_source_detail": "Georgia Pathways states H.R.1 changes take effect January 1, 2027 and current Pathways members are affected at renewal in 2027; the page identifies the applicable population.",
       "primary_source_url": "https://pathways.georgia.gov/hr-1-changes-pathways",
-      "primary_source_reviewed_on": "2026-12-13"
+      "primary_source_reviewed_on": "2026-12-13",
+      "primary_source_review_status": "verified_state_policy_source"
     },
     {
       "code": "HI",
@@ -204,7 +210,8 @@
       "note": "State tracker reports use of the federal medically frail definition at 42 C.F.R. 440.315(f).",
       "primary_source_detail": "Idaho DHW confirms new reporting requirements for Medicaid Expansion members beginning in 2027 and provides an official screener.",
       "primary_source_url": "https://healthandwelfare.idaho.gov/services-programs/medicaid-health/medicaid-expansion",
-      "primary_source_reviewed_on": "2026-12-13"
+      "primary_source_reviewed_on": "2026-12-13",
+      "primary_source_review_status": "verified_state_policy_source"
     },
     {
       "code": "IL",
@@ -220,7 +227,8 @@
       "state_source": "https://hfs.illinois.gov/medicalclients/medicaidguide/changes.html",
       "primary_source_detail": "Illinois HFS confirms that the 2027 work requirements and six-month redeterminations affect the ACA adult group and not everyone with Medicaid.",
       "primary_source_url": "https://hfs.illinois.gov/medicalclients/medicaidguide/changes.html",
-      "primary_source_reviewed_on": "2026-12-13"
+      "primary_source_reviewed_on": "2026-12-13",
+      "primary_source_review_status": "verified_state_policy_source"
     },
     {
       "code": "IN",
@@ -250,7 +258,8 @@
       "note": "Iowa HHS says these requirements apply specifically to certain Iowa Health and Wellness Plan (IHAWP) members. New applicants must meet the requirement for the month before applying; current members are first affected at renewals beginning February 2027 and must meet the requirement for two months in the review period.",
       "primary_source_detail": "Iowa HHS confirms IHAWP scope, 80 hours or $580 earnings, qualifying activities, exclusions, and its current application and member timing.",
       "primary_source_url": "https://hhs.iowa.gov/medicaid/plans-programs/iowa-health-wellness-plan/ihawp-community-engagement-requirements",
-      "primary_source_reviewed_on": "2026-12-13"
+      "primary_source_reviewed_on": "2026-12-13",
+      "primary_source_review_status": "verified_state_policy_source"
     },
     {
       "code": "KS",
@@ -318,7 +327,8 @@
       "hold_harmless_source": "https://health.maryland.gov/newsroom/Pages/Maryland%20to%20delay%20enforcement%20of%20new%20Medicaid%20work%20requirements%20through%20June%2030%2C%202027%2C%20helping%20Marylanders%20maintain%20coverage.aspx",
       "primary_source_detail": "Maryland Department of Health confirms 80-hour/$580 options, key exemptions, and six-month renewals for some adults; state hold-harmless announcement is separately linked.",
       "primary_source_url": "https://health.maryland.gov/mmcp/eligibility/Pages/changes.aspx",
-      "primary_source_reviewed_on": "2026-12-13"
+      "primary_source_reviewed_on": "2026-12-13",
+      "primary_source_review_status": "verified_state_policy_source"
     },
     {
       "code": "MA",
@@ -337,7 +347,8 @@
       "hold_harmless_source": "https://www.mass.gov/news/masshealth-announces-six-month-grace-period-for-federal-work-and-education-requirements",
       "primary_source_detail": "MassHealth's official federal-changes page confirms 2027 work and education requirements for some members and links to its six-month grace-period announcement.",
       "primary_source_url": "https://www.mass.gov/federal-changes-affecting-masshealth-medicaid-members",
-      "primary_source_reviewed_on": "2026-12-13"
+      "primary_source_reviewed_on": "2026-12-13",
+      "primary_source_review_status": "verified_state_policy_source"
     },
     {
       "code": "MI",
@@ -356,7 +367,8 @@
       "hold_harmless_source": "https://www.michigan.gov/mdhhs/assistance-programs/medicaid/medicaid-changes",
       "primary_source_detail": "Michigan MDHHS confirms January 1, 2027 work rules and six-month renewals for Healthy Michigan Plan adults, plus hold-harmless protection through June 30, 2027.",
       "primary_source_url": "https://www.michigan.gov/mdhhs/assistance-programs/medicaid/medicaid-changes",
-      "primary_source_reviewed_on": "2026-12-13"
+      "primary_source_reviewed_on": "2026-12-13",
+      "primary_source_review_status": "verified_state_policy_source"
     },
     {
       "code": "MN",
@@ -408,7 +420,8 @@
       "note": "Montana DPHHS says existing members are reviewed at redetermination; verify individual timing with the agency.",
       "primary_source_detail": "Montana DPHHS confirms the state community-engagement program and describes the federal marketplace application pathway; early implementation date was separately confirmed by the state announcement and CMS SPA.",
       "primary_source_url": "https://dphhs.mt.gov/medicaidchanges/",
-      "primary_source_reviewed_on": "2026-12-13"
+      "primary_source_reviewed_on": "2026-12-13",
+      "primary_source_review_status": "verified_state_policy_source"
     },
     {
       "code": "NE",
@@ -425,7 +438,8 @@
       "note": "CMS approved SPA NE-26-0002 effective May 1, 2026 and identified policy-alignment changes Nebraska must make.",
       "primary_source_detail": "Nebraska DHHS confirms May 1, 2026 start for expansion members and applicants; the agency describes 80-hour activity and $580 earnings alternatives and different application/renewal review periods.",
       "primary_source_url": "https://dhhs.ne.gov/Pages/WorkRequirements.aspx",
-      "primary_source_reviewed_on": "2026-12-13"
+      "primary_source_reviewed_on": "2026-12-13",
+      "primary_source_review_status": "verified_state_policy_source"
     },
     {
       "code": "NV",
@@ -470,7 +484,8 @@
       "hold_harmless_source": "https://www.nj.gov/humanservices/dmahs/obbba/medicaid-federal-changes.shtml",
       "primary_source_detail": "New Jersey DMAHS confirms January 1, 2027 implementation, a grace period through June 30, 2027, six-month renewals without a grace period, and member exclusions.",
       "primary_source_url": "https://www.nj.gov/humanservices/dmahs/obbba/medicaid-federal-changes.shtml",
-      "primary_source_reviewed_on": "2026-12-13"
+      "primary_source_reviewed_on": "2026-12-13",
+      "primary_source_review_status": "verified_state_policy_source"
     },
     {
       "code": "NM",
@@ -516,7 +531,8 @@
       "hold_harmless_source": "https://www.ncdhhs.gov/news/press-releases/2026/11/25/north-carolina-opts-federal-six-month-hold-harmless-grace-period-new-medicaid-expansion-work",
       "primary_source_detail": "NC Medicaid's official federal-changes page links beneficiary materials, work/community requirements, and medically frail documentation; the separate state announcement covers the hold-harmless option.",
       "primary_source_url": "https://medicaid.ncdhhs.gov/providers/federal-medicaid-changes-what-providers-need-know",
-      "primary_source_reviewed_on": "2026-12-13"
+      "primary_source_reviewed_on": "2026-12-13",
+      "primary_source_review_status": "partial_source_review"
     },
     {
       "code": "ND",
@@ -532,7 +548,8 @@
       "state_source": "https://www.hhs.nd.gov/human-services/medicaid/StayCoveredND",
       "primary_source_detail": "North Dakota HHS confirms January 1, 2027 start for some expansion members, core exclusions, 80-hour activities, $580 earnings alternative, and one-month application lookback.",
       "primary_source_url": "https://www.hhs.nd.gov/human-services/medicaid/StayCoveredND",
-      "primary_source_reviewed_on": "2026-12-13"
+      "primary_source_reviewed_on": "2026-12-13",
+      "primary_source_review_status": "verified_state_policy_source"
     },
     {
       "code": "OH",
@@ -578,7 +595,8 @@
       "hold_harmless_source": "https://www.oregon.gov/oha/hsd/ohp/pages/federal-changes.aspx",
       "primary_source_detail": "Oregon Health Authority confirms the state-directed hold-harmless period through June 30, 2027.",
       "primary_source_url": "https://www.oregon.gov/oha/hsd/ohp/pages/federal-changes.aspx",
-      "primary_source_reviewed_on": "2026-12-13"
+      "primary_source_reviewed_on": "2026-12-13",
+      "primary_source_review_status": "verified_state_policy_source"
     },
     {
       "code": "PA",
@@ -594,7 +612,8 @@
       "year_one_renewal": "keep scheduled renewal dates",
       "state_source": "https://www.pa.gov/agencies/dhs",
       "primary_source_detail": "The current linked Pennsylvania DHS page is a general agency directory, not a specific community-engagement implementation page; state details remain unconfirmed.",
-      "primary_source_reviewed_on": "2026-12-13"
+      "primary_source_reviewed_on": "2026-12-13",
+      "primary_source_review_status": "source_attempted_not_sufficient"
     },
     {
       "code": "RI",
@@ -613,7 +632,8 @@
       "hold_harmless_source": "https://staycovered.ri.gov/",
       "primary_source_detail": "Rhode Island's official Stay Covered page says the proposed delay is pending federal approval, with reporting potentially beginning April 1, 2027 and hold-harmless through July 1.",
       "primary_source_url": "https://staycovered.ri.gov/",
-      "primary_source_reviewed_on": "2026-12-13"
+      "primary_source_reviewed_on": "2026-12-13",
+      "primary_source_review_status": "verified_state_policy_source"
     },
     {
       "code": "SC",
@@ -637,7 +657,8 @@
       "quarterly_checks": "no",
       "state_source": "https://dss.sd.gov/medicaid/HR1.aspx",
       "primary_source_detail": "The linked South Dakota H.R.1 page opened, but the extracted content did not expose sufficient community-engagement details to independently confirm the comparison fields.",
-      "primary_source_reviewed_on": "2026-12-13"
+      "primary_source_reviewed_on": "2026-12-13",
+      "primary_source_review_status": "source_attempted_not_sufficient"
     },
     {
       "code": "TN",
@@ -669,7 +690,8 @@
       "state_source": "https://obbba.medicaid.utah.gov/",
       "primary_source_detail": "Utah DHHS confirms January 1, 2027 start for 80-hour monthly activity rules and links member guidance on exemptions and renewals.",
       "primary_source_url": "https://obbba.medicaid.utah.gov/",
-      "primary_source_reviewed_on": "2026-12-13"
+      "primary_source_reviewed_on": "2026-12-13",
+      "primary_source_review_status": "verified_state_policy_source"
     },
     {
       "code": "VT",
@@ -724,7 +746,8 @@
       "state_source": "https://wvmedicaidhelp.org/",
       "primary_source_detail": "West Virginia DoHS publishes a Medicaid Expansion-specific guide and states that January 2027 applicants may need a prior month while current members are assessed at renewal.",
       "primary_source_url": "https://wvmedicaidhelp.org/",
-      "primary_source_reviewed_on": "2026-12-13"
+      "primary_source_reviewed_on": "2026-12-13",
+      "primary_source_review_status": "verified_state_policy_source"
     },
     {
       "code": "WI",
@@ -778,6 +801,7 @@
     "This is a dated policy comparison, not a complete Medicaid eligibility manual for each state.",
     "State-specific lookback, self-attestation, hardship, and verification fields are based on the published comparison tracker unless the state source itself states the detail.",
     "A state agency link does not by itself prove that every field in the comparison has been approved or finalized.",
-    "Before a person acts, check the current state notice and agency instructions. Before describing a field as legally final, confirm the underlying state plan amendment, waiver terms, regulation, or official agency publication."
+    "Before a person acts, check the current state notice and agency instructions. Before describing a field as legally final, confirm the underlying state plan amendment, waiver terms, regulation, or official agency publication.",
+    "The primary-source review is complete for 17 jurisdictions and partial for 2 additional jurisdictions in this release; 32 jurisdictions still need individual primary-source verification or a sufficient state-specific implementation page. A checked URL is not the same as verified policy detail."
   ]
 }
