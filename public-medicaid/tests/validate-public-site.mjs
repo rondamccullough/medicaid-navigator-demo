@@ -6,6 +6,8 @@ const root = path.resolve('public-medicaid');
 const read = (name) => fs.readFileSync(path.join(root, name), 'utf8');
 const exists = (name) => fs.existsSync(path.join(root, name));
 const errors = [];
+const warnings = [];
+const warn = (condition, message) => { if (!condition) warnings.push(message); };
 const check = (condition, message) => { if (!condition) errors.push(message); };
 
 const data = JSON.parse(read('state-status.json'));
@@ -51,6 +53,10 @@ for (const raw of urls) {
   check(candidates.some(exists), 'Sitemap route has no matching published file: ' + pathname);
 }
 check(!urls.some(u => u.includes('investor-overview')), 'Noindex investor page must not be in sitemap.');
+for (const s of states) {
+  const stateUrl = 'https://radiantmotivenavigator.com/state-' + s.code.toLowerCase();
+  check(urls.includes(stateUrl), s.code + ': individual state guide is missing from sitemap.');
+}
 
 for (const name of ['index.html','about.html','contact.html','privacy.html','terms.html','editorial-policy.html','guides.html','404.html']) {
   check(exists(name), 'Required public page missing: ' + name);
@@ -89,4 +95,8 @@ if (errors.length) {
   process.exitCode = 1;
 } else {
   console.log('Public-site structural validation passed: ' + states.length + ' state/district records, ' + urls.length + ' sitemap URLs, required trust pages, investor disclosure, ads.txt, and browser scripts.');
+}
+if (warnings.length) {
+  console.warn('CONTENT FRESHNESS WARNINGS:');
+  for (const warning of [...new Set(warnings)]) console.warn('- ' + warning);
 }
