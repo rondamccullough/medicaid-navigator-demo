@@ -121,9 +121,12 @@ check(/Federal scope verified in CMS data/i.test(read('state-policy-2027.html'))
 
 
 check(policyData.states.some(s => s.code === 'RI' && /Pending CMS approval/i.test(s.hold_harmless_status || '')), 'Rhode Island delay must remain clearly marked pending CMS approval.');
+check(policyData.states.some(s => s.code === 'MO' && s.notice_response_days === '35 calendar days'), 'Missouri state-specific 35-day response period must be recorded.');
+check(policyData.states.some(s => s.code === 'CT' && /subject to CMS approval/i.test(s.hold_harmless_status || '')), 'Connecticut hold-harmless status must remain conditional on CMS approval.');
+
 check(policyData.states.some(s => s.code === 'NJ' && /January 1, 2027 through June 30, 2027/i.test(s.hold_harmless_status || '')), 'New Jersey grace period must be reflected in the policy comparison.');
 check(/Hold-harmless \/ grace-period status/i.test(read('state-policy-2027.html')), 'Policy comparison must display state grace-period status.');
-for (const code of ['AK','DE','MI','NJ','RI','MN','WA','VT','PA','NM']) {
+for (const code of ['AK','CT','DE','MI','NJ','RI','MN','WA','VT','PA','NM']) {
   const record = stateStatus.states.find(s => s.code === code);
   check(Boolean(record && record.source_url && record.reviewed_on === '2026-12-13'), code + ': current hold-harmless status must have an official source and review date.');
 }
