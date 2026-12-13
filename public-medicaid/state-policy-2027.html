@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2027 Medicaid policy by state | Radiant Motive Medicaid Navigator</title>
+<meta name="description" content="Compare 2027 Medicaid community-engagement rules, implementation timing, lookback periods, verification choices, and official state sources across all 50 states and Washington, DC.">
+<link rel="canonical" href="https://www.radiantmotivenavigator.com/state-policy-2027">
+<link rel="stylesheet" href="./styles.css">
+<style>
+.policy-lookup{max-width:920px;margin:0 auto}.policy-lookup label{display:block;font-weight:700;margin:16px 0 6px}.policy-lookup select{width:100%;max-width:520px;padding:12px;border:1px solid #aab9c2;border-radius:8px;font:inherit;background:#fff}.policy-result{margin:20px 0;padding:20px;border:1px solid #d7e1e6;border-radius:12px;background:#fff}.policy-result h2{margin-top:0}.policy-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:16px 0}.policy-fact{padding:12px;background:#f5f8f9;border-radius:8px}.policy-fact b{display:block;font-size:13px;color:#526876;margin-bottom:5px}.policy-warning{padding:13px;border-left:4px solid #c58c32;background:#f7f8f8;border-radius:6px;margin:16px 0}.policy-source{overflow-wrap:anywhere;font-size:14px}.policy-muted{color:#526876;font-size:14px}
+</style>
+</head>
+<body>
+<header class="site-header"><a class="brand" href="./"><span><b>RADIANT MOTIVE</b><small>MEDICAID NAVIGATOR</small></span></a><nav aria-label="Main navigation"><a href="./">Home</a><a href="medicaid-state-resources">All state resources</a><a href="guides">Guides</a><a href="contact">Contact</a></nav></header>
+<main class="policy-page policy-lookup">
+<p class="eyebrow">50 states + Washington, DC · 2027 policy reference</p>
+<h1>Medicaid policy by state</h1>
+<p>Choose a state to see the public information reported for its Medicaid expansion program and the 2027 federal community-engagement rules. This page separates what is known from what has not yet been published.</p>
+<div class="policy-warning"><strong>Important:</strong> The new federal community-engagement rule does not apply to every Medicaid member. It generally affects certain nonpregnant adults ages 19–64 in Medicaid expansion or specified waiver coverage who are not entitled to or enrolled in Medicare. Exclusions and exceptions apply. A state notice and current agency instructions control your case.</div>
+<label for="state-picker">Choose your state or Washington, DC</label>
+<select id="state-picker"><option value="">Loading state list…</option></select>
+<section id="policy-result" class="policy-result" aria-live="polite"><p>Select a state to view its current policy record.</p></section>
+<h2>Federal rule in plain language</h2>
+<p>For people who are covered by the rule, the federal standard generally requires 80 hours each month of qualifying work, community service, or a qualifying work program; at least half-time education; a combination of qualifying activities; or qualifying earnings. Some people are excluded or meet an exception. States may have different reporting steps and may verify more often than at renewal.</p>
+<p class="policy-source"><a href="https://www.medicaid.gov/resources-for-states/working-families-tax-cut-legislation/community-engagement" target="_blank" rel="noopener noreferrer">Read CMS federal community-engagement guidance ↗</a> · <a href="https://www.cms.gov/newsroom/fact-sheets/medicaid-community-engagement-requirement-certain-individuals-interim-final-rule-comment-period-cms" target="_blank" rel="noopener noreferrer">Read the CMS fact sheet ↗</a></p>
+<h2>How to read this reference</h2>
+<ul><li><strong>Not applicable to expansion group:</strong> the state has not adopted the ACA Medicaid expansion. This does not describe every Medicaid eligibility category or any separate waiver population.</li><li><strong>Not published:</strong> the public comparison source did not report a final state value. It does not mean the state has no rule.</li><li><strong>State source:</strong> use the linked official agency page for current forms, deadlines, definitions, and case-specific instructions.</li></ul>
+<p class="policy-muted" id="data-note">Loading source notes…</p>
+<p><a href="medicaid-state-resources">← Return to all state Medicaid resources</a></p>
+</main>
+<footer class="site-footer"><p>Independent educational resource from Radiant Motive LLC. Not affiliated with CMS or any state Medicaid agency. Official agency instructions and notices control.</p><div class="footer-links"><a href="about">About</a><a href="editorial-policy">Editorial standards</a><a href="privacy">Privacy</a><a href="terms">Terms</a><a href="contact">Contact</a></div><small>© 2026 Radiant Motive LLC.</small></footer>
+<script>
+(async()=>{
+ const picker=document.getElementById("state-picker"), result=document.getElementById("policy-result"), note=document.getElementById("data-note");
+ const esc=s=>String(s??"");
+ const add=(tag,text,parent)=>{const n=document.createElement(tag);n.textContent=text;parent.append(n);return n;};
+ const link=(url,label,parent)=>{if(!url)return;const a=document.createElement("a");a.href=url;a.target="_blank";a.rel="noopener noreferrer";a.textContent=label+" ↗";parent.append(a);};
+ try{
+  const res=await fetch("./state-policy-2027.json");if(!res.ok)throw new Error("data unavailable");
+  const data=await res.json();
+  picker.replaceChildren(new Option("Choose a state",""));
+  [...data.states].sort((a,b)=>a.name.localeCompare(b.name)).forEach(s=>picker.add(new Option(s.name,s.code)));
+  note.textContent="State comparison data: "+data.data_as_of+". Source notes and limitations are listed below.";
+  picker.addEventListener("change",()=>{
+   const s=data.states.find(x=>x.code===picker.value);result.replaceChildren();if(!s){add("p","Select a state to view its current policy record.",result);return;}
+   add("h2",s.name,result);add("p","Medicaid program: "+esc(s.program),result);
+   const summary=s.expansion==="no"?"This state has not adopted the Medicaid expansion adult group. The federal community-engagement condition is not applicable to an expansion adult group here. Check separately for any other coverage group or waiver that CMS identifies.":s.expansion==="waiver"?"This state has a waiver coverage pathway relevant to the federal law. The rule applies only to the covered population specified by CMS and the state; confirm scope with the agency.":"This state has an expansion adult group. The federal rule generally starts January 1, 2027, unless an authorized earlier start applies. It affects only certain adults, not all Medicaid members.";
+   add("p",summary,result);
+   const facts=document.createElement("div");facts.className="policy-facts";
+   const fields=[["Expansion status",s.expansion==="yes"?"Expanded":s.expansion==="waiver"?"Waiver population identified":"Not expanded"],["Implementation timing",s.start],["Application lookback",s.application_lookback||"Not published"],["Renewal lookback",s.renewal_lookback||"Not published"],["Self-attestation",s.self_attestation||"Not published"],["Optional hardship exceptions",s.hardship_exemptions||"Not published"],["More frequent checks",s.quarterly_checks||"Not published"],["First-year renewals",s.year_one_renewal||"Not published"]];
+   fields.forEach(([k,v])=>{const box=document.createElement("div");box.className="policy-fact";add("b",k,box);add("span",esc(v).replaceAll("_"," "),box);facts.append(box);});result.append(facts);
+   if(s.note)add("p",s.note,result);
+   const warn=document.createElement("p");warn.className="policy-warning";warn.textContent="A value marked “not published” means no final public value was found in the comparison source. Do not treat it as zero or as an exemption. Confirm the current policy and your own status with the state agency.";result.append(warn);
+   const p=document.createElement("p");p.className="policy-source";p.append(document.createTextNode("Official state source: "));link(s.state_source,s.name+" Medicaid information",p);result.append(p);
+   const c=document.createElement("p");c.className="policy-source";c.append(document.createTextNode("Federal source: "));link(data.federal_baseline.cms_source,"CMS community-engagement guidance",c);result.append(c);
+  });
+  const src=document.createElement("ul");data.source_notes.forEach(s=>{const li=document.createElement("li");link(s.url,s.title,li);li.append(document.createTextNode(" — "+s.note));src.append(li);});add("h2","Sources and review notes",document.querySelector("main"));document.querySelector("main").append(src);
+ }catch(e){picker.replaceChildren(new Option("State data unavailable",""));result.textContent="The state policy data could not be loaded. Please use the official state agency links on the state resources page.";}
+})();
+</script>
+</body></html>
