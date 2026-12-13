@@ -129,6 +129,9 @@ for (const code of ['AK','DE','MI','NJ','RI','MN','WA','VT','PA','NM']) {
 }
 
 check(/state-policy-2027/i.test(read('medicaid-state-resources.html')), 'State resource directory must link to the 2027 policy comparison.');
+check(/state-policy-2027\?state=/i.test(read('medicaid-state-resources.html')), 'Every state directory card must link directly to its selected 2027 policy record.');
+check(/new URLSearchParams\(location\.search\)/i.test(read('state-policy-2027.html')), 'State policy comparison must support direct state-specific links.');
+
 check(/state-policy-2027/i.test(read('sitemap.xml')), 'Sitemap must include the 2027 policy comparison.');
 check(read('_redirects').includes('/state-policy-2027 /state-policy-2027.html 200!'), '2027 policy comparison must have a canonical route.');
 check(/state-policy-2027\.json/i.test(read('state-policy-2027.html')), '2027 policy comparison page must load the shared 50-state policy dataset.');
