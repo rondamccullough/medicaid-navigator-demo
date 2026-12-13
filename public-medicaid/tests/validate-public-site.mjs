@@ -125,7 +125,7 @@ check(policyData.states.some(s => s.code === 'MO' && s.notice_response_days === 
 check(policyData.states.some(s => s.code === 'CT' && /subject to CMS approval/i.test(s.hold_harmless_status || '')), 'Connecticut hold-harmless status must remain conditional on CMS approval.');
 
 check(policyData.states.some(s => s.code === 'NJ' && /January 1, 2027 through June 30, 2027/i.test(s.hold_harmless_status || '')), 'New Jersey grace period must be reflected in the policy comparison.');
-check(/Hold-harmless \/ grace-period status/i.test(read('state-policy-2027.html')), 'Policy comparison must display state grace-period status.');
+check(/Hold-harmless \/ grace-period status/i.test(read('state-policy-2027.js')), 'Policy comparison must display state grace-period status.');
 for (const code of ['AL','FL','KS','MS','SC','TN','TX','WY']) {
   const record = stateStatus.states.find(s => s.code === code);
   check(Boolean(record && record.status === 'not_applicable' && record.source_url), code + ': non-expansion scope must be distinguished from unverified hold-harmless status.');
@@ -137,11 +137,11 @@ for (const code of ['AK','CT','DE','MI','NJ','RI','MN','WA','VT','PA','NM']) {
 
 check(/state-policy-2027/i.test(read('medicaid-state-resources.html')), 'State resource directory must link to the 2027 policy comparison.');
 check(/state-policy-2027\?state=/i.test(read('medicaid-state-resources.html')), 'Every state directory card must link directly to its selected 2027 policy record.');
-check(/new URLSearchParams\(location\.search\)/i.test(read('state-policy-2027.html')), 'State policy comparison must support direct state-specific links.');
+check(/new URLSearchParams\(location\.search\)/i.test(read('state-policy-2027.js')), 'State policy comparison must support direct state-specific links.');
 
 check(/state-policy-2027/i.test(read('sitemap.xml')), 'Sitemap must include the 2027 policy comparison.');
 check(read('_redirects').includes('/state-policy-2027 /state-policy-2027.html 200!'), '2027 policy comparison must have a canonical route.');
-check(/state-policy-2027\.js/i.test(read('state-policy-2027.html')), '2027 policy comparison page must load its external browser script.');
+check(/state-policy-2027\.js/i.test(read('state-policy-2027.js')), '2027 policy comparison page must load its external browser script.');
 check(/state-policy-2027\.json/i.test(read('state-policy-2027.js')), '2027 policy browser script must load the shared 50-state policy dataset.');
 
 for (const code of ['NE','MT','IA']) {
