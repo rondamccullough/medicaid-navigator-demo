@@ -115,11 +115,15 @@ check(policyData.states.every(s => s.name && s.program && s.expansion && s.start
 check(policyData.states.filter(s => s.primary_source_reviewed_on === '2026-12-13').length >= 20, 'Policy comparison must record the current primary-source review work completed.');
 check(policyData.states.filter(s => s.primary_source_review_status === 'verified_state_policy_source').length >= 18, 'Policy comparison must preserve the number of verified primary state sources.');
 check(policyData.states.filter(s => s.primary_source_review_status === 'partial_source_review').length >= 3, 'Policy comparison must distinguish partial state-source reviews.');
+check(policyData.states.filter(s => s.primary_source_review_status === 'verified_federal_scope_only').length === 8, 'Eight non-expansion states must be identified as federal-scope-only checks.');
+check(policyData.states.every(s => s.primary_source_review_status), 'Every jurisdiction must have an explicit source-review status; no silent gaps.');
+check(/Federal scope verified in CMS data/i.test(read('state-policy-2027.html')), 'Policy comparison must distinguish non-expansion scope checks from detailed state policy verification.');
+
 
 check(policyData.states.some(s => s.code === 'RI' && /Pending CMS approval/i.test(s.hold_harmless_status || '')), 'Rhode Island delay must remain clearly marked pending CMS approval.');
 check(policyData.states.some(s => s.code === 'NJ' && /January 1, 2027 through June 30, 2027/i.test(s.hold_harmless_status || '')), 'New Jersey grace period must be reflected in the policy comparison.');
 check(/Hold-harmless \/ grace-period status/i.test(read('state-policy-2027.html')), 'Policy comparison must display state grace-period status.');
-for (const code of ['AK','DE','MI','NJ','RI']) {
+for (const code of ['AK','DE','MI','NJ','RI','MN','WA','VT','PA','NM']) {
   const record = stateStatus.states.find(s => s.code === code);
   check(Boolean(record && record.source_url && record.reviewed_on === '2026-12-13'), code + ': current hold-harmless status must have an official source and review date.');
 }
