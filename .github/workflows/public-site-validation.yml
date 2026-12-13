@@ -1,0 +1,32 @@
+name: Public website validation
+on:
+  push:
+    branches: [public-site-adsense-release-dec-2026]
+    paths:
+      - 'public-medicaid/**'
+      - '.github/workflows/public-site-validation.yml'
+  pull_request:
+    paths:
+      - 'public-medicaid/**'
+      - '.github/workflows/public-site-validation.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate-public-site:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Validate public-site data and routes
+        run: node public-medicaid/tests/validate-public-site.mjs
+      - name: Check browser JavaScript syntax
+        run: |
+          node --check public-medicaid/app.js
+          node --check public-medicaid/tool-pages.js
+          node --check public-medicaid/extra-tools.js
+          node --check public-medicaid/glossary.js

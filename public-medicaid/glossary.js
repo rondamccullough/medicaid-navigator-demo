@@ -45,7 +45,10 @@
       acceptNode(node) {
         const p = node.parentElement;
         if (!p || !node.nodeValue.trim() || p.closest("a,button,input,textarea,select,script,style,code,pre,summary,[data-no-glossary],#medicaid-glossary-panel")) return NodeFilter.FILTER_REJECT;
-        pattern.lastIndex = 0;\n        const hasTerm = pattern.test(node.nodeValue);\n        pattern.lastIndex = 0;\n        return hasTerm ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
+        pattern.lastIndex = 0;
+        const hasTerm = pattern.test(node.nodeValue);
+        pattern.lastIndex = 0;
+        return hasTerm ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
       }
     });
     const nodes=[]; while(walker.nextNode()) nodes.push(walker.currentNode);
@@ -80,7 +83,15 @@
     launcher.type="button"; launcher.className="glossary-launcher"; launcher.textContent="What does this mean?";
     launcher.addEventListener("click",()=>{panel.hidden=false;panel.querySelector("[data-glossary-title]").textContent="Medicaid word guide";panel.querySelector("[data-glossary-definition]").textContent="Tap any dotted term on this page to see a plain-language explanation and an official source.";panel.querySelector("[data-glossary-source]").hidden=true;panel.querySelector("[data-glossary-close]").focus();});
     document.body.append(launcher);
-    const main = document.querySelector("main") || document.body;\n    addLinks(main);\n    const observer = new MutationObserver((records) => {\n      records.forEach((record) => record.addedNodes.forEach((node) => {\n        if (node.nodeType === Node.ELEMENT_NODE && !node.closest("#medicaid-glossary-panel")) addLinks(node);\n        else if (node.nodeType === Node.TEXT_NODE && node.parentElement && !node.parentElement.closest("#medicaid-glossary-panel")) addLinks(node.parentElement);\n      }));\n    });\n    observer.observe(main, { childList: true, subtree: true });
+    const main = document.querySelector("main") || document.body;
+    addLinks(main);
+    const observer = new MutationObserver((records) => {
+      records.forEach((record) => record.addedNodes.forEach((node) => {
+        if (node.nodeType === Node.ELEMENT_NODE && !node.closest("#medicaid-glossary-panel")) addLinks(node);
+        else if (node.nodeType === Node.TEXT_NODE && node.parentElement && !node.parentElement.closest("#medicaid-glossary-panel")) addLinks(node.parentElement);
+      }));
+    });
+    observer.observe(main, { childList: true, subtree: true });
   }
   if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",init); else init();
 })();

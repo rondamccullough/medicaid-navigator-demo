@@ -191,7 +191,11 @@
       "reviewed_on": "2026-11-27",
       "agency_directory_url": "https://www.medicaid.gov/about-us/where-can-people-get-help-medicaid-chip",
       "cms_state_page_url": "https://www.medicaid.gov/renew-info/ia",
-      "agency_url": "https://hhs.iowa.gov/"
+      "agency_url": "https://hhs.iowa.gov/",
+      "community_engagement_start_date": "2026-12-01",
+      "community_engagement_start_note": "Iowa HHS says requirements began December 1, 2026 for new Iowa Health and Wellness Plan applicants. Current members are first affected at renewals beginning February 2027; the agency's current instructions control.",
+      "implementation_source_url": "https://hhs.iowa.gov/medicaid/plans-programs/iowa-health-wellness-plan/ihawp-community-engagement-requirements",
+      "implementation_reviewed_on": "2026-12-13"
     },
     {
       "name": "Kansas",
@@ -323,7 +327,11 @@
       "reviewed_on": "2026-11-27",
       "agency_directory_url": "https://www.medicaid.gov/about-us/where-can-people-get-help-medicaid-chip",
       "cms_state_page_url": "https://www.medicaid.gov/renew-info/mt",
-      "agency_url": "https://dphhs.mt.gov/"
+      "agency_url": "https://dphhs.mt.gov/",
+      "community_engagement_start_date": "2026-07-01",
+      "community_engagement_start_note": "Montana DPHHS says community-engagement requirements began July 1, 2026 for non-excluded Medicaid Expansion members. New applicants and existing members are handled on different timelines; existing members are reviewed at redetermination.",
+      "implementation_source_url": "https://dphhs.mt.gov/News/2026/June/MT-Medicaid-Community-Engagement-July-1",
+      "implementation_reviewed_on": "2026-12-13"
     },
     {
       "name": "Nebraska",
@@ -335,7 +343,11 @@
       "reviewed_on": "2026-11-27",
       "agency_directory_url": "https://www.medicaid.gov/about-us/where-can-people-get-help-medicaid-chip",
       "cms_state_page_url": "https://www.medicaid.gov/renew-info/ne",
-      "agency_url": "https://dhhs.ne.gov/Pages/default.aspx"
+      "agency_url": "https://dhhs.ne.gov/Pages/default.aspx",
+      "community_engagement_start_date": "2026-05-01",
+      "community_engagement_start_note": "CMS approved Nebraska SPA NE-26-0002 effective May 1, 2026. The requirement applies to the expansion group; existing members are phased in through renewal timing. CMS identified areas where Nebraska must align its procedures with federal rules.",
+      "implementation_source_url": "https://www.medicaid.gov/medicaid/spa/downloads/NE-26-0002.pdf",
+      "implementation_reviewed_on": "2026-12-13"
     },
     {
       "name": "Nevada",
