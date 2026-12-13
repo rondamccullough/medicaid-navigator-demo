@@ -77,11 +77,11 @@
     {
       "name": "Connecticut",
       "code": "CT",
-      "status": "announced",
-      "announcement_date": "2026-11-16",
-      "source_url": "https://portal.ct.gov/governor/news/press-releases/2026/11-2026/governor-lamont-and-commissioner-barton-reeves-announce-ct-will-participate-in-hold-harmless-period?language=en_US",
-      "summary": "Connecticut announced participation for HUSKY D members through June 30, 2027.",
-      "reviewed_on": "2026-11-27",
+      "status": "intent",
+      "announcement_date": "2026-12-03",
+      "source_url": "https://portal.ct.gov/dss/knowledge-base/articles/healthcare-coverage/hold-harmless-period-hr1",
+      "summary": "Connecticut intends to participate in the optional hold-harmless period for HUSKY D through June 30, 2027. The state says this protection is subject to CMS approval. Work rules and reporting still begin January 1, 2027; members must continue trying to comply and respond to notices.",
+      "reviewed_on": "2026-12-13",
       "cms_state_page_url": "https://www.medicaid.gov/renew-info/ct",
       "agency_url": "https://health.ct.gov/"
     },
