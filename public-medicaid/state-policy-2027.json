@@ -759,12 +759,19 @@
       "expansion": "yes",
       "program": "Green Mountain Care",
       "start": "2027-01-01",
-      "application_lookback": "1 month",
-      "renewal_lookback": "1 month",
-      "self_attestation": "yes",
+      "application_lookback": "one month before application",
+      "renewal_lookback": "first renewal in 2027 uses a 12-month lookback; later renewals use a 6-month lookback; one qualifying month is sufficient",
+      "self_attestation": "yes; auditable self-attestation accepted in 2027; documentation requirements expand in 2028",
       "hardship_exemptions": "all four federal optional hardship exceptions",
       "quarterly_checks": "no",
-      "state_source": "https://dvha.vermont.gov/medicaid-changes"
+      "state_source": "https://dvha.vermont.gov/medicaid-changes",
+      "primary_source_url": "https://dvha.vermont.gov/medicaid-changes/how-to-meet-medicaid-work-requirements",
+      "primary_source_reviewed_on": "2026-12-13",
+      "primary_source_review_status": "verified_state_policy_source",
+      "hold_harmless_status": "Announced: Vermont will participate in the six-month hold-harmless period from January 1 through June 30, 2027; members keep coverage during this period but must still respond to notices and prepare to meet the rule.",
+      "hold_harmless_end": "2027-06-30",
+      "hold_harmless_source": "https://governor.vermont.gov/press-release/governor-phil-scott-announces-vermont-will-participate-federal-hold-harmless-period",
+      "primary_source_detail": "Vermont DVHA confirms the 80-hour/$580 routes, January 1, 2027 start for new applicants, one-month pre-application lookback, current-member first renewal in 2027 with a 12-month lookback and later six-month lookbacks, one qualifying month, auditable self-attestation during 2027, and a hold-harmless period through June 30, 2027."
     },
     {
       "code": "VA",
@@ -826,12 +833,16 @@
       "expansion": "waiver",
       "program": "BadgerCare Plus (waiver population subject to H.R.1 expansion provisions per tracker)",
       "start": "2027-01-01 for affected waiver population; verify CMS/state scope",
-      "application_lookback": "1 month",
-      "renewal_lookback": "1 month",
-      "self_attestation": "yes",
+      "application_lookback": "calendar month before application",
+      "renewal_lookback": "one qualifying month since last approval; current members apply at renewals due March 31, 2027 and later",
+      "self_attestation": "not stated in retrieved DHS webinar",
       "hardship_exemptions": "all four federal optional hardship exceptions",
-      "quarterly_checks": "no",
-      "state_source": "https://www.dhs.wisconsin.gov/forwardhealth/partners/federal-changes.htm"
+      "quarterly_checks": "no; application and renewal checks using available data",
+      "state_source": "https://www.dhs.wisconsin.gov/forwardhealth/partners/federal-changes.htm",
+      "primary_source_url": "https://www.dhs.wisconsin.gov/forwardhealth/partners/work-requirement-webinar-7-30-2026.pdf",
+      "primary_source_reviewed_on": "2026-12-13",
+      "primary_source_review_status": "verified_state_policy_source",
+      "primary_source_detail": "Wisconsin DHS's July 30, 2026 official webinar says the requirement applies to BadgerCare Plus childless adults ages 19–64, not all BadgerCare Plus members. New applicants use the prior calendar month; current members are first affected at renewals due March 31, 2027 and later, with one qualifying month since last approval. DHS lists exemptions and says it will first use available data."
     },
     {
       "code": "WY",
@@ -873,6 +884,6 @@
     "State-specific lookback, self-attestation, hardship, and verification fields are based on the published comparison tracker unless the state source itself states the detail.",
     "A state agency link does not by itself prove that every field in the comparison has been approved or finalized.",
     "Before a person acts, check the current state notice and agency instructions. Before describing a field as legally final, confirm the underlying state plan amendment, waiver terms, regulation, or official agency publication.",
-    "The primary-source review is complete for 31 jurisdictions and partial for 6 additional jurisdictions in this release; 14 jurisdictions still need individual primary-source verification or a sufficient state-specific implementation page. A checked URL is not the same as verified policy detail."
+    "The primary-source review is complete for 33 jurisdictions and partial for 6 additional jurisdictions in this release; 12 jurisdictions still need individual primary-source verification or a sufficient state-specific implementation page. A checked URL is not the same as verified policy detail."
   ]
 }
