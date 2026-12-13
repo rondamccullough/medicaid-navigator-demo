@@ -35,7 +35,11 @@
       "expansion": "no",
       "program": "Not applicable to a Medicaid expansion adult group; verify other coverage groups separately.",
       "start": "not_applicable_to_expansion_group",
-      "state_source": "https://medicaid.alabama.gov/"
+      "state_source": "https://medicaid.alabama.gov/",
+      "primary_source_url": "https://data.medicaid.gov/dataset/942d804c-6c1d-5912-a61f-08d42927ee9b",
+      "primary_source_reviewed_on": "2026-12-13",
+      "primary_source_review_status": "verified_federal_scope_only",
+      "primary_source_detail": "CMS Medicaid Scorecard dataset, updated December 3, 2026, identifies this state as a non-expansion state. The federal community-engagement rule for the ACA adult expansion group is therefore not applicable here. This scope finding does not establish that every Medicaid category or a separate waiver population is exempt; use the linked state Medicaid agency for all other coverage rules."
     },
     {
       "code": "AR",
@@ -49,7 +53,11 @@
       "hardship_exemptions": "all four federal optional hardship exceptions",
       "quarterly_checks": "no",
       "state_source": "https://humanservices.arkansas.gov/divisions-shared-services/medical-services/healthcare-programs/arhome/",
-      "note": "Arkansas announced a soft launch/checking phase before January 2027; do not describe July 2026 as the start of disenrollment."
+      "note": "Arkansas announced a soft launch/checking phase before January 2027; do not describe July 2026 as the start of disenrollment.",
+      "primary_source_url": "https://www.medicaid.gov/renew-info/AR",
+      "primary_source_reviewed_on": "2026-12-13",
+      "primary_source_review_status": "partial_source_review",
+      "primary_source_detail": "CMS's Arkansas-specific community-engagement page confirms the federal rule baseline for ARHOME. The Arkansas state implementation page could not be retrieved in this review, so the reported July 2026 soft implementation date and detailed state procedures remain secondary-source-only and require state agency confirmation."
     },
     {
       "code": "AZ",
@@ -172,7 +180,11 @@
       "expansion": "no",
       "program": "No Medicaid expansion adult group.",
       "start": "not_applicable_to_expansion_group",
-      "state_source": "https://ahca.myflorida.com/"
+      "state_source": "https://ahca.myflorida.com/",
+      "primary_source_url": "https://data.medicaid.gov/dataset/942d804c-6c1d-5912-a61f-08d42927ee9b",
+      "primary_source_reviewed_on": "2026-12-13",
+      "primary_source_review_status": "verified_federal_scope_only",
+      "primary_source_detail": "CMS Medicaid Scorecard dataset, updated December 3, 2026, identifies this state as a non-expansion state. The federal community-engagement rule for the ACA adult expansion group is therefore not applicable here. This scope finding does not establish that every Medicaid category or a separate waiver population is exempt; use the linked state Medicaid agency for all other coverage rules."
     },
     {
       "code": "GA",
@@ -286,7 +298,11 @@
       "expansion": "no",
       "program": "No Medicaid expansion adult group.",
       "start": "not_applicable_to_expansion_group",
-      "state_source": "https://www.kancare.ks.gov/"
+      "state_source": "https://www.kancare.ks.gov/",
+      "primary_source_url": "https://data.medicaid.gov/dataset/942d804c-6c1d-5912-a61f-08d42927ee9b",
+      "primary_source_reviewed_on": "2026-12-13",
+      "primary_source_review_status": "verified_federal_scope_only",
+      "primary_source_detail": "CMS Medicaid Scorecard dataset, updated December 3, 2026, identifies this state as a non-expansion state. The federal community-engagement rule for the ACA adult expansion group is therefore not applicable here. This scope finding does not establish that every Medicaid category or a separate waiver population is exempt; use the linked state Medicaid agency for all other coverage rules."
     },
     {
       "code": "KY",
@@ -428,7 +444,11 @@
       "program": "No Medicaid expansion adult group.",
       "start": "not_applicable_to_expansion_group",
       "state_source": "https://www.medicaid.ms.gov/",
-      "note": "CMS state page and the state expansion status must be checked; do not apply the expansion-group work rule to all Mississippi Medicaid members."
+      "note": "CMS state page and the state expansion status must be checked; do not apply the expansion-group work rule to all Mississippi Medicaid members.",
+      "primary_source_url": "https://data.medicaid.gov/dataset/942d804c-6c1d-5912-a61f-08d42927ee9b",
+      "primary_source_reviewed_on": "2026-12-13",
+      "primary_source_review_status": "verified_federal_scope_only",
+      "primary_source_detail": "CMS Medicaid Scorecard dataset, updated December 3, 2026, identifies this state as a non-expansion state. The federal community-engagement rule for the ACA adult expansion group is therefore not applicable here. This scope finding does not establish that every Medicaid category or a separate waiver population is exempt; use the linked state Medicaid agency for all other coverage rules."
     },
     {
       "code": "MO",
@@ -511,7 +531,11 @@
       "self_attestation": "yes",
       "hardship_exemptions": "not_published",
       "quarterly_checks": "yes; quarterly checks with 3-month lookback",
-      "state_source": "https://www.dhhs.nh.gov/programs-services/stay-covered-new-hampshire"
+      "state_source": "https://www.dhhs.nh.gov/programs-services/stay-covered-new-hampshire",
+      "primary_source_url": "https://www.medicaid.gov/renew-info/NH",
+      "primary_source_reviewed_on": "2026-12-13",
+      "primary_source_review_status": "partial_source_review",
+      "primary_source_detail": "CMS's New Hampshire-specific community-engagement page confirms the federal rule baseline for Granite Advantage. The linked New Hampshire DHHS implementation page could not be retrieved in this review, so state-specific lookback, reporting, self-attestation, and hardship details remain unconfirmed."
     },
     {
       "code": "NJ",
@@ -711,7 +735,11 @@
       "program": "No Medicaid expansion adult group; Healthy Connections coverage groups remain subject to their existing rules.",
       "start": "not_applicable_to_expansion_group",
       "state_source": "https://www.scdhhs.gov/",
-      "note": "Public-site policy record only. The South Carolina app demo was not modified."
+      "note": "Public-site policy record only. The South Carolina app demo was not modified.",
+      "primary_source_url": "https://data.medicaid.gov/dataset/942d804c-6c1d-5912-a61f-08d42927ee9b",
+      "primary_source_reviewed_on": "2026-12-13",
+      "primary_source_review_status": "verified_federal_scope_only",
+      "primary_source_detail": "CMS Medicaid Scorecard dataset, updated December 3, 2026, identifies this state as a non-expansion state. The federal community-engagement rule for the ACA adult expansion group is therefore not applicable here. This scope finding does not establish that every Medicaid category or a separate waiver population is exempt; use the linked state Medicaid agency for all other coverage rules."
     },
     {
       "code": "SD",
@@ -737,7 +765,11 @@
       "expansion": "no",
       "program": "No Medicaid expansion adult group.",
       "start": "not_applicable_to_expansion_group",
-      "state_source": "https://www.tn.gov/tenncare/information-statistics/notices.html"
+      "state_source": "https://www.tn.gov/tenncare/information-statistics/notices.html",
+      "primary_source_url": "https://data.medicaid.gov/dataset/942d804c-6c1d-5912-a61f-08d42927ee9b",
+      "primary_source_reviewed_on": "2026-12-13",
+      "primary_source_review_status": "verified_federal_scope_only",
+      "primary_source_detail": "CMS Medicaid Scorecard dataset, updated December 3, 2026, identifies this state as a non-expansion state. The federal community-engagement rule for the ACA adult expansion group is therefore not applicable here. This scope finding does not establish that every Medicaid category or a separate waiver population is exempt; use the linked state Medicaid agency for all other coverage rules."
     },
     {
       "code": "TX",
@@ -745,7 +777,11 @@
       "expansion": "no",
       "program": "No Medicaid expansion adult group.",
       "start": "not_applicable_to_expansion_group",
-      "state_source": "https://www.hhs.texas.gov/"
+      "state_source": "https://www.hhs.texas.gov/",
+      "primary_source_url": "https://data.medicaid.gov/dataset/942d804c-6c1d-5912-a61f-08d42927ee9b",
+      "primary_source_reviewed_on": "2026-12-13",
+      "primary_source_review_status": "verified_federal_scope_only",
+      "primary_source_detail": "CMS Medicaid Scorecard dataset, updated December 3, 2026, identifies this state as a non-expansion state. The federal community-engagement rule for the ACA adult expansion group is therefore not applicable here. This scope finding does not establish that every Medicaid category or a separate waiver population is exempt; use the linked state Medicaid agency for all other coverage rules."
     },
     {
       "code": "UT",
@@ -861,7 +897,11 @@
       "expansion": "no",
       "program": "No Medicaid expansion adult group.",
       "start": "not_applicable_to_expansion_group",
-      "state_source": "https://health.wyo.gov/"
+      "state_source": "https://health.wyo.gov/",
+      "primary_source_url": "https://data.medicaid.gov/dataset/942d804c-6c1d-5912-a61f-08d42927ee9b",
+      "primary_source_reviewed_on": "2026-12-13",
+      "primary_source_review_status": "verified_federal_scope_only",
+      "primary_source_detail": "CMS Medicaid Scorecard dataset, updated December 3, 2026, identifies this state as a non-expansion state. The federal community-engagement rule for the ACA adult expansion group is therefore not applicable here. This scope finding does not establish that every Medicaid category or a separate waiver population is exempt; use the linked state Medicaid agency for all other coverage rules."
     }
   ],
   "source_notes": [
@@ -888,6 +928,12 @@
       "url": "https://www.medicaid.gov/resources-for-states/working-families-tax-cut-legislation/community-engagement",
       "checked": "2026-12-13",
       "note": "Primary state pages were opened for selected jurisdictions and the findings/limitations are recorded in each jurisdiction's primary_source_detail fields. Inaccessible or general directory pages are not treated as field-level confirmation."
+    },
+    {
+      "title": "CMS Medicaid Scorecard expansion-status dataset",
+      "url": "https://data.medicaid.gov/dataset/942d804c-6c1d-5912-a61f-08d42927ee9b",
+      "checked": "2026-12-13",
+      "note": "Used only to confirm federal expansion status for the eight non-expansion states. This does not replace review of state-specific eligibility groups or any applicable waiver coverage."
     }
   ],
   "review_limitations": [
@@ -895,6 +941,6 @@
     "State-specific lookback, self-attestation, hardship, and verification fields are based on the published comparison tracker unless the state source itself states the detail.",
     "A state agency link does not by itself prove that every field in the comparison has been approved or finalized.",
     "Before a person acts, check the current state notice and agency instructions. Before describing a field as legally final, confirm the underlying state plan amendment, waiver terms, regulation, or official agency publication.",
-    "The primary-source review is complete for 34 jurisdictions and partial for 7 additional jurisdictions in this release; 10 jurisdictions still need individual primary-source verification or a sufficient state-specific implementation page. A checked URL is not the same as verified policy detail."
+    "Detailed state implementation pages are verified for 34 jurisdictions and partial for 9; 8 additional non-expansion jurisdictions have federal scope confirmed from the CMS Scorecard only. No jurisdiction is missing a record, but the 9 partial records still need fuller state-level detail and the 8 scope-only records do not contain state-specific expansion work rules because those states have no ACA expansion adult group."
   ]
 }
