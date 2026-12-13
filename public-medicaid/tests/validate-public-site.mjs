@@ -38,6 +38,17 @@ for (const s of states) {
   if (s.agency_directory_url) check(/^https:\/\//.test(s.agency_directory_url), s.code + ': invalid CMS agency-directory URL.');
 }
 check(/^\d{4}-\d{2}-\d{2}$/.test(data.last_reviewed || ''), 'Tracker last_reviewed must be YYYY-MM-DD.');
+if (/^\d{4}-\d{2}-\d{2}$/.test(data.last_reviewed || '')) {
+  const ageDays = Math.floor((Date.now() - Date.parse(data.last_reviewed + 'T00:00:00Z')) / 86400000);
+  warn(ageDays <= 14, 'Tracker last_reviewed is ' + ageDays + ' days old; refresh official CMS and state sources before release.');
+}
+for (const s of states) {
+  check(/^\d{4}-\d{2}-\d{2}$/.test(s.reviewed_on || ''), s.code + ': reviewed_on must be YYYY-MM-DD.');
+  if (/^\d{4}-\d{2}-\d{2}$/.test(s.reviewed_on || '')) {
+    const ageDays = Math.floor((Date.now() - Date.parse(s.reviewed_on + 'T00:00:00Z')) / 86400000);
+    warn(ageDays <= 14, s.code + ': transition record is ' + ageDays + ' days old; verify its official source before release.');
+  }
+}
 
 const sitemap = read('sitemap.xml');
 const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]);
