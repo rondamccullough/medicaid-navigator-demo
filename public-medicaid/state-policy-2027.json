@@ -82,12 +82,13 @@
       "year_one_renewal": "keep scheduled renewal dates",
       "state_source": "https://www.dhcs.ca.gov/medi-cal/updates/medi-cal-changes/",
       "note": "California announced intent to use the optional hold-harmless period; announcement is not represented as CMS approval.",
-      "hold_harmless_status": "Intent announced: California said it intended to use the hold-harmless option and submit a mitigation plan. This is not represented as final CMS approval.",
+      "hold_harmless_status": "Intent announced: California intends to use the optional hold-harmless period through June 30, 2027 and submitted a mitigation plan to CMS; do not treat the state announcement alone as proof of CMS approval.",
       "hold_harmless_end": "2027-06-30 (subject to state election and CMS process)",
       "hold_harmless_source": "https://www.dhcs.ca.gov/news/dhcs-stakeholder-update-november-18-2026/",
-      "primary_source_detail": "The linked DHCS page is a general Medi-Cal changes page; it does not itself provide the specific community-engagement policy details in the retrieved content. Do not rely on it for those fields.",
+      "primary_source_detail": "California DHCS confirms the work rules apply to certain income-based Medi-Cal adults ages 19–64, lists major exemptions, and explains the 80-hour/$580 and half-time education routes. DHCS separately announced intent to use the federal hold-harmless option; that protection is subject to CMS approval.",
       "primary_source_reviewed_on": "2026-12-13",
-      "primary_source_review_status": "source_attempted_not_sufficient"
+      "primary_source_review_status": "verified_state_policy_source",
+      "primary_source_url": "https://www.dhcs.ca.gov/medi-cal/updates/work-rules/"
     },
     {
       "code": "CO",
@@ -328,12 +329,16 @@
       "expansion": "yes",
       "program": "MaineCare",
       "start": "2027-01-01",
-      "application_lookback": "1 month",
-      "renewal_lookback": "1 month",
-      "self_attestation": "yes",
+      "application_lookback": "month before application",
+      "renewal_lookback": "at least one calendar month since last MaineCare renewal",
+      "self_attestation": "yes; Maine DHHS says self-attestation will be available in 2027",
       "hardship_exemptions": "not_published",
       "quarterly_checks": "no",
-      "state_source": "https://www.maine.gov/dhhs/ofi/federalchanges"
+      "state_source": "https://www.maine.gov/dhhs/ofi/federalchanges",
+      "primary_source_url": "https://www.maine.gov/dhhs/ofi/health-care-assistance/work",
+      "primary_source_reviewed_on": "2026-12-13",
+      "primary_source_review_status": "verified_state_policy_source",
+      "primary_source_detail": "Maine DHHS confirms January 1, 2027 start for MaineCare expansion adults, 80 hours or $580, the month-before-application rule for new applicants, and at least one qualifying month since the last renewal for current members. DHHS's October 28, 2026 briefing says self-attestation will be available in 2027."
     },
     {
       "code": "MD",
@@ -407,7 +412,14 @@
       "self_attestation": "yes",
       "hardship_exemptions": "all four federal optional hardship exceptions",
       "quarterly_checks": "no",
-      "state_source": "https://mn.gov/dhs/federalchanges/"
+      "state_source": "https://mn.gov/dhs/federalchanges/",
+      "primary_source_url": "https://mn.gov/dhs/federalchanges/work-requirements/",
+      "primary_source_reviewed_on": "2026-12-13",
+      "primary_source_review_status": "verified_state_policy_source",
+      "primary_source_detail": "Minnesota DHS confirms January 1, 2027 start, expansion of the affected group to adults 19–64 without dependent children who are not pregnant, Medicare-eligible, or disability-based, 80-hour/$580 routes, exemptions, and hold-harmless protection through June 30, 2027.",
+      "hold_harmless_status": "Announced and opted in: Minnesota says coverage will not be denied or ended solely for failure to meet the work requirement through June 30, 2027. Members may still be asked to report or verify.",
+      "hold_harmless_end": "2027-06-30",
+      "hold_harmless_source": "https://mn.gov/dhs/federalchanges/work-requirements/"
     },
     {
       "code": "MS",
@@ -545,7 +557,11 @@
       "self_attestation": "yes",
       "hardship_exemptions": "all four federal optional hardship exceptions",
       "quarterly_checks": "no",
-      "state_source": "https://www.health.ny.gov/health_care/medicaid/"
+      "state_source": "https://www.health.ny.gov/health_care/medicaid/",
+      "primary_source_url": "https://www.health.ny.gov/health_care/medicaid/program/update/2026/no12_2026-10.htm",
+      "primary_source_reviewed_on": "2026-12-13",
+      "primary_source_review_status": "partial_source_review",
+      "primary_source_detail": "New York State Medicaid Update confirms January 1, 2027 start and directs members and providers to the NY State of Health toolkit. The retrieved state update does not expose enough detail to independently verify lookback, self-attestation, or hardship fields."
     },
     {
       "code": "NC",
@@ -591,12 +607,16 @@
       "expansion": "yes",
       "program": "Ohio Medicaid Group VIII",
       "start": "2027-01-01",
-      "application_lookback": "1 month",
-      "renewal_lookback": "1 month",
-      "self_attestation": "no",
+      "application_lookback": "one qualifying month since application; check the month before applying for new applicants",
+      "renewal_lookback": "at least one month since last application or renewal",
+      "self_attestation": "not stated in retrieved ODM page",
       "hardship_exemptions": "all four federal optional hardship exceptions",
       "quarterly_checks": "no",
-      "state_source": "https://medicaid.ohio.gov/resources-for-providers/special-programs-and-initiatives/group-viii"
+      "state_source": "https://medicaid.ohio.gov/resources-for-providers/special-programs-and-initiatives/group-viii",
+      "primary_source_url": "https://medicaid.ohio.gov/families-and-individuals/citizen-programs-and-initiatives/medicaid-group-viii",
+      "primary_source_reviewed_on": "2026-12-13",
+      "primary_source_review_status": "verified_state_policy_source",
+      "primary_source_detail": "Ohio ODM confirms the rule applies only to Group VIII (MAGI adult) coverage for nonpregnant adults 19–64; it starts January 1, 2027, uses 80 hours or $580 and combinations of qualifying activities, six-month renewals, and electronic verification before requesting documents."
     },
     {
       "code": "OK",
@@ -774,7 +794,14 @@
       "self_attestation": "yes",
       "hardship_exemptions": "all four federal optional hardship exceptions",
       "quarterly_checks": "no",
-      "state_source": "https://www.hca.wa.gov/free-or-low-cost-health-care/changes-apple-health-medicaid"
+      "state_source": "https://www.hca.wa.gov/free-or-low-cost-health-care/changes-apple-health-medicaid",
+      "primary_source_url": "https://www.hca.wa.gov/free-or-low-cost-health-care/i-need-medical-dental-or-vision-care/apple-health-medicaid-work-requirements",
+      "primary_source_reviewed_on": "2026-12-13",
+      "primary_source_review_status": "verified_state_policy_source",
+      "primary_source_detail": "Washington HCA confirms January 1, 2027 start for Apple Health for Adults, 80 hours or $580 or half-time education, and a hold-harmless period through June 30, 2027 during which coverage will not be denied or terminated solely for work-rule noncompliance.",
+      "hold_harmless_status": "Announced: Washington will not deny or terminate Apple Health for Adults coverage solely for work-rule noncompliance through June 30, 2027. Members should still report activities and verify exemptions.",
+      "hold_harmless_end": "2027-06-30",
+      "hold_harmless_source": "https://www.hca.wa.gov/about-hca/news/announcements/washington-state-delay-enforcement-new-medicaid-work-requirements-through-june-30-2027"
     },
     {
       "code": "WV",
@@ -846,6 +873,6 @@
     "State-specific lookback, self-attestation, hardship, and verification fields are based on the published comparison tracker unless the state source itself states the detail.",
     "A state agency link does not by itself prove that every field in the comparison has been approved or finalized.",
     "Before a person acts, check the current state notice and agency instructions. Before describing a field as legally final, confirm the underlying state plan amendment, waiver terms, regulation, or official agency publication.",
-    "The primary-source review is complete for 21 jurisdictions and partial for 4 additional jurisdictions in this release; 26 jurisdictions still need individual primary-source verification or a sufficient state-specific implementation page. A checked URL is not the same as verified policy detail."
+    "The primary-source review is complete for 31 jurisdictions and partial for 6 additional jurisdictions in this release; 14 jurisdictions still need individual primary-source verification or a sufficient state-specific implementation page. A checked URL is not the same as verified policy detail."
   ]
 }
