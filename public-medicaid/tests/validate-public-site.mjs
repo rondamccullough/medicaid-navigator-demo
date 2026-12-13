@@ -86,8 +86,6 @@ check(/does not claim that a particular consent platform is installed/i.test(pri
 for (const name of ['privacy.html','terms.html','404.html']) {
   check(!/<script[^>]+adsbygoogle\\.js/i.test(read(name)), name + ': legal and error pages must not load AdSense.');
 }
-check(/reviewAge>14/i.test(stateDirectory), 'State directory must visibly flag stale transition tracker records.');
-
 const contact = read('contact.html');
 check(contact.includes('mailto:contact@radiantmotivenavigator.com'), 'Contact page must provide the public contact email.');
 check(/do not include personal case details/i.test(contact), 'Contact page must warn against sending sensitive case details.');
@@ -96,6 +94,7 @@ check(stateDirectory.includes("fetch('./state-status.json'"), 'State directory m
 check(/states.length!==51/i.test(stateDirectory), 'State directory must guard against incomplete 50-state-plus-DC data.');
 check(/Official state agency/i.test(stateDirectory) && /CMS state information/i.test(stateDirectory), 'State directory must link to state agencies and CMS.');
 check(/not 51 completed state policy guides/i.test(stateDirectory), 'State directory must disclose that it is not a complete set of policy guides.');
+check(/reviewAge>14/i.test(stateDirectory), 'State directory must visibly flag stale transition tracker records.');
 const investor = read('investor-overview.html');
 check(/name=["']robots["'][^>]*content=["']noindex,follow["']/i.test(investor), 'Investor page should remain noindex until owner chooses to publish it in search.');
 check(/not the same as 50 completed state-specific Medicaid guides/i.test(investor), 'Investor page must distinguish directory coverage from completed policy guides.');
