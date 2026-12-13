@@ -117,7 +117,8 @@ check(policyData.states.filter(s => s.primary_source_review_status === 'verified
 check(policyData.states.filter(s => s.primary_source_review_status === 'partial_source_review').length >= 3, 'Policy comparison must distinguish partial state-source reviews.');
 check(policyData.states.filter(s => s.primary_source_review_status === 'verified_federal_scope_only').length === 7, 'Seven non-expansion states without an identified waiver population must be identified as federal-scope-only checks.');
 check(policyData.states.every(s => s.primary_source_review_status), 'Every jurisdiction must have an explicit source-review status; no silent gaps.');
-check(/Federal scope verified in CMS data/i.test(read('state-policy-2027.js')), 'Policy comparison must distinguish non-expansion scope checks from detailed state policy verification.');\ncheck(/What to do next/i.test(read('state-policy-2027.js')) && /Keep copies of what you send/i.test(read('state-policy-2027.js')), 'Policy comparison must provide actionable plain-language next steps.');
+check(/Federal scope verified in CMS data/i.test(read('state-policy-2027.js')), 'Policy comparison must distinguish non-expansion scope checks from detailed state policy verification.');
+check(/What to do next/i.test(read('state-policy-2027.js')) && /Keep copies of what you send/i.test(read('state-policy-2027.js')), 'Policy comparison must provide actionable plain-language next steps.');
 
 
 check(policyData.states.some(s => s.code === 'RI' && /Pending CMS approval/i.test(s.hold_harmless_status || '')), 'Rhode Island delay must remain clearly marked pending CMS approval.');
@@ -126,10 +127,19 @@ check(policyData.states.some(s => s.code === 'CT' && /subject to CMS approval/i.
 
 check(policyData.states.some(s => s.code === 'NJ' && /January 1, 2027 through June 30, 2027/i.test(s.hold_harmless_status || '')), 'New Jersey grace period must be reflected in the policy comparison.');
 check(/Hold-harmless \/ grace-period status/i.test(read('state-policy-2027.js')), 'Policy comparison must display state grace-period status.');
-for (const code of ['AL','FL','KS','MS','SC','TN','TX','WY']) {
+for (const code of ['AL','FL','KS','MS','SC','TX','WY']) {
   const record = stateStatus.states.find(s => s.code === code);
   check(Boolean(record && record.status === 'not_applicable' && record.source_url), code + ': non-expansion scope must be distinguished from unverified hold-harmless status.');
 }
+const tnPolicy = policyData.states.find(s => s.code === 'TN');
+check(Boolean(tnPolicy && tnPolicy.expansion === 'waiver' && tnPolicy.primary_source_review_status === 'verified_state_policy_source'), 'Tennessee must retain its limited potentially affected waiver population rather than being classified as scope-only.');
+check(policyData.states.filter(s => s.primary_source_review_status === 'verified_state_policy_source').length === 41, 'Policy comparison must identify 41 state-source policy records verified.');
+const nhPolicy = policyData.states.find(s => s.code === 'NH');
+check(Boolean(nhPolicy && nhPolicy.application_lookback === '1 month immediately before application' && /quarterly/i.test(nhPolicy.renewal_lookback) && nhPolicy.self_attestation.startsWith('No')), 'New Hampshire state statute requirements must be accurately recorded.');
+check(stateStatus.states.every(s => s.reviewed_on === '2026-12-13' && s.status_source_url && s.status_source_as_of === '2026-12-09'), 'Every jurisdiction implementation-status record must carry the December 13 review date and MACPAC snapshot provenance.');
+check(stateStatus.states.filter(s => s.status === 'not_elected').length === 10, 'Ten jurisdictions must be identified as not electing hold-harmless in the MACPAC snapshot.');
+check(stateStatus.states.filter(s => s.status === 'unverified').length === 7, 'Seven jurisdictions must remain TBD rather than being mislabeled as declining hold-harmless.');
+check(stateStatus.states.filter(s => s.status === 'not_applicable').length === 7, 'Seven jurisdictions must be identified as no ACA expansion adult group.');
 for (const code of ['AK','CT','DE','MI','NJ','RI','MN','WA','VT','PA','NM']) {
   const record = stateStatus.states.find(s => s.code === code);
   check(Boolean(record && record.source_url && record.reviewed_on === '2026-12-13'), code + ': current hold-harmless status must have an official source and review date.');
