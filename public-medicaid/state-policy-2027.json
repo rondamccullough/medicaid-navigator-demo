@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "data_as_of": "2026-12-13",
-  "compiled_from": "The state-by-state comparison fields are transcribed from the National Council for Mental Wellbeing H.R.1 State Implementation Tracker (updated 2026-12-04), with federal baseline rules checked against CMS materials. Each jurisdiction has a linked state agency or state implementation source. The linked state page is a verification route; not every individual comparison field has been independently corroborated against a separate primary-source document. Unknown state values are left explicitly not_published.",
+  "compiled_from": "This is a dated comparison, not a claim that every field in every jurisdiction is independently verified. The initial cross-state dataset used the National Council for Mental Wellbeing H.R.1 State Implementation Tracker (updated 2026-12-04), then incorporated direct primary-source checks where documented below. Unknown or unconfirmed values remain explicitly not_published. Review status describes the level of source confirmation for the state-specific policy detail; it does not mean that every eligibility rule in that state has been audited.",
   "federal_baseline": {
     "general_start": "2027-01-01",
     "affected_group": "Certain nonpregnant adults ages 19-64 in the Medicaid expansion adult group or specified section 1115 coverage groups, who are not entitled to or enrolled in Medicare.",
@@ -53,11 +53,12 @@
       "hardship_exemptions": "all four federal optional hardship exceptions",
       "quarterly_checks": "no",
       "state_source": "https://humanservices.arkansas.gov/divisions-shared-services/medical-services/healthcare-programs/arhome/",
-      "note": "Arkansas announced a soft launch/checking phase before January 2027; do not describe July 2026 as the start of disenrollment.",
-      "primary_source_url": "https://www.medicaid.gov/renew-info/AR",
+      "note": "The July 2026 soft launch was an information and preparation phase, not a coverage-termination date. Keep your contact information current and follow the instructions in your ARHOME notice.",
+      "primary_source_url": "https://humanservices.arkansas.gov/divisions-shared-services/medical-services/healthcare-programs/arhome/",
       "primary_source_reviewed_on": "2026-12-13",
       "primary_source_review_status": "partial_source_review",
-      "primary_source_detail": "CMS's Arkansas-specific community-engagement page confirms the federal rule baseline for ARHOME. The Arkansas state implementation page could not be retrieved in this review, so the reported July 2026 soft implementation date and detailed state procedures remain secondary-source-only and require state agency confirmation."
+      "primary_source_detail": "Arkansas legislative material confirms ARHOME's soft launch began July 1, 2026, with notices and no penalties through the end of 2026; full implementation is scheduled for January 1, 2027. The state source confirms timing and affected program, but the complete final operating instructions and all comparison fields still require a current DHS member notice or implementation manual.",
+      "additional_primary_source_url": "https://arkleg.state.ar.us/Home/FTPDocument?path=%2FAssembly%2FMeeting+Attachments%2F083%2F27955%2FExhibit+B-+Medicaid+Engagement+and+Work+Requirements.pdf"
     },
     {
       "code": "AZ",
@@ -527,16 +528,18 @@
       "expansion": "yes",
       "program": "Granite Advantage Health Care Program",
       "start": "2027-01-01",
-      "application_lookback": "3 months",
-      "renewal_lookback": "3 months",
-      "self_attestation": "yes",
-      "hardship_exemptions": "not_published",
-      "quarterly_checks": "yes; quarterly checks with 3-month lookback",
+      "application_lookback": "1 month immediately before application",
+      "renewal_lookback": "Ongoing verification at least quarterly between redetermination periods",
+      "self_attestation": "No; documentary evidence required",
+      "hardship_exemptions": "No additional optional hardship exceptions without express state oversight approval; statutory medically frail/special-needs exemptions require medical certification",
+      "quarterly_checks": "yes; at least quarterly",
       "state_source": "https://www.dhhs.nh.gov/programs-services/stay-covered-new-hampshire",
-      "primary_source_url": "https://www.medicaid.gov/renew-info/NH",
+      "primary_source_url": "https://gc.nh.gov/rsa/html/X/126-AA/126-AA-6.htm",
       "primary_source_reviewed_on": "2026-12-13",
-      "primary_source_review_status": "partial_source_review",
-      "primary_source_detail": "CMS's New Hampshire-specific community-engagement page confirms the federal rule baseline for Granite Advantage. The linked New Hampshire DHHS implementation page could not be retrieved in this review, so state-specific lookback, reporting, self-attestation, and hardship details remain unconfirmed."
+      "primary_source_review_status": "verified_state_policy_source",
+      "primary_source_detail": "New Hampshire RSA 126-AA:6 is binding state law for Granite Advantage: one month immediately before application; documentary evidence and no self-attestation; ongoing verification at least quarterly between redeterminations; documentary verification of exemptions; medical certification for medically frail/special-needs status; and an additional 30 days after notice to verify compliance or exemption. The statute does not authorize additional optional hardship exceptions without express oversight approval.",
+      "notice_response_days": "30 calendar days",
+      "note": "The state law requires quarterly verification between renewals. Applicants should keep documentary proof and respond to every DHHS notice within the stated deadline."
     },
     {
       "code": "NJ",
@@ -563,9 +566,9 @@
       "name": "New Mexico",
       "expansion": "yes",
       "program": "Turquoise Care",
-      "start": "2027-01-01",
-      "application_lookback": "1 month",
-      "renewal_lookback": "1 month",
+      "start": "2027-01-01 information collection and assessment begin; grace period through 2027-06-30; coverage enforcement for community-engagement noncompliance begins no earlier than 2027-07-01",
+      "application_lookback": "not_published",
+      "renewal_lookback": "not_published",
       "self_attestation": "yes",
       "hardship_exemptions": "not_published",
       "quarterly_checks": "not_published",
@@ -573,10 +576,12 @@
       "primary_source_url": "https://governor.nm.gov/newsroom/state-adopts-grace-period-for-federal-medicaid-work-rules-2269/",
       "primary_source_reviewed_on": "2026-12-13",
       "primary_source_review_status": "partial_source_review",
-      "primary_source_detail": "New Mexico Governor's Office announced December 8, 2026 that the state will use a six-month grace period from January 1 through June 30, 2027. Applicants and members must still provide information about work, qualifying activities, or an exemption when applying or renewing. Detailed lookback and verification procedures still need confirmation from HCA.",
+      "primary_source_detail": "New Mexico's December 8, 2026 Governor/HCA announcement confirms that affected applicants and members must provide activity or exemption information beginning January 1, 2027. The state will assess compliance during the six-month grace period but will not deny or end coverage solely for community-engagement noncompliance through June 30; enforcement begins July 1. All other Medicaid eligibility rules and renewal deadlines continue. The announcement does not publish all lookback, self-attestation, or verification details.",
       "hold_harmless_status": "Announced: New Mexico adopted a six-month grace period from January 1 through June 30, 2027. Work rules and reporting begin January 1, but coverage will not be denied or ended solely for noncompliance until July 1, 2027.",
       "hold_harmless_end": "2027-06-30",
-      "hold_harmless_source": "https://governor.nm.gov/newsroom/state-adopts-grace-period-for-federal-medicaid-work-rules-2269/"
+      "hold_harmless_source": "https://governor.nm.gov/newsroom/state-adopts-grace-period-for-federal-medicaid-work-rules-2269/",
+      "note": "Update your contact details at YES.NM.GOV, open every turquoise-envelope notice, and respond by the deadline. Help: 1-800-283-4465.",
+      "additional_primary_source_url": "https://www.hca.nm.gov/keep-your-benefits/"
     },
     {
       "code": "NY",
@@ -593,8 +598,9 @@
       "primary_source_url": "https://www.health.ny.gov/health_care/medicaid/program/update/2026/no12_2026-10.htm",
       "primary_source_reviewed_on": "2026-12-13",
       "primary_source_review_status": "partial_source_review",
-      "primary_source_detail": "New York State Medicaid's October 2026 Update confirms January 1, 2027 start and links members to the NY State of Health screening questionnaire. The state's assister RFA describes the one-month application lookback, one qualifying month in the previous six months at renewal, and 80-hour requirement. The final state self-attestation and detailed hardship/verification procedures were not established in the retrieved state materials.",
-      "additional_primary_source_url": "https://healthweb-back.health.ny.gov/funding/rfa/20706/rfa.pdf"
+      "primary_source_detail": "New York's October 2026 Medicaid Update confirms a January 1, 2027 start for some Medicaid members and points members to the NY State of Health screening questionnaire to check whether the rule applies. The state publication confirms the start and screening route, but the complete state operational rules for lookback, self-attestation, verification, and exemptions were not independently confirmed in the retrieved primary material.",
+      "additional_primary_source_url": "https://info.nystateofhealth.ny.gov/MedicaidChanges",
+      "note": "Use the NY State of Health screening questionnaire before assuming the rule applies. Follow all Medicaid renewal notices and deadlines even if you believe you are exempt."
     },
     {
       "code": "NC",
@@ -764,14 +770,21 @@
     {
       "code": "TN",
       "name": "Tennessee",
-      "expansion": "no",
-      "program": "No Medicaid expansion adult group.",
-      "start": "not_applicable_to_expansion_group",
+      "expansion": "waiver",
+      "program": "TennCare: small potentially applicable waiver/coverage population (Tennessee has not adopted ACA expansion)",
+      "start": "2027-01-01; CMS says potentially affected TennCare members already meet the income test and can be verified automatically",
       "state_source": "https://www.tn.gov/tenncare/information-statistics/notices.html",
-      "primary_source_url": "https://data.medicaid.gov/dataset/942d804c-6c1d-5912-a61f-08d42927ee9b",
+      "primary_source_url": "https://www.medicaid.gov/renew-info/TN",
       "primary_source_reviewed_on": "2026-12-13",
-      "primary_source_review_status": "verified_federal_scope_only",
-      "primary_source_detail": "CMS Medicaid Scorecard dataset, updated December 3, 2026, identifies this state as a non-expansion state. The federal community-engagement rule for the ACA adult expansion group is therefore not applicable here. This scope finding does not establish that every Medicaid category or a separate waiver population is exempt; use the linked state Medicaid agency for all other coverage rules."
+      "primary_source_review_status": "verified_state_policy_source",
+      "primary_source_detail": "CMS's Tennessee-specific page explains that only a small number of TennCare members fall into the affected group; those members already have enough income to meet the requirement, and TennCare can verify this automatically from income information on file. Most members need take no additional action. TennCare advises members to update contact information, watch for mail/email, track activities, and gather medical or legal records if an exclusion may apply.",
+      "application_lookback": "not_published",
+      "renewal_lookback": "not_published",
+      "self_attestation": "not_published",
+      "hardship_exemptions": "not_published",
+      "quarterly_checks": "not_published",
+      "note": "Do not treat Tennessee as having no potentially affected population. Most members should update contact details and watch for direct TennCare notices; CMS says the small potentially affected group is automatically verified through income data.",
+      "expansion_scope_note": "Tennessee has no ACA expansion adult group, but CMS identifies a small waiver/coverage population that is potentially subject to the federal rule and automatically meets the income test."
     },
     {
       "code": "TX",
@@ -936,13 +949,38 @@
       "url": "https://data.medicaid.gov/dataset/942d804c-6c1d-5912-a61f-08d42927ee9b",
       "checked": "2026-12-13",
       "note": "Used only to confirm federal expansion status for the eight non-expansion states. This does not replace review of state-specific eligibility groups or any applicable waiver coverage."
+    },
+    {
+      "title": "MACPAC Medicaid Work Requirements: Monitoring updates on state implementation",
+      "url": "https://www.macpac.gov/wp-content/uploads/2026/12/Work-Requirements-in-Medicaid.pdf",
+      "checked": "2026-12-13",
+      "note": "December 10, 2026 independent national snapshot of state hold-harmless elections; status data as of December 9, 2026. Used to refresh the separate implementation tracker, not to infer state-specific eligibility procedures."
+    },
+    {
+      "title": "New Hampshire Revised Statutes, RSA 126-AA:6",
+      "url": "https://gc.nh.gov/rsa/html/X/126-AA/126-AA-6.htm",
+      "checked": "2026-12-13",
+      "note": "Primary state law: one-month pre-application lookback, documentary verification, quarterly checks, no self-attestation, and a 30-day notice response."
+    },
+    {
+      "title": "New Mexico Governor: state adopts grace period",
+      "url": "https://governor.nm.gov/newsroom/state-adopts-grace-period-for-federal-medicaid-work-rules-2269/",
+      "checked": "2026-12-13",
+      "note": "Official December 8, 2026 announcement: information collection begins January 1; six-month grace period through June 30; no coverage impact solely for noncompliance until July 1."
+    },
+    {
+      "title": "CMS Tennessee eligibility changes",
+      "url": "https://www.medicaid.gov/renew-info/TN",
+      "checked": "2026-12-13",
+      "note": "CMS confirms a small potentially applicable TennCare population, automatically met based on income data, and advises most members no additional action is needed."
     }
   ],
   "review_limitations": [
-    "This is a dated policy comparison, not a complete Medicaid eligibility manual for each state.",
-    "State-specific lookback, self-attestation, hardship, and verification fields are based on the published comparison tracker unless the state source itself states the detail.",
-    "A state agency link does not by itself prove that every field in the comparison has been approved or finalized.",
-    "Before a person acts, check the current state notice and agency instructions. Before describing a field as legally final, confirm the underlying state plan amendment, waiver terms, regulation, or official agency publication.",
-    "Detailed state implementation pages are verified for 39 jurisdictions and partial for 4; 8 additional non-expansion jurisdictions have federal scope confirmed from the CMS Scorecard only. A partial record still needs fuller state-level detail."
+    "This is a dated comparison of federal community-engagement implementation, not a complete Medicaid eligibility manual for each state.",
+    "Field-level confidence varies. A state source may verify implementation timing but not every lookback, self-attestation, hardship, verification, or renewal detail. Each jurisdiction's review status and source notes identify these limits.",
+    "Not_published means a final public value was not confirmed in the sources reviewed; it is not zero, no rule, or an exemption.",
+    "State-specific instructions can change. Before acting, use the current notice and official agency page linked in the selected state record. A state announcement about hold-harmless is not automatically proof that every CMS approval or mitigation step is complete.",
+    "State implementation status is tracked separately in state-status.json and is cross-checked to MACPAC's December 10, 2026 national snapshot; a TBD status means no public election was identified in that snapshot, not that the state declined.",
+    "These records do not cover every income limit, eligibility group, appeal procedure, managed-care rule, application workflow, or waiver provision."
   ]
 }
