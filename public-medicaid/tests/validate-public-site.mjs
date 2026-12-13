@@ -120,6 +120,7 @@ check(policyData.states.every(s => s.primary_source_review_status), 'Every juris
 check(/Federal scope verified in CMS data/i.test(read('state-policy-2027.js')), 'Policy comparison must distinguish non-expansion scope checks from detailed state policy verification.');
 check(/What to do next/i.test(read('state-policy-2027.js')) && /Keep copies of what you send/i.test(read('state-policy-2027.js')), 'Policy comparison must provide actionable plain-language next steps.');
 check(/30 calendar days/i.test(read('state-policy-2027.js')), 'Policy comparison must explain the federal response period after a noncompliance notice.');
+check(/Two different state options/i.test(read('state-policy-2027.html')) && /A state request alone is not approval/i.test(read('state-policy-2027.html')), 'Policy page must distinguish hold-harmless periods from good-faith exemption requests.');
 
 
 check(policyData.states.some(s => s.code === 'RI' && /Pending CMS approval/i.test(s.hold_harmless_status || '')), 'Rhode Island delay must remain clearly marked pending CMS approval.');
