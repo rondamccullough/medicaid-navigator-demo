@@ -29,7 +29,7 @@ for (const s of states) {
     check(/renew/i.test(html), s.code + ': state page must explain renewal steps.');
   }
 }
-const allowed = new Set(['unverified','announced','intent','declined','not_applicable']);
+const allowed = new Set(['unverified','announced','intent','declined','not_elected','not_applicable']);
 for (const s of states) {
   check(Boolean(s.name && s.code), 'State record is missing a name or code.');
   check(allowed.has(s.status), s.code + ': unknown tracker status ' + s.status);
@@ -115,9 +115,9 @@ check(policyData.states.every(s => s.name && s.program && s.expansion && s.start
 check(policyData.states.filter(s => s.primary_source_reviewed_on === '2026-12-13').length >= 20, 'Policy comparison must record the current primary-source review work completed.');
 check(policyData.states.filter(s => s.primary_source_review_status === 'verified_state_policy_source').length >= 18, 'Policy comparison must preserve the number of verified primary state sources.');
 check(policyData.states.filter(s => s.primary_source_review_status === 'partial_source_review').length >= 3, 'Policy comparison must distinguish partial state-source reviews.');
-check(policyData.states.filter(s => s.primary_source_review_status === 'verified_federal_scope_only').length === 8, 'Eight non-expansion states must be identified as federal-scope-only checks.');
+check(policyData.states.filter(s => s.primary_source_review_status === 'verified_federal_scope_only').length === 7, 'Seven non-expansion states without an identified waiver population must be identified as federal-scope-only checks.');
 check(policyData.states.every(s => s.primary_source_review_status), 'Every jurisdiction must have an explicit source-review status; no silent gaps.');
-check(/Federal scope verified in CMS data/i.test(read('state-policy-2027.js')), 'Policy comparison must distinguish non-expansion scope checks from detailed state policy verification.');
+check(/Federal scope verified in CMS data/i.test(read('state-policy-2027.js')), 'Policy comparison must distinguish non-expansion scope checks from detailed state policy verification.');\ncheck(/What to do next/i.test(read('state-policy-2027.js')) && /Keep copies of what you send/i.test(read('state-policy-2027.js')), 'Policy comparison must provide actionable plain-language next steps.');
 
 
 check(policyData.states.some(s => s.code === 'RI' && /Pending CMS approval/i.test(s.hold_harmless_status || '')), 'Rhode Island delay must remain clearly marked pending CMS approval.');
