@@ -192,13 +192,17 @@
       "expansion": "yes",
       "program": "Med-QUEST",
       "start": "2027-01-01",
-      "application_lookback": "1 month",
-      "renewal_lookback": "1 month",
-      "self_attestation": "yes",
+      "application_lookback": "at least one month since last renewal; qualifying activity may be in one of the previous six months",
+      "renewal_lookback": "one qualifying month in the previous six months",
+      "self_attestation": "not published in the retrieved source",
       "hardship_exemptions": "not_published",
       "quarterly_checks": "not_published",
       "state_source": "https://medquest.hawaii.gov/en/resources/Stay_Well_Stay_Covered_Toolkit",
-      "note": "Published medically frail descriptions include disabling mental disorders, serious/complex medical conditions, qualifying ADL limitations, and SSA disability determinations; use current state criteria."
+      "note": "Hawaii says the community-engagement requirement does not apply until the member's 2027 renewal. The state describes the qualifying activity window as one month in the previous six months; do not substitute a generic single-month assumption.",
+      "primary_source_url": "https://medquest.hawaii.gov/en/resources/Stay_Well_Stay_Covered_Toolkit",
+      "primary_source_reviewed_on": "2026-12-13",
+      "primary_source_review_status": "verified_state_policy_source",
+      "primary_source_detail": "Hawaii Med-QUEST confirms January 1, 2027 start, 80 hours or $580 earnings or half-time education, applies at 2027 renewal, six-month renewals, previous-six-month activity window, and state-listed exclusions including caregivers, medical needs, postpartum, AI/AN, veterans, former foster youth, treatment, and hardship categories."
     },
     {
       "code": "ID",
@@ -579,12 +583,16 @@
       "expansion": "yes",
       "program": "SoonerCare",
       "start": "2027-01-01",
-      "application_lookback": "1 month",
-      "renewal_lookback": "1 month",
-      "self_attestation": "yes",
-      "hardship_exemptions": "all federal exclusions/exemptions; state optional details to confirm",
-      "quarterly_checks": "no",
-      "state_source": "https://oklahoma.gov/ohca/individuals/mysoonercare/apply-for-soonercare-online/eligibility.html"
+      "application_lookback": "one month before application or first 2027 renewal",
+      "renewal_lookback": "one qualifying month in the previous six months",
+      "self_attestation": "not stated in the retrieved state policy page",
+      "hardship_exemptions": "inpatient or similar care; medical travel; declared emergency/disaster and high-unemployment county exceptions subject to federal approval",
+      "quarterly_checks": "no; application and six-month renewal checks",
+      "state_source": "https://oklahoma.gov/ohca/individuals/mysoonercare/apply-for-soonercare-online/eligibility.html",
+      "primary_source_url": "https://oklahoma.gov/ohca/individuals/mysoonercare/work-requirements.html",
+      "primary_source_reviewed_on": "2026-12-13",
+      "primary_source_review_status": "verified_state_policy_source",
+      "primary_source_detail": "Oklahoma OHCA confirms January 1, 2027 start for expansion adults ages 19–64, $580 earnings or 80 hours or half-time education, six-month renewal checks, one month before application/first 2027 renewal, 30 days to provide proof after an initial adverse determination, and detailed exclusions and hardship exceptions."
     },
     {
       "code": "OR",
@@ -659,15 +667,17 @@
       "expansion": "yes",
       "program": "South Dakota Medicaid",
       "start": "2027-01-01",
-      "application_lookback": "1 month",
-      "renewal_lookback": "1 month",
+      "application_lookback": "one month before application",
+      "renewal_lookback": "at least one qualifying month since last renewal; first regular renewal in 2027",
       "self_attestation": "yes",
       "hardship_exemptions": "all four federal optional hardship exceptions",
       "quarterly_checks": "no",
       "state_source": "https://dss.sd.gov/medicaid/HR1.aspx",
-      "primary_source_detail": "The linked South Dakota H.R.1 page opened, but the extracted content did not expose sufficient community-engagement details to independently confirm the comparison fields.",
+      "primary_source_detail": "South Dakota DSS confirms January 1, 2027 start for some expansion adults, 80 hours of qualifying activities, a one-month pre-application period for new applicants, first scheduled renewal in 2027 for current members, six-month expansion renewals, exclusions, data matching, and the 1-month/2-month retroactive-coverage limits.",
       "primary_source_reviewed_on": "2026-12-13",
-      "primary_source_review_status": "source_attempted_not_sufficient"
+      "primary_source_review_status": "verified_state_policy_source",
+      "primary_source_url": "https://dss.sd.gov/medicaid/HR1.aspx",
+      "note": "South Dakota's constitutional amendment authorizes state Medicaid expansion work requirements subject to federal approval, but the current H.R.1 federal rules also apply. Follow the current DSS instructions."
     },
     {
       "code": "TN",
@@ -726,7 +736,11 @@
       "self_attestation": "yes",
       "hardship_exemptions": "all four federal optional hardship exceptions",
       "quarterly_checks": "no",
-      "state_source": "https://www.dmas.virginia.gov/news-updates/new-federal-requirements/"
+      "state_source": "https://www.dmas.virginia.gov/news-updates/new-federal-requirements/",
+      "primary_source_url": "https://www.dmas.virginia.gov/news-updates/new-federal-requirements/",
+      "primary_source_reviewed_on": "2026-12-13",
+      "primary_source_review_status": "partial_source_review",
+      "primary_source_detail": "Virginia DMAS confirms the new federal Medicaid work requirement is coming January 1, 2027 and provides an impact dashboard, but the retrieved page did not expose enough member-level implementation detail to verify lookback, self-attestation, or hardship fields."
     },
     {
       "code": "WA",
