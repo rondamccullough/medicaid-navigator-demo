@@ -137,7 +137,8 @@ check(/new URLSearchParams\(location\.search\)/i.test(read('state-policy-2027.ht
 
 check(/state-policy-2027/i.test(read('sitemap.xml')), 'Sitemap must include the 2027 policy comparison.');
 check(read('_redirects').includes('/state-policy-2027 /state-policy-2027.html 200!'), '2027 policy comparison must have a canonical route.');
-check(/state-policy-2027\.json/i.test(read('state-policy-2027.html')), '2027 policy comparison page must load the shared 50-state policy dataset.');
+check(/state-policy-2027\.js/i.test(read('state-policy-2027.html')), '2027 policy comparison page must load its external browser script.');
+check(/state-policy-2027\.json/i.test(read('state-policy-2027.js')), '2027 policy browser script must load the shared 50-state policy dataset.');
 
 for (const code of ['NE','MT','IA']) {
   const record = stateStatus.states.find(s => s.code === code);
