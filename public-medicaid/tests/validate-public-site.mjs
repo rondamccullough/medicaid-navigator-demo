@@ -153,6 +153,8 @@ check(/state-policy-2027/i.test(read('sitemap.xml')), 'Sitemap must include the 
 check(read('_redirects').includes('/state-policy-2027 /state-policy-2027.html 200!'), '2027 policy comparison must have a canonical route.');
 check(/state-policy-2027\.js/i.test(read('state-policy-2027.js')), '2027 policy comparison page must load its external browser script.');
 check(/state-policy-2027\.json/i.test(read('state-policy-2027.js')), '2027 policy browser script must load the shared 50-state policy dataset.');
+check(/state-status\.json/i.test(read('state-policy-2027.js')), 'State policy guidance must load the refreshed implementation status tracker.');
+check(/not_elected/i.test(read('state-policy-2027.js')) && /TBD is not the same as a refusal/i.test(read('state-policy-2027.js')), 'State guidance must distinguish no hold-harmless election from an unresolved decision.');
 
 for (const code of ['NE','MT','IA']) {
   const record = stateStatus.states.find(s => s.code === code);
