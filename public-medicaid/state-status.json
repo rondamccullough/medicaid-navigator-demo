@@ -57,8 +57,8 @@
       "status": "intent",
       "announcement_date": "2026-11-18",
       "source_url": "https://www.dhcs.ca.gov/news/dhcs-stakeholder-update-november-18-2026/",
-      "summary": "California announced its intent to use the hold-harmless option and planned to submit a mitigation plan to CMS. This is not represented here as final CMS approval.",
-      "reviewed_on": "2026-11-27",
+      "summary": "California announced intent to use the optional hold-harmless period through June 30, 2027 and said it would submit a mitigation plan to CMS. The announcement states the protection is subject to CMS approval; approval is not confirmed in this tracker.",
+      "reviewed_on": "2026-12-13",
       "cms_state_page_url": "https://www.medicaid.gov/renew-info/ca",
       "agency_url": "https://www.dhcs.ca.gov/"
     },
@@ -282,11 +282,11 @@
     {
       "name": "Minnesota",
       "code": "MN",
-      "status": "unverified",
+      "status": "announced",
       "announcement_date": null,
-      "source_url": null,
-      "summary": "No public state hold-harmless election has been verified in this independent tracker. This does not mean the state declined or that the federal community-engagement requirement applies to every Medicaid member in this state. Check the CMS state-specific page and your state Medicaid agency for current applicability and instructions.",
-      "reviewed_on": "2026-11-27",
+      "source_url": "https://mn.gov/dhs/federalchanges/work-requirements/",
+      "summary": "Minnesota DHS says the state has opted into the federal hold-harmless period. Medical Assistance coverage will not be denied or ended solely for failure to meet work requirements through June 30, 2027. Members may still be asked to report or verify.",
+      "reviewed_on": "2026-12-13",
       "agency_directory_url": "https://www.medicaid.gov/about-us/where-can-people-get-help-medicaid-chip",
       "cms_state_page_url": "https://www.medicaid.gov/renew-info/mn",
       "agency_url": "https://mn.gov/dhs/"
@@ -580,11 +580,11 @@
     {
       "name": "Washington",
       "code": "WA",
-      "status": "unverified",
-      "announcement_date": null,
-      "source_url": null,
-      "summary": "No public state hold-harmless election has been verified in this independent tracker. This does not mean the state declined or that the federal community-engagement requirement applies to every Medicaid member in this state. Check the CMS state-specific page and your state Medicaid agency for current applicability and instructions.",
-      "reviewed_on": "2026-11-27",
+      "status": "announced",
+      "announcement_date": "2026-11-17",
+      "source_url": "https://www.hca.wa.gov/about-hca/news/announcements/washington-state-delay-enforcement-new-medicaid-work-requirements-through-june-30-2027",
+      "summary": "Washington HCA announced delayed enforcement through June 30, 2027. Apple Health for Adults members will still be asked to report activities or verify an exemption, but will not be denied or disenrolled solely for noncompliance during this period.",
+      "reviewed_on": "2026-12-13",
       "agency_directory_url": "https://www.medicaid.gov/about-us/where-can-people-get-help-medicaid-chip",
       "cms_state_page_url": "https://www.medicaid.gov/renew-info/wa",
       "agency_url": "https://www.hca.wa.gov/"
