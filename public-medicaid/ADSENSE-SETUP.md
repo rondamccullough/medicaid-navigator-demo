@@ -5,7 +5,8 @@
 - Public-site content is Medicaid-only.
 - The separate FQHC Clinic Track and state evaluation demos are not part of this public information website.
 - Netlify publish directory recorded for this site: `public-medicaid`.
-- Working branch: `public-medicaid-ad-revenue-mvp-2026-11`.
+- Current release-candidate branch: `public-site-adsense-release-dec-2026` (draft PR #22; not merged).
+- Existing documented Netlify production branch: `public-medicaid-ad-revenue-mvp-2026-11`. Do not assume the release-candidate branch is live.
 
 ## Publisher code
 The supplied publisher code is present in the homepage and selected editorial/content pages:
@@ -45,3 +46,9 @@ The code's presence in GitHub does not prove that the latest branch is deployed,
 - Do not put ads on legal-policy pages or 404 pages.
 - Do not claim privacy, cookie, analytics, or consent behavior that has not been checked against the live configuration.
 - A cleaner site can improve clarity but cannot guarantee AdSense approval or revenue.
+
+
+## Release candidate status (December 13, 2026)
+The 50-state public-site candidate is being maintained on `public-site-adsense-release-dec-2026`. Pull request #22 is still a draft and is not merged. The latest successful validation on an earlier release-candidate commit was a repository-level structural and JavaScript syntax check; it was not a production deployment or browser end-to-end test. The release checklist and PR must be reviewed before changing the Netlify production branch.
+
+The state transition tracker has a recorded review date of November 27, 2026. Because CMS and state implementation information is changing rapidly ahead of January 1, 2027, this data must be rechecked against current official sources before the tracker is presented as current. A validation warning is now emitted when the tracker review date is more than 14 days old; the warning is intentional and must not be bypassed by changing dates without source review.
