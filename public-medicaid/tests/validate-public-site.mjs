@@ -96,6 +96,17 @@ check(/Official state agency/i.test(stateDirectory) && /CMS state information/i.
 check(/not 51 completed state policy guides/i.test(stateDirectory), 'State directory must disclose that it is not a complete set of policy guides.');
 check(/reviewAge>14/i.test(stateDirectory), 'State directory must visibly flag stale transition tracker records.');
 const policyGuide = read('medicaid-2027-overview.html');
+check(/former foster care youth/i.test(policyGuide) && /American Indian and Alaska Native/i.test(policyGuide) && /caregiver/i.test(policyGuide) && /veterans/i.test(policyGuide) && /pregnant/i.test(policyGuide), '2027 guide must explain key federal excluded groups.');
+check(/six months/i.test(policyGuide) && /retroactive coverage/i.test(policyGuide) && /Nebraska/i.test(policyGuide), '2027 guide must cover six-month renewals, retroactive coverage, and verified early state implementation.');
+const renewalGuide = read('medicaid-renewals-guide.html');
+check(/January 1, 2027/i.test(renewalGuide) && /six months/i.test(renewalGuide), 'Renewal guide must explain six-month renewals.');
+const noticeGuide = read('medicaid-notices-guide.html');
+check(/fair hearing/i.test(noticeGuide) && /continuation of benefits/i.test(noticeGuide), 'Notices guide must explain fair hearings and continuation of benefits.');
+const retroGuide = read('medicaid-retroactive-coverage-guide.html');
+check(/one month/i.test(retroGuide) && /two months/i.test(retroGuide), 'Recent medical bills guide must explain new retroactive coverage limits.');
+check(/id="medicaid-tools"/i.test(read('index.html')), 'Homepage must link directly to the tools section.');
+check(/medicaid-retroactive-coverage-guide/i.test(read('guides.html')), 'Guide library must link to the retroactive coverage guide.');
+check(/community_engagement_start_date/i.test(read('state-status.json')), 'State tracker schema must support verified state-specific start dates.');
 check(/October 29, 2026/i.test(policyGuide) && /medically frail/i.test(policyGuide), '2027 policy guide must cover the October 2026 medically-frail court ruling.');
 check(policyGuide.includes('https://www.mass.gov/doc/mwr-district-court-ruling/download'), '2027 policy guide must link to the court decision source.');
 const investor = read('investor-overview.html');
