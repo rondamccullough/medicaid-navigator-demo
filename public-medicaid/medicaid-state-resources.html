@@ -49,6 +49,10 @@
    const h=document.createElement('h2');h.textContent=s.name+' ('+s.code+')';card.append(h);
    const badge=document.createElement('span');badge.className='status-label';badge.textContent=statusLabels[s.status]||'Status not classified';card.append(badge);
    const summary=document.createElement('p');summary.className='state-summary';summary.textContent=s.summary||'Check the official state and CMS resources for current information.';card.append(summary);
+   const start=document.createElement('p');start.className='review-note';
+   if(s.community_engagement_start_date){start.textContent='Community-engagement start: '+s.community_engagement_start_date+'. '+(s.community_engagement_start_note||'See the official state and CMS links for current implementation details.');}
+   else{start.textContent='State start date: not independently verified in this tracker. The general federal date is January 1, 2027 unless the state has an earlier approved date. Check current state and CMS instructions.';}
+   card.append(start);
    const links=document.createElement('div');links.className='state-links';
    const agency=document.createElement('a');agency.href=s.agency_url;agency.target='_blank';agency.rel='noopener noreferrer';agency.textContent='Official state agency ↗';links.append(agency);
    const cms=document.createElement('a');cms.href=s.cms_state_page_url;cms.target='_blank';cms.rel='noopener noreferrer';cms.textContent='CMS state information ↗';links.append(cms);
