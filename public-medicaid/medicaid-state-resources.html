@@ -63,7 +63,10 @@
   const response=await fetch('./state-status.json',{cache:'no-store'});if(!response.ok)throw new Error('Directory data unavailable');
   const data=await response.json();states=(data.states||[]).slice().sort((a,b)=>a.name.localeCompare(b.name));
   if(states.length!==51)throw new Error('Expected 50 states plus Washington, D.C.');
-  review.textContent='Directory data last reviewed: '+(data.last_reviewed||'date not recorded')+'. The tracker concerns the specific federal transition status described in the state records; it does not establish general Medicaid eligibility or confirm that a state policy guide is complete.';
+  const reviewDate=data.last_reviewed||'date not recorded';
+  const reviewAge=Number.isFinite(Date.parse(reviewDate))?Math.floor((Date.now()-Date.parse(reviewDate+'T00:00:00Z'))/86400000):Infinity;
+  const staleNotice=reviewAge>14?' State transition labels may be out of date. Confirm the latest CMS and state announcements before relying on them.':' The tracker concerns the specific federal transition status described in the state records; it does not establish general Medicaid eligibility or confirm that a state policy guide is complete.';
+  review.textContent='Directory data last reviewed: '+reviewDate+'.'+staleNotice;
   search.addEventListener('input',render);render();
  }catch(error){count.textContent='Directory unavailable';root.textContent='The searchable directory could not load. Use the official Medicaid.gov state contact directory instead.';const a=document.createElement('a');a.href='https://www.medicaid.gov/about-us/where-can-people-get-help-medicaid-chip';a.textContent='Open Medicaid.gov state contact directory';a.target='_blank';a.rel='noopener noreferrer';root.append(a);}
 })();
