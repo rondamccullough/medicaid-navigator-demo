@@ -88,11 +88,11 @@
     {
       "name": "Delaware",
       "code": "DE",
-      "status": "unverified",
+      "status": "announced",
       "announcement_date": null,
-      "source_url": null,
-      "summary": "No public state hold-harmless election has been verified in this independent tracker. This does not mean the state declined or that the federal community-engagement requirement applies to every Medicaid member in this state. Check the CMS state-specific page and your state Medicaid agency for current applicability and instructions.",
-      "reviewed_on": "2026-11-27",
+      "source_url": "https://dhss.delaware.gov/dmma/home/medicaid-engage/",
+      "summary": "Delaware announced a hold-harmless period for the first half of 2027. The state says no one will be denied or lose coverage solely for community-engagement noncompliance through the first scheduled renewal on or after July 1, 2027.",
+      "reviewed_on": "2026-12-13",
       "agency_directory_url": "https://www.medicaid.gov/about-us/where-can-people-get-help-medicaid-chip",
       "cms_state_page_url": "https://www.medicaid.gov/renew-info/de",
       "agency_url": "https://dhss.delaware.gov/dmma/"
@@ -270,11 +270,11 @@
     {
       "name": "Michigan",
       "code": "MI",
-      "status": "unverified",
+      "status": "announced",
       "announcement_date": null,
-      "source_url": null,
-      "summary": "No public state hold-harmless election has been verified in this independent tracker. This does not mean the state declined or that the federal community-engagement requirement applies to every Medicaid member in this state. Check the CMS state-specific page and your state Medicaid agency for current applicability and instructions.",
-      "reviewed_on": "2026-11-27",
+      "source_url": "https://www.michigan.gov/mdhhs/assistance-programs/medicaid/medicaid-changes",
+      "summary": "Michigan announced it will use the federal hold-harmless period through June 30, 2027. The work requirement still starts January 1, 2027 for affected Healthy Michigan Plan members, but coverage cannot be denied or ended solely for noncompliance during the period.",
+      "reviewed_on": "2026-12-13",
       "agency_directory_url": "https://www.medicaid.gov/about-us/where-can-people-get-help-medicaid-chip",
       "cms_state_page_url": "https://www.medicaid.gov/renew-info/mi",
       "agency_url": "https://www.michigan.gov/mdhhs/"
@@ -376,11 +376,11 @@
     {
       "name": "New Jersey",
       "code": "NJ",
-      "status": "unverified",
+      "status": "announced",
       "announcement_date": null,
-      "source_url": null,
-      "summary": "No public state hold-harmless election has been verified in this independent tracker. This does not mean the state declined or that the federal community-engagement requirement applies to every Medicaid member in this state. Check the CMS state-specific page and your state Medicaid agency for current applicability and instructions.",
-      "reviewed_on": "2026-11-27",
+      "source_url": "https://www.nj.gov/humanservices/dmahs/obbba/medicaid-federal-changes.shtml",
+      "summary": "New Jersey announced a six-month grace period from January 1 through June 30, 2027. Applicants and members must still answer application and renewal questions; no denial or disenrollment will occur solely for work-rule noncompliance during the grace period. Six-month renewals are not delayed.",
+      "reviewed_on": "2026-12-13",
       "agency_directory_url": "https://www.medicaid.gov/about-us/where-can-people-get-help-medicaid-chip",
       "cms_state_page_url": "https://www.medicaid.gov/renew-info/nj",
       "agency_url": "https://www.nj.gov/humanservices/"
@@ -482,11 +482,11 @@
     {
       "name": "Rhode Island",
       "code": "RI",
-      "status": "unverified",
+      "status": "intent",
       "announcement_date": null,
-      "source_url": null,
-      "summary": "No public state hold-harmless election has been verified in this independent tracker. This does not mean the state declined or that the federal community-engagement requirement applies to every Medicaid member in this state. Check the CMS state-specific page and your state Medicaid agency for current applicability and instructions.",
-      "reviewed_on": "2026-11-27",
+      "source_url": "https://staycovered.ri.gov/",
+      "summary": "Rhode Island says its proposed delay is pending federal approval. If approved, reporting may begin April 1, 2027 and a hold-harmless period will protect coverage from work-rule-only denials through June 30, 2027. Do not treat this as final CMS approval.",
+      "reviewed_on": "2026-12-13",
       "agency_directory_url": "https://www.medicaid.gov/about-us/where-can-people-get-help-medicaid-chip",
       "cms_state_page_url": "https://www.medicaid.gov/renew-info/ri",
       "agency_url": "https://eohhs.ri.gov/"
