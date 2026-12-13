@@ -126,7 +126,7 @@ check(policyData.states.some(s => s.code === 'MO' && s.notice_response_days === 
 check(policyData.states.some(s => s.code === 'CT' && /subject to CMS approval/i.test(s.hold_harmless_status || '')), 'Connecticut hold-harmless status must remain conditional on CMS approval.');
 
 check(policyData.states.some(s => s.code === 'NJ' && /January 1, 2027 through June 30, 2027/i.test(s.hold_harmless_status || '')), 'New Jersey grace period must be reflected in the policy comparison.');
-check(/Hold-harmless \/ grace-period status/i.test(read('state-policy-2027.js')), 'Policy comparison must display state grace-period status.');
+check(/Current hold-harmless status/i.test(read('state-policy-2027.js')), 'Policy comparison must display state grace-period status.');
 for (const code of ['AL','FL','KS','MS','SC','TX','WY']) {
   const record = stateStatus.states.find(s => s.code === code);
   check(Boolean(record && record.status === 'not_applicable' && record.source_url), code + ': non-expansion scope must be distinguished from unverified hold-harmless status.');
