@@ -112,7 +112,7 @@ for (const code of ['NE','MT','IA']) {
   const record = stateStatus.states.find(s => s.code === code);
   check(Boolean(record && record.community_engagement_start_date && record.implementation_source_url), code + ': early implementation date must have an official source.');
 }
-check(/medicaid-retroactive-coverage-guide\.html \/medicaid-retroactive-coverage-guide 301\\s*(?:\\n|$)/.test(read('_redirects')), 'New retroactive coverage guide must have a canonical redirect.');
+check(read('_redirects').includes('/medicaid-retroactive-coverage-guide.html /medicaid-retroactive-coverage-guide 301'), 'New retroactive coverage guide must have a canonical redirect.');
 check(/\/index\.html \/ 301!/.test(read('_redirects')), 'Homepage index.html must redirect to the canonical root.');
 check(/id="medicaid-tools"/i.test(read('index.html')) && /medicaid-notice-action-planner\.html/i.test(read('index.html')), 'Homepage must expose core tools directly.');
 check(/medicaid-2027-overview/i.test(read('medicaid-80-hour-tracker.html')), '80-hour planner must link to the eligibility and exclusions guide.');
