@@ -102,9 +102,10 @@
       "quarterly_checks": "no",
       "state_source": "https://hcpf.colorado.gov/hr1-resources",
       "note": "State tracker reports that members with severe mental illness or substance-use treatment needs should be considered under medically frail criteria; documentation may be requested if records are unavailable.",
-      "primary_source_detail": "The linked Colorado HR1 page could not be retrieved during this review; retain its source link but do not treat the details as independently confirmed.",
+      "primary_source_detail": "Health First Colorado's official work-requirements page, updated November 23, 2026, confirms January 1, 2027 start, 80 hours or $580, combination activities, six-month renewals for some adults, and detailed caregiver, medical, pregnancy, incarceration, Medicare, AI/AN, foster youth, veteran, and treatment exclusions.",
       "primary_source_reviewed_on": "2026-12-13",
-      "primary_source_review_status": "source_attempted_not_sufficient"
+      "primary_source_review_status": "verified_state_policy_source",
+      "primary_source_url": "https://www.healthfirstcolorado.gov/changes-are-coming-to-health-first-colorado-colorados-medicaid-program/work-requirements/"
     },
     {
       "code": "CT",
@@ -151,14 +152,18 @@
       "code": "DC",
       "name": "District of Columbia",
       "expansion": "yes",
-      "program": "DC Medicaid expansion coverage",
-      "start": "2027-01-01",
-      "application_lookback": "1 month",
-      "renewal_lookback": "1 month",
-      "self_attestation": "yes",
-      "hardship_exemptions": "all four federal optional hardship exceptions",
+      "program": "DC Medicaid childless-adult coverage group (state page says work rule applies strictly to childless adults)",
+      "start": "2027-01-01 for new applicants/new household members; 2027-03-01 for current members at renewals",
+      "application_lookback": "one month immediately before application",
+      "renewal_lookback": "one qualifying month in the prior renewal period; current-member enforcement begins with March 2027 renewals",
+      "self_attestation": "yes for most exemptions by signed self-declaration; qualifying activity and some exemptions require documentation",
+      "hardship_exemptions": "recent inpatient hospital stay; nursing-facility stay; extended travel for specialized medical care unavailable locally",
       "quarterly_checks": "no",
-      "state_source": "https://dhcf.dc.gov/page/federal-changes-medicaid"
+      "state_source": "https://dhcf.dc.gov/page/federal-changes-medicaid",
+      "primary_source_url": "https://workrequirements.dc.gov/medicaid",
+      "primary_source_reviewed_on": "2026-12-13",
+      "primary_source_review_status": "verified_state_policy_source",
+      "primary_source_detail": "DC DHCF's member page says the work rule applies strictly to childless adults ages 19–64. New applicants and added household members are subject from January 1, 2027; current members begin at renewals due March 2027. It specifies the one-month pre-application test, 80-hour/$580 alternatives, six-month renewals, exemption self-declaration, and documentation requirements."
     },
     {
       "code": "FL",
@@ -245,12 +250,16 @@
       "expansion": "yes",
       "program": "Healthy Indiana Plan (HIP)",
       "start": "2027-01-01",
-      "application_lookback": "3 months",
-      "renewal_lookback": "3 months",
-      "self_attestation": "no",
+      "application_lookback": "three consecutive months before application; January 2027 applicants must show October–December 2026",
+      "renewal_lookback": "three-month lookback described in FSSA public notice; verify exact cohort timing in current HIP member notice",
+      "self_attestation": "not stated in retrieved FSSA page",
       "hardship_exemptions": "not_published",
-      "quarterly_checks": "yes; quarterly compliance checks with 3-month lookback",
-      "state_source": "https://www.in.gov/fssa/"
+      "quarterly_checks": "not clearly stated; official page confirms application and redetermination checks",
+      "state_source": "https://www.in.gov/fssa/",
+      "primary_source_url": "https://secure.in.gov/fssa/hip/hip-work-requirements/",
+      "primary_source_reviewed_on": "2026-12-13",
+      "primary_source_review_status": "verified_state_policy_source",
+      "primary_source_detail": "Indiana FSSA confirms January 1, 2027 start for Healthy Indiana Plan members, 80 hours of qualifying activity, qualifying exemptions, and a three-month pre-application lookback for January applicants. FSSA's public notice separately describes the three-consecutive-month requirement."
     },
     {
       "code": "IA",
@@ -284,13 +293,17 @@
       "expansion": "yes",
       "program": "Kentucky Medicaid",
       "start": "2027-01-01",
-      "application_lookback": "not_published",
-      "renewal_lookback": "not_published",
-      "self_attestation": "yes",
-      "hardship_exemptions": "all four federal optional hardship exceptions",
+      "application_lookback": "one month before application",
+      "renewal_lookback": "at least three of the six months before renewal",
+      "self_attestation": "yes; self-attestation/client statement allowed during 2027",
+      "hardship_exemptions": "inpatient hospital or nursing facility; medical travel outside community; high unemployment; federally declared emergency/disaster",
       "quarterly_checks": "not_published",
       "state_source": "https://khbe.ky.gov/Enrollment/Pages/MedicaidChanges.aspx",
-      "note": "State tracker reports medically frail categories including diagnosed SUD or SMI, chronic disease, and acute medical conditions; current agency definition controls."
+      "note": "State tracker reports medically frail categories including diagnosed SUD or SMI, chronic disease, and acute medical conditions; current agency definition controls.",
+      "primary_source_url": "https://khbe.ky.gov/enrollment/pages/medicaidworkce.aspx",
+      "primary_source_reviewed_on": "2026-12-13",
+      "primary_source_review_status": "verified_state_policy_source",
+      "primary_source_detail": "Kentucky KHBE confirms January 1, 2027 start for the expansion adult group, one-month pre-application test, three-of-six-month test for current members, self-attestation in 2027, 80-hour/$580 options, and listed exclusions and hardship exceptions."
     },
     {
       "code": "LA",
@@ -303,7 +316,11 @@
       "self_attestation": "yes",
       "hardship_exemptions": "all four federal optional hardship exceptions",
       "quarterly_checks": "no",
-      "state_source": "https://ldh.la.gov/medicaid/work-requirements"
+      "state_source": "https://ldh.la.gov/medicaid/work-requirements",
+      "primary_source_url": "https://ldh.la.gov/medicaid/work-requirements",
+      "primary_source_reviewed_on": "2026-12-13",
+      "primary_source_review_status": "verified_state_policy_source",
+      "primary_source_detail": "Louisiana Department of Health's Medicaid work-requirements page confirms January 1, 2027 start, 80 hours or $580, work/training/education/volunteering, review at application and renewal, one-month pre-application period, and one qualifying month in the prior six months for renewals. The state page lists its medically frail and other exemptions."
     },
     {
       "code": "ME",
@@ -465,7 +482,11 @@
       "self_attestation": "yes",
       "hardship_exemptions": "all four federal optional hardship exceptions",
       "quarterly_checks": "no",
-      "state_source": "https://www.nevadamedicaid.nv.gov/WorkRequirements/"
+      "state_source": "https://www.nevadamedicaid.nv.gov/WorkRequirements/",
+      "primary_source_url": "https://www.dss.nv.gov/programs/Medicaid/medicaid-eligibility-rules-are-changing/",
+      "primary_source_reviewed_on": "2026-12-13",
+      "primary_source_review_status": "partial_source_review",
+      "primary_source_detail": "Nevada DSS confirms January 1, 2027 start and several key exclusions, and directs members to the state Medicaid website for the full requirements. The retrieved DSS page does not expose the full lookback or verification process."
     },
     {
       "code": "NH",
