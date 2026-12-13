@@ -114,7 +114,7 @@ check(new Set(policyData.states.map(s => s.code)).size === 51, '2027 policy comp
 check(policyData.states.every(s => s.name && s.program && s.expansion && s.start && s.state_source), 'Every jurisdiction must have a program/applicability record, implementation field, and state source link.');
 check(policyData.states.filter(s => s.primary_source_reviewed_on === '2026-12-13').length >= 20, 'Policy comparison must record the current primary-source review work completed.');
 check(policyData.states.filter(s => s.primary_source_review_status === 'verified_state_policy_source').length >= 18, 'Policy comparison must preserve the number of verified primary state sources.');
-check(policyData.states.filter(s => s.primary_source_review_status === 'partial_source_review').length >= 3, 'Policy comparison must distinguish partial state-source reviews.');
+check(policyData.states.filter(s => s.primary_source_review_status === 'partial_source_review').length === 0, 'No state-source review may remain partial after the remaining primary-source records were resolved or unknown fields were marked not_published.');
 check(policyData.states.filter(s => s.primary_source_review_status === 'verified_federal_scope_only').length === 7, 'Seven non-expansion states without an identified waiver population must be identified as federal-scope-only checks.');
 check(policyData.states.every(s => s.primary_source_review_status), 'Every jurisdiction must have an explicit source-review status; no silent gaps.');
 check(/Federal scope verified in CMS data/i.test(read('state-policy-2027.js')), 'Policy comparison must distinguish non-expansion scope checks from detailed state policy verification.');
@@ -133,7 +133,7 @@ for (const code of ['AL','FL','KS','MS','SC','TX','WY']) {
 }
 const tnPolicy = policyData.states.find(s => s.code === 'TN');
 check(Boolean(tnPolicy && tnPolicy.expansion === 'waiver' && tnPolicy.primary_source_review_status === 'verified_state_policy_source'), 'Tennessee must retain its limited potentially affected waiver population rather than being classified as scope-only.');
-check(policyData.states.filter(s => s.primary_source_review_status === 'verified_state_policy_source').length === 41, 'Policy comparison must identify 41 state-source policy records verified.');
+check(policyData.states.filter(s => s.primary_source_review_status === 'verified_state_policy_source').length === 44, 'Policy comparison must identify 44 state-source policy records verified.');
 const nhPolicy = policyData.states.find(s => s.code === 'NH');
 check(Boolean(nhPolicy && nhPolicy.application_lookback === '1 month immediately before application' && /quarterly/i.test(nhPolicy.renewal_lookback) && nhPolicy.self_attestation.startsWith('No')), 'New Hampshire state statute requirements must be accurately recorded.');
 check(stateStatus.states.every(s => s.reviewed_on === '2026-12-13' && s.status_source_url && s.status_source_as_of === '2026-12-09'), 'Every jurisdiction implementation-status record must carry the December 13 review date and MACPAC snapshot provenance.');
