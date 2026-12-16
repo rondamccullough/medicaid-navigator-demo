@@ -5,7 +5,7 @@
 - Public-site content is Medicaid-only.
 - The separate FQHC Clinic Track and state evaluation demos are not part of this public information website.
 - Netlify publish directory recorded for this site: `public-medicaid`.
-- Current release-candidate branch: `public-site-adsense-release-dec-2026` (draft PR #22; not merged).
+- Current release-candidate branch: `public-site-adsense-release-dec-2026`. Earlier PR #22 was merged on December 13, 2026 into the documented Netlify production branch; later changes on this release candidate still require promotion and live verification.
 - Existing documented Netlify production branch: `public-medicaid-ad-revenue-mvp-2026-11`. Do not assume the release-candidate branch is live.
 
 ## Publisher code
@@ -49,7 +49,7 @@ The code's presence in GitHub does not prove that the latest branch is deployed,
 
 
 ## Release candidate status (December 13, 2026)
-The 50-state public-site candidate is being maintained on `public-site-adsense-release-dec-2026`. Pull request #22 is still a draft and is not merged. The latest successful validation on an earlier release-candidate commit was a repository-level structural and JavaScript syntax check; it was not a production deployment or browser end-to-end test. The release checklist and PR must be reviewed before changing the Netlify production branch.
+The 50-state public-site candidate is being maintained on `public-site-adsense-release-dec-2026`. Pull request #22 is still a draft and is not merged. The latest successful validation on an earlier release-candidate commit was a repository-level structural and JavaScript syntax check; it was not a production deployment or browser end-to-end test. The current release candidate must be reviewed before changing the Netlify production branch.
 
 The state transition tracker has a recorded review date of November 27, 2026. Because CMS and state implementation information is changing rapidly ahead of January 1, 2027, this data must be rechecked against current official sources before the tracker is presented as current. A validation warning is now emitted when the tracker review date is more than 14 days old; the warning is intentional and must not be bypassed by changing dates without source review.
 
@@ -60,3 +60,10 @@ The state transition tracker has a recorded review date of November 27, 2026. Be
 - Before accepting advertising from a health plan, Medicare Advantage organization, broker, agent, or enrollment assister, obtain qualified legal/compliance review of applicable federal and state Medicaid/Medicare marketing, broker, referral, and beneficiary-inducement rules. This repository checklist is not a legal opinion.
 - Sponsors must not receive information entered into browser tools or influence policy content, source selection, or eligibility explanations.
 - Keep one modest sponsor inquiry placement on the homepage; do not publish empty "placement available" boxes as if they were active advertisements.
+
+
+## Editorial ownership disclosure (December 15, 2026)
+- The homepage, About page, Privacy Notice, Contact page, and Editorial Standards identify Radiant Motive LLC as publisher/operator under the direction of RM McCullough.
+- Editorial Standards describe the source-based update process: monitor federal statutes/CMS/state agency materials, verify and distinguish federal/state requirements, revise affected content, record review dates where available, and process corrections.
+- Public website and related clinic/investor documents use `contact@radiantmotivenavigator.com` with a lowercase initial `c`.
+- Automated validation checks the named owner, update-process disclosure, and lowercase email on the principal public trust pages.
