@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f7f8f6">
+<title>Family Stability & Financial Readiness | Radiant Motive Navigator</title>
+<meta name="description" content="A simple, privacy-conscious demonstration for navigating family stability, medical bills, banking readiness and community partner workflows.">
+<link rel="canonical" href="https://radiantmotivenavigator.com/redemption-bank/">
+<style>
+:root{color-scheme:light;--ink:#172b2a;--muted:#5d6d69;--green:#176b58;--green2:#e8f2ee;--line:#dce5e0;--paper:#fff;--bg:#f7f8f6;--gold:#b77b32}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header{max-width:900px;margin:auto;padding:25px 22px 12px}.brand{font-size:13px;letter-spacing:.09em;font-weight:750;color:var(--green);text-transform:uppercase}.brand a{color:inherit;text-decoration:none}
+main{max-width:900px;margin:0 auto;padding:12px 22px 50px}.eyebrow{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--green);font-weight:750}
+h1{font-size:clamp(29px,5vw,43px);line-height:1.12;letter-spacing:-.035em;margin:9px 0 12px}h2{font-size:clamp(22px,3vw,29px);line-height:1.2;margin:7px 0 12px}h3{font-size:18px;margin:0 0 7px}
+.lead{font-size:18px;color:var(--muted);max-width:690px;margin:0 0 20px}
+.notice{border-left:3px solid var(--green);padding:10px 14px;background:var(--green2);color:#294a40;font-size:14px;margin:20px 0 24px}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:clamp(20px,4vw,32px);box-shadow:0 5px 22px #173b2b0a}
+.topline{display:flex;justify-content:space-between;gap:14px;align-items:center;flex-wrap:wrap;margin-bottom:18px}.step{font-size:12px;color:var(--muted);font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.actions{display:grid;gap:10px;margin-top:22px}.choice{width:100%;border:1px solid var(--line);border-radius:10px;background:white;color:var(--ink);padding:15px 16px;text-align:left;font:inherit;font-weight:650;cursor:pointer;display:flex;justify-content:space-between;gap:14px;align-items:center}.choice:hover,.choice:focus-visible{border-color:var(--green);outline:3px solid #176b5820}.arrow{color:var(--green);font-size:20px}
+.copy{color:var(--muted);margin:0 0 14px}.plain-list{padding-left:21px}.plain-list li{padding:4px 0}
+.checklist{list-style:none;padding:0;margin:16px 0}.checklist li{border-bottom:1px solid var(--line);padding:11px 0}.checklist label{display:flex;gap:12px;align-items:flex-start;cursor:pointer}.checklist input{width:19px;height:19px;margin-top:3px;accent-color:var(--green);flex:none}
+.small{font-size:13px;color:var(--muted)}.resource{display:inline-block;color:var(--green);font-weight:700;text-decoration:underline;text-underline-offset:3px;margin:5px 14px 5px 0}
+.footer{max-width:900px;margin:0 auto;padding:20px 22px 36px;color:var(--muted);font-size:13px}.footer a{color:var(--green)}
+.nav{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}.nav button,.nav a{border:1px solid var(--line);border-radius:8px;padding:9px 13px;background:white;color:var(--ink);font:inherit;font-size:14px;cursor:pointer;text-decoration:none}.nav .primary{background:var(--green);color:white;border-color:var(--green)}
+.partner{margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}.tag{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:3px 9px;font-size:11px;color:var(--muted);font-weight:700}
+.hidden{display:none!important}:focus-visible{outline:3px solid #176b5850;outline-offset:2px}
+@media(min-width:700px){.actions.cols{grid-template-columns:1fr 1fr}.choice{min-height:80px}}
+@media print{body{background:white}.panel{box-shadow:none;border:0;padding:0}.nav,.topline .tag,.footer{display:none!important}.checklist input{print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<header><div class="brand"><a href="https://radiantmotivenavigator.com/">Radiant Motive Navigator</a></div></header>
+<main>
+<div class="eyebrow">Independent concept demonstration</div>
+<h1>Family stability &amp; financial readiness</h1>
+<p class="lead">A practical starting point for families, caregivers and community teams working through benefits, medical bills and everyday banking steps.</p>
+<div class="notice"><strong>Privacy first.</strong> This demo does not ask for names, account numbers, health details, documents or bank credentials. Your checklist selections stay in this browser tab and are not sent or saved.</div>
+<section class="panel" aria-live="polite" aria-atomic="false">
+<div class="topline"><span class="step" id="step">Start here</span><span class="tag">DEMO • NO APPLICATIONS</span></div>
+<div id="screen"></div>
+<div id="actions" class="actions"></div>
+<div class="nav"><button id="back" type="button" class="hidden">← Back</button><button id="restart" type="button">Start over</button></div>
+</section>
+<section class="partner" aria-label="Community partner demonstration">
+<h2>For community partners</h2>
+<p class="copy">A configurable, link-based navigation workflow can give staff and families a shared set of next steps without replacing agency systems, clinical systems or a bank's own services.</p>
+<p class="small">Concept capabilities: reusable program pathways, plain-language handoffs, multilingual content configuration and aggregate, non-identifying usage summaries. These are demonstration concepts, not a statement that integrations or reporting are active.</p>
+<p><span class="tag">PROPOSED PARTNER MODEL</span> <strong>$200 per site/month</strong> — illustrative Radiant Motive subscription concept, not a bank fee or financial product price.</p>
+</section>
+</main>
+<footer class="footer">
+<p><strong>Important:</strong> This is general educational information, not legal, tax, financial, banking or benefits-eligibility advice. Rules, exemptions, documentation and deadlines vary by program and location. The responsible agency, provider or financial institution makes its own decisions.</p>
+<p>“Redemption Bank Demo” is a concept label only. This independent demonstration is not affiliated with, sponsored by or endorsed by any bank or financial institution.</p>
+<p><a href="https://radiantmotivenavigator.com/">Radiant Motive Navigator home</a></p>
+</footer>
+<script>
+/* JSON-driven demonstration graph: stable renderer, configurable content. */
+const guide = {
+  start:{label:"Choose a path",title:"What would you like help with today?",body:"Choose the path closest to your situation. You do not need to enter personal information.",choices:[
+    ["I am caring for a child or family member","caregiver"],
+    ["I have medical bills or questions about coverage","medical"],
+    ["I want to get ready for banking or grow a small business","banking"],
+    ["I work with a clinic, nonprofit or community program","partner"]
+  ]},
+  caregiver:{label:"Family stability",title:"Start with the supports that keep your household steady.",body:"Use this list to prepare questions for the agency or a trusted benefits navigator. Program rules are different in every state.",items:[
+    "Check the current renewal date for each benefit program.",
+    "Ask whether a caregiver, parent, pregnancy or other exception applies to your situation.",
+    "Keep copies of notices and any documents the agency specifically requests.",
+    "Report address or contact changes to each program that needs them.",
+    "Before accepting a stipend or other payment, ask the program how it may affect benefits."
+  ],choices:[["I also need help with medical bills","medical"],["Explore banking readiness","banking"],["Find a community partner workflow","partner"]]},
+  medical:{label:"Medical bills & coverage",title:"Make a plan before you pay a bill you do not understand.",body:"A hospital, health plan or Medicaid agency can explain its own rules. These steps help you prepare for that conversation.",items:[
+    "Ask the provider for an itemized bill and an explanation of the balance.",
+    "Ask whether financial assistance or charity care is available and how to apply.",
+    "If a Medicaid application or renewal is pending, ask the provider how that affects billing and collections; do not assume it pauses them.",
+    "Ask the state Medicaid agency whether retroactive coverage may apply. Availability and time limits vary.",
+    "If a Medicaid work or activity rule may apply, check your state's current instructions and possible exceptions. Keep records of work, school, training or other activities only if relevant."
+  ],choices:[["Prepare for banking","banking"],["Review family stability steps","caregiver"],["Community partner information","partner"]]},
+  banking:{label:"Banking readiness",title:"Get organized before opening an account or setting up deposits.",body:"Requirements differ by financial institution and account type. Ask the institution what it accepts before sharing documents.",items:[
+    "Ask the bank or credit union which identity and address documents it accepts.",
+    "Compare account fees, minimum balances, overdraft practices and access to customer support.",
+    "Ask how to set up direct deposit and how long the first deposit may take.",
+    "Keep bill money and emergency savings goals separate in your budget.",
+    "For a business, keep income and expenses organized and ask a qualified tax professional about your obligations."
+  ],links:[
+    ["IRS: Apply for an Employer Identification Number (EIN)","https://www.irs.gov/businesses/small-businesses-self-employed/employer-id-numbers"],
+    ["FDIC: Money Smart resources","https://www.fdic.gov/consumer-resource-center/money-smart"],
+    ["CFPB: Consumer tools and resources","https://www.consumerfinance.gov/consumer-tools/"]
+  ],choices:[["Review family stability steps","caregiver"],["Questions about medical bills","medical"],["Community partner information","partner"]]},
+  partner:{label:"Community partner",title:"A simple workflow for staff and community teams.",body:"This demonstration shows how a partner could guide a person to the right information without collecting a case file.",items:[
+    "Share a link to the pathway that matches the person's question.",
+    "Use a short checklist to prepare for an official agency, provider or bank conversation.",
+    "Refer decisions about eligibility, billing, account opening and compliance to the responsible organization.",
+    "Keep the workflow free of personal health, identity, account and document data.",
+    "Review local program rules and update the content when official guidance changes."
+  ],choices:[["See the family stability path","caregiver"],["See medical bill steps","medical"],["See banking readiness","banking"]]}
+};
+const screen=document.getElementById("screen"), actions=document.getElementById("actions"), step=document.getElementById("step"), back=document.getElementById("back");
+let current="start", history=[];
+function safeLink(url){return /^https:\/\//.test(url);}
+function render(id,push=true){
+  const node=guide[id]; if(!node)return;
+  if(push && current!==id) history.push(current);
+  current=id; step.textContent=node.label;
+  let html='<h2>'+node.title+'</h2><p class="copy">'+node.body+'</p>';
+  if(node.items){html+='<h3>My preparation checklist</h3><ul class="checklist">'+node.items.map((item,i)=>'<li><label><input type="checkbox" aria-label="Mark complete: '+item.replace(/"/g,'&quot;')+'"><span>'+item+'</span></label></li>').join('')+'</ul><p class="small">Tick items as you go. Selections are temporary and are cleared when you leave or refresh this page.</p>';}
+  if(node.links){html+='<h3>Trusted starting points</h3><p>'+node.links.filter(x=>safeLink(x[1])).map(x=>'<a class="resource" href="'+x[1]+'" target="_blank" rel="noopener noreferrer">'+x[0]+' ↗</a>').join('')+'</p>';}
+  screen.innerHTML=html; actions.innerHTML="";
+  (node.choices||[]).forEach(([label,next])=>{const b=document.createElement("button");b.type="button";b.className="choice";b.innerHTML='<span>'+label+'</span><span class="arrow" aria-hidden="true">→</span>';b.addEventListener("click",()=>render(next));actions.appendChild(b);});
+  back.classList.toggle("hidden",history.length===0);
+}
+back.addEventListener("click",()=>{const prev=history.pop();if(prev)render(prev,false);});
+document.getElementById("restart").addEventListener("click",()=>{history=[];render("start",false);});
+render("start",false);
+</script>
+</body>
+</html>
