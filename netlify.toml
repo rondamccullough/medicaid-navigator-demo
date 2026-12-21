@@ -1,6 +1,20 @@
 [functions]
   directory = "netlify/functions"
 
+# Serve the standalone Radiant Motive financial-readiness demo explicitly.
+# These exact routes must be evaluated before the general clinic-slug fallback.
+[[redirects]]
+  from = "/redemption-bank"
+  to = "/redemption-bank/index.html"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/redemption-bank/"
+  to = "/redemption-bank/index.html"
+  status = 200
+  force = true
+
 # Serve index.html for clinic slugs like /chase-brexton (real files and functions still win)
 [[redirects]]
   from = "/*"
