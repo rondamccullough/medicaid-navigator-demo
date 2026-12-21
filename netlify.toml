@@ -1,17 +1,22 @@
 [functions]
   directory = "netlify/functions"
 
-# Serve the standalone Radiant Motive financial-readiness demo explicitly.
-# These exact routes must be evaluated before the general clinic-slug fallback.
+# Standalone demo entry: serve a root-level HTML file to avoid directory-index ambiguity.
 [[redirects]]
   from = "/redemption-bank"
-  to = "/redemption-bank/index.html"
+  to = "/redemption-bank.html"
   status = 200
   force = true
 
 [[redirects]]
   from = "/redemption-bank/"
-  to = "/redemption-bank/index.html"
+  to = "/redemption-bank.html"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/redemption-bank/*"
+  to = "/redemption-bank.html"
   status = 200
   force = true
 
