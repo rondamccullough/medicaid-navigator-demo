@@ -48,10 +48,12 @@ The code's presence in GitHub does not prove that the latest branch is deployed,
 - A cleaner site can improve clarity but cannot guarantee AdSense approval or revenue.
 
 
-## Release candidate status (December 13, 2026)
-The 50-state public-site candidate is being maintained on `public-site-adsense-release-dec-2026`. Pull request #22 is still a draft and is not merged. The latest successful validation on an earlier release-candidate commit was a repository-level structural and JavaScript syntax check; it was not a production deployment or browser end-to-end test. The current release candidate must be reviewed before changing the Netlify production branch.
+## Release candidate status (December 22, 2026)
+The 50-state public-site candidate is maintained on `public-site-adsense-release-dec-2026` in pull request #25, which targets the Netlify production branch `public-medicaid-ad-revenue-mvp-2026-11`. PR #22 was merged on December 13, 2026; it is not the current draft. PR #25 remains a separate release candidate until its validation, preview, and production checks are complete. The latest production deploy is a different commit on the production branch; do not describe PR #25 content as live until the Netlify production deployment confirms it.
 
-The state transition tracker has a recorded review date of November 27, 2026. Because CMS and state implementation information is changing rapidly ahead of January 1, 2027, this data must be rechecked against current official sources before the tracker is presented as current. A validation warning is now emitted when the tracker review date is more than 14 days old; the warning is intentional and must not be bypassed by changing dates without source review.
+The publisher/update statement is present in the release candidate homepage, About, Privacy, Contact, and Editorial Standards pages. The editorial-process page was reviewed December 22, 2026. The Privacy Notice and Terms were also refreshed December 22, 2026. This review does not update or certify underlying state policy data.
+
+The state transition tracker still has a recorded source-review date of November 27, 2026. It is stale for a December 22 release and must be rechecked against current official CMS and state agency sources before presenting state transition statuses as current. Do not change `last_reviewed` or individual `reviewed_on` values until the corresponding records and source links have actually been revalidated. A validation warning is now emitted when the tracker review date is more than 14 days old; the warning is intentional and must not be bypassed by changing dates without source review.
 
 
 ## Advertiser screening and legal review
