@@ -87,6 +87,17 @@ for (const name of ['privacy.html','terms.html','404.html']) {
   check(!/<script[^>]+adsbygoogle\.js/i.test(read(name)), name + ': legal and error pages must not load AdSense.');
 }
 const contact = read('contact.html');
+
+check(/under the direction of <strong>RM McCullough<\/strong>/i.test(read('editorial-policy.html')), 'Editorial standards must identify RM McCullough as the person directing site updates.');
+check(/How information is researched and updated/i.test(read('editorial-policy.html')) && /federal statutes/i.test(read('editorial-policy.html')) && /official state Medicaid agency/i.test(read('editorial-policy.html')), 'Editorial standards must explain the source-based update process.');
+check(/under the direction of <strong>RM McCullough<\/strong>/i.test(read('about.html')), 'About page must identify who directs site maintenance.');
+check(/updated under the direction of RM McCullough/i.test(read('index.html')), 'Homepage must disclose who directs updates.');
+for (const name of ['index.html','about.html','contact.html','privacy.html','terms.html','editorial-policy.html','guides.html']) {
+  const html = read(name);
+  check(/contact@radiantmotivenavigator\.com/.test(html), name + ': must show the lowercase public contact email.');
+  check(!/Contact@radiantmotivenavigator\.com|CONTACT@radiantmotivenavigator\.com/.test(html), name + ': contact email must use lowercase c everywhere.');
+}
+
 check(contact.includes('mailto:contact@radiantmotivenavigator.com'), 'Contact page must provide the public contact email.');
 check(/do not include personal case details/i.test(contact), 'Contact page must warn against sending sensitive case details.');
 const stateDirectory = read('medicaid-state-resources.html');
