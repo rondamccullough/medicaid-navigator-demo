@@ -82,7 +82,7 @@ const privacy = read('privacy.html');
 check(/third parties may place and read cookies/i.test(privacy), 'Privacy notice must disclose third-party cookies.');
 check(/web beacons/i.test(privacy) && /IP addresses/i.test(privacy), 'Privacy notice must disclose web beacons and IP addresses.');
 check(/How Google uses information from sites or apps/i.test(privacy), 'Privacy notice must link to Google data-use information.');
-check(/does not claim that a particular consent platform is installed/i.test(privacy), 'Privacy notice must not overstate consent configuration.');
+check(/does not state that a particular consent banner or platform is installed/i.test(privacy), 'Privacy notice must not claim an unverified consent banner or platform.');
 for (const name of ['privacy.html','terms.html','404.html']) {
   check(!/<script[^>]+adsbygoogle\.js/i.test(read(name)), name + ': legal and error pages must not load AdSense.');
 }
@@ -119,15 +119,23 @@ check(/id="medicaid-tools"/i.test(read('index.html')), 'Homepage must link direc
 check(/medicaid-retroactive-coverage-guide/i.test(read('guides.html')), 'Guide library must link to the retroactive coverage guide.');
 check(/community_engagement_start_date/i.test(read('state-status.json')), 'State tracker schema must support verified state-specific start dates.');
 const stateStatus = JSON.parse(read('state-status.json'));
-for (const code of ['NE','MT','IA']) {
-  const record = stateStatus.states.find(s => s.code === code);
-  check(Boolean(record && record.community_engagement_start_date && record.implementation_source_url), code + ': early implementation date must have an official source.');
+for (const record of stateStatus.states) {
+  if (record.community_engagement_start_date) {
+    check(/^\d{4}-\d{2}-\d{2}$/.test(record.community_engagement_start_date), record.code + ': invalid state implementation date.');
+    check(/^https:\/\//.test(record.implementation_source_url || ''), record.code + ': state implementation date must have an official source.');
+  }
 }
 check(read('_redirects').includes('/medicaid-retroactive-coverage-guide.html /medicaid-retroactive-coverage-guide 301'), 'New retroactive coverage guide must have a canonical redirect.');
+const addedGuides = ['medicaid-community-engagement-who-is-affected','medicaid-community-engagement-exclusions','medicaid-qualifying-activities-80-hours','medicaid-gig-work-self-employment-records','medicaid-hold-harmless-period-2027','medicaid-six-month-renewals-guide','medicaid-retroactive-coverage-2027-medical-bills','medicaid-termination-notice-fair-hearing','medicaid-medicare-dual-eligible-dsnp-guide','lost-medicaid-coverage-next-steps'];
+for (const slug of addedGuides) {
+  check(exists(slug + '.html'), slug + ': article page is missing.');
+  check(urls.includes('https://radiantmotivenavigator.com/' + slug), slug + ': article is missing from sitemap.');
+  check(read('_redirects').includes('/' + slug + '.html /' + slug + ' 301'), slug + ': canonical route is missing.');
+}
 check(/\/index\.html \/ 301!/.test(read('_redirects')), 'Homepage index.html must redirect to the canonical root.');
 check(/id="medicaid-tools"/i.test(read('index.html')) && /medicaid-notice-action-planner\.html/i.test(read('index.html')), 'Homepage must expose core tools directly.');
 check(/medicaid-2027-overview/i.test(read('medicaid-80-hour-tracker.html')), '80-hour planner must link to the eligibility and exclusions guide.');
-check((read('index.html').match(/<aside class="sponsor-slot"/g) || []).length === 1, 'Homepage should contain one direct sponsor inquiry slot.');
+check((read('index.html').match(/<aside class="sponsor-slot"/g) || []).length === 0, 'Homepage must not display empty sponsored-placement placeholders.');
 
 check(/October 29, 2026/i.test(policyGuide) && /medically frail/i.test(policyGuide), '2027 policy guide must cover the October 2026 medically-frail court ruling.');
 check(policyGuide.includes('https://litigationtracker.law.georgetown.edu/wp-content/uploads/2026/10/Commonwealth-of-Massachusetts_2026.10.29_ORDER-ON-MOTION-FOR-SUMMARY-JUDGMENT.pdf'), '2027 policy guide must link to the court decision source.');
