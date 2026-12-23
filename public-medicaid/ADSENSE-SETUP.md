@@ -69,3 +69,15 @@ The state transition tracker still has a recorded source-review date of November
 - Editorial Standards describe the source-based update process: monitor federal statutes/CMS/state agency materials, verify and distinguish federal/state requirements, revise affected content, record review dates where available, and process corrections.
 - Public website and related clinic/investor documents use `contact@radiantmotivenavigator.com` with a lowercase initial `c`.
 - Automated validation checks the named owner, update-process disclosure, and lowercase email on the principal public trust pages.
+
+
+## Content expansion and editorial controls (December 23, 2026)
+- Added ten standalone, source-linked Medicaid articles covering community-engagement applicability, exclusions, qualifying activities, self-employment records, the optional hold-harmless period, six-month renewals, retroactive coverage, fair hearings, dual eligibility, and coverage alternatives.
+- The Guides hub, canonical redirects, and XML sitemap include the new articles.
+- Removed the homepage's empty "Sponsored placement available" inventory placeholder. AdSense code installation is not approval and does not establish that ads are being served.
+- Privacy wording now explains visitor choices without claiming that a consent banner or consent-management platform is installed.
+- The state transition tracker retains its actual November 27, 2026 review date. Its freshness warning is intentional; do not change the date until every affected state record has been checked against current official sources.
+- Automated validation checks the new article files, sitemap entries, and clean routes. It no longer requires unverified early-implementation claims for selected states.
+
+## Reusable HOTMA content template
+The Medicaid editorial architecture is intended as a structural template only for a separate HOTMA public information site. Do not mix HOTMA content into the Medicaid site. The reusable schema and adaptation notes are in `docs/REUSABLE-PUBLIC-BENEFITS-GUIDE-TEMPLATE.md` and `docs/HOTMA-SITE-STARTER.md`.
