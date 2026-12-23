@@ -26,6 +26,6 @@ The design avoids asking for patient-entered identifiers or clinical details, bu
 ### Appropriate evaluation use
 Use the preview for general education, staff workflow evaluation and referral navigation only. Maryland remains the authority for Medicaid eligibility, exceptions, notices and deadlines.
 
-**Contact:** Contact@radiantmotivenavigator.com
+**Contact:** contact@radiantmotivenavigator.com
 
 **Reference:** HHS, [Use of Online Tracking Technologies by HIPAA Covered Entities and Business Associates](https://www.hhs.gov/hipaa/for-professionals/privacy/guidance/hipaa-online-tracking/index.html).

@@ -39,7 +39,7 @@ The root domain is the canonical host. The `www` host redirects to it, and the l
 - The 404, Privacy, and Terms pages do not load the AdSense script.
 - Old references to `adsense-loader.js` were removed from eligible pages; the legacy file remains unused.
 - The FQHC Clinic Track deployment was not changed.
-- The current release candidate is on `public-site-adsense-release-dec-2026` in draft PR #22. The documented Netlify production branch remains `public-medicaid-ad-revenue-mvp-2026-11`; a successful release-branch test does not publish this candidate.
+- Pull request #22 was merged on December 13, 2026 into `public-medicaid-ad-revenue-mvp-2026-11`. Subsequent candidate changes are being prepared on `public-site-adsense-release-dec-2026`; they are not live merely because CI passes.
 - Before production, review the PR and its deploy preview, then deliberately update the Netlify production branch to the approved release commit (or merge through the agreed release process). Confirm the resulting production deployment is published and inspect live page source before clicking Verify in AdSense.
 - `ads.txt` is present at the public-site root with the Google seller record for publisher `ca-pub-3511813244755014`. Verify it resolves at `https://radiantmotivenavigator.com/ads.txt` after deployment.
 
@@ -48,8 +48,9 @@ Follow `ADSENSE-SETUP.md` for the owner-side AdSense account connection, live de
 
 ## Release candidate control (December 13, 2026)
 - Release branch: `public-site-adsense-release-dec-2026`.
-- Pull request: https://github.com/rondamccullough/medicaid-navigator-demo/pull/22 (draft; not merged).
+- Earlier release PR #22: merged December 13, 2026 into `public-medicaid-ad-revenue-mvp-2026-11`. The current release branch contains later updates and must still be reviewed and promoted through the documented release process.
 - Validation workflow checks local state data, page files, sitemap routes, trust-page presence, privacy disclosures, publisher seller record, and browser-script syntax. It does not prove that the live domain is reachable, that external agency links work, that Netlify deployed the branch, or that AdSense approved the site.
 - The state-transition tracker currently records November 27, 2026 as its last review. Treat state-election/status labels as provisional until each record is checked against a current official CMS or state source. Do not silently change the review date without doing that research.
 - Owner-side release sign-off remains required for the Netlify deploy preview, mobile/keyboard/screen-reader review, live canonical redirects, `ads.txt`, Search Console, AdSense site status, and applicable consent configuration.
+- Editorial responsibility is disclosed on the homepage, About page, and Editorial Standards page: Radiant Motive LLC maintains the website under the direction of RM McCullough. The editorial page describes source monitoring, verification, revision, review dating, and corrections.
 - Do not change the separate FQHC site, Maryland app demo, or South Carolina app demo as part of this release.
