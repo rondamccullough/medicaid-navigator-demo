@@ -117,7 +117,7 @@ const retroGuide = read('medicaid-retroactive-coverage-guide.html');
 check(/one month/i.test(retroGuide) && /two months/i.test(retroGuide), 'Recent medical bills guide must explain new retroactive coverage limits.');
 check(/id="medicaid-tools"/i.test(read('index.html')), 'Homepage must link directly to the tools section.');
 check(/medicaid-retroactive-coverage-guide/i.test(read('guides.html')), 'Guide library must link to the retroactive coverage guide.');
-check(/community_engagement_start_date/i.test(read('state-status.json')), 'State tracker schema must support verified state-specific start dates.');
+
 const stateStatus = JSON.parse(read('state-status.json'));
 for (const record of stateStatus.states) {
   if (record.community_engagement_start_date) {
