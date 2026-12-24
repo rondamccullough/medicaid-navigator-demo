@@ -41,17 +41,8 @@ https://medicaid.radiantmotivenavigator.com/* https://radiantmotivenavigator.com
 /medicaid-medicare-dual-eligible-dsnp-guide.html /medicaid-medicare-dual-eligible-dsnp-guide 301
 /lost-medicaid-coverage-next-steps.html /lost-medicaid-coverage-next-steps 301
 /privacy.html /privacy 301
-/state-az.html /state-az 301
-/state-ca.html /state-ca 301
-/state-co.html /state-co 301
-/state-ga.html /state-ga 301
-/state-md.html /state-md 301
-/state-nc.html /state-nc 301
-/state-oh.html /state-oh 301
-/state-pa.html /state-pa 301
-/state-sc.html /state-sc 301
-/state-va.html /state-va 301
 /terms.html /terms 301
+
 
 # Canonical internal state-guide routes for all 50 states and Washington, D.C.
 /state-al.html /state-al 301
