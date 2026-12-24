@@ -150,7 +150,7 @@ check(/October 29, 2026/i.test(policyGuide) && /medically frail/i.test(policyGui
 check(policyGuide.includes('https://litigationtracker.law.georgetown.edu/wp-content/uploads/2026/10/Commonwealth-of-Massachusetts_2026.10.29_ORDER-ON-MOTION-FOR-SUMMARY-JUDGMENT.pdf'), '2027 policy guide must link to the court decision source.');
 const investor = read('investor-overview.html');
 check(/name=["']robots["'][^>]*content=["']noindex,follow["']/i.test(investor), 'Investor page should remain noindex until owner chooses to publish it in search.');
-check(/not the same as 50 completed state-specific Medicaid guides/i.test(investor), 'Investor page must distinguish directory coverage from completed policy guides.');
+check(/51 individual internal state and district navigation guides/i.test(investor) && /more than 400 words of state-specific explanation/i.test(investor), 'Investor page must accurately describe the 51 substantive internal state guides.');
 check(read('ads.txt').trim() === 'google.com, pub-3511813244755014, DIRECT, f08c47fec0942fa0', 'ads.txt seller record differs from the recorded publisher account.');
 check(read('robots.txt').includes('https://radiantmotivenavigator.com/sitemap.xml'), 'robots.txt must reference the canonical sitemap.');
 for (const file of ['app.js','tool-pages.js','extra-tools.js','glossary.js']) {
