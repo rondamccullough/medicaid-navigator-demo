@@ -14,13 +14,16 @@ const data = JSON.parse(read('state-status.json'));
 const states = data.states || [];
 check(states.length === 51, 'Expected 50 states plus Washington, D.C.; found ' + states.length);
 check(new Set(states.map(s => s.code)).size === states.length, 'State codes must be unique.');
-const legacyStateGuides = new Set(['AZ','CA','CO','GA','MD','NC','OH','PA','SC','VA']);
+const legacyStateGuides = new Set();
 for (const s of states) {
   const page = 'state-' + s.code.toLowerCase() + '.html';
   check(exists(page), s.code + ': missing individual state navigation page.');
   if (exists(page)) {
     const html = read(page);
     check(html.includes(s.name), s.code + ': state page must identify its state.');
+    const substantive = html.replace(/<script[\\s\\S]*?<\\/script>/gi, ' ').replace(/<style[\\s\\S]*?<\\/style>/gi, ' ').replace(/<[^>]+>/g, ' ').replace(/&[a-z]+;/gi, ' ');
+    const words = substantive.match(/[\\p{L}\\p{N}][\\p{L}\\p{N}'’-]*/gu) || [];
+    check(words.length >= 400, s.code + ': state guide must contain at least 400 substantive words; found ' + words.length + '.');
     if (!legacyStateGuides.has(s.code)) {
       check(html.includes(s.agency_url), s.code + ': state page must include its official agency URL.');
       check(html.includes(s.cms_state_page_url), s.code + ': state page must include its CMS state URL.');
@@ -99,12 +102,18 @@ for (const name of ['index.html','about.html','contact.html','privacy.html','ter
 }
 
 check(contact.includes('mailto:contact@radiantmotivenavigator.com'), 'Contact page must provide the public contact email.');
+check(/agencyLink.href="state-"\+code.toLowerCase\(\)/i.test(read('index.html')), 'Homepage state selector must route to the internal state guide.');
+check(!/agencyLink.href=destination/i.test(read('index.html')), 'Homepage state selector must not route directly to an external agency URL.');
+check(/Ronda Marlene McCullough/i.test(read('about.html')) && /Temple University/i.test(read('about.html')) && /Paralegal Institute/i.test(read('about.html')), 'About page must include the founder biography and education supplied for publication.');
+check(/version-controlled rule records and logic trees/i.test(read('editorial-policy.html')), 'Editorial standards must explain structured, version-controlled rule auditing.');
 check(/do not include personal case details/i.test(contact), 'Contact page must warn against sending sensitive case details.');
 const stateDirectory = read('medicaid-state-resources.html');
 check(stateDirectory.includes("fetch('./state-status.json'"), 'State directory must load the state registry.');
 check(/states.length!==51/i.test(stateDirectory), 'State directory must guard against incomplete 50-state-plus-DC data.');
-check(/Official state agency/i.test(stateDirectory) && /CMS state information/i.test(stateDirectory), 'State directory must link to state agencies and CMS.');
-check(/not 51 completed state policy guides/i.test(stateDirectory), 'State directory must disclose that it is not a complete set of policy guides.');
+check(/Official state resources/i.test(read('state-ga.html')), 'State-specific guide must contain official source links.');
+check(/Choose a state to open its Radiant Motive navigation guide/i.test(stateDirectory), 'State directory must route readers to internal state guides.');
+check(/guide.href='state-'/i.test(stateDirectory), 'State directory cards must link to internal state guide routes.');
+check(!/agency.href=s.agency_url|cms.href=s.cms_state_page_url/i.test(stateDirectory), 'State directory cards must not send readers directly to external agency links.');
 check(/reviewAge>14/i.test(stateDirectory), 'State directory must visibly flag stale transition tracker records.');
 const policyGuide = read('medicaid-2027-overview.html');
 check(/former foster care youth/i.test(policyGuide) && /American Indian and Alaska Native/i.test(policyGuide) && /caregiver/i.test(policyGuide) && /veterans/i.test(policyGuide) && /pregnant/i.test(policyGuide), '2027 guide must explain key federal excluded groups.');
