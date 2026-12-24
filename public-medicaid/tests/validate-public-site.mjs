@@ -110,7 +110,7 @@ check(/do not include personal case details/i.test(contact), 'Contact page must 
 const stateDirectory = read('medicaid-state-resources.html');
 check(stateDirectory.includes("fetch('./state-status.json'"), 'State directory must load the state registry.');
 check(/states.length!==51/i.test(stateDirectory), 'State directory must guard against incomplete 50-state-plus-DC data.');
-check(/Official state resources/i.test(read('state-ga.html')), 'State-specific guide must contain official source links.');
+check(/Official Georgia resources/i.test(read('state-ga.html')), 'Georgia guide must contain a clearly labelled official-source section.');
 check(/Choose a state to open its Radiant Motive navigation guide/i.test(stateDirectory), 'State directory must route readers to internal state guides.');
 check(/guide.href='state-'/i.test(stateDirectory), 'State directory cards must link to internal state guide routes.');
 check(!/agency.href=s.agency_url|cms.href=s.cms_state_page_url/i.test(stateDirectory), 'State directory cards must not send readers directly to external agency links.');
