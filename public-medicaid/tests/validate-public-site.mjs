@@ -21,8 +21,8 @@ for (const s of states) {
   if (exists(page)) {
     const html = read(page);
     check(html.includes(s.name), s.code + ': state page must identify its state.');
-    const substantive = html.replace(/<script[\\s\\S]*?<\\/script>/gi, ' ').replace(/<style[\\s\\S]*?<\\/style>/gi, ' ').replace(/<[^>]+>/g, ' ').replace(/&[a-z]+;/gi, ' ');
-    const words = substantive.match(/[\\p{L}\\p{N}][\\p{L}\\p{N}'’-]*/gu) || [];
+    const substantive = html.replace(/<script[\s\S]*?<\/script>/gi, ' ').replace(/<style[\s\S]*?<\/style>/gi, ' ').replace(/<[^>]+>/g, ' ').replace(/&[a-z]+;/gi, ' ');
+    const words = substantive.match(/[\p{L}\p{N}][\p{L}\p{N}'’-]*/gu) || [];
     check(words.length >= 400, s.code + ': state guide must contain at least 400 substantive words; found ' + words.length + '.');
     if (!legacyStateGuides.has(s.code)) {
       check(html.includes(s.agency_url), s.code + ': state page must include its official agency URL.');
@@ -91,9 +91,9 @@ for (const name of ['privacy.html','terms.html','404.html']) {
 }
 const contact = read('contact.html');
 
-check(/under the direction of <strong>RM McCullough<\/strong>/i.test(read('editorial-policy.html')), 'Editorial standards must identify RM McCullough as the person directing site updates.');
-check(/How information is researched and updated/i.test(read('editorial-policy.html')) && /federal statutes/i.test(read('editorial-policy.html')) && /official state Medicaid agency/i.test(read('editorial-policy.html')), 'Editorial standards must explain the source-based update process.');
-check(/under the direction of <strong>RM McCullough<\/strong>/i.test(read('about.html')), 'About page must identify who directs site maintenance.');
+check(/Ronda Marlene McCullough/i.test(read('editorial-policy.html')), 'Editorial standards must identify the founder and lead editor.');
+check(/How we research, verify, and update Medicaid information/i.test(read('editorial-policy.html')) && /federal statutes/i.test(read('editorial-policy.html')) && /official state Medicaid agency/i.test(read('editorial-policy.html')), 'Editorial standards must explain the source-based update process.');
+check(/Ronda Marlene McCullough/i.test(read('about.html')), 'About page must identify the founder and lead editor.');
 check(/updated under the direction of RM McCullough/i.test(read('index.html')), 'Homepage must disclose who directs updates.');
 for (const name of ['index.html','about.html','contact.html','privacy.html','terms.html','editorial-policy.html','guides.html']) {
   const html = read(name);
