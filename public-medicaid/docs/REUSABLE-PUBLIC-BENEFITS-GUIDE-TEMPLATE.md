@@ -1,53 +1,42 @@
-# Reusable public-benefits guide template
+# Reusable public-benefits state-guide template
 
-## Purpose
-A reusable structure for independent, plain-language public-benefit navigation websites. This is an editorial template, not agency endorsement.
+## Purpose and publishing standard
+Use this template for original, state-specific public-benefit navigation guides. A state selector labelled “Browse all 50 states and DC Medicaid navigation guides” must open an internal Radiant Motive guide for the selected state. Do not send the reader directly away to a .gov site from the selector. The internal guide explains the process in plain language and then provides clearly labelled official agency and federal sources for verification and action.
 
-## Standard page architecture
-1. Unique title, concise search description, and canonical URL.
-2. Publisher and substantive review date near the top.
-3. A clear reader question answered immediately.
-4. Program scope: who is covered and who is not.
-5. Practical steps in chronological order.
-6. Evidence or record checklist, where relevant.
-7. What to do if a notice or decision seems wrong.
-8. Direct links to official primary sources.
-9. Related guides and official agency directory.
-10. Educational disclaimer, publisher identity, and correction contact.
+Each state guide must contain at least 400 words of substantive, state-specific explanation. The word count is a minimum editorial floor, not a target for padding and not an AdSense approval rule. The page must answer real reader questions with original explanations, useful steps, verified contact routes, and clear limits. Do not clone generic text and merely swap state names.
 
-## Editorial requirements
-- Prefer statutes, regulations, official agency guidance, and state/local agency publications.
-- Separate federal requirements from state options and local procedures.
-- Distinguish enacted law, proposed rule, final rule, agency guidance, state announcement, and formal approval.
-- Never convert an announcement of intent into confirmed implementation.
-- Do not invent effective dates, exceptions, deadlines, amounts, outcomes, or contact details.
-- Date every substantive review; never refresh a date without checking sources.
-- Use examples to explain process, not predict a reader's eligibility.
-- Avoid repetitive boilerplate. Every article must answer a distinct question with original, useful explanation.
+## Required page architecture
+1. **Unique title and search description.** Name the state and the relevant Medicaid program or pathway. Use one canonical URL.
+2. **Audit metadata.** Show “Last audited” or “Last reviewed” with the actual date checked and identify the editor/reviewer accurately.
+3. **Immediate reader orientation.** Explain who administers Medicaid, which agency handles applications and eligibility, and which official portal or local office is used.
+4. **Program scope.** Distinguish traditional Medicaid categories, expansion coverage where applicable, CHIP/children's coverage, waivers, demonstrations, long-term services, and other state-specific pathways. Explain who a rule does and does not cover.
+5. **Apply and manage coverage.** Give chronological steps for applications, renewals, address changes, verification requests, and secure document submission.
+6. **Current policy and notice updates.** Separate federal law, final regulations, CMS approvals, state plan or waiver authority, agency announcements, proposed policy, and media reporting. State effective dates and transition periods precisely.
+7. **Special populations and related programs.** Include only state-relevant pathways supported by official sources. Explain geographic or program limits.
+8. **Prepare and connect.** Give a practical record checklist, questions to ask, verified agency contacts, and links to relevant Radiant Motive tools or related guides where useful.
+9. **Denials, appeals, and hearings.** Direct readers to the notice's actual deadline and official filing route. Explain that deadlines and continuation-of-benefits rules vary; do not calculate a personal deadline.
+10. **Official resources.** Keep external .gov, state portal, CMS, and official program links inside the internal state guide. Label each destination so readers know whether it is an application portal, agency contact page, policy notice, or federal overview.
+11. **Editorial and scope disclosure.** Identify Radiant Motive LLC as an independent publisher; disclose that the guide is educational, not legal/clinical advice, not an eligibility decision, and not agency-affiliated. Do not claim attorney, clinician, or independent expert review unless it actually occurred.
+12. **Related navigation.** Link back to the 50-state-plus-DC guide directory and to relevant internal guides.
 
-## Suggested article structure
-- Reader question and short answer.
-- What the rule or program does.
-- Who is in scope and who is not.
-- How the process works.
-- Records or documents to prepare.
-- Common mistakes and how to avoid them.
-- What to do when a decision seems wrong.
-- Official sources and further reading.
-- Review date and scope disclaimer.
+## Research and verification methodology
+- Start with primary sources: federal statutes and regulations, CMS approval letters and implementation guidance, state Medicaid manuals, state plan and waiver documents, official agency notices, and official state portals.
+- Use a source hierarchy. A statute or regulation controls over a general FAQ; a current CMS approval or state agency instruction controls over a press summary; a notice sent to an individual controls for that individual's deadline and case action.
+- Verify each material statement against the source that supports it. Record the source title, issuing agency, publication or effective date, URL, and date checked in the working source record.
+- Distinguish what is enacted, proposed, approved, announced, operational, paused, or not yet verified. Never convert an announced intention into confirmed implementation.
+- Audit the actual rule structure: population in scope, exclusions, exceptions, qualifying activities, thresholds, time periods, reporting frequency, documentation, effective dates, appeal rights, and transition provisions.
+- Use version-controlled, structured rule records and logic trees to track changes. Keep the stable navigation structure separate from state-specific and date-sensitive policy content. A changed rule should trigger review of the state guide, linked articles, tool language, directory data, and citations.
+- Do not invent amounts, eligibility outcomes, dates, exemptions, deadlines, office hours, or contact details. If a point cannot be verified, say so and direct the reader to the agency.
+- Record the audit date only after the substantive source review is complete. Never refresh a date merely because a page was edited for style.
+- Keep a correction channel visible. Evaluate corrections against primary sources and document material changes.
 
-## Discovery and SEO
-- One canonical URL per article.
-- One distinct title and meta description per article.
-- Add each indexable article to the XML sitemap.
-- Add a redirect from legacy .html URL to the clean canonical route.
-- Link each article from the hub and at least one relevant related page.
-- Exclude noindex, duplicate, incomplete, and inaccessible pages from the sitemap.
-
-## HOTMA adaptation — separate site only
-HOTMA means the Housing Opportunity Through Modernization Act. A future HOTMA resource should be a separate site or clearly separated project with its own editorial review, navigation, privacy notice, sources, sitemap, and Public Housing Agency (PHA) directory. Do not copy Medicaid rules into HOTMA pages.
-
-Research HUD regulations, HUD Federal Register notices, PIH guidance, HUD FAQs, and each PHA's official administrative plan and implementation notices. Explain which rules apply to public housing, Housing Choice Vouchers, project-based vouchers, or other programs. Do not imply a single national procedure where local PHA rules control.
+## State directory and routing requirements
+- The nationwide selector routes to the matching internal page, for example `state-ga`, not directly to a state agency website.
+- Each state card links to the internal state guide as its primary and only navigation action.
+- Official external links appear within the relevant guide, under an “Official [State] resources” heading.
+- Ensure clean canonical state routes work for all 50 states and Washington, D.C.; maintain redirects from legacy `.html` paths.
+- Include all 51 state/district guides in the XML sitemap and link each guide from the directory.
+- Do not describe the directory as merely a list of government links or imply that every rule has been independently certified.
 
 ## Reusable HTML page shell
 ```html
@@ -56,29 +45,35 @@ Research HUD regulations, HUD Federal Register notices, PIH guidance, HUD FAQs, 
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>[Distinct reader question] | [Publisher]</title>
-  <meta name="description" content="[Specific, accurate summary]">
-  <link rel="canonical" href="[Canonical URL]">
+  <title>[State] Medicaid Navigation Guide | Radiant Motive</title>
+  <meta name="description" content="[Accurate state-specific summary]">
+  <link rel="canonical" href="[Canonical state guide URL]">
 </head>
 <body>
-  <header><!-- consistent site navigation --></header>
+  <header><!-- consistent internal navigation --></header>
   <main>
-    <p class="eyebrow">[Topic] · Reviewed [date]</p>
-    <h1>[Distinct reader question]</h1>
-    <p><strong>Short answer:</strong> [Answer with scope and qualification.]</p>
-    <h2>Who does this apply to?</h2>
-    <p>[Verified rule and exclusions.]</p>
-    <h2>What steps should a reader take?</h2>
-    <ol><li>[Step]</li><li>[Step]</li></ol>
-    <h2>What records may help?</h2>
-    <p>[Officially supported documentation guidance.]</p>
-    <h2>If you disagree or need help</h2>
-    <p>[Official appeal, review, or contact route.]</p>
-    <h2>Official sources</h2>
-    <ul><li><a href="[Primary source]">[Agency and document name]</a></li></ul>
-    <p>[Publisher, educational disclaimer, last-reviewed date.]</p>
+    <p class="eyebrow">[State] · [Programs]</p>
+    <h1>[State] Medicaid Navigation Guide</h1>
+    <p><strong>Last audited:</strong> [date] · <strong>Reviewed by:</strong> [editor]</p>
+    <p><strong>Start here:</strong> [Short, accurate scope explanation.]</p>
+    <h2>Which program applies?</h2>
+    <p>[State-specific coverage groups and boundaries.]</p>
+    <h2>Apply, renew, and manage coverage</h2>
+    <ol><li>[Verified step]</li><li>[Verified step]</li></ol>
+    <h2>Current policy and program updates</h2>
+    <p>[Verified rule, population, date, exceptions, and transition.]</p>
+    <h2>Notices, appeals, and hearings</h2>
+    <p>[Notice-first process and official appeal route.]</p>
+    <h2>Official [State] resources</h2>
+    <ul><li><a href="[official source]">[Agency and purpose]</a></li></ul>
+    <p>[Publisher, independence, educational scope, correction contact.]</p>
   </main>
-  <footer><!-- privacy, terms, editorial policy, contact --></footer>
+  <footer><!-- privacy, terms, editorial standards, contact --></footer>
 </body>
 </html>
 ```
+
+## HOTMA adaptation — separate project only
+HOTMA means the Housing Opportunity Through Modernization Act. A future HOTMA resource must remain a separate site/project with its own navigation, source review, privacy notice, editorial policy, sitemap, and Public Housing Agency directory. Do not mix HOTMA content into the Medicaid site or alter the Maryland and South Carolina app demos as part of this template work.
+
+For HOTMA, research HUD regulations, Federal Register notices, PIH guidance, HUD FAQs, and each Public Housing Agency's official administrative plan and implementation notices. Distinguish public housing, Housing Choice Vouchers, project-based vouchers, and other programs. Do not imply that a single national procedure overrides local PHA rules.
