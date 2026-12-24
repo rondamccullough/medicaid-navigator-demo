@@ -1,7 +1,7 @@
 name: Public website validation
 on:
   push:
-    branches: [public-site-adsense-release-dec-2026]
+    branches: [public-site-adsense-release-dec-2026, review/georgia-state-guide-routing-dec-2026]
     paths:
       - 'public-medicaid/**'
       - '.github/workflows/public-site-validation.yml'
