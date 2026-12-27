@@ -1,23 +1,25 @@
 {
-  "last_reviewed": "2026-11-27",
+  "last_reviewed": "2026-12-26",
   "federal_source": "https://www.medicaid.gov/resources-for-states/working-families-tax-cut-legislation/community-engagement",
-  "federal_summary": "CMS guidance dated November 13, 2026 offers states an optional hold-harmless period through June 30, 2027. A participating state must still assess whether applicable people meet the requirement or qualify for an exclusion or exception; the state may suspend denials and disenrollments based solely on community-engagement noncompliance during its approved period.",
+  "federal_summary": "CMS's current Community Engagement hub says the statutory requirement generally begins January 1, 2027 unless a state implemented it earlier. CMS's November 13, 2026 SMD 26-006 offers an optional hold-harmless period through June 30, 2027. A state using it must still assess whether people meet the requirement or qualify for an exclusion or exception; with CMS approval, the state may suspend denials and disenrollments based solely on community-engagement noncompliance during its approved period. Check the individual CMS state page and state agency instructions; not all Medicaid members are subject.",
   "states": [
     {
       "name": "Alabama",
       "code": "AL",
-      "status": "unverified",
+      "status": "not_applicable",
       "announcement_date": null,
-      "source_url": null,
-      "summary": "No public state hold-harmless election has been verified in this independent tracker. This does not mean the state declined or that the federal community-engagement requirement applies to every Medicaid member in this state. Check the CMS state-specific page and your state Medicaid agency for current applicability and instructions.",
-      "reviewed_on": "2026-11-27",
-      "agency_directory_url": "https://www.medicaid.gov/about-us/where-can-people-get-help-medicaid-chip",
+      "source_url": "https://www.medicaid.gov/renew-info/al",
+      "summary": "CMS's state-specific page says the new Medicaid work requirement does not apply to Alabama Medicaid. This is an applicability statement, not a hold-harmless election.",
+      "reviewed_on": "2026-12-26",
       "cms_state_page_url": "https://www.medicaid.gov/renew-info/al",
       "agency_url": "https://medicaid.alabama.gov/",
       "source_monitor_urls": [
         "https://medicaid.alabama.gov/",
+        "https://www.medicaid.gov/renew-info/al",
         "https://www.medicaid.gov/renew-info/al"
-      ]
+      ],
+      "cms_state_page_reviewed_on": "2026-12-26",
+      "cms_state_page_note": "CMS's state-specific page says the new Medicaid work requirement does not apply to Alabama Medicaid. This is an applicability statement, not a hold-harmless election."
     },
     {
       "name": "Alaska",
@@ -26,14 +28,16 @@
       "announcement_date": null,
       "source_url": null,
       "summary": "No public state hold-harmless election has been verified in this independent tracker. This does not mean the state declined or that the federal community-engagement requirement applies to every Medicaid member in this state. Check the CMS state-specific page and your state Medicaid agency for current applicability and instructions.",
-      "reviewed_on": "2026-11-27",
+      "reviewed_on": "2026-12-26",
       "agency_directory_url": "https://www.medicaid.gov/about-us/where-can-people-get-help-medicaid-chip",
       "cms_state_page_url": "https://www.medicaid.gov/renew-info/ak",
       "agency_url": "https://health.alaska.gov/dpa/Pages/default.aspx",
       "source_monitor_urls": [
         "https://health.alaska.gov/dpa/Pages/default.aspx",
         "https://www.medicaid.gov/renew-info/ak"
-      ]
+      ],
+      "cms_state_page_reviewed_on": "2026-12-26",
+      "cms_state_page_note": "CMS's state-specific page was checked on December 26, 2026 and describes the community-engagement changes for the named Medicaid group. It does not establish a state hold-harmless election or mean every Medicaid member is subject."
     },
     {
       "name": "Arizona",
@@ -42,14 +46,16 @@
       "announcement_date": null,
       "source_url": null,
       "summary": "No public state hold-harmless election has been verified in this independent tracker. This does not mean the state declined or that the federal community-engagement requirement applies to every Medicaid member in this state. Check the CMS state-specific page and your state Medicaid agency for current applicability and instructions.",
-      "reviewed_on": "2026-11-27",
+      "reviewed_on": "2026-12-26",
       "agency_directory_url": "https://www.medicaid.gov/about-us/where-can-people-get-help-medicaid-chip",
       "cms_state_page_url": "https://www.medicaid.gov/renew-info/az",
       "agency_url": "https://azahcccs.gov/",
       "source_monitor_urls": [
         "https://azahcccs.gov/",
         "https://www.medicaid.gov/renew-info/az"
-      ]
+      ],
+      "cms_state_page_reviewed_on": "2026-12-26",
+      "cms_state_page_note": "CMS's state-specific page was checked on December 26, 2026 and describes the community-engagement changes for the named Medicaid group. It does not establish a state hold-harmless election or mean every Medicaid member is subject."
     },
     {
       "name": "Arkansas",
@@ -58,14 +64,16 @@
       "announcement_date": null,
       "source_url": null,
       "summary": "No public state hold-harmless election has been verified in this independent tracker. This does not mean the state declined or that the federal community-engagement requirement applies to every Medicaid member in this state. Check the CMS state-specific page and your state Medicaid agency for current applicability and instructions.",
-      "reviewed_on": "2026-11-27",
+      "reviewed_on": "2026-12-26",
       "agency_directory_url": "https://www.medicaid.gov/about-us/where-can-people-get-help-medicaid-chip",
       "cms_state_page_url": "https://www.medicaid.gov/renew-info/ar",
       "agency_url": "https://humanservices.arkansas.gov/divisions-shared-services/county-operations/health-care-programs/",
       "source_monitor_urls": [
         "https://humanservices.arkansas.gov/divisions-shared-services/county-operations/health-care-programs/",
         "https://www.medicaid.gov/renew-info/ar"
-      ]
+      ],
+      "cms_state_page_reviewed_on": "2026-12-26",
+      "cms_state_page_note": "CMS's state-specific page was checked on December 26, 2026 and describes the community-engagement changes for the named Medicaid group. It does not establish a state hold-harmless election or mean every Medicaid member is subject."
     },
     {
       "name": "California",
@@ -74,14 +82,16 @@
       "announcement_date": "2026-11-18",
       "source_url": "https://www.dhcs.ca.gov/news/dhcs-stakeholder-update-november-18-2026/",
       "summary": "California announced its intent to use the hold-harmless option and planned to submit a mitigation plan to CMS. This is not represented here as final CMS approval.",
-      "reviewed_on": "2026-11-27",
+      "reviewed_on": "2026-12-26",
       "cms_state_page_url": "https://www.medicaid.gov/renew-info/ca",
       "agency_url": "https://www.dhcs.ca.gov/",
       "source_monitor_urls": [
         "https://www.dhcs.ca.gov/",
         "https://www.medicaid.gov/renew-info/ca",
         "https://www.dhcs.ca.gov/news/dhcs-stakeholder-update-november-18-2026/"
-      ]
+      ],
+      "cms_state_page_reviewed_on": "2026-12-26",
+      "cms_state_page_note": "CMS's state-specific page was checked on December 26, 2026 and describes the community-engagement changes for the named Medicaid group. It does not establish a state hold-harmless election or mean every Medicaid member is subject."
     },
     {
       "name": "Colorado",
@@ -90,14 +100,16 @@
       "announcement_date": null,
       "source_url": null,
       "summary": "No public state hold-harmless election has been verified in this independent tracker. This does not mean the state declined or that the federal community-engagement requirement applies to every Medicaid member in this state. Check the CMS state-specific page and your state Medicaid agency for current applicability and instructions.",
-      "reviewed_on": "2026-11-27",
+      "reviewed_on": "2026-12-26",
       "agency_directory_url": "https://www.medicaid.gov/about-us/where-can-people-get-help-medicaid-chip",
       "cms_state_page_url": "https://www.medicaid.gov/renew-info/co",
       "agency_url": "https://www.healthfirstcolorado.gov/",
       "source_monitor_urls": [
         "https://www.healthfirstcolorado.gov/",
         "https://www.medicaid.gov/renew-info/co"
-      ]
+      ],
+      "cms_state_page_reviewed_on": "2026-12-26",
+      "cms_state_page_note": "CMS's state-specific page was checked on December 26, 2026 and describes the community-engagement changes for the named Medicaid group. It does not establish a state hold-harmless election or mean every Medicaid member is subject."
     },
     {
       "name": "Connecticut",
@@ -106,14 +118,16 @@
       "announcement_date": "2026-11-16",
       "source_url": "https://portal.ct.gov/governor/news/press-releases/2026/11-2026/governor-lamont-and-commissioner-barton-reeves-announce-ct-will-participate-in-hold-harmless-period?language=en_US",
       "summary": "Connecticut announced participation for HUSKY D members through June 30, 2027.",
-      "reviewed_on": "2026-11-27",
+      "reviewed_on": "2026-12-26",
       "cms_state_page_url": "https://www.medicaid.gov/renew-info/ct",
       "agency_url": "https://health.ct.gov/",
       "source_monitor_urls": [
         "https://health.ct.gov/",
         "https://www.medicaid.gov/renew-info/ct",
         "https://portal.ct.gov/governor/news/press-releases/2026/11-2026/governor-lamont-and-commissioner-barton-reeves-announce-ct-will-participate-in-hold-harmless-period?language=en_US"
-      ]
+      ],
+      "cms_state_page_reviewed_on": "2026-12-26",
+      "cms_state_page_note": "CMS's state-specific page was checked on December 26, 2026 and describes the community-engagement changes for the named Medicaid group. It does not establish a state hold-harmless election or mean every Medicaid member is subject."
     },
     {
       "name": "Delaware",
@@ -122,14 +136,16 @@
       "announcement_date": null,
       "source_url": null,
       "summary": "No public state hold-harmless election has been verified in this independent tracker. This does not mean the state declined or that the federal community-engagement requirement applies to every Medicaid member in this state. Check the CMS state-specific page and your state Medicaid agency for current applicability and instructions.",
-      "reviewed_on": "2026-11-27",
+      "reviewed_on": "2026-12-26",
       "agency_directory_url": "https://www.medicaid.gov/about-us/where-can-people-get-help-medicaid-chip",
       "cms_state_page_url": "https://www.medicaid.gov/renew-info/de",
       "agency_url": "https://dhss.delaware.gov/dmma/",
       "source_monitor_urls": [
         "https://dhss.delaware.gov/dmma/",
         "https://www.medicaid.gov/renew-info/de"
-      ]
+      ],
+      "cms_state_page_reviewed_on": "2026-12-26",
+      "cms_state_page_note": "CMS's state-specific page was checked on December 26, 2026 and describes the community-engagement changes for the named Medicaid group. It does not establish a state hold-harmless election or mean every Medicaid member is subject."
     },
     {
       "name": "District of Columbia",
@@ -138,30 +154,34 @@
       "announcement_date": null,
       "source_url": null,
       "summary": "No public state hold-harmless election has been verified in this independent tracker. This does not mean the state declined or that the federal community-engagement requirement applies to every Medicaid member in this state. Check the CMS state-specific page and your state Medicaid agency for current applicability and instructions.",
-      "reviewed_on": "2026-11-27",
+      "reviewed_on": "2026-12-26",
       "agency_directory_url": "https://www.medicaid.gov/about-us/where-can-people-get-help-medicaid-chip",
       "cms_state_page_url": "https://www.medicaid.gov/renew-info/dc",
       "agency_url": "https://districtdirect.dc.gov/ua/",
       "source_monitor_urls": [
         "https://districtdirect.dc.gov/ua/",
         "https://www.medicaid.gov/renew-info/dc"
-      ]
+      ],
+      "cms_state_page_reviewed_on": "2026-12-26",
+      "cms_state_page_note": "CMS's state-specific page was checked on December 26, 2026 and describes the community-engagement changes for the named Medicaid group. It does not establish a state hold-harmless election or mean every Medicaid member is subject."
     },
     {
       "name": "Florida",
       "code": "FL",
-      "status": "unverified",
+      "status": "not_applicable",
       "announcement_date": null,
-      "source_url": null,
-      "summary": "No public state hold-harmless election has been verified in this independent tracker. This does not mean the state declined or that the federal community-engagement requirement applies to every Medicaid member in this state. Check the CMS state-specific page and your state Medicaid agency for current applicability and instructions.",
-      "reviewed_on": "2026-11-27",
-      "agency_directory_url": "https://www.medicaid.gov/about-us/where-can-people-get-help-medicaid-chip",
+      "source_url": "https://www.medicaid.gov/renew-info/fl",
+      "summary": "CMS's state-specific page says the new Medicaid work requirement does not apply to Florida Medicaid. This is an applicability statement, not a hold-harmless election.",
+      "reviewed_on": "2026-12-26",
       "cms_state_page_url": "https://www.medicaid.gov/renew-info/fl",
       "agency_url": "https://ahca.myflorida.com/",
       "source_monitor_urls": [
         "https://ahca.myflorida.com/",
+        "https://www.medicaid.gov/renew-info/fl",
         "https://www.medicaid.gov/renew-info/fl"
-      ]
+      ],
+      "cms_state_page_reviewed_on": "2026-12-26",
+      "cms_state_page_note": "CMS's state-specific page says the new Medicaid work requirement does not apply to Florida Medicaid. This is an applicability statement, not a hold-harmless election."
     },
     {
       "name": "Georgia",
@@ -170,14 +190,16 @@
       "announcement_date": null,
       "source_url": null,
       "summary": "No public state hold-harmless election has been verified in this independent tracker. This does not mean the state declined or that the federal community-engagement requirement applies to every Medicaid member in this state. Check the CMS state-specific page and your state Medicaid agency for current applicability and instructions.",
-      "reviewed_on": "2026-11-27",
+      "reviewed_on": "2026-12-26",
       "agency_directory_url": "https://www.medicaid.gov/about-us/where-can-people-get-help-medicaid-chip",
       "cms_state_page_url": "https://www.medicaid.gov/renew-info/ga",
       "agency_url": "https://dch.georgia.gov/",
       "source_monitor_urls": [
         "https://dch.georgia.gov/",
         "https://www.medicaid.gov/renew-info/ga"
-      ]
+      ],
+      "cms_state_page_reviewed_on": "2026-12-26",
+      "cms_state_page_note": "CMS's state-specific page was checked on December 26, 2026 and describes the community-engagement changes for the named Medicaid group. It does not establish a state hold-harmless election or mean every Medicaid member is subject."
     },
     {
       "name": "Hawaii",
@@ -186,14 +208,16 @@
       "announcement_date": null,
       "source_url": null,
       "summary": "No public state hold-harmless election has been verified in this independent tracker. This does not mean the state declined or that the federal community-engagement requirement applies to every Medicaid member in this state. Check the CMS state-specific page and your state Medicaid agency for current applicability and instructions.",
-      "reviewed_on": "2026-11-27",
+      "reviewed_on": "2026-12-26",
       "agency_directory_url": "https://www.medicaid.gov/about-us/where-can-people-get-help-medicaid-chip",
       "cms_state_page_url": "https://www.medicaid.gov/renew-info/hi",
       "agency_url": "https://medquest.hawaii.gov/",
       "source_monitor_urls": [
         "https://medquest.hawaii.gov/",
         "https://www.medicaid.gov/renew-info/hi"
-      ]
+      ],
+      "cms_state_page_reviewed_on": "2026-12-26",
+      "cms_state_page_note": "CMS's state-specific page was checked on December 26, 2026 and describes the community-engagement changes for the named Medicaid group. It does not establish a state hold-harmless election or mean every Medicaid member is subject."
     },
     {
       "name": "Idaho",
@@ -202,14 +226,16 @@
       "announcement_date": null,
       "source_url": null,
       "summary": "No public state hold-harmless election has been verified in this independent tracker. This does not mean the state declined or that the federal community-engagement requirement applies to every Medicaid member in this state. Check the CMS state-specific page and your state Medicaid agency for current applicability and instructions.",
-      "reviewed_on": "2026-11-27",
+      "reviewed_on": "2026-12-26",
       "agency_directory_url": "https://www.medicaid.gov/about-us/where-can-people-get-help-medicaid-chip",
       "cms_state_page_url": "https://www.medicaid.gov/renew-info/id",
       "agency_url": "https://healthandwelfare.idaho.gov/",
       "source_monitor_urls": [
         "https://healthandwelfare.idaho.gov/",
         "https://www.medicaid.gov/renew-info/id"
-      ]
+      ],
+      "cms_state_page_reviewed_on": "2026-12-26",
+      "cms_state_page_note": "CMS's state-specific page was checked on December 26, 2026 and describes the community-engagement changes for the named Medicaid group. It does not establish a state hold-harmless election or mean every Medicaid member is subject."
     },
     {
       "name": "Illinois",
@@ -218,14 +244,16 @@
       "announcement_date": null,
       "source_url": null,
       "summary": "No public state hold-harmless election has been verified in this independent tracker. This does not mean the state declined or that the federal community-engagement requirement applies to every Medicaid member in this state. Check the CMS state-specific page and your state Medicaid agency for current applicability and instructions.",
-      "reviewed_on": "2026-11-27",
+      "reviewed_on": "2026-12-26",
       "agency_directory_url": "https://www.medicaid.gov/about-us/where-can-people-get-help-medicaid-chip",
       "cms_state_page_url": "https://www.medicaid.gov/renew-info/il",
       "agency_url": "https://hfs.illinois.gov/",
       "source_monitor_urls": [
         "https://hfs.illinois.gov/",
         "https://www.medicaid.gov/renew-info/il"
-      ]
+      ],
+      "cms_state_page_reviewed_on": "2026-12-26",
+      "cms_state_page_note": "CMS's state-specific page was checked on December 26, 2026 and describes the community-engagement changes for the named Medicaid group. It does not establish a state hold-harmless election or mean every Medicaid member is subject."
     },
     {
       "name": "Indiana",
@@ -234,14 +262,16 @@
       "announcement_date": null,
       "source_url": null,
       "summary": "No public state hold-harmless election has been verified in this independent tracker. This does not mean the state declined or that the federal community-engagement requirement applies to every Medicaid member in this state. Check the CMS state-specific page and your state Medicaid agency for current applicability and instructions.",
-      "reviewed_on": "2026-11-27",
+      "reviewed_on": "2026-12-26",
       "agency_directory_url": "https://www.medicaid.gov/about-us/where-can-people-get-help-medicaid-chip",
       "cms_state_page_url": "https://www.medicaid.gov/renew-info/in",
       "agency_url": "https://www.in.gov/fssa/dfr/",
       "source_monitor_urls": [
         "https://www.in.gov/fssa/dfr/",
         "https://www.medicaid.gov/renew-info/in"
-      ]
+      ],
+      "cms_state_page_reviewed_on": "2026-12-26",
+      "cms_state_page_note": "CMS's state-specific page was checked on December 26, 2026 and describes the community-engagement changes for the named Medicaid group. It does not establish a state hold-harmless election or mean every Medicaid member is subject."
     },
     {
       "name": "Iowa",
@@ -250,7 +280,7 @@
       "announcement_date": null,
       "source_url": null,
       "summary": "No public state hold-harmless election has been verified in this independent tracker. This does not mean the state declined or that the federal community-engagement requirement applies to every Medicaid member in this state. Check the CMS state-specific page and your state Medicaid agency for current applicability and instructions.",
-      "reviewed_on": "2026-11-27",
+      "reviewed_on": "2026-12-26",
       "agency_directory_url": "https://www.medicaid.gov/about-us/where-can-people-get-help-medicaid-chip",
       "cms_state_page_url": "https://www.medicaid.gov/renew-info/ia",
       "agency_url": "https://hhs.iowa.gov/",
@@ -262,23 +292,27 @@
         "https://hhs.iowa.gov/",
         "https://www.medicaid.gov/renew-info/ia",
         "https://hhs.iowa.gov/medicaid/plans-programs/iowa-health-wellness-plan/ihawp-community-engagement-requirements"
-      ]
+      ],
+      "cms_state_page_reviewed_on": "2026-12-26",
+      "cms_state_page_note": "CMS's state-specific page was checked on December 26, 2026 and describes the community-engagement changes for the named Medicaid group. It does not establish a state hold-harmless election or mean every Medicaid member is subject."
     },
     {
       "name": "Kansas",
       "code": "KS",
-      "status": "unverified",
+      "status": "not_applicable",
       "announcement_date": null,
-      "source_url": null,
-      "summary": "No public state hold-harmless election has been verified in this independent tracker. This does not mean the state declined or that the federal community-engagement requirement applies to every Medicaid member in this state. Check the CMS state-specific page and your state Medicaid agency for current applicability and instructions.",
-      "reviewed_on": "2026-11-27",
-      "agency_directory_url": "https://www.medicaid.gov/about-us/where-can-people-get-help-medicaid-chip",
+      "source_url": "https://www.medicaid.gov/renew-info/ks",
+      "summary": "CMS's state-specific page says the new Medicaid work requirement does not apply to KanCare. This is an applicability statement, not a hold-harmless election.",
+      "reviewed_on": "2026-12-26",
       "cms_state_page_url": "https://www.medicaid.gov/renew-info/ks",
       "agency_url": "https://www.kancare.ks.gov/",
       "source_monitor_urls": [
         "https://www.kancare.ks.gov/",
+        "https://www.medicaid.gov/renew-info/ks",
         "https://www.medicaid.gov/renew-info/ks"
-      ]
+      ],
+      "cms_state_page_reviewed_on": "2026-12-26",
+      "cms_state_page_note": "CMS's state-specific page says the new Medicaid work requirement does not apply to KanCare. This is an applicability statement, not a hold-harmless election."
     },
     {
       "name": "Kentucky",
@@ -287,14 +321,16 @@
       "announcement_date": null,
       "source_url": null,
       "summary": "No public state hold-harmless election has been verified in this independent tracker. This does not mean the state declined or that the federal community-engagement requirement applies to every Medicaid member in this state. Check the CMS state-specific page and your state Medicaid agency for current applicability and instructions.",
-      "reviewed_on": "2026-11-27",
+      "reviewed_on": "2026-12-26",
       "agency_directory_url": "https://www.medicaid.gov/about-us/where-can-people-get-help-medicaid-chip",
       "cms_state_page_url": "https://www.medicaid.gov/renew-info/ky",
       "agency_url": "https://www.chfs.ky.gov/Pages/index.aspx",
       "source_monitor_urls": [
         "https://www.chfs.ky.gov/Pages/index.aspx",
         "https://www.medicaid.gov/renew-info/ky"
-      ]
+      ],
+      "cms_state_page_reviewed_on": "2026-12-26",
+      "cms_state_page_note": "CMS's state-specific page was checked on December 26, 2026 and describes the community-engagement changes for the named Medicaid group. It does not establish a state hold-harmless election or mean every Medicaid member is subject."
     },
     {
       "name": "Louisiana",
@@ -303,14 +339,16 @@
       "announcement_date": null,
       "source_url": null,
       "summary": "No public state hold-harmless election has been verified in this independent tracker. This does not mean the state declined or that the federal community-engagement requirement applies to every Medicaid member in this state. Check the CMS state-specific page and your state Medicaid agency for current applicability and instructions.",
-      "reviewed_on": "2026-11-27",
+      "reviewed_on": "2026-12-26",
       "agency_directory_url": "https://www.medicaid.gov/about-us/where-can-people-get-help-medicaid-chip",
       "cms_state_page_url": "https://www.medicaid.gov/renew-info/la",
       "agency_url": "https://www.myplan.healthy.la.gov/en",
       "source_monitor_urls": [
         "https://www.myplan.healthy.la.gov/en",
         "https://www.medicaid.gov/renew-info/la"
-      ]
+      ],
+      "cms_state_page_reviewed_on": "2026-12-26",
+      "cms_state_page_note": "CMS's state-specific page was checked on December 26, 2026 and describes the community-engagement changes for the named Medicaid group. It does not establish a state hold-harmless election or mean every Medicaid member is subject."
     },
     {
       "name": "Maine",
@@ -319,14 +357,16 @@
       "announcement_date": null,
       "source_url": null,
       "summary": "No public state hold-harmless election has been verified in this independent tracker. This does not mean the state declined or that the federal community-engagement requirement applies to every Medicaid member in this state. Check the CMS state-specific page and your state Medicaid agency for current applicability and instructions.",
-      "reviewed_on": "2026-11-27",
+      "reviewed_on": "2026-12-26",
       "agency_directory_url": "https://www.medicaid.gov/about-us/where-can-people-get-help-medicaid-chip",
       "cms_state_page_url": "https://www.medicaid.gov/renew-info/me",
       "agency_url": "https://www.maine.gov/dhhs/",
       "source_monitor_urls": [
         "https://www.maine.gov/dhhs/",
         "https://www.medicaid.gov/renew-info/me"
-      ]
+      ],
+      "cms_state_page_reviewed_on": "2026-12-26",
+      "cms_state_page_note": "CMS's state-specific page was checked on December 26, 2026 and describes the community-engagement changes for the named Medicaid group. It does not establish a state hold-harmless election or mean every Medicaid member is subject."
     },
     {
       "name": "Maryland",
@@ -335,14 +375,16 @@
       "announcement_date": "2026-11-20",
       "source_url": "https://health.maryland.gov/newsroom/Pages/Maryland%20to%20delay%20enforcement%20of%20new%20Medicaid%20work%20requirements%20through%20June%2030%2C%202027%2C%20helping%20Marylanders%20maintain%20coverage.aspx",
       "summary": "Maryland announced it will pursue delayed enforcement through June 30, 2027. Members will still be asked to verify whether they meet the requirement or qualify for an exclusion.",
-      "reviewed_on": "2026-11-27",
+      "reviewed_on": "2026-12-26",
       "cms_state_page_url": "https://www.medicaid.gov/renew-info/md",
       "agency_url": "https://health.maryland.gov/mmcp/",
       "source_monitor_urls": [
         "https://health.maryland.gov/mmcp/",
         "https://www.medicaid.gov/renew-info/md",
         "https://health.maryland.gov/newsroom/Pages/Maryland%20to%20delay%20enforcement%20of%20new%20Medicaid%20work%20requirements%20through%20June%2030%2C%202027%2C%20helping%20Marylanders%20maintain%20coverage.aspx"
-      ]
+      ],
+      "cms_state_page_reviewed_on": "2026-12-26",
+      "cms_state_page_note": "CMS's state-specific page was checked on December 26, 2026 and describes the community-engagement changes for the named Medicaid group. It does not establish a state hold-harmless election or mean every Medicaid member is subject."
     },
     {
       "name": "Massachusetts",
@@ -351,14 +393,16 @@
       "announcement_date": "2026-11-24",
       "source_url": "https://www.mass.gov/news/masshealth-announces-six-month-grace-period-for-compliance-with-federal-work-and-education-requirements",
       "summary": "MassHealth announced participation through June 30, 2027.",
-      "reviewed_on": "2026-11-27",
+      "reviewed_on": "2026-12-26",
       "cms_state_page_url": "https://www.medicaid.gov/renew-info/ma",
       "agency_url": "https://www.mass.gov/topics/masshealth",
       "source_monitor_urls": [
         "https://www.mass.gov/topics/masshealth",
         "https://www.medicaid.gov/renew-info/ma",
         "https://www.mass.gov/news/masshealth-announces-six-month-grace-period-for-compliance-with-federal-work-and-education-requirements"
-      ]
+      ],
+      "cms_state_page_reviewed_on": "2026-12-26",
+      "cms_state_page_note": "CMS's state-specific page was checked on December 26, 2026 and describes the community-engagement changes for the named Medicaid group. It does not establish a state hold-harmless election or mean every Medicaid member is subject."
     },
     {
       "name": "Michigan",
@@ -367,14 +411,16 @@
       "announcement_date": null,
       "source_url": null,
       "summary": "No public state hold-harmless election has been verified in this independent tracker. This does not mean the state declined or that the federal community-engagement requirement applies to every Medicaid member in this state. Check the CMS state-specific page and your state Medicaid agency for current applicability and instructions.",
-      "reviewed_on": "2026-11-27",
+      "reviewed_on": "2026-12-26",
       "agency_directory_url": "https://www.medicaid.gov/about-us/where-can-people-get-help-medicaid-chip",
       "cms_state_page_url": "https://www.medicaid.gov/renew-info/mi",
       "agency_url": "https://www.michigan.gov/mdhhs/",
       "source_monitor_urls": [
         "https://www.michigan.gov/mdhhs/",
         "https://www.medicaid.gov/renew-info/mi"
-      ]
+      ],
+      "cms_state_page_reviewed_on": "2026-12-26",
+      "cms_state_page_note": "CMS's state-specific page was checked on December 26, 2026 and describes the community-engagement changes for the named Medicaid group. It does not establish a state hold-harmless election or mean every Medicaid member is subject."
     },
     {
       "name": "Minnesota",
@@ -383,30 +429,32 @@
       "announcement_date": null,
       "source_url": null,
       "summary": "No public state hold-harmless election has been verified in this independent tracker. This does not mean the state declined or that the federal community-engagement requirement applies to every Medicaid member in this state. Check the CMS state-specific page and your state Medicaid agency for current applicability and instructions.",
-      "reviewed_on": "2026-11-27",
+      "reviewed_on": "2026-12-26",
       "agency_directory_url": "https://www.medicaid.gov/about-us/where-can-people-get-help-medicaid-chip",
       "cms_state_page_url": "https://www.medicaid.gov/renew-info/mn",
       "agency_url": "https://mn.gov/dhs/",
       "source_monitor_urls": [
         "https://mn.gov/dhs/",
         "https://www.medicaid.gov/renew-info/mn"
-      ]
+      ],
+      "cms_state_page_reviewed_on": "2026-12-26",
+      "cms_state_page_note": "CMS's state-specific page was checked on December 26, 2026 and describes the community-engagement changes for the named Medicaid group. It does not establish a state hold-harmless election or mean every Medicaid member is subject."
     },
     {
       "name": "Mississippi",
       "code": "MS",
       "status": "not_applicable",
       "announcement_date": null,
-      "source_url": null,
-      "summary": "CMS says the new federal Medicaid community-engagement work requirement does not apply to Mississippi Health Benefits. Mississippi members do not need to track 80 hours a month for this rule. Stay enrolled, keep using benefits as usual, and report changes in income, household, or contact information to Mississippi Medicaid.",
-      "reviewed_on": "2026-12-03",
-      "agency_directory_url": "https://www.medicaid.gov/about-us/where-can-people-get-help-medicaid-chip",
+      "source_url": "https://www.medicaid.gov/renew-info/ms",
+      "summary": "CMS's state-specific page says the new Medicaid work requirement does not apply to Mississippi Health Benefits. This is an applicability statement, not a hold-harmless election.",
+      "reviewed_on": "2026-12-26",
       "cms_state_page_url": "https://www.medicaid.gov/renew-info/ms",
-      "cms_state_page_note": "CMS states: “The new Medicaid work requirement doesn't apply in your state.”",
-      "cms_state_page_reviewed_on": "2026-12-03",
+      "cms_state_page_note": "CMS's state-specific page says the new Medicaid work requirement does not apply to Mississippi Health Benefits. This is an applicability statement, not a hold-harmless election.",
+      "cms_state_page_reviewed_on": "2026-12-26",
       "agency_url": "https://www.medicaid.ms.gov/",
       "source_monitor_urls": [
         "https://www.medicaid.ms.gov/",
+        "https://www.medicaid.gov/renew-info/ms",
         "https://www.medicaid.gov/renew-info/ms"
       ]
     },
@@ -417,14 +465,16 @@
       "announcement_date": null,
       "source_url": null,
       "summary": "No public state hold-harmless election has been verified in this independent tracker. This does not mean the state declined or that the federal community-engagement requirement applies to every Medicaid member in this state. Check the CMS state-specific page and your state Medicaid agency for current applicability and instructions.",
-      "reviewed_on": "2026-11-27",
+      "reviewed_on": "2026-12-26",
       "agency_directory_url": "https://www.medicaid.gov/about-us/where-can-people-get-help-medicaid-chip",
       "cms_state_page_url": "https://www.medicaid.gov/renew-info/mo",
       "agency_url": "https://dss.mo.gov/",
       "source_monitor_urls": [
         "https://dss.mo.gov/",
         "https://www.medicaid.gov/renew-info/mo"
-      ]
+      ],
+      "cms_state_page_reviewed_on": "2026-12-26",
+      "cms_state_page_note": "CMS's state-specific page was checked on December 26, 2026 and describes the community-engagement changes for the named Medicaid group. It does not establish a state hold-harmless election or mean every Medicaid member is subject."
     },
     {
       "name": "Montana",
@@ -433,7 +483,7 @@
       "announcement_date": null,
       "source_url": null,
       "summary": "No public state hold-harmless election has been verified in this independent tracker. This does not mean the state declined or that the federal community-engagement requirement applies to every Medicaid member in this state. Check the CMS state-specific page and your state Medicaid agency for current applicability and instructions.",
-      "reviewed_on": "2026-11-27",
+      "reviewed_on": "2026-12-26",
       "agency_directory_url": "https://www.medicaid.gov/about-us/where-can-people-get-help-medicaid-chip",
       "cms_state_page_url": "https://www.medicaid.gov/renew-info/mt",
       "agency_url": "https://dphhs.mt.gov/",
@@ -445,7 +495,9 @@
         "https://dphhs.mt.gov/",
         "https://www.medicaid.gov/renew-info/mt",
         "https://dphhs.mt.gov/News/2026/June/MT-Medicaid-Community-Engagement-July-1"
-      ]
+      ],
+      "cms_state_page_reviewed_on": "2026-12-26",
+      "cms_state_page_note": "CMS's state-specific page was checked on December 26, 2026 and describes the community-engagement changes for the named Medicaid group. It does not establish a state hold-harmless election or mean every Medicaid member is subject."
     },
     {
       "name": "Nebraska",
@@ -454,7 +506,7 @@
       "announcement_date": null,
       "source_url": null,
       "summary": "No public state hold-harmless election has been verified in this independent tracker. This does not mean the state declined or that the federal community-engagement requirement applies to every Medicaid member in this state. Check the CMS state-specific page and your state Medicaid agency for current applicability and instructions.",
-      "reviewed_on": "2026-11-27",
+      "reviewed_on": "2026-12-26",
       "agency_directory_url": "https://www.medicaid.gov/about-us/where-can-people-get-help-medicaid-chip",
       "cms_state_page_url": "https://www.medicaid.gov/renew-info/ne",
       "agency_url": "https://dhhs.ne.gov/Pages/default.aspx",
@@ -466,7 +518,9 @@
         "https://dhhs.ne.gov/Pages/default.aspx",
         "https://www.medicaid.gov/renew-info/ne",
         "https://www.medicaid.gov/medicaid/spa/downloads/NE-26-0002.pdf"
-      ]
+      ],
+      "cms_state_page_reviewed_on": "2026-12-26",
+      "cms_state_page_note": "CMS's state-specific page was checked on December 26, 2026 and describes the community-engagement changes for the named Medicaid group. It does not establish a state hold-harmless election or mean every Medicaid member is subject."
     },
     {
       "name": "Nevada",
@@ -475,14 +529,16 @@
       "announcement_date": null,
       "source_url": null,
       "summary": "No public state hold-harmless election has been verified in this independent tracker. This does not mean the state declined or that the federal community-engagement requirement applies to every Medicaid member in this state. Check the CMS state-specific page and your state Medicaid agency for current applicability and instructions.",
-      "reviewed_on": "2026-11-27",
+      "reviewed_on": "2026-12-26",
       "agency_directory_url": "https://www.medicaid.gov/about-us/where-can-people-get-help-medicaid-chip",
       "cms_state_page_url": "https://www.medicaid.gov/renew-info/nv",
       "agency_url": "https://www.dhs.nv.gov/",
       "source_monitor_urls": [
         "https://www.dhs.nv.gov/",
         "https://www.medicaid.gov/renew-info/nv"
-      ]
+      ],
+      "cms_state_page_reviewed_on": "2026-12-26",
+      "cms_state_page_note": "CMS's state-specific page was checked on December 26, 2026 and describes the community-engagement changes for the named Medicaid group. It does not establish a state hold-harmless election or mean every Medicaid member is subject."
     },
     {
       "name": "New Hampshire",
@@ -491,14 +547,16 @@
       "announcement_date": null,
       "source_url": null,
       "summary": "No public state hold-harmless election has been verified in this independent tracker. This does not mean the state declined or that the federal community-engagement requirement applies to every Medicaid member in this state. Check the CMS state-specific page and your state Medicaid agency for current applicability and instructions.",
-      "reviewed_on": "2026-11-27",
+      "reviewed_on": "2026-12-26",
       "agency_directory_url": "https://www.medicaid.gov/about-us/where-can-people-get-help-medicaid-chip",
       "cms_state_page_url": "https://www.medicaid.gov/renew-info/nh",
       "agency_url": "https://www.dhhs.nh.gov/",
       "source_monitor_urls": [
         "https://www.dhhs.nh.gov/",
         "https://www.medicaid.gov/renew-info/nh"
-      ]
+      ],
+      "cms_state_page_reviewed_on": "2026-12-26",
+      "cms_state_page_note": "CMS's state-specific page was checked on December 26, 2026 and describes the community-engagement changes for the named Medicaid group. It does not establish a state hold-harmless election or mean every Medicaid member is subject."
     },
     {
       "name": "New Jersey",
@@ -507,14 +565,16 @@
       "announcement_date": null,
       "source_url": null,
       "summary": "No public state hold-harmless election has been verified in this independent tracker. This does not mean the state declined or that the federal community-engagement requirement applies to every Medicaid member in this state. Check the CMS state-specific page and your state Medicaid agency for current applicability and instructions.",
-      "reviewed_on": "2026-11-27",
+      "reviewed_on": "2026-12-26",
       "agency_directory_url": "https://www.medicaid.gov/about-us/where-can-people-get-help-medicaid-chip",
       "cms_state_page_url": "https://www.medicaid.gov/renew-info/nj",
       "agency_url": "https://www.nj.gov/humanservices/",
       "source_monitor_urls": [
         "https://www.nj.gov/humanservices/",
         "https://www.medicaid.gov/renew-info/nj"
-      ]
+      ],
+      "cms_state_page_reviewed_on": "2026-12-26",
+      "cms_state_page_note": "CMS's state-specific page was checked on December 26, 2026 and describes the community-engagement changes for the named Medicaid group. It does not establish a state hold-harmless election or mean every Medicaid member is subject."
     },
     {
       "name": "New Mexico",
@@ -523,14 +583,16 @@
       "announcement_date": null,
       "source_url": null,
       "summary": "No public state hold-harmless election has been verified in this independent tracker. This does not mean the state declined or that the federal community-engagement requirement applies to every Medicaid member in this state. Check the CMS state-specific page and your state Medicaid agency for current applicability and instructions.",
-      "reviewed_on": "2026-11-27",
+      "reviewed_on": "2026-12-26",
       "agency_directory_url": "https://www.medicaid.gov/about-us/where-can-people-get-help-medicaid-chip",
       "cms_state_page_url": "https://www.medicaid.gov/renew-info/nm",
       "agency_url": "https://www.hca.nm.gov/",
       "source_monitor_urls": [
         "https://www.hca.nm.gov/",
         "https://www.medicaid.gov/renew-info/nm"
-      ]
+      ],
+      "cms_state_page_reviewed_on": "2026-12-26",
+      "cms_state_page_note": "CMS's state-specific page was checked on December 26, 2026 and describes the community-engagement changes for the named Medicaid group. It does not establish a state hold-harmless election or mean every Medicaid member is subject."
     },
     {
       "name": "New York",
@@ -539,14 +601,16 @@
       "announcement_date": null,
       "source_url": null,
       "summary": "No public state hold-harmless election has been verified in this independent tracker. This does not mean the state declined or that the federal community-engagement requirement applies to every Medicaid member in this state. Check the CMS state-specific page and your state Medicaid agency for current applicability and instructions.",
-      "reviewed_on": "2026-11-27",
+      "reviewed_on": "2026-12-26",
       "agency_directory_url": "https://www.medicaid.gov/about-us/where-can-people-get-help-medicaid-chip",
       "cms_state_page_url": "https://www.medicaid.gov/renew-info/ny",
       "agency_url": "https://www.health.ny.gov/health_care/medicaid/",
       "source_monitor_urls": [
         "https://www.health.ny.gov/health_care/medicaid/",
         "https://www.medicaid.gov/renew-info/ny"
-      ]
+      ],
+      "cms_state_page_reviewed_on": "2026-12-26",
+      "cms_state_page_note": "CMS's state-specific page was checked on December 26, 2026 and describes the community-engagement changes for the named Medicaid group. It does not establish a state hold-harmless election or mean every Medicaid member is subject."
     },
     {
       "name": "North Carolina",
@@ -555,14 +619,16 @@
       "announcement_date": "2026-11-25",
       "source_url": "https://www.ncdhhs.gov/news/press-releases/2026/11/25/north-carolina-opts-federal-six-month-hold-harmless-grace-period-new-medicaid-expansion-work",
       "summary": "North Carolina announced it is opting into the six-month hold-harmless period through June 30, 2027.",
-      "reviewed_on": "2026-11-27",
+      "reviewed_on": "2026-12-26",
       "cms_state_page_url": "https://www.medicaid.gov/renew-info/nc",
       "agency_url": "https://medicaid.ncdhhs.gov/",
       "source_monitor_urls": [
         "https://medicaid.ncdhhs.gov/",
         "https://www.medicaid.gov/renew-info/nc",
         "https://www.ncdhhs.gov/news/press-releases/2026/11/25/north-carolina-opts-federal-six-month-hold-harmless-grace-period-new-medicaid-expansion-work"
-      ]
+      ],
+      "cms_state_page_reviewed_on": "2026-12-26",
+      "cms_state_page_note": "CMS's state-specific page was checked on December 26, 2026 and describes the community-engagement changes for the named Medicaid group. It does not establish a state hold-harmless election or mean every Medicaid member is subject."
     },
     {
       "name": "North Dakota",
@@ -571,14 +637,16 @@
       "announcement_date": null,
       "source_url": null,
       "summary": "No public state hold-harmless election has been verified in this independent tracker. This does not mean the state declined or that the federal community-engagement requirement applies to every Medicaid member in this state. Check the CMS state-specific page and your state Medicaid agency for current applicability and instructions.",
-      "reviewed_on": "2026-11-27",
+      "reviewed_on": "2026-12-26",
       "agency_directory_url": "https://www.medicaid.gov/about-us/where-can-people-get-help-medicaid-chip",
       "cms_state_page_url": "https://www.medicaid.gov/renew-info/nd",
       "agency_url": "https://www.hhs.nd.gov/",
       "source_monitor_urls": [
         "https://www.hhs.nd.gov/",
         "https://www.medicaid.gov/renew-info/nd"
-      ]
+      ],
+      "cms_state_page_reviewed_on": "2026-12-26",
+      "cms_state_page_note": "CMS's state-specific page was checked on December 26, 2026 and describes the community-engagement changes for the named Medicaid group. It does not establish a state hold-harmless election or mean every Medicaid member is subject."
     },
     {
       "name": "Ohio",
@@ -587,14 +655,16 @@
       "announcement_date": null,
       "source_url": null,
       "summary": "No public state hold-harmless election has been verified in this independent tracker. This does not mean the state declined or that the federal community-engagement requirement applies to every Medicaid member in this state. Check the CMS state-specific page and your state Medicaid agency for current applicability and instructions.",
-      "reviewed_on": "2026-11-27",
+      "reviewed_on": "2026-12-26",
       "agency_directory_url": "https://www.medicaid.gov/about-us/where-can-people-get-help-medicaid-chip",
       "cms_state_page_url": "https://www.medicaid.gov/renew-info/oh",
       "agency_url": "https://medicaid.ohio.gov/",
       "source_monitor_urls": [
         "https://medicaid.ohio.gov/",
         "https://www.medicaid.gov/renew-info/oh"
-      ]
+      ],
+      "cms_state_page_reviewed_on": "2026-12-26",
+      "cms_state_page_note": "CMS's state-specific page was checked on December 26, 2026 and describes the community-engagement changes for the named Medicaid group. It does not establish a state hold-harmless election or mean every Medicaid member is subject."
     },
     {
       "name": "Oklahoma",
@@ -603,14 +673,16 @@
       "announcement_date": null,
       "source_url": null,
       "summary": "No public state hold-harmless election has been verified in this independent tracker. This does not mean the state declined or that the federal community-engagement requirement applies to every Medicaid member in this state. Check the CMS state-specific page and your state Medicaid agency for current applicability and instructions.",
-      "reviewed_on": "2026-11-27",
+      "reviewed_on": "2026-12-26",
       "agency_directory_url": "https://www.medicaid.gov/about-us/where-can-people-get-help-medicaid-chip",
       "cms_state_page_url": "https://www.medicaid.gov/renew-info/ok",
       "agency_url": "https://oklahoma.gov/ohca.html",
       "source_monitor_urls": [
         "https://oklahoma.gov/ohca.html",
         "https://www.medicaid.gov/renew-info/ok"
-      ]
+      ],
+      "cms_state_page_reviewed_on": "2026-12-26",
+      "cms_state_page_note": "CMS's state-specific page was checked on December 26, 2026 and describes the community-engagement changes for the named Medicaid group. It does not establish a state hold-harmless election or mean every Medicaid member is subject."
     },
     {
       "name": "Oregon",
@@ -619,14 +691,16 @@
       "announcement_date": "2026-11-23",
       "source_url": "https://www.oregon.gov/oha/ERD/Pages/OHA-to-delay-enforcement-of-new-federal-Medicaid-work-rules-to-keep-people-in-Oregon-insured-11.23.2026.aspx",
       "summary": "Oregon announced it will opt into the hold-harmless period through June 30, 2027.",
-      "reviewed_on": "2026-11-27",
+      "reviewed_on": "2026-12-26",
       "cms_state_page_url": "https://www.medicaid.gov/renew-info/or",
       "agency_url": "https://one.oregon.gov/",
       "source_monitor_urls": [
         "https://one.oregon.gov/",
         "https://www.medicaid.gov/renew-info/or",
         "https://www.oregon.gov/oha/ERD/Pages/OHA-to-delay-enforcement-of-new-federal-Medicaid-work-rules-to-keep-people-in-Oregon-insured-11.23.2026.aspx"
-      ]
+      ],
+      "cms_state_page_reviewed_on": "2026-12-26",
+      "cms_state_page_note": "CMS's state-specific page was checked on December 26, 2026 and describes the community-engagement changes for the named Medicaid group. It does not establish a state hold-harmless election or mean every Medicaid member is subject."
     },
     {
       "name": "Pennsylvania",
@@ -635,14 +709,16 @@
       "announcement_date": null,
       "source_url": null,
       "summary": "No public state hold-harmless election has been verified in this independent tracker. This does not mean the state declined or that the federal community-engagement requirement applies to every Medicaid member in this state. Check the CMS state-specific page and your state Medicaid agency for current applicability and instructions.",
-      "reviewed_on": "2026-11-27",
+      "reviewed_on": "2026-12-26",
       "agency_directory_url": "https://www.medicaid.gov/about-us/where-can-people-get-help-medicaid-chip",
       "cms_state_page_url": "https://www.medicaid.gov/renew-info/pa",
       "agency_url": "https://www.pa.gov/agencies/dhs",
       "source_monitor_urls": [
         "https://www.pa.gov/agencies/dhs",
         "https://www.medicaid.gov/renew-info/pa"
-      ]
+      ],
+      "cms_state_page_reviewed_on": "2026-12-26",
+      "cms_state_page_note": "CMS's state-specific page was checked on December 26, 2026 and describes the community-engagement changes for the named Medicaid group. It does not establish a state hold-harmless election or mean every Medicaid member is subject."
     },
     {
       "name": "Rhode Island",
@@ -651,30 +727,32 @@
       "announcement_date": null,
       "source_url": null,
       "summary": "No public state hold-harmless election has been verified in this independent tracker. This does not mean the state declined or that the federal community-engagement requirement applies to every Medicaid member in this state. Check the CMS state-specific page and your state Medicaid agency for current applicability and instructions.",
-      "reviewed_on": "2026-11-27",
+      "reviewed_on": "2026-12-26",
       "agency_directory_url": "https://www.medicaid.gov/about-us/where-can-people-get-help-medicaid-chip",
       "cms_state_page_url": "https://www.medicaid.gov/renew-info/ri",
       "agency_url": "https://eohhs.ri.gov/",
       "source_monitor_urls": [
         "https://eohhs.ri.gov/",
         "https://www.medicaid.gov/renew-info/ri"
-      ]
+      ],
+      "cms_state_page_reviewed_on": "2026-12-26",
+      "cms_state_page_note": "CMS's state-specific page was checked on December 26, 2026 and describes the community-engagement changes for the named Medicaid group. It does not establish a state hold-harmless election or mean every Medicaid member is subject."
     },
     {
       "name": "South Carolina",
       "code": "SC",
       "status": "not_applicable",
       "announcement_date": null,
-      "source_url": null,
-      "summary": "CMS's state-specific page currently says the new Medicaid work requirement does not apply to South Carolina Healthy Connections. This is a CMS state-page applicability statement, not a hold-harmless election. Check CMS and South Carolina DHHS for updates.",
-      "reviewed_on": "2026-11-27",
-      "agency_directory_url": "https://www.medicaid.gov/about-us/where-can-people-get-help-medicaid-chip",
+      "source_url": "https://www.medicaid.gov/renew-info/sc",
+      "summary": "CMS's state-specific page says the new Medicaid work requirement does not apply to South Carolina Healthy Connections. This is an applicability statement, not a hold-harmless election.",
+      "reviewed_on": "2026-12-26",
       "cms_state_page_url": "https://www.medicaid.gov/renew-info/sc",
-      "cms_state_page_note": "CMS currently states that the new Medicaid work requirement does not apply to South Carolina Healthy Connections.",
-      "cms_state_page_reviewed_on": "2026-11-27",
+      "cms_state_page_note": "CMS's state-specific page says the new Medicaid work requirement does not apply to South Carolina Healthy Connections. This is an applicability statement, not a hold-harmless election.",
+      "cms_state_page_reviewed_on": "2026-12-26",
       "agency_url": "https://www.scdhhs.gov/",
       "source_monitor_urls": [
         "https://www.scdhhs.gov/",
+        "https://www.medicaid.gov/renew-info/sc",
         "https://www.medicaid.gov/renew-info/sc"
       ]
     },
@@ -685,14 +763,16 @@
       "announcement_date": null,
       "source_url": null,
       "summary": "No public state hold-harmless election has been verified in this independent tracker. This does not mean the state declined or that the federal community-engagement requirement applies to every Medicaid member in this state. Check the CMS state-specific page and your state Medicaid agency for current applicability and instructions.",
-      "reviewed_on": "2026-11-27",
+      "reviewed_on": "2026-12-26",
       "agency_directory_url": "https://www.medicaid.gov/about-us/where-can-people-get-help-medicaid-chip",
       "cms_state_page_url": "https://www.medicaid.gov/renew-info/sd",
       "agency_url": "https://dss.sd.gov/",
       "source_monitor_urls": [
         "https://dss.sd.gov/",
         "https://www.medicaid.gov/renew-info/sd"
-      ]
+      ],
+      "cms_state_page_reviewed_on": "2026-12-26",
+      "cms_state_page_note": "CMS's state-specific page was checked on December 26, 2026 and describes the community-engagement changes for the named Medicaid group. It does not establish a state hold-harmless election or mean every Medicaid member is subject."
     },
     {
       "name": "Tennessee",
@@ -701,30 +781,34 @@
       "announcement_date": null,
       "source_url": null,
       "summary": "No public state hold-harmless election has been verified in this independent tracker. This does not mean the state declined or that the federal community-engagement requirement applies to every Medicaid member in this state. Check the CMS state-specific page and your state Medicaid agency for current applicability and instructions.",
-      "reviewed_on": "2026-11-27",
+      "reviewed_on": "2026-12-26",
       "agency_directory_url": "https://www.medicaid.gov/about-us/where-can-people-get-help-medicaid-chip",
       "cms_state_page_url": "https://www.medicaid.gov/renew-info/tn",
       "agency_url": "https://www.tn.gov/health.html",
       "source_monitor_urls": [
         "https://www.tn.gov/health.html",
         "https://www.medicaid.gov/renew-info/tn"
-      ]
+      ],
+      "cms_state_page_reviewed_on": "2026-12-26",
+      "cms_state_page_note": "CMS's state-specific page was checked on December 26, 2026 and describes the community-engagement changes for the named Medicaid group. It does not establish a state hold-harmless election or mean every Medicaid member is subject."
     },
     {
       "name": "Texas",
       "code": "TX",
-      "status": "unverified",
+      "status": "not_applicable",
       "announcement_date": null,
-      "source_url": null,
-      "summary": "No public state hold-harmless election has been verified in this independent tracker. This does not mean the state declined or that the federal community-engagement requirement applies to every Medicaid member in this state. Check the CMS state-specific page and your state Medicaid agency for current applicability and instructions.",
-      "reviewed_on": "2026-11-27",
-      "agency_directory_url": "https://www.medicaid.gov/about-us/where-can-people-get-help-medicaid-chip",
+      "source_url": "https://www.medicaid.gov/renew-info/tx",
+      "summary": "CMS's state-specific page says the new Medicaid work requirement does not apply to Texas Medicaid. This is an applicability statement, not a hold-harmless election.",
+      "reviewed_on": "2026-12-26",
       "cms_state_page_url": "https://www.medicaid.gov/renew-info/tx",
       "agency_url": "https://www.hhs.texas.gov/",
       "source_monitor_urls": [
         "https://www.hhs.texas.gov/",
+        "https://www.medicaid.gov/renew-info/tx",
         "https://www.medicaid.gov/renew-info/tx"
-      ]
+      ],
+      "cms_state_page_reviewed_on": "2026-12-26",
+      "cms_state_page_note": "CMS's state-specific page says the new Medicaid work requirement does not apply to Texas Medicaid. This is an applicability statement, not a hold-harmless election."
     },
     {
       "name": "Utah",
@@ -733,14 +817,16 @@
       "announcement_date": null,
       "source_url": null,
       "summary": "No public state hold-harmless election has been verified in this independent tracker. This does not mean the state declined or that the federal community-engagement requirement applies to every Medicaid member in this state. Check the CMS state-specific page and your state Medicaid agency for current applicability and instructions.",
-      "reviewed_on": "2026-11-27",
+      "reviewed_on": "2026-12-26",
       "agency_directory_url": "https://www.medicaid.gov/about-us/where-can-people-get-help-medicaid-chip",
       "cms_state_page_url": "https://www.medicaid.gov/renew-info/ut",
       "agency_url": "https://medicaid.utah.gov/",
       "source_monitor_urls": [
         "https://medicaid.utah.gov/",
         "https://www.medicaid.gov/renew-info/ut"
-      ]
+      ],
+      "cms_state_page_reviewed_on": "2026-12-26",
+      "cms_state_page_note": "CMS's state-specific page was checked on December 26, 2026 and describes the community-engagement changes for the named Medicaid group. It does not establish a state hold-harmless election or mean every Medicaid member is subject."
     },
     {
       "name": "Vermont",
@@ -749,14 +835,16 @@
       "announcement_date": null,
       "source_url": null,
       "summary": "No public state hold-harmless election has been verified in this independent tracker. This does not mean the state declined or that the federal community-engagement requirement applies to every Medicaid member in this state. Check the CMS state-specific page and your state Medicaid agency for current applicability and instructions.",
-      "reviewed_on": "2026-11-27",
+      "reviewed_on": "2026-12-26",
       "agency_directory_url": "https://www.medicaid.gov/about-us/where-can-people-get-help-medicaid-chip",
       "cms_state_page_url": "https://www.medicaid.gov/renew-info/vt",
       "agency_url": "https://dvha.vermont.gov/",
       "source_monitor_urls": [
         "https://dvha.vermont.gov/",
         "https://www.medicaid.gov/renew-info/vt"
-      ]
+      ],
+      "cms_state_page_reviewed_on": "2026-12-26",
+      "cms_state_page_note": "CMS's state-specific page was checked on December 26, 2026 and describes the community-engagement changes for the named Medicaid group. It does not establish a state hold-harmless election or mean every Medicaid member is subject."
     },
     {
       "name": "Virginia",
@@ -765,14 +853,16 @@
       "announcement_date": null,
       "source_url": null,
       "summary": "No public state hold-harmless election has been verified in this independent tracker. This does not mean the state declined or that the federal community-engagement requirement applies to every Medicaid member in this state. Check the CMS state-specific page and your state Medicaid agency for current applicability and instructions.",
-      "reviewed_on": "2026-11-27",
+      "reviewed_on": "2026-12-26",
       "agency_directory_url": "https://www.medicaid.gov/about-us/where-can-people-get-help-medicaid-chip",
       "cms_state_page_url": "https://www.medicaid.gov/renew-info/va",
       "agency_url": "https://www.dmas.virginia.gov/",
       "source_monitor_urls": [
         "https://www.dmas.virginia.gov/",
         "https://www.medicaid.gov/renew-info/va"
-      ]
+      ],
+      "cms_state_page_reviewed_on": "2026-12-26",
+      "cms_state_page_note": "CMS's state-specific page was checked on December 26, 2026 and describes the community-engagement changes for the named Medicaid group. It does not establish a state hold-harmless election or mean every Medicaid member is subject."
     },
     {
       "name": "Washington",
@@ -781,14 +871,16 @@
       "announcement_date": null,
       "source_url": null,
       "summary": "No public state hold-harmless election has been verified in this independent tracker. This does not mean the state declined or that the federal community-engagement requirement applies to every Medicaid member in this state. Check the CMS state-specific page and your state Medicaid agency for current applicability and instructions.",
-      "reviewed_on": "2026-11-27",
+      "reviewed_on": "2026-12-26",
       "agency_directory_url": "https://www.medicaid.gov/about-us/where-can-people-get-help-medicaid-chip",
       "cms_state_page_url": "https://www.medicaid.gov/renew-info/wa",
       "agency_url": "https://www.hca.wa.gov/",
       "source_monitor_urls": [
         "https://www.hca.wa.gov/",
         "https://www.medicaid.gov/renew-info/wa"
-      ]
+      ],
+      "cms_state_page_reviewed_on": "2026-12-26",
+      "cms_state_page_note": "CMS's state-specific page was checked on December 26, 2026 and describes the community-engagement changes for the named Medicaid group. It does not establish a state hold-harmless election or mean every Medicaid member is subject."
     },
     {
       "name": "West Virginia",
@@ -797,14 +889,16 @@
       "announcement_date": null,
       "source_url": null,
       "summary": "No public state hold-harmless election has been verified in this independent tracker. This does not mean the state declined or that the federal community-engagement requirement applies to every Medicaid member in this state. Check the CMS state-specific page and your state Medicaid agency for current applicability and instructions.",
-      "reviewed_on": "2026-11-27",
+      "reviewed_on": "2026-12-26",
       "agency_directory_url": "https://www.medicaid.gov/about-us/where-can-people-get-help-medicaid-chip",
       "cms_state_page_url": "https://www.medicaid.gov/renew-info/wv",
       "agency_url": "https://dhhr.wv.gov/Pages/default.aspx",
       "source_monitor_urls": [
         "https://dhhr.wv.gov/Pages/default.aspx",
         "https://www.medicaid.gov/renew-info/wv"
-      ]
+      ],
+      "cms_state_page_reviewed_on": "2026-12-26",
+      "cms_state_page_note": "CMS's state-specific page was checked on December 26, 2026 and describes the community-engagement changes for the named Medicaid group. It does not establish a state hold-harmless election or mean every Medicaid member is subject."
     },
     {
       "name": "Wisconsin",
@@ -813,30 +907,34 @@
       "announcement_date": null,
       "source_url": null,
       "summary": "No public state hold-harmless election has been verified in this independent tracker. This does not mean the state declined or that the federal community-engagement requirement applies to every Medicaid member in this state. Check the CMS state-specific page and your state Medicaid agency for current applicability and instructions.",
-      "reviewed_on": "2026-11-27",
+      "reviewed_on": "2026-12-26",
       "agency_directory_url": "https://www.medicaid.gov/about-us/where-can-people-get-help-medicaid-chip",
       "cms_state_page_url": "https://www.medicaid.gov/renew-info/wi",
       "agency_url": "https://www.dhs.wisconsin.gov/",
       "source_monitor_urls": [
         "https://www.dhs.wisconsin.gov/",
         "https://www.medicaid.gov/renew-info/wi"
-      ]
+      ],
+      "cms_state_page_reviewed_on": "2026-12-26",
+      "cms_state_page_note": "CMS's state-specific page was checked on December 26, 2026 and describes the community-engagement changes for the named Medicaid group. It does not establish a state hold-harmless election or mean every Medicaid member is subject."
     },
     {
       "name": "Wyoming",
       "code": "WY",
-      "status": "unverified",
+      "status": "not_applicable",
       "announcement_date": null,
-      "source_url": null,
-      "summary": "No public state hold-harmless election has been verified in this independent tracker. This does not mean the state declined or that the federal community-engagement requirement applies to every Medicaid member in this state. Check the CMS state-specific page and your state Medicaid agency for current applicability and instructions.",
-      "reviewed_on": "2026-11-27",
-      "agency_directory_url": "https://www.medicaid.gov/about-us/where-can-people-get-help-medicaid-chip",
+      "source_url": "https://www.medicaid.gov/renew-info/wy",
+      "summary": "CMS's state-specific page says the new Medicaid work requirement does not apply to Wyoming Medicaid. This is an applicability statement, not a hold-harmless election.",
+      "reviewed_on": "2026-12-26",
       "cms_state_page_url": "https://www.medicaid.gov/renew-info/wy",
       "agency_url": "https://health.wyo.gov/",
       "source_monitor_urls": [
         "https://health.wyo.gov/",
+        "https://www.medicaid.gov/renew-info/wy",
         "https://www.medicaid.gov/renew-info/wy"
-      ]
+      ],
+      "cms_state_page_reviewed_on": "2026-12-26",
+      "cms_state_page_note": "CMS's state-specific page says the new Medicaid work requirement does not apply to Wyoming Medicaid. This is an applicability statement, not a hold-harmless election."
     }
   ],
   "federal_source_documents": [
@@ -857,11 +955,11 @@
     }
   ],
   "monitoring": {
-    "status": "stale_pending_manual_policy_revalidation",
+    "status": "cms_state_pages_reviewed_state_election_status_partially_unverified",
     "last_automated_check": null,
-    "last_manual_review": "2026-11-27",
+    "last_manual_review": "2026-12-26",
     "review_interval_days": 7,
     "stale_after_days": 14,
-    "note": "Automated monitoring checks whether official CMS and state source pages remain reachable and whether their content changes. It does not decide legal applicability, infer a state's hold-harmless election, or update policy status. A person must review source changes and then update last_reviewed and the affected state record."
+    "note": "All 51 CMS state-specific community-engagement pages were reviewed on 2026-12-26. Seven state pages say the new requirement does not apply to the named state Medicaid program (AL, FL, KS, MS, SC, TX, WY). Six state hold-harmless announcements/intents were checked against primary state sources (CA, CT, MD, MA, NC, OR). Iowa, Montana, and Nebraska early implementation sources were also checked. For remaining states, no hold-harmless election is asserted; unverified means this tracker has not confirmed a public state election, not that the state declined. Automated monitoring detects source changes but never makes policy decisions."
   }
 }
