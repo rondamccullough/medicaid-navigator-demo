@@ -29,8 +29,7 @@ They do not collect, transmit, or persist visitor or patient data.
 The Cloudflare Pages test project is `radiant-motive-medicaid-test`.
 It is Git-connected to `rondamccullough/medicaid-navigator-demo`, uses
 `public-medicaid/` as its output directory, and has production deployments disabled.
-A preview deployment can be triggered manually from the migration branch in the Cloudflare
-dashboard or API. Its `pages.dev` URL is for testing only; it is not the production domain.
+The Cloudflare Pages project is configured to create preview deployments for commits on this migration-review branch. Production deployments remain disabled. Its `pages.dev` URL is for testing only; it is not the production domain.
 
 ## Production cutover — not authorized by this branch
 Before cutover:
