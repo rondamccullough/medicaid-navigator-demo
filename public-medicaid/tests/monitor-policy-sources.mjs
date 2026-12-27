@@ -53,7 +53,7 @@ const ordered=results.sort((a,b)=>a.url.localeCompare(b.url));
 const next={};
 for(const item of ordered) if(item.sha256) next[item.url]={sha256:item.sha256,checked_at:item.checked_at,final_url:item.final_url,status:item.status};
 fs.mkdirSync(path.dirname(baselinePath),{recursive:true});
-fs.writeFileSync(baselinePath,JSON.stringify(next,null,2)+'\\n');
+fs.writeFileSync(baselinePath,JSON.stringify(next,null,2)+'\n');
 const report={
  generated_at:new Date().toISOString(),
  purpose:'Detect availability/content changes in official source pages; this does not interpret policy or update state statuses.',
@@ -66,6 +66,6 @@ const report={
  review_required:ordered.filter(x=>x.review_required),
  sources:ordered
 };
-fs.writeFileSync(reportPath,JSON.stringify(report,null,2)+'\\n');
+fs.writeFileSync(reportPath,JSON.stringify(report,null,2)+'\n');
 console.log(JSON.stringify({generated_at:report.generated_at,state_count:report.state_count,source_count:report.source_count,reachable:report.reachable,failed:report.failed,changed:report.changed,first_run:report.first_run,review_required:report.review_required},null,2));
 if(report.failed||report.changed) process.exit(2);
