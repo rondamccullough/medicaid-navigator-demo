@@ -18,7 +18,7 @@ for (const doc of data.federal_source_documents || []) add(doc.url,doc.title);
 for (const s of data.states || []) {
   add(s.agency_url,'Official state Medicaid agency',s.code);
   add(s.cms_state_page_url,'CMS state-specific page',s.code);
-  add(s.source_url,'State hold-harmless announcement',s.code);
+  add(s.source_url,s.status==='not_applicable'?'CMS applicability source':'State hold-harmless announcement',s.code);
   add(s.implementation_source_url,'State implementation source',s.code);
 }
 const queue=[...sources.values()];
