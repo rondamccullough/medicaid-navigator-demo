@@ -43,3 +43,9 @@ Before cutover:
 6. Obtain explicit owner approval before changing DNS or attaching the production hostname.
 
 Never change the separate FQHC deployment or the Maryland/South Carolina app demos.
+
+## Automated checks
+Run `node scripts/validate-cloudflare-migration.mjs` locally or use the
+`Cloudflare migration validation` GitHub Actions workflow. This checks all 51
+state pages and records, required public assets, redirects, sitemap, advertising
+files, browser scripts, Wrangler Pages configuration, and both disabled function routes.
