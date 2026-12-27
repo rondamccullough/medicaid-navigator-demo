@@ -15,7 +15,8 @@
 - The `app` CNAME remains unchanged to preserve the separate Maryland and South Carolina app demos.
 - Google Workspace MX, SPF, and DKIM records were imported from the live Squarespace DNS scan and retained.
 - DMARC is set to monitoring-only (`p=none`); it does not reject mail.
-- Nameservers remain at Squarespace until Cloudflare confirms the production Pages deployment and domain validation. Do not initiate nameserver cutover until that verification passes.
+- Cloudflare Pages production deployment is verified. The remaining activation step is to change the registrar nameservers at Squarespace to the two Cloudflare nameservers below. The Cloudflare zone already contains the apex and www Pages CNAMEs, Google Workspace MX/SPF/DKIM/DMARC records, and the existing app, benefits, and clinics subdomain destinations.
+- Before changing nameservers, disable DNSSEC at Squarespace if it is enabled. Do not delete or alter the Google Workspace mail records or the app, benefits, and clinics records. After saving the new nameservers, wait for delegation, then verify the Cloudflare zone is active, both Pages custom domains are active, and HTTPS/canonical redirects work.
 - Cloudflare nameservers assigned to the zone: `meiling.ns.cloudflare.com` and `vern.ns.cloudflare.com`.
 
 ## Pre-launch and maintenance checks
