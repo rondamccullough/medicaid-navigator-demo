@@ -24,6 +24,8 @@ jobs:
           node-version: 22
       - name: Validate public-site data and routes
         run: node public-medicaid/tests/validate-public-site.mjs
+      - name: Audit all 51 state navigation guides
+        run: node public-medicaid/tests/audit-state-guides.mjs
       - name: Check browser JavaScript syntax
         run: |
           node --check public-medicaid/app.js
