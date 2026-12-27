@@ -36,3 +36,7 @@
 - Do not change the separate FQHC clinic product.
 - Do not modify the Maryland or South Carolina app demos at `app.radiantmotivenavigator.com`.
 - HOTMA remains a separate future site and is not part of this Medicaid deployment.
+
+
+## Cloudflare Pages release note
+Production project provisioning is tracked in Cloudflare Pages under `radiant-motive-medicaid-prod`; deploy only after the release branch passes the public-site validation workflow.
