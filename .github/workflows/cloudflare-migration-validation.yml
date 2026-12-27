@@ -21,7 +21,5 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Validate public site and migration configuration
+      - name: Validate public site, Cloudflare Pages configuration, and Functions
         run: node scripts/validate-cloudflare-migration.mjs
-      - name: Check Worker syntax
-        run: node --check cloudflare/worker.js
