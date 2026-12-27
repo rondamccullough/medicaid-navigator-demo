@@ -31,12 +31,19 @@ assert.ok((sitemap.match(/<loc>/g)||[]).length>=51,"Sitemap unexpectedly omits m
 assert.ok(fs.readFileSync(path.join(root,"ads.txt"),"utf8").includes("pub-3511813244755014"),"AdSense seller record missing");
 assert.ok(fs.readFileSync(path.join(root,"robots.txt"),"utf8").includes("/sitemap.xml"),"Robots sitemap reference missing");
 
-for (const file of ["app.js","tool-pages.js","extra-tools.js","glossary.js","tool-pages.js"]) {
+for (const file of ["app.js","tool-pages.js","extra-tools.js","glossary.js"]) {
   const full=path.join(root,file);
   if (fs.existsSync(full)) execFileSync(process.execPath,["--check",full],{stdio:"inherit"});
 }
-const fn=fs.readFileSync("cloudflare/worker.js","utf8");
-assert.ok(fn.includes("status: 410"),"Disabled analytics endpoint must remain HTTP 410");
-assert.ok(fn.includes("env.ASSETS.fetch(request)"),"Worker must fall through to static assets");
+const wrangler=fs.readFileSync("wrangler.toml","utf8");
+assert.ok(wrangler.includes('pages_build_output_dir = "./public-medicaid"'),"Wrangler Pages output directory must match Cloudflare Pages project");
+for (const file of ["functions/.netlify/functions/log-event.js","functions/api/log-event.js"]) {
+  const full=path.resolve(file);
+  assert.ok(fs.existsSync(full), `Missing Pages Function compatibility route: ${file}`);
+  execFileSync(process.execPath,["--check",full],{stdio:"inherit"});
+}
+const fn=fs.readFileSync("functions/api/log-event.js","utf8");
+assert.ok(fn.includes("status: 410"),"Disabled clinic analytics endpoint must remain HTTP 410");
+assert.ok(fn.includes("Clinic reporting is not enabled"),"Disabled clinic analytics message must be preserved");
 
-console.log("Cloudflare migration validation passed: 51 state records/pages, required site assets, redirect syntax, sitemap, ads.txt, robots.txt, JS syntax, and disabled analytics endpoint.");
+console.log("Cloudflare Pages migration validation passed: 51 state records/pages, required site assets, redirect syntax, sitemap, ads.txt, robots.txt, browser-script syntax, Wrangler output configuration, and both disabled Pages Function routes.");
