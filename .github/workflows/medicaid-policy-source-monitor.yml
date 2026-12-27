@@ -71,7 +71,7 @@ jobs:
             echo "Checks official CMS and state source availability and content changes. Changes trigger human review; the automation never decides policy applicability or edits the state tracker."
             echo ""
             if [ -f "$RUNNER_TEMP/policy-source-monitor.json" ]; then
-              node -e "const r=require(process.argv[1]); console.log('- State records:',r.state_count); console.log('- Official source URLs checked:',r.source_count); console.log('- Reachable:',r.reachable); console.log('- Failed:',r.failed); console.log('- Changed since baseline:',r.changed);" "$RUNNER_TEMP/policy-source-monitor.json"
+              node -e "const fs=require('fs'); const r=JSON.parse(fs.readFileSync(process.argv[1],'utf8')); console.log('- State records:',r.state_count); console.log('- Official source URLs checked:',r.source_count); console.log('- Reachable:',r.reachable); console.log('- Blocked (manual review):',r.blocked); console.log('- Failed:',r.failed); console.log('- Changed since baseline:',r.changed);" "$RUNNER_TEMP/policy-source-monitor.json"
             fi
           } >> "$GITHUB_STEP_SUMMARY"
       - name: Upload source and guide audit reports
