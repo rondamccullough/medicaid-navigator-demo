@@ -1,0 +1,88 @@
+name: Medicaid official policy source monitor
+on:
+  schedule:
+    - cron: '17 13 * * 1'
+  workflow_dispatch:
+    inputs:
+      accept_changes:
+        description: 'Accept changed source fingerprints only after manual review'
+        required: false
+        type: boolean
+        default: false
+  pull_request:
+    paths:
+      - 'public-medicaid/tests/**'
+      - '.github/workflows/medicaid-policy-source-monitor.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'public-medicaid/tests/**'
+      - '.github/workflows/medicaid-policy-source-monitor.yml'
+permissions:
+  contents: read
+jobs:
+  monitor-official-sources:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out monitoring code
+        uses: actions/checkout@v4
+      - name: Check out public Medicaid release source
+        uses: actions/checkout@v4
+        with:
+          ref: public-site-adsense-release-dec-2026
+          path: site-source
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Restore prior source fingerprints
+        uses: actions/cache/restore@v4
+        with:
+          path: .policy-monitor-cache
+          key: medicaid-policy-source-baseline-${{ github.run_id }}
+          restore-keys: |
+            medicaid-policy-source-baseline-
+      - name: Audit all 51 state navigation guides
+        env:
+          POLICY_SITE_ROOT: site-source/public-medicaid
+        run: node public-medicaid/tests/audit-state-guides.mjs > "$RUNNER_TEMP/state-guide-audit.json"
+      - name: Check official CMS and state source pages
+        id: monitor
+        continue-on-error: true
+        env:
+          POLICY_SITE_ROOT: site-source/public-medicaid
+          POLICY_MONITOR_ACCEPT_CHANGES: ${{ inputs.accept_changes }}
+          POLICY_MONITOR_BASELINE: .policy-monitor-cache/source-baseline.json
+          POLICY_MONITOR_REPORT: ${{ runner.temp }}/policy-source-monitor.json
+        run: node public-medicaid/tests/monitor-policy-sources.mjs
+      - name: Save updated source fingerprints
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: .policy-monitor-cache
+          key: medicaid-policy-source-baseline-${{ github.run_id }}
+      - name: Publish audit summary
+        if: always()
+        shell: bash
+        run: |
+          {
+            echo "## Medicaid official-source monitoring"
+            echo ""
+            echo "Checks official CMS and state source availability and content changes. Changes trigger human review; the automation never decides policy applicability or edits the state tracker."
+            echo ""
+            if [ -f "$RUNNER_TEMP/policy-source-monitor.json" ]; then
+              node -e "const fs=require('fs'); const r=JSON.parse(fs.readFileSync(process.argv[1],'utf8')); console.log('- State records:',r.state_count); console.log('- Official source URLs checked:',r.source_count); console.log('- Reachable:',r.reachable); console.log('- Blocked (manual review):',r.blocked); console.log('- Failed:',r.failed); console.log('- Changed since baseline:',r.changed);" "$RUNNER_TEMP/policy-source-monitor.json"
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
+      - name: Upload source and guide audit reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: medicaid-policy-monitor-${{ github.run_number }}
+          path: |
+            ${{ runner.temp }}/policy-source-monitor.json
+            ${{ runner.temp }}/state-guide-audit.json
+          if-no-files-found: warn
+      - name: Fail if a source is unavailable or changed
+        if: steps.monitor.outcome == 'failure'
+        run: exit 1
