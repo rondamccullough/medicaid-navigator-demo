@@ -29,7 +29,7 @@ for (const s of states) {
     check(/renew/i.test(html), s.code + ': state page must explain renewal steps.');
   }
 }
-const allowed = new Set(['unverified','announced','intent','declined','not_applicable']);
+const allowed = new Set(['unverified','announced','intent','delayed','declined','not_applicable']);
 for (const s of states) {
   check(Boolean(s.name && s.code), 'State record is missing a name or code.');
   check(allowed.has(s.status), s.code + ': unknown tracker status ' + s.status);
