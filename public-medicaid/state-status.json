@@ -1,6 +1,6 @@
 {
   "last_reviewed": "2026-11-27",
-  "federal_source": "https://www.medicaid.gov/Federal-Policy-Guidance/Downloads/smd26006.pdf",
+  "federal_source": "https://www.medicaid.gov/resources-for-states/working-families-tax-cut-legislation/community-engagement",
   "federal_summary": "CMS guidance dated November 13, 2026 offers states an optional hold-harmless period through June 30, 2027. A participating state must still assess whether applicable people meet the requirement or qualify for an exclusion or exception; the state may suspend denials and disenrollments based solely on community-engagement noncompliance during its approved period.",
   "states": [
     {
@@ -13,7 +13,11 @@
       "reviewed_on": "2026-11-27",
       "agency_directory_url": "https://www.medicaid.gov/about-us/where-can-people-get-help-medicaid-chip",
       "cms_state_page_url": "https://www.medicaid.gov/renew-info/al",
-      "agency_url": "https://medicaid.alabama.gov/"
+      "agency_url": "https://medicaid.alabama.gov/",
+      "source_monitor_urls": [
+        "https://medicaid.alabama.gov/",
+        "https://www.medicaid.gov/renew-info/al"
+      ]
     },
     {
       "name": "Alaska",
@@ -25,7 +29,11 @@
       "reviewed_on": "2026-11-27",
       "agency_directory_url": "https://www.medicaid.gov/about-us/where-can-people-get-help-medicaid-chip",
       "cms_state_page_url": "https://www.medicaid.gov/renew-info/ak",
-      "agency_url": "https://health.alaska.gov/dpa/Pages/default.aspx"
+      "agency_url": "https://health.alaska.gov/dpa/Pages/default.aspx",
+      "source_monitor_urls": [
+        "https://health.alaska.gov/dpa/Pages/default.aspx",
+        "https://www.medicaid.gov/renew-info/ak"
+      ]
     },
     {
       "name": "Arizona",
@@ -37,7 +45,11 @@
       "reviewed_on": "2026-11-27",
       "agency_directory_url": "https://www.medicaid.gov/about-us/where-can-people-get-help-medicaid-chip",
       "cms_state_page_url": "https://www.medicaid.gov/renew-info/az",
-      "agency_url": "https://azahcccs.gov/"
+      "agency_url": "https://azahcccs.gov/",
+      "source_monitor_urls": [
+        "https://azahcccs.gov/",
+        "https://www.medicaid.gov/renew-info/az"
+      ]
     },
     {
       "name": "Arkansas",
@@ -49,7 +61,11 @@
       "reviewed_on": "2026-11-27",
       "agency_directory_url": "https://www.medicaid.gov/about-us/where-can-people-get-help-medicaid-chip",
       "cms_state_page_url": "https://www.medicaid.gov/renew-info/ar",
-      "agency_url": "https://humanservices.arkansas.gov/divisions-shared-services/county-operations/health-care-programs/"
+      "agency_url": "https://humanservices.arkansas.gov/divisions-shared-services/county-operations/health-care-programs/",
+      "source_monitor_urls": [
+        "https://humanservices.arkansas.gov/divisions-shared-services/county-operations/health-care-programs/",
+        "https://www.medicaid.gov/renew-info/ar"
+      ]
     },
     {
       "name": "California",
@@ -60,7 +76,12 @@
       "summary": "California announced its intent to use the hold-harmless option and planned to submit a mitigation plan to CMS. This is not represented here as final CMS approval.",
       "reviewed_on": "2026-11-27",
       "cms_state_page_url": "https://www.medicaid.gov/renew-info/ca",
-      "agency_url": "https://www.dhcs.ca.gov/"
+      "agency_url": "https://www.dhcs.ca.gov/",
+      "source_monitor_urls": [
+        "https://www.dhcs.ca.gov/",
+        "https://www.medicaid.gov/renew-info/ca",
+        "https://www.dhcs.ca.gov/news/dhcs-stakeholder-update-november-18-2026/"
+      ]
     },
     {
       "name": "Colorado",
@@ -72,7 +93,11 @@
       "reviewed_on": "2026-11-27",
       "agency_directory_url": "https://www.medicaid.gov/about-us/where-can-people-get-help-medicaid-chip",
       "cms_state_page_url": "https://www.medicaid.gov/renew-info/co",
-      "agency_url": "https://www.healthfirstcolorado.gov/"
+      "agency_url": "https://www.healthfirstcolorado.gov/",
+      "source_monitor_urls": [
+        "https://www.healthfirstcolorado.gov/",
+        "https://www.medicaid.gov/renew-info/co"
+      ]
     },
     {
       "name": "Connecticut",
@@ -83,7 +108,12 @@
       "summary": "Connecticut announced participation for HUSKY D members through June 30, 2027.",
       "reviewed_on": "2026-11-27",
       "cms_state_page_url": "https://www.medicaid.gov/renew-info/ct",
-      "agency_url": "https://health.ct.gov/"
+      "agency_url": "https://health.ct.gov/",
+      "source_monitor_urls": [
+        "https://health.ct.gov/",
+        "https://www.medicaid.gov/renew-info/ct",
+        "https://portal.ct.gov/governor/news/press-releases/2026/11-2026/governor-lamont-and-commissioner-barton-reeves-announce-ct-will-participate-in-hold-harmless-period?language=en_US"
+      ]
     },
     {
       "name": "Delaware",
@@ -95,7 +125,11 @@
       "reviewed_on": "2026-11-27",
       "agency_directory_url": "https://www.medicaid.gov/about-us/where-can-people-get-help-medicaid-chip",
       "cms_state_page_url": "https://www.medicaid.gov/renew-info/de",
-      "agency_url": "https://dhss.delaware.gov/dmma/"
+      "agency_url": "https://dhss.delaware.gov/dmma/",
+      "source_monitor_urls": [
+        "https://dhss.delaware.gov/dmma/",
+        "https://www.medicaid.gov/renew-info/de"
+      ]
     },
     {
       "name": "District of Columbia",
@@ -107,7 +141,11 @@
       "reviewed_on": "2026-11-27",
       "agency_directory_url": "https://www.medicaid.gov/about-us/where-can-people-get-help-medicaid-chip",
       "cms_state_page_url": "https://www.medicaid.gov/renew-info/dc",
-      "agency_url": "https://districtdirect.dc.gov/ua/"
+      "agency_url": "https://districtdirect.dc.gov/ua/",
+      "source_monitor_urls": [
+        "https://districtdirect.dc.gov/ua/",
+        "https://www.medicaid.gov/renew-info/dc"
+      ]
     },
     {
       "name": "Florida",
@@ -119,7 +157,11 @@
       "reviewed_on": "2026-11-27",
       "agency_directory_url": "https://www.medicaid.gov/about-us/where-can-people-get-help-medicaid-chip",
       "cms_state_page_url": "https://www.medicaid.gov/renew-info/fl",
-      "agency_url": "https://ahca.myflorida.com/"
+      "agency_url": "https://ahca.myflorida.com/",
+      "source_monitor_urls": [
+        "https://ahca.myflorida.com/",
+        "https://www.medicaid.gov/renew-info/fl"
+      ]
     },
     {
       "name": "Georgia",
@@ -131,7 +173,11 @@
       "reviewed_on": "2026-11-27",
       "agency_directory_url": "https://www.medicaid.gov/about-us/where-can-people-get-help-medicaid-chip",
       "cms_state_page_url": "https://www.medicaid.gov/renew-info/ga",
-      "agency_url": "https://dch.georgia.gov/"
+      "agency_url": "https://dch.georgia.gov/",
+      "source_monitor_urls": [
+        "https://dch.georgia.gov/",
+        "https://www.medicaid.gov/renew-info/ga"
+      ]
     },
     {
       "name": "Hawaii",
@@ -143,7 +189,11 @@
       "reviewed_on": "2026-11-27",
       "agency_directory_url": "https://www.medicaid.gov/about-us/where-can-people-get-help-medicaid-chip",
       "cms_state_page_url": "https://www.medicaid.gov/renew-info/hi",
-      "agency_url": "https://medquest.hawaii.gov/"
+      "agency_url": "https://medquest.hawaii.gov/",
+      "source_monitor_urls": [
+        "https://medquest.hawaii.gov/",
+        "https://www.medicaid.gov/renew-info/hi"
+      ]
     },
     {
       "name": "Idaho",
@@ -155,7 +205,11 @@
       "reviewed_on": "2026-11-27",
       "agency_directory_url": "https://www.medicaid.gov/about-us/where-can-people-get-help-medicaid-chip",
       "cms_state_page_url": "https://www.medicaid.gov/renew-info/id",
-      "agency_url": "https://healthandwelfare.idaho.gov/"
+      "agency_url": "https://healthandwelfare.idaho.gov/",
+      "source_monitor_urls": [
+        "https://healthandwelfare.idaho.gov/",
+        "https://www.medicaid.gov/renew-info/id"
+      ]
     },
     {
       "name": "Illinois",
@@ -167,7 +221,11 @@
       "reviewed_on": "2026-11-27",
       "agency_directory_url": "https://www.medicaid.gov/about-us/where-can-people-get-help-medicaid-chip",
       "cms_state_page_url": "https://www.medicaid.gov/renew-info/il",
-      "agency_url": "https://hfs.illinois.gov/"
+      "agency_url": "https://hfs.illinois.gov/",
+      "source_monitor_urls": [
+        "https://hfs.illinois.gov/",
+        "https://www.medicaid.gov/renew-info/il"
+      ]
     },
     {
       "name": "Indiana",
@@ -179,7 +237,11 @@
       "reviewed_on": "2026-11-27",
       "agency_directory_url": "https://www.medicaid.gov/about-us/where-can-people-get-help-medicaid-chip",
       "cms_state_page_url": "https://www.medicaid.gov/renew-info/in",
-      "agency_url": "https://www.in.gov/fssa/dfr/"
+      "agency_url": "https://www.in.gov/fssa/dfr/",
+      "source_monitor_urls": [
+        "https://www.in.gov/fssa/dfr/",
+        "https://www.medicaid.gov/renew-info/in"
+      ]
     },
     {
       "name": "Iowa",
@@ -195,7 +257,12 @@
       "community_engagement_start_date": "2026-12-01",
       "community_engagement_start_note": "Iowa HHS says requirements began December 1, 2026 for new Iowa Health and Wellness Plan applicants. Current members are first affected at renewals beginning February 2027; the agency's current instructions control.",
       "implementation_source_url": "https://hhs.iowa.gov/medicaid/plans-programs/iowa-health-wellness-plan/ihawp-community-engagement-requirements",
-      "implementation_reviewed_on": "2026-12-13"
+      "implementation_reviewed_on": "2026-12-13",
+      "source_monitor_urls": [
+        "https://hhs.iowa.gov/",
+        "https://www.medicaid.gov/renew-info/ia",
+        "https://hhs.iowa.gov/medicaid/plans-programs/iowa-health-wellness-plan/ihawp-community-engagement-requirements"
+      ]
     },
     {
       "name": "Kansas",
@@ -207,7 +274,11 @@
       "reviewed_on": "2026-11-27",
       "agency_directory_url": "https://www.medicaid.gov/about-us/where-can-people-get-help-medicaid-chip",
       "cms_state_page_url": "https://www.medicaid.gov/renew-info/ks",
-      "agency_url": "https://www.kancare.ks.gov/"
+      "agency_url": "https://www.kancare.ks.gov/",
+      "source_monitor_urls": [
+        "https://www.kancare.ks.gov/",
+        "https://www.medicaid.gov/renew-info/ks"
+      ]
     },
     {
       "name": "Kentucky",
@@ -219,7 +290,11 @@
       "reviewed_on": "2026-11-27",
       "agency_directory_url": "https://www.medicaid.gov/about-us/where-can-people-get-help-medicaid-chip",
       "cms_state_page_url": "https://www.medicaid.gov/renew-info/ky",
-      "agency_url": "https://www.chfs.ky.gov/Pages/index.aspx"
+      "agency_url": "https://www.chfs.ky.gov/Pages/index.aspx",
+      "source_monitor_urls": [
+        "https://www.chfs.ky.gov/Pages/index.aspx",
+        "https://www.medicaid.gov/renew-info/ky"
+      ]
     },
     {
       "name": "Louisiana",
@@ -231,7 +306,11 @@
       "reviewed_on": "2026-11-27",
       "agency_directory_url": "https://www.medicaid.gov/about-us/where-can-people-get-help-medicaid-chip",
       "cms_state_page_url": "https://www.medicaid.gov/renew-info/la",
-      "agency_url": "https://www.myplan.healthy.la.gov/en"
+      "agency_url": "https://www.myplan.healthy.la.gov/en",
+      "source_monitor_urls": [
+        "https://www.myplan.healthy.la.gov/en",
+        "https://www.medicaid.gov/renew-info/la"
+      ]
     },
     {
       "name": "Maine",
@@ -243,7 +322,11 @@
       "reviewed_on": "2026-11-27",
       "agency_directory_url": "https://www.medicaid.gov/about-us/where-can-people-get-help-medicaid-chip",
       "cms_state_page_url": "https://www.medicaid.gov/renew-info/me",
-      "agency_url": "https://www.maine.gov/dhhs/"
+      "agency_url": "https://www.maine.gov/dhhs/",
+      "source_monitor_urls": [
+        "https://www.maine.gov/dhhs/",
+        "https://www.medicaid.gov/renew-info/me"
+      ]
     },
     {
       "name": "Maryland",
@@ -254,7 +337,12 @@
       "summary": "Maryland announced it will pursue delayed enforcement through June 30, 2027. Members will still be asked to verify whether they meet the requirement or qualify for an exclusion.",
       "reviewed_on": "2026-11-27",
       "cms_state_page_url": "https://www.medicaid.gov/renew-info/md",
-      "agency_url": "https://health.maryland.gov/mmcp/"
+      "agency_url": "https://health.maryland.gov/mmcp/",
+      "source_monitor_urls": [
+        "https://health.maryland.gov/mmcp/",
+        "https://www.medicaid.gov/renew-info/md",
+        "https://health.maryland.gov/newsroom/Pages/Maryland%20to%20delay%20enforcement%20of%20new%20Medicaid%20work%20requirements%20through%20June%2030%2C%202027%2C%20helping%20Marylanders%20maintain%20coverage.aspx"
+      ]
     },
     {
       "name": "Massachusetts",
@@ -265,7 +353,12 @@
       "summary": "MassHealth announced participation through June 30, 2027.",
       "reviewed_on": "2026-11-27",
       "cms_state_page_url": "https://www.medicaid.gov/renew-info/ma",
-      "agency_url": "https://www.mass.gov/topics/masshealth"
+      "agency_url": "https://www.mass.gov/topics/masshealth",
+      "source_monitor_urls": [
+        "https://www.mass.gov/topics/masshealth",
+        "https://www.medicaid.gov/renew-info/ma",
+        "https://www.mass.gov/news/masshealth-announces-six-month-grace-period-for-compliance-with-federal-work-and-education-requirements"
+      ]
     },
     {
       "name": "Michigan",
@@ -277,7 +370,11 @@
       "reviewed_on": "2026-11-27",
       "agency_directory_url": "https://www.medicaid.gov/about-us/where-can-people-get-help-medicaid-chip",
       "cms_state_page_url": "https://www.medicaid.gov/renew-info/mi",
-      "agency_url": "https://www.michigan.gov/mdhhs/"
+      "agency_url": "https://www.michigan.gov/mdhhs/",
+      "source_monitor_urls": [
+        "https://www.michigan.gov/mdhhs/",
+        "https://www.medicaid.gov/renew-info/mi"
+      ]
     },
     {
       "name": "Minnesota",
@@ -289,7 +386,11 @@
       "reviewed_on": "2026-11-27",
       "agency_directory_url": "https://www.medicaid.gov/about-us/where-can-people-get-help-medicaid-chip",
       "cms_state_page_url": "https://www.medicaid.gov/renew-info/mn",
-      "agency_url": "https://mn.gov/dhs/"
+      "agency_url": "https://mn.gov/dhs/",
+      "source_monitor_urls": [
+        "https://mn.gov/dhs/",
+        "https://www.medicaid.gov/renew-info/mn"
+      ]
     },
     {
       "name": "Mississippi",
@@ -303,7 +404,11 @@
       "cms_state_page_url": "https://www.medicaid.gov/renew-info/ms",
       "cms_state_page_note": "CMS states: “The new Medicaid work requirement doesn't apply in your state.”",
       "cms_state_page_reviewed_on": "2026-12-03",
-      "agency_url": "https://www.medicaid.ms.gov/"
+      "agency_url": "https://www.medicaid.ms.gov/",
+      "source_monitor_urls": [
+        "https://www.medicaid.ms.gov/",
+        "https://www.medicaid.gov/renew-info/ms"
+      ]
     },
     {
       "name": "Missouri",
@@ -315,7 +420,11 @@
       "reviewed_on": "2026-11-27",
       "agency_directory_url": "https://www.medicaid.gov/about-us/where-can-people-get-help-medicaid-chip",
       "cms_state_page_url": "https://www.medicaid.gov/renew-info/mo",
-      "agency_url": "https://dss.mo.gov/"
+      "agency_url": "https://dss.mo.gov/",
+      "source_monitor_urls": [
+        "https://dss.mo.gov/",
+        "https://www.medicaid.gov/renew-info/mo"
+      ]
     },
     {
       "name": "Montana",
@@ -331,7 +440,12 @@
       "community_engagement_start_date": "2026-07-01",
       "community_engagement_start_note": "Montana DPHHS says community-engagement requirements began July 1, 2026 for non-excluded Medicaid Expansion members. New applicants and existing members are handled on different timelines; existing members are reviewed at redetermination.",
       "implementation_source_url": "https://dphhs.mt.gov/News/2026/June/MT-Medicaid-Community-Engagement-July-1",
-      "implementation_reviewed_on": "2026-12-13"
+      "implementation_reviewed_on": "2026-12-13",
+      "source_monitor_urls": [
+        "https://dphhs.mt.gov/",
+        "https://www.medicaid.gov/renew-info/mt",
+        "https://dphhs.mt.gov/News/2026/June/MT-Medicaid-Community-Engagement-July-1"
+      ]
     },
     {
       "name": "Nebraska",
@@ -347,7 +461,12 @@
       "community_engagement_start_date": "2026-05-01",
       "community_engagement_start_note": "CMS approved Nebraska SPA NE-26-0002 effective May 1, 2026. The requirement applies to the expansion group; existing members are phased in through renewal timing. CMS identified areas where Nebraska must align its procedures with federal rules.",
       "implementation_source_url": "https://www.medicaid.gov/medicaid/spa/downloads/NE-26-0002.pdf",
-      "implementation_reviewed_on": "2026-12-13"
+      "implementation_reviewed_on": "2026-12-13",
+      "source_monitor_urls": [
+        "https://dhhs.ne.gov/Pages/default.aspx",
+        "https://www.medicaid.gov/renew-info/ne",
+        "https://www.medicaid.gov/medicaid/spa/downloads/NE-26-0002.pdf"
+      ]
     },
     {
       "name": "Nevada",
@@ -359,7 +478,11 @@
       "reviewed_on": "2026-11-27",
       "agency_directory_url": "https://www.medicaid.gov/about-us/where-can-people-get-help-medicaid-chip",
       "cms_state_page_url": "https://www.medicaid.gov/renew-info/nv",
-      "agency_url": "https://www.dhs.nv.gov/"
+      "agency_url": "https://www.dhs.nv.gov/",
+      "source_monitor_urls": [
+        "https://www.dhs.nv.gov/",
+        "https://www.medicaid.gov/renew-info/nv"
+      ]
     },
     {
       "name": "New Hampshire",
@@ -371,7 +494,11 @@
       "reviewed_on": "2026-11-27",
       "agency_directory_url": "https://www.medicaid.gov/about-us/where-can-people-get-help-medicaid-chip",
       "cms_state_page_url": "https://www.medicaid.gov/renew-info/nh",
-      "agency_url": "https://www.dhhs.nh.gov/"
+      "agency_url": "https://www.dhhs.nh.gov/",
+      "source_monitor_urls": [
+        "https://www.dhhs.nh.gov/",
+        "https://www.medicaid.gov/renew-info/nh"
+      ]
     },
     {
       "name": "New Jersey",
@@ -383,7 +510,11 @@
       "reviewed_on": "2026-11-27",
       "agency_directory_url": "https://www.medicaid.gov/about-us/where-can-people-get-help-medicaid-chip",
       "cms_state_page_url": "https://www.medicaid.gov/renew-info/nj",
-      "agency_url": "https://www.nj.gov/humanservices/"
+      "agency_url": "https://www.nj.gov/humanservices/",
+      "source_monitor_urls": [
+        "https://www.nj.gov/humanservices/",
+        "https://www.medicaid.gov/renew-info/nj"
+      ]
     },
     {
       "name": "New Mexico",
@@ -395,7 +526,11 @@
       "reviewed_on": "2026-11-27",
       "agency_directory_url": "https://www.medicaid.gov/about-us/where-can-people-get-help-medicaid-chip",
       "cms_state_page_url": "https://www.medicaid.gov/renew-info/nm",
-      "agency_url": "https://www.hca.nm.gov/"
+      "agency_url": "https://www.hca.nm.gov/",
+      "source_monitor_urls": [
+        "https://www.hca.nm.gov/",
+        "https://www.medicaid.gov/renew-info/nm"
+      ]
     },
     {
       "name": "New York",
@@ -407,7 +542,11 @@
       "reviewed_on": "2026-11-27",
       "agency_directory_url": "https://www.medicaid.gov/about-us/where-can-people-get-help-medicaid-chip",
       "cms_state_page_url": "https://www.medicaid.gov/renew-info/ny",
-      "agency_url": "https://www.health.ny.gov/health_care/medicaid/"
+      "agency_url": "https://www.health.ny.gov/health_care/medicaid/",
+      "source_monitor_urls": [
+        "https://www.health.ny.gov/health_care/medicaid/",
+        "https://www.medicaid.gov/renew-info/ny"
+      ]
     },
     {
       "name": "North Carolina",
@@ -418,7 +557,12 @@
       "summary": "North Carolina announced it is opting into the six-month hold-harmless period through June 30, 2027.",
       "reviewed_on": "2026-11-27",
       "cms_state_page_url": "https://www.medicaid.gov/renew-info/nc",
-      "agency_url": "https://medicaid.ncdhhs.gov/"
+      "agency_url": "https://medicaid.ncdhhs.gov/",
+      "source_monitor_urls": [
+        "https://medicaid.ncdhhs.gov/",
+        "https://www.medicaid.gov/renew-info/nc",
+        "https://www.ncdhhs.gov/news/press-releases/2026/11/25/north-carolina-opts-federal-six-month-hold-harmless-grace-period-new-medicaid-expansion-work"
+      ]
     },
     {
       "name": "North Dakota",
@@ -430,7 +574,11 @@
       "reviewed_on": "2026-11-27",
       "agency_directory_url": "https://www.medicaid.gov/about-us/where-can-people-get-help-medicaid-chip",
       "cms_state_page_url": "https://www.medicaid.gov/renew-info/nd",
-      "agency_url": "https://www.hhs.nd.gov/"
+      "agency_url": "https://www.hhs.nd.gov/",
+      "source_monitor_urls": [
+        "https://www.hhs.nd.gov/",
+        "https://www.medicaid.gov/renew-info/nd"
+      ]
     },
     {
       "name": "Ohio",
@@ -442,7 +590,11 @@
       "reviewed_on": "2026-11-27",
       "agency_directory_url": "https://www.medicaid.gov/about-us/where-can-people-get-help-medicaid-chip",
       "cms_state_page_url": "https://www.medicaid.gov/renew-info/oh",
-      "agency_url": "https://medicaid.ohio.gov/"
+      "agency_url": "https://medicaid.ohio.gov/",
+      "source_monitor_urls": [
+        "https://medicaid.ohio.gov/",
+        "https://www.medicaid.gov/renew-info/oh"
+      ]
     },
     {
       "name": "Oklahoma",
@@ -454,7 +606,11 @@
       "reviewed_on": "2026-11-27",
       "agency_directory_url": "https://www.medicaid.gov/about-us/where-can-people-get-help-medicaid-chip",
       "cms_state_page_url": "https://www.medicaid.gov/renew-info/ok",
-      "agency_url": "https://oklahoma.gov/ohca.html"
+      "agency_url": "https://oklahoma.gov/ohca.html",
+      "source_monitor_urls": [
+        "https://oklahoma.gov/ohca.html",
+        "https://www.medicaid.gov/renew-info/ok"
+      ]
     },
     {
       "name": "Oregon",
@@ -465,7 +621,12 @@
       "summary": "Oregon announced it will opt into the hold-harmless period through June 30, 2027.",
       "reviewed_on": "2026-11-27",
       "cms_state_page_url": "https://www.medicaid.gov/renew-info/or",
-      "agency_url": "https://one.oregon.gov/"
+      "agency_url": "https://one.oregon.gov/",
+      "source_monitor_urls": [
+        "https://one.oregon.gov/",
+        "https://www.medicaid.gov/renew-info/or",
+        "https://www.oregon.gov/oha/ERD/Pages/OHA-to-delay-enforcement-of-new-federal-Medicaid-work-rules-to-keep-people-in-Oregon-insured-11.23.2026.aspx"
+      ]
     },
     {
       "name": "Pennsylvania",
@@ -477,7 +638,11 @@
       "reviewed_on": "2026-11-27",
       "agency_directory_url": "https://www.medicaid.gov/about-us/where-can-people-get-help-medicaid-chip",
       "cms_state_page_url": "https://www.medicaid.gov/renew-info/pa",
-      "agency_url": "https://www.pa.gov/agencies/dhs"
+      "agency_url": "https://www.pa.gov/agencies/dhs",
+      "source_monitor_urls": [
+        "https://www.pa.gov/agencies/dhs",
+        "https://www.medicaid.gov/renew-info/pa"
+      ]
     },
     {
       "name": "Rhode Island",
@@ -489,7 +654,11 @@
       "reviewed_on": "2026-11-27",
       "agency_directory_url": "https://www.medicaid.gov/about-us/where-can-people-get-help-medicaid-chip",
       "cms_state_page_url": "https://www.medicaid.gov/renew-info/ri",
-      "agency_url": "https://eohhs.ri.gov/"
+      "agency_url": "https://eohhs.ri.gov/",
+      "source_monitor_urls": [
+        "https://eohhs.ri.gov/",
+        "https://www.medicaid.gov/renew-info/ri"
+      ]
     },
     {
       "name": "South Carolina",
@@ -503,7 +672,11 @@
       "cms_state_page_url": "https://www.medicaid.gov/renew-info/sc",
       "cms_state_page_note": "CMS currently states that the new Medicaid work requirement does not apply to South Carolina Healthy Connections.",
       "cms_state_page_reviewed_on": "2026-11-27",
-      "agency_url": "https://www.scdhhs.gov/"
+      "agency_url": "https://www.scdhhs.gov/",
+      "source_monitor_urls": [
+        "https://www.scdhhs.gov/",
+        "https://www.medicaid.gov/renew-info/sc"
+      ]
     },
     {
       "name": "South Dakota",
@@ -515,7 +688,11 @@
       "reviewed_on": "2026-11-27",
       "agency_directory_url": "https://www.medicaid.gov/about-us/where-can-people-get-help-medicaid-chip",
       "cms_state_page_url": "https://www.medicaid.gov/renew-info/sd",
-      "agency_url": "https://dss.sd.gov/"
+      "agency_url": "https://dss.sd.gov/",
+      "source_monitor_urls": [
+        "https://dss.sd.gov/",
+        "https://www.medicaid.gov/renew-info/sd"
+      ]
     },
     {
       "name": "Tennessee",
@@ -527,7 +704,11 @@
       "reviewed_on": "2026-11-27",
       "agency_directory_url": "https://www.medicaid.gov/about-us/where-can-people-get-help-medicaid-chip",
       "cms_state_page_url": "https://www.medicaid.gov/renew-info/tn",
-      "agency_url": "https://www.tn.gov/health.html"
+      "agency_url": "https://www.tn.gov/health.html",
+      "source_monitor_urls": [
+        "https://www.tn.gov/health.html",
+        "https://www.medicaid.gov/renew-info/tn"
+      ]
     },
     {
       "name": "Texas",
@@ -539,7 +720,11 @@
       "reviewed_on": "2026-11-27",
       "agency_directory_url": "https://www.medicaid.gov/about-us/where-can-people-get-help-medicaid-chip",
       "cms_state_page_url": "https://www.medicaid.gov/renew-info/tx",
-      "agency_url": "https://www.hhs.texas.gov/"
+      "agency_url": "https://www.hhs.texas.gov/",
+      "source_monitor_urls": [
+        "https://www.hhs.texas.gov/",
+        "https://www.medicaid.gov/renew-info/tx"
+      ]
     },
     {
       "name": "Utah",
@@ -551,7 +736,11 @@
       "reviewed_on": "2026-11-27",
       "agency_directory_url": "https://www.medicaid.gov/about-us/where-can-people-get-help-medicaid-chip",
       "cms_state_page_url": "https://www.medicaid.gov/renew-info/ut",
-      "agency_url": "https://medicaid.utah.gov/"
+      "agency_url": "https://medicaid.utah.gov/",
+      "source_monitor_urls": [
+        "https://medicaid.utah.gov/",
+        "https://www.medicaid.gov/renew-info/ut"
+      ]
     },
     {
       "name": "Vermont",
@@ -563,7 +752,11 @@
       "reviewed_on": "2026-11-27",
       "agency_directory_url": "https://www.medicaid.gov/about-us/where-can-people-get-help-medicaid-chip",
       "cms_state_page_url": "https://www.medicaid.gov/renew-info/vt",
-      "agency_url": "https://dvha.vermont.gov/"
+      "agency_url": "https://dvha.vermont.gov/",
+      "source_monitor_urls": [
+        "https://dvha.vermont.gov/",
+        "https://www.medicaid.gov/renew-info/vt"
+      ]
     },
     {
       "name": "Virginia",
@@ -575,7 +768,11 @@
       "reviewed_on": "2026-11-27",
       "agency_directory_url": "https://www.medicaid.gov/about-us/where-can-people-get-help-medicaid-chip",
       "cms_state_page_url": "https://www.medicaid.gov/renew-info/va",
-      "agency_url": "https://www.dmas.virginia.gov/"
+      "agency_url": "https://www.dmas.virginia.gov/",
+      "source_monitor_urls": [
+        "https://www.dmas.virginia.gov/",
+        "https://www.medicaid.gov/renew-info/va"
+      ]
     },
     {
       "name": "Washington",
@@ -587,7 +784,11 @@
       "reviewed_on": "2026-11-27",
       "agency_directory_url": "https://www.medicaid.gov/about-us/where-can-people-get-help-medicaid-chip",
       "cms_state_page_url": "https://www.medicaid.gov/renew-info/wa",
-      "agency_url": "https://www.hca.wa.gov/"
+      "agency_url": "https://www.hca.wa.gov/",
+      "source_monitor_urls": [
+        "https://www.hca.wa.gov/",
+        "https://www.medicaid.gov/renew-info/wa"
+      ]
     },
     {
       "name": "West Virginia",
@@ -599,7 +800,11 @@
       "reviewed_on": "2026-11-27",
       "agency_directory_url": "https://www.medicaid.gov/about-us/where-can-people-get-help-medicaid-chip",
       "cms_state_page_url": "https://www.medicaid.gov/renew-info/wv",
-      "agency_url": "https://dhhr.wv.gov/Pages/default.aspx"
+      "agency_url": "https://dhhr.wv.gov/Pages/default.aspx",
+      "source_monitor_urls": [
+        "https://dhhr.wv.gov/Pages/default.aspx",
+        "https://www.medicaid.gov/renew-info/wv"
+      ]
     },
     {
       "name": "Wisconsin",
@@ -611,7 +816,11 @@
       "reviewed_on": "2026-11-27",
       "agency_directory_url": "https://www.medicaid.gov/about-us/where-can-people-get-help-medicaid-chip",
       "cms_state_page_url": "https://www.medicaid.gov/renew-info/wi",
-      "agency_url": "https://www.dhs.wisconsin.gov/"
+      "agency_url": "https://www.dhs.wisconsin.gov/",
+      "source_monitor_urls": [
+        "https://www.dhs.wisconsin.gov/",
+        "https://www.medicaid.gov/renew-info/wi"
+      ]
     },
     {
       "name": "Wyoming",
@@ -623,7 +832,36 @@
       "reviewed_on": "2026-11-27",
       "agency_directory_url": "https://www.medicaid.gov/about-us/where-can-people-get-help-medicaid-chip",
       "cms_state_page_url": "https://www.medicaid.gov/renew-info/wy",
-      "agency_url": "https://health.wyo.gov/"
+      "agency_url": "https://health.wyo.gov/",
+      "source_monitor_urls": [
+        "https://health.wyo.gov/",
+        "https://www.medicaid.gov/renew-info/wy"
+      ]
     }
-  ]
+  ],
+  "federal_source_documents": [
+    {
+      "title": "CMS Community Engagement hub (updated Dec. 16, 2026)",
+      "url": "https://www.medicaid.gov/resources-for-states/working-families-tax-cut-legislation/community-engagement",
+      "reviewed_on": "2026-12-26"
+    },
+    {
+      "title": "CMS State Medicaid Director Letter SMD 26-006: Optional Hold Harmless Period (Nov. 13, 2026)",
+      "url": "https://www.medicaid.gov/Federal-Policy-Guidance/Downloads/smd26006.pdf",
+      "reviewed_on": "2026-12-26"
+    },
+    {
+      "title": "CMS state-specific Medicaid community engagement pages",
+      "url": "https://www.medicaid.gov/renew-info/",
+      "reviewed_on": "2026-12-26"
+    }
+  ],
+  "monitoring": {
+    "status": "stale_pending_manual_policy_revalidation",
+    "last_automated_check": null,
+    "last_manual_review": "2026-11-27",
+    "review_interval_days": 7,
+    "stale_after_days": 14,
+    "note": "Automated monitoring checks whether official CMS and state source pages remain reachable and whether their content changes. It does not decide legal applicability, infer a state's hold-harmless election, or update policy status. A person must review source changes and then update last_reviewed and the affected state record."
+  }
 }
