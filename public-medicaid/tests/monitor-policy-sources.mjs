@@ -7,6 +7,7 @@ const data = JSON.parse(fs.readFileSync(path.join(root,'state-status.json'),'utf
 const baselinePath = process.env.POLICY_MONITOR_BASELINE || '.policy-monitor-cache/source-baseline.json';
 const reportPath = process.env.POLICY_MONITOR_REPORT || 'source-monitor-report.json';
 const previous = fs.existsSync(baselinePath) ? JSON.parse(fs.readFileSync(baselinePath,'utf8')) : {};
+const acceptChanges = process.env.POLICY_MONITOR_ACCEPT_CHANGES === 'true';
 const sources = new Map();
 const add = (url, label, code='FEDERAL') => {
   if (!url) return;
@@ -51,7 +52,12 @@ async function worker(){
 await Promise.all(Array.from({length:5},()=>worker()));
 const ordered=results.sort((a,b)=>a.url.localeCompare(b.url));
 const next={};
-for(const item of ordered) if(item.sha256) next[item.url]={sha256:item.sha256,checked_at:item.checked_at,final_url:item.final_url,status:item.status};
+for(const item of ordered) {
+  const prior=previous[item.url];
+  if(item.sha256 && prior && item.change_detected && !acceptChanges) next[item.url]=prior;
+  else if(item.sha256) next[item.url]={sha256:item.sha256,checked_at:item.checked_at,final_url:item.final_url,status:item.status};
+  else if(prior) next[item.url]=prior;
+}
 fs.mkdirSync(path.dirname(baselinePath),{recursive:true});
 fs.writeFileSync(baselinePath,JSON.stringify(next,null,2)+'\n');
 const report={
