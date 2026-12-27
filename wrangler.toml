@@ -1,0 +1,11 @@
+name = "radiant-motive-public"
+main = "cloudflare/worker.js"
+compatibility_date = "2026-12-26"
+workers_dev = true
+preview_urls = true
+
+[assets]
+directory = "./public-medicaid"
+binding = "ASSETS"
+not_found_handling = "404-page"
+run_worker_first = ["/.netlify/functions/log-event", "/api/log-event"]
