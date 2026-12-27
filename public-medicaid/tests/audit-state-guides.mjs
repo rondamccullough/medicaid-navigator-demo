@@ -29,7 +29,7 @@ for (const state of states) {
   const title = (html.match(/<title[^>]*>([\s\S]*?)<\/title>/i)||[])[1] || '';
   const h1 = (main.match(/<h1[^>]*>([\s\S]*?)<\/h1>/i)||[])[1] || '';
   const canonical = (html.match(/<link[^>]+rel=["']canonical["'][^>]+href=["']([^"']+)/i)||[])[1] || '';
-  const links = [...main.matchAll(/href=["'](https?:\/\/[^"'#]+)/gi)].map(m=>m[1]);
+  const links = [...html.matchAll(/href=["'](https?:\/\/[^"'#]+)/gi)].map(m=>m[1]);
   const agencyHost = new URL(state.agency_url).hostname.replace(/^www\./,'');
   const hasAgency = links.some(u => { try { const h=new URL(u).hostname.replace(/^www\./,''); return h===agencyHost || h.endsWith('.'+agencyHost); } catch { return false; } });
   const hasCms = links.some(u => { try { return new URL(u).hostname.endsWith('medicaid.gov'); } catch { return false; } });
