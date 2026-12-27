@@ -35,7 +35,7 @@
 <script>
 (async function(){
  const root=document.getElementById('state-directory'),search=document.getElementById('state-search'),count=document.getElementById('state-count'),review=document.getElementById('directory-review');
- const statusLabels={announced:'State announcement recorded',intent:'Intent announced; approval not confirmed',unverified:'No election verified in this tracker',declined:'State reported no election',not_applicable:'CMS state page says not applicable'};
+ const statusLabels={announced:'State hold-harmless option announced',intent:'Intent announced; approval not confirmed',delayed:'CMS-approved implementation delay',unverified:'No hold-harmless decision verified in this tracker',declined:'State reported no election',not_applicable:'CMS says new requirement does not apply'};
  let states=[];
  
  function render(){
@@ -59,7 +59,7 @@
    const cms=document.createElement('a');cms.href=s.cms_state_page_url;cms.target='_blank';cms.rel='noopener noreferrer';cms.textContent='CMS state information ↗';links.append(cms);
    const guide=document.createElement('a');guide.href='state-'+s.code.toLowerCase();guide.textContent='Open '+s.name+' navigation guide';links.append(guide);
    card.append(links);
-   if(s.source_url){const src=document.createElement('p');src.className='review-note';const a=document.createElement('a');a.href=s.source_url;a.target='_blank';a.rel='noopener noreferrer';a.textContent=s.status==='not_applicable'?'CMS applicability source ↗':'State announcement source ↗';src.append(a);card.append(src);}
+   if(s.source_url){const src=document.createElement('p');src.className='review-note';const a=document.createElement('a');a.href=s.source_url;a.target='_blank';a.rel='noopener noreferrer';a.textContent=s.status==='not_applicable'?'CMS applicability source ↗':s.status==='delayed'?'CMS-approved delay source ↗':'State announcement source ↗';src.append(a);card.append(src);}
    const date=document.createElement('p');date.className='review-note';date.textContent='Tracker record reviewed: '+(s.reviewed_on||'date not recorded')+'. This is a transition-status record, not a general Medicaid eligibility review.';card.append(date);
    root.append(card);
   });
