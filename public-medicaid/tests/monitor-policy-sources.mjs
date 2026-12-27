@@ -59,19 +59,20 @@ for(const item of ordered) {
   else if(prior) next[item.url]=prior;
 }
 fs.mkdirSync(path.dirname(baselinePath),{recursive:true});
-fs.writeFileSync(baselinePath,JSON.stringify(next,null,2)+'\\n');
+fs.writeFileSync(baselinePath,JSON.stringify(next,null,2)+'\n');
 const report={
  generated_at:new Date().toISOString(),
  purpose:'Detect availability/content changes in official source pages; this does not interpret policy or update state statuses.',
  state_count:(data.states||[]).length,
  source_count:ordered.length,
  reachable:ordered.filter(x=>x.ok).length,
- failed:ordered.filter(x=>!x.ok).length,
+ failed:ordered.filter(x=>!x.ok && ![401,403,429].includes(x.status)).length,
+ blocked:ordered.filter(x=>[401,403,429].includes(x.status)).length,
  changed:ordered.filter(x=>x.change_detected).length,
  first_run:ordered.filter(x=>x.baseline_created).length,
  review_required:ordered.filter(x=>x.review_required),
  sources:ordered
 };
-fs.writeFileSync(reportPath,JSON.stringify(report,null,2)+'\\n');
-console.log(JSON.stringify({generated_at:report.generated_at,state_count:report.state_count,source_count:report.source_count,reachable:report.reachable,failed:report.failed,changed:report.changed,first_run:report.first_run,review_required:report.review_required},null,2));
+fs.writeFileSync(reportPath,JSON.stringify(report,null,2)+'\n');
+console.log(JSON.stringify({generated_at:report.generated_at,state_count:report.state_count,source_count:report.source_count,reachable:report.reachable,failed:report.failed,blocked:report.blocked,changed:report.changed,first_run:report.first_run,review_required:report.review_required},null,2));
 if(report.failed||report.changed) process.exit(2);
