@@ -1,0 +1,27 @@
+name: Cloudflare migration validation
+
+on:
+  push:
+    branches:
+      - cloudflare-migration-review-2026-12
+  pull_request:
+    branches:
+      - public-medicaid-ad-revenue-mvp-2026-11
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out migration branch
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Validate public site and migration configuration
+        run: node scripts/validate-cloudflare-migration.mjs
+      - name: Check Worker syntax
+        run: node --check cloudflare/worker.js
