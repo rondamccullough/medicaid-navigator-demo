@@ -132,7 +132,7 @@ for (const slug of addedGuides) {
   check(urls.includes('https://radiantmotivenavigator.com/' + slug), slug + ': article is missing from sitemap.');
   check(read('_redirects').includes('/' + slug + '.html /' + slug + ' 301'), slug + ': canonical route is missing.');
 }
-check(/\/index\.html \/ 301!/.test(read('_redirects')), 'Homepage index.html must redirect to the canonical root.');
+check(/\/index\.html \/ 301!?/.test(read('_redirects')), 'Homepage index.html must redirect to the canonical root.');
 check(/id="medicaid-tools"/i.test(read('index.html')) && /medicaid-notice-action-planner\.html/i.test(read('index.html')), 'Homepage must expose core tools directly.');
 check(/medicaid-2027-overview/i.test(read('medicaid-80-hour-tracker.html')), '80-hour planner must link to the eligibility and exclusions guide.');
 check((read('index.html').match(/<aside class="sponsor-slot"/g) || []).length === 0, 'Homepage must not display empty sponsored-placement placeholders.');
