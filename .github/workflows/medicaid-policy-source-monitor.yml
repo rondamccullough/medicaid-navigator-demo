@@ -3,6 +3,12 @@ on:
   schedule:
     - cron: '17 13 * * 1'
   workflow_dispatch:
+    inputs:
+      accept_changes:
+        description: 'Accept changed source fingerprints only after manual review'
+        required: false
+        type: boolean
+        default: false
   pull_request:
     paths:
       - 'public-medicaid/tests/**'
@@ -45,6 +51,7 @@ jobs:
         continue-on-error: true
         env:
           POLICY_SITE_ROOT: site-source/public-medicaid
+          POLICY_MONITOR_ACCEPT_CHANGES: ${{ inputs.accept_changes }}
           POLICY_MONITOR_BASELINE: .policy-monitor-cache/source-baseline.json
           POLICY_MONITOR_REPORT: ${{ runner.temp }}/policy-source-monitor.json
         run: node public-medicaid/tests/monitor-policy-sources.mjs
