@@ -86,7 +86,7 @@ A GitHub Actions workflow was added to run weekly and on manual dispatch. It:
 
 **Safety boundary:** the automation does not edit state statuses, infer legal applicability, or publish/deploy content. A changed source creates a review task; a person must inspect the source and approve any policy edit.
 
-The weekly schedule is staged in pull request #29 targeting the repository's default branch. GitHub scheduled workflows run from the default branch, so the recurring schedule will not activate until that PR is merged. Manual dispatch is available after the workflow is merged. The state-guide and tracker work is staged separately in pull request #28.
+The weekly schedule code was staged separately in pull request #29. That PR was closed after GitHub's PR integration triggered four Netlify deploy-preview builds on the app-demo project. Those were preview builds only, not production deployments. The weekly schedule is not active. The monitoring scripts remain staged; activating a recurring schedule requires an isolated non-Netlify execution path or separate owner approval for a safe default-branch integration. The state-guide and tracker work remains in pull request #28.
 
 ## 6. Outstanding items before production or AdSense submission
 
