@@ -20,7 +20,8 @@ const redirects = fs.readFileSync(path.join(root,"_redirects"),"utf8").split(/\r
 for (const line of redirects) {
   const fields=line.trim().split(/\s+/);
   assert.ok(fields.length>=2 && fields.length<=3, `Invalid redirect syntax: ${line}`);
-  assert.ok(!fields[2] || ["301","302","303","307","308","200"].includes(fields[2]), `Unsupported redirect status: ${line}`);
+  const status = fields[2]?.replace(/!$/, "");
+  assert.ok(!status || ["301","302","303","307","308","200"].includes(status), `Unsupported redirect status: ${line}`);
 }
 assert.ok(!redirects.some(x=>x.includes("radiantmotivenavigator.com")), "Host redirects belong in Cloudflare zone rules, not _redirects");
 assert.ok(!redirects.some(x=>/\s404$/.test(x)), "Cloudflare static asset redirects do not support 404 rewrites");
