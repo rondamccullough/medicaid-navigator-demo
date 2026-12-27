@@ -43,6 +43,6 @@ Up to three clinic sites can evaluate patient comprehension, staff usability, re
 
 Maryland has delayed enforcement of the new federal Medicaid work requirements through June 30, 2027. Other eligibility and enrollment changes scheduled for January 1, 2027 are not delayed. The delay is a preparation period—not a guarantee that coverage will continue after that date. Members should read official notices and complete renewals by their stated deadlines.
 
-**Request a clinic pilot discussion:** Contact@radiantmotivenavigator.com
+**Request a clinic pilot discussion:** contact@radiantmotivenavigator.com
 
 *General information only. Maryland determines eligibility, exceptions and deadlines. Clinic use is subject to the clinic's privacy, security and legal review.*

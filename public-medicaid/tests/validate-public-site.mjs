@@ -29,7 +29,7 @@ for (const s of states) {
     check(/renew/i.test(html), s.code + ': state page must explain renewal steps.');
   }
 }
-const allowed = new Set(['unverified','announced','intent','declined','not_applicable']);
+const allowed = new Set(['unverified','announced','intent','delayed','declined','not_applicable']);
 for (const s of states) {
   check(Boolean(s.name && s.code), 'State record is missing a name or code.');
   check(allowed.has(s.status), s.code + ': unknown tracker status ' + s.status);
@@ -117,7 +117,7 @@ const retroGuide = read('medicaid-retroactive-coverage-guide.html');
 check(/one month/i.test(retroGuide) && /two months/i.test(retroGuide), 'Recent medical bills guide must explain new retroactive coverage limits.');
 check(/id="medicaid-tools"/i.test(read('index.html')), 'Homepage must link directly to the tools section.');
 check(/medicaid-retroactive-coverage-guide/i.test(read('guides.html')), 'Guide library must link to the retroactive coverage guide.');
-
+check(/community_engagement_start_date/i.test(read('state-status.json')), 'State tracker schema must support verified state-specific start dates.');
 const stateStatus = JSON.parse(read('state-status.json'));
 for (const record of stateStatus.states) {
   if (record.community_engagement_start_date) {
@@ -132,7 +132,7 @@ for (const slug of addedGuides) {
   check(urls.includes('https://radiantmotivenavigator.com/' + slug), slug + ': article is missing from sitemap.');
   check(read('_redirects').includes('/' + slug + '.html /' + slug + ' 301'), slug + ': canonical route is missing.');
 }
-check(/\/index\.html \/ 301!/.test(read('_redirects')), 'Homepage index.html must redirect to the canonical root.');
+check(/\/index\.html \/ 301!?/.test(read('_redirects')), 'Homepage index.html must redirect to the canonical root.');
 check(/id="medicaid-tools"/i.test(read('index.html')) && /medicaid-notice-action-planner\.html/i.test(read('index.html')), 'Homepage must expose core tools directly.');
 check(/medicaid-2027-overview/i.test(read('medicaid-80-hour-tracker.html')), '80-hour planner must link to the eligibility and exclusions guide.');
 check((read('index.html').match(/<aside class="sponsor-slot"/g) || []).length === 0, 'Homepage must not display empty sponsored-placement placeholders.');

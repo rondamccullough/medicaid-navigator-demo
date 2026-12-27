@@ -6,6 +6,7 @@ on:
       - cloudflare-migration-review-2026-12
   pull_request:
     branches:
+      - cloudflare-migration-review-2026-12
       - public-medicaid-ad-revenue-mvp-2026-11
 
 permissions:
