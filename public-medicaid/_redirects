@@ -1,17 +1,9 @@
-# Canonical host is the apex domain. Netlify domain settings must redirect www to this host.
-# Legacy benefits hostname -> canonical domain
-http://benefits.radiantmotivenavigator.com/* https://radiantmotivenavigator.com/:splat 301!
-https://benefits.radiantmotivenavigator.com/* https://radiantmotivenavigator.com/:splat 301!
-http://www.radiantmotivenavigator.com/* https://radiantmotivenavigator.com/:splat 301!
-https://www.radiantmotivenavigator.com/* https://radiantmotivenavigator.com/:splat 301!
+# Cloudflare Workers Static Assets redirects.
+# Host-level redirects (www and legacy benefits) are configured separately
+# as Cloudflare Redirect Rules after the domain is added to a Cloudflare zone.
+# Unknown paths use wrangler.toml not_found_handling = "404-page".
 
-# Optional Medicaid-only host alias
-http://medicaid.radiantmotivenavigator.com/* https://radiantmotivenavigator.com/medicaid/:splat 301!
-https://medicaid.radiantmotivenavigator.com/* https://radiantmotivenavigator.com/medicaid/:splat 301!
-
-# Short legacy path
-/medicaid-tools https://radiantmotivenavigator.com/medicaid/ 301!
-
+/medicaid-tools /medicaid/ 301
 /404.html /404 301
 /about.html /about 301
 /contact.html /contact 301
@@ -52,6 +44,3 @@ https://medicaid.radiantmotivenavigator.com/* https://radiantmotivenavigator.com
 /state-sc.html /state-sc 301
 /state-va.html /state-va 301
 /terms.html /terms 301
-
-# Return a real 404 for paths that do not map to a published file.
-/* /404.html 404

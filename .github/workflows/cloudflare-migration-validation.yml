@@ -1,0 +1,38 @@
+name: Cloudflare production migration validation
+
+on:
+  push:
+    branches:
+      - cloudflare-production-integration-2026-12
+      - public-site-adsense-release-dec-2026
+    paths:
+      - 'public-medicaid/**'
+      - 'functions/**'
+      - 'scripts/validate-cloudflare-migration.mjs'
+      - 'wrangler.toml'
+      - '.github/workflows/cloudflare-migration-validation.yml'
+  pull_request:
+    branches:
+      - public-site-adsense-release-dec-2026
+    paths:
+      - 'public-medicaid/**'
+      - 'functions/**'
+      - 'scripts/validate-cloudflare-migration.mjs'
+      - 'wrangler.toml'
+      - '.github/workflows/cloudflare-migration-validation.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out release candidate
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Validate public site, Cloudflare Pages configuration, and Functions
+        run: node scripts/validate-cloudflare-migration.mjs
