@@ -5,39 +5,40 @@ This is a separate migration candidate for the public website only.
 ## Source and scope
 - Source branch: `public-medicaid-ad-revenue-mvp-2026-11`
 - Migration branch: `cloudflare-migration-review-2026-12`
+- Cloudflare test project: `radiant-motive-medicaid-test`
 - Static asset root: `public-medicaid/`
-- Cloudflare Worker: `cloudflare/worker.js`
+- Pages Functions root: `functions/`
 - Maryland and South Carolina app demos are outside this migration.
 
 ## Hosting design
-Cloudflare Workers Static Assets serves the existing `public-medicaid/` directory.
-Wrangler's `404-page` behavior preserves real 404 responses for unknown paths.
+The existing Cloudflare Pages test project is connected to the same GitHub repository.
+It publishes `public-medicaid/` and creates preview deployments only; production deployments
+are disabled. `wrangler.toml` declares `pages_build_output_dir = "./public-medicaid"`
+so Wrangler and Pages use the same output directory.
 The Cloudflare-compatible `public-medicaid/_redirects` preserves path-level legacy URLs.
-Hostname redirects (www and legacy benefits host) are intentionally deferred until the
-domain is present in a Cloudflare zone and must be implemented as Cloudflare Redirect Rules.
+Hostname redirects (www and legacy benefits host) are deferred until the domain is present
+in a Cloudflare zone; configure those as Cloudflare Redirect Rules, not in `_redirects`.
 
 ## Netlify function compatibility
 The only Netlify Function in the repository is `netlify/functions/log-event.js`.
-It currently returns HTTP 410 and explicitly disables clinic reporting. The Worker
-preserves that response at both the legacy Netlify function path and `/api/log-event`.
-It does not collect, transmit, or persist visitor or patient data.
+It currently returns HTTP 410 and explicitly disables clinic reporting. The Pages Functions
+at `/.netlify/functions/log-event` and `/api/log-event` preserve that HTTP 410 response.
+They do not collect, transmit, or persist visitor or patient data.
 
-## Deploy a test version
-From this branch, with Wrangler authenticated to the intended Cloudflare account:
-
-```sh
-npx wrangler deploy --config wrangler.toml
-```
-
-The test deployment uses a workers.dev hostname and does not require changing DNS.
-Do not add a production custom domain or edit DNS as part of this test.
+## Test deployment
+The Cloudflare Pages test project is `radiant-motive-medicaid-test`.
+It is Git-connected to `rondamccullough/medicaid-navigator-demo`, uses
+`public-medicaid/` as its output directory, and has production deployments disabled.
+A preview deployment can be triggered manually from the migration branch in the Cloudflare
+dashboard or API. Its `pages.dev` URL is for testing only; it is not the production domain.
 
 ## Production cutover — not authorized by this branch
 Before cutover:
 1. Add `radiantmotivenavigator.com` to the correct Cloudflare account and confirm nameservers.
 2. Preserve all Google Workspace MX/TXT records and verify mail delivery.
 3. Add Cloudflare Redirect Rules for `www` and `benefits` to the canonical apex host.
-4. Verify every route, redirect, 404, static asset, and the disabled event endpoint on workers.dev.
+4. Verify every route, redirect, 404, static asset, and both disabled event endpoints on the
+   Cloudflare preview URL using an independent HTTP/browser check.
 5. Record existing DNS records and keep Netlify available for rollback.
 6. Obtain explicit owner approval before changing DNS or attaching the production hostname.
 
