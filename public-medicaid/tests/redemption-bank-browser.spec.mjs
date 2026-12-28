@@ -167,3 +167,66 @@ test.describe("Redemption Bank bilingual preview", () => {
     });
   }
 });
+
+
+test.describe("Accessibility and integration checks", () => {
+  test("passes automated axe WCAG 2.1 A/AA checks on both languages and key steps", async ({ page }) => {
+    const { default: AxeBuilder } = await import("@axe-core/playwright");
+    await openPreview(page);
+    for (const language of ["en", "es"]) {
+      if (language === "es") await page.locator('[data-lang="es"]').click();
+      const firstStep = await new AxeBuilder({ page })
+        .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
+        .analyze();
+      expect(firstStep.violations, JSON.stringify(firstStep.violations.map(v => ({ id: v.id, impact: v.impact, nodes: v.nodes.length })))).toEqual([]);
+      await page.locator("#statePicker").selectOption("UT");
+      await page.locator("#next1").click();
+      const prepStep = await new AxeBuilder({ page })
+        .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
+        .analyze();
+      expect(prepStep.violations.map(v => ({ id: v.id, impact: v.impact, nodes: v.nodes.length }))).toEqual([]);
+      await page.locator("#changeState").click();
+      if (language === "es") await page.locator('[data-lang="en"]').click();
+    }
+  });
+
+  test("supports direct preview route, language query parameter and internal step navigation", async ({ page }) => {
+    await page.goto(`${baseURL}/redemption-preview`);
+    await expect(page).toHaveURL(/redemption-preview\/?$/);
+    await expect(page.locator("#statePicker")).toBeVisible();
+    await page.goto(`${baseURL}/redemption-preview/?lang=es`);
+    await expect(page.locator("html")).toHaveAttribute("lang", "es");
+    await page.locator("#statePicker").selectOption("OH");
+    await page.locator("#next1").click();
+    await page.locator("#next2").click();
+    await expect(page.locator('[data-step="3"]')).toBeVisible();
+    await page.locator("#back3").click();
+    await expect(page.locator('[data-step="2"]')).toBeVisible();
+    await page.locator("#changeState").click();
+    await expect(page.locator('[data-step="1"]')).toBeVisible();
+  });
+
+  test("external destinations use a new tab with opener isolation", async ({ page }) => {
+    await openPreview(page);
+    const unsafe = await page.locator('a[target="_blank"]').evaluateAll(links =>
+      links.filter(link => !link.rel.split(/\\s+/).includes("noopener"))
+        .map(link => link.href)
+    );
+    expect(unsafe).toEqual([]);
+    await expect(page.locator("#bankLink")).toHaveAttribute("href", "https://bankredemption.com");
+  });
+
+  test("organization form remains inert and cannot initiate a network submission", async ({ page }) => {
+    await openPreview(page);
+    const form = page.locator('form[name="redemption-evaluation"]');
+    await expect(form).toHaveAttribute("data-netlify", /^(?!.*)$/);
+    const action = await form.getAttribute("action");
+    expect(action).toBeNull();
+    const requests = [];
+    page.on("request", request => {
+      if (request.isNavigationRequest() && request.method() === "POST") requests.push(request.url());
+    });
+    await form.evaluate(element => element.dispatchEvent(new Event("submit", { bubbles: true, cancelable: true })));
+    expect(requests).toEqual([]);
+  });
+});
