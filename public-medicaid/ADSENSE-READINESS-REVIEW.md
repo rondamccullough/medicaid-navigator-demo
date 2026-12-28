@@ -19,6 +19,10 @@
 | Ad placement scope | Full 84-page HTML audit: 18 selected editorial/landing pages each have one matching AdSense loader in `<head>`; 66 other pages do not load the ad script. Those pages include state navigation guides, interactive tools, directories, and legal/support pages. No manual ad-unit markup or `adsbygoogle.push()` calls were found in the 18 loader pages; implementation is loader/Auto Ads style. | Verified across all 84 HTML files and all 18 tagged pages |
 | Page metadata | 84 HTML files checked. All indexable pages have canonical URLs and page-specific titles/descriptions; the 404 page is intentionally `noindex` and has no description/canonical. Five state descriptions (DC, WA, WI, WV, WY) were expanded to provide distinct program-specific navigation details. | Audited and five descriptions improved in this branch |
 
+## Audit boundaries
+
+The 84-page pass checked source-level titles, meta descriptions, canonical URLs, text volume, link presence/count, and AdSense loader presence. It was not a full automated crawl of every internal/external link destination, a fact-check of every policy statement, or a browser/accessibility test of all 84 pages. Those checks must not be represented as completed. The 404 page is intentionally noindex and does not need an indexable-page description/canonical.
+
 ## Health-sensitive advertising requirement — policy guardrail and post-approval verification
 
 This is a Medicaid and health-related information website. Google Publisher Policies prohibit using Google advertising products to select or target personalized ads, or to collect/use audience data, based on sensitive information such as health or medical history.
