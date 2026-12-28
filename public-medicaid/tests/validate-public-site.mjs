@@ -27,6 +27,16 @@ for (const s of states) {
     }
     check(/appeal|fair hearing/i.test(html), s.code + ': state page must explain where to find appeal instructions.');
     check(/renew/i.test(html), s.code + ': state page must explain renewal steps.');
+    const stateMain = (html.match(/<main[\\s\\S]*?<\\/main>/i) || ['', html])[0];
+    const stateText = stateMain.replace(/<script[\\s\\S]*?<\\/script>/gi, ' ')
+      .replace(/<style[\\s\\S]*?<\\/style>/gi, ' ')
+      .replace(/<[^>]+>/g, ' ')
+      .replace(/&nbsp;|&amp;|&mdash;|&#\\d+;/g, ' ')
+      .replace(/\\s+/g, ' ').trim();
+    check(stateText.split(' ').length >= 450, s.code + ': state guide falls below the 450-word internal editorial benchmark (not a Google word-count rule).');
+    check(/<h1\\b/i.test(stateMain), s.code + ': state guide is missing its main heading.');
+    check(/name=["']description["']/i.test(html), s.code + ': state guide is missing its search description.');
+
   }
 }
 const allowed = new Set(['unverified','announced','intent','delayed','declined','not_applicable']);
@@ -183,7 +193,17 @@ for (const slug of coreGuides) {
   }
 }
 for (const file of ['medicaid-80-hour-tracker.html','medicaid-renewal-checklist.html','medicaid-notice-deadline-calculator.html','medicaid-hours-converter.html','medicaid-income-converter.html','medicaid-notice-action-planner.html','medicaid-call-prep.html','medicaid-state-resources.html']) {
-  check(!/<script[^>]+adsbygoogle\.js/i.test(read(file)), file + ': utility/directory page must not load AdSense ad code.');
+  const html = read(file);
+  check(!/<script[^>]+adsbygoogle\.js/i.test(html), file + ': utility/directory page must not load AdSense ad code.');
+  check(!/class=["']ad-panel["']/i.test(html), file + ': empty advertisement placeholder must not remain on a page without ads.');
+  const main = (html.match(/<main[\s\S]*?<\/main>/i) || ['', html])[0];
+  const readable = main.replace(/<script[\s\S]*?<\/script>/gi, ' ')
+    .replace(/<style[\s\S]*?<\/style>/gi, ' ')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/&nbsp;|&amp;|&mdash;|&#\d+;/g, ' ')
+    .replace(/\s+/g, ' ').trim();
+  check(readable.split(' ').length >= 400, file + ': utility page falls below the 400-word internal content benchmark (not a Google word-count rule).');
+  check(/content reviewed December 28, 2026/i.test(main), file + ': missing visible content review date.');
 }
 
 const investor = read('investor-overview.html');
