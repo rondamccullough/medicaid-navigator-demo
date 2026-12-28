@@ -209,7 +209,7 @@ test.describe("Accessibility and integration checks", () => {
   test("external destinations use a new tab with opener isolation", async ({ page }) => {
     await openPreview(page);
     const unsafe = await page.locator('a[target="_blank"]').evaluateAll(links =>
-      links.filter(link => !link.rel.split(/\\s+/).includes("noopener"))
+      links.filter(link => !link.rel.split(/\s+/).includes("noopener"))
         .map(link => link.href)
     );
     expect(unsafe).toEqual([]);
