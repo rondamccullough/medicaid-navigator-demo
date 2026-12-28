@@ -27,6 +27,16 @@ for (const s of states) {
     }
     check(/appeal|fair hearing/i.test(html), s.code + ': state page must explain where to find appeal instructions.');
     check(/renew/i.test(html), s.code + ': state page must explain renewal steps.');
+    const stateMain = (html.match(/<main[\s\S]*?<\/main>/i) || ['', html])[0];
+    const stateText = stateMain.replace(/<script[\s\S]*?<\/script>/gi, ' ')
+      .replace(/<style[\s\S]*?<\/style>/gi, ' ')
+      .replace(/<[^>]+>/g, ' ')
+      .replace(/&nbsp;|&amp;|&mdash;|&#\d+;/g, ' ')
+      .replace(/\s+/g, ' ').trim();
+    check(stateText.split(' ').length >= 450, s.code + ': state guide falls below the 450-word internal editorial benchmark (not a Google word-count rule).');
+    check(/<h1\b/i.test(stateMain), s.code + ': state guide is missing its main heading.');
+    check(/name=["']description["']/i.test(html), s.code + ': state guide is missing its search description.');
+
   }
 }
 const allowed = new Set(['unverified','announced','intent','delayed','declined','not_applicable']);
@@ -82,7 +92,7 @@ const privacy = read('privacy.html');
 check(/third parties may place and read cookies/i.test(privacy), 'Privacy notice must disclose third-party cookies.');
 check(/web beacons/i.test(privacy) && /IP addresses/i.test(privacy), 'Privacy notice must disclose web beacons and IP addresses.');
 check(/How Google uses information from sites or apps/i.test(privacy), 'Privacy notice must link to Google data-use information.');
-check(/does not state that a particular consent banner or platform is installed/i.test(privacy), 'Privacy notice must not claim an unverified consent banner or platform.');
+check(/Google-certified consent management platform/i.test(privacy) && /does not claim that a CMP is currently active/i.test(privacy), 'Privacy notice must explain the Google-certified CMP requirement without claiming an unverified installation.');
 for (const name of ['privacy.html','terms.html','404.html']) {
   check(!/<script[^>]+adsbygoogle\.js/i.test(read(name)), name + ': legal and error pages must not load AdSense.');
 }
@@ -131,6 +141,26 @@ for (const slug of addedGuides) {
   check(exists(slug + '.html'), slug + ': article page is missing.');
   check(urls.includes('https://radiantmotivenavigator.com/' + slug), slug + ': article is missing from sitemap.');
   check(read('_redirects').includes('/' + slug + '.html /' + slug + ' 301'), slug + ': canonical route is missing.');
+  check(read('guides.html').includes('href="' + slug + '"'), slug + ': article is missing from the learning-center hub.');
+  if (exists(slug + '.html')) {
+    const article = read(slug + '.html');
+    const main = (article.match(/<main[\s\S]*?<\/main>/i) || ['', article])[0];
+    const readable = main.replace(/<script[\s\S]*?<\/script>/gi, ' ')
+      .replace(/<style[\s\S]*?<\/style>/gi, ' ')
+      .replace(/<[^>]+>/g, ' ')
+      .replace(/&nbsp;|&amp;|&mdash;|&#\d+;/g, ' ')
+      .replace(/\s+/g, ' ').trim();
+    const wordCount = readable ? readable.split(' ').length : 0;
+    const officialLinks = [...main.matchAll(/<a\b[^>]*href=["'](https?:\/\/[^"']+)["']/gi)]
+      .map(match => match[1])
+      .filter(url => { try { return new URL(url).hostname.endsWith('.gov'); } catch { return false; } });
+    check(wordCount >= 600, slug + ': article falls below the 600-word internal editorial depth benchmark (not a Google word-count rule).');
+    check(officialLinks.length >= 2, slug + ': article must render at least two clickable official .gov source links.');
+    check(!/\[[^\]]+\]\(https?:\/\//.test(main), slug + ': raw Markdown source links remain unrendered in HTML.');
+    check(/<title>[^<]+<\/title>/i.test(article), slug + ': missing page title.');
+    check(/<h1\b/i.test(main), slug + ': missing article heading.');
+    check(/reviewed|updated/i.test(main), slug + ': missing visible review/update date.');
+  }
 }
 check(/\/index\.html \/ 301!/.test(read('_redirects')), 'Homepage index.html must redirect to the canonical root.');
 check(/id="medicaid-tools"/i.test(read('index.html')) && /medicaid-notice-action-planner\.html/i.test(read('index.html')), 'Homepage must expose core tools directly.');
@@ -139,6 +169,43 @@ check((read('index.html').match(/<aside class="sponsor-slot"/g) || []).length ==
 
 check(/October 29, 2026/i.test(policyGuide) && /medically frail/i.test(policyGuide), '2027 policy guide must cover the October 2026 medically-frail court ruling.');
 check(policyGuide.includes('https://litigationtracker.law.georgetown.edu/wp-content/uploads/2026/10/Commonwealth-of-Massachusetts_2026.10.29_ORDER-ON-MOTION-FOR-SUMMARY-JUDGMENT.pdf'), '2027 policy guide must link to the court decision source.');
+
+const coreGuides = ['medicaid-renewals-guide','medicaid-notices-guide','medicaid-retroactive-coverage-guide'];
+for (const slug of coreGuides) {
+  check(exists(slug + '.html'), slug + ': core guide page is missing.');
+  if (exists(slug + '.html')) {
+    const article = read(slug + '.html');
+    const main = (article.match(/<main[\s\S]*?<\/main>/i) || ['', article])[0];
+    const readable = main.replace(/<script[\s\S]*?<\/script>/gi, ' ')
+      .replace(/<style[\s\S]*?<\/style>/gi, ' ')
+      .replace(/<[^>]+>/g, ' ')
+      .replace(/&nbsp;|&amp;|&mdash;|&#\d+;/g, ' ')
+      .replace(/\s+/g, ' ').trim();
+    const wordCount = readable ? readable.split(' ').length : 0;
+    const officialLinks = [...main.matchAll(/<a\b[^>]*href=["'](https?:\/\/[^"']+)["']/gi)]
+      .map(match => match[1])
+      .filter(url => { try { return new URL(url).hostname.endsWith('.gov'); } catch { return false; } });
+    check(wordCount >= 600, slug + ': core guide falls below the 600-word internal editorial benchmark (not a Google word-count rule).');
+    check(officialLinks.length >= 2, slug + ': core guide must have at least two clickable official .gov sources.');
+    check(/<title>[^<]+<\/title>/i.test(article), slug + ': missing page title.');
+    check(/<h1\b/i.test(main), slug + ': missing main heading.');
+    check(/reviewed|updated/i.test(main), slug + ': missing visible review/update date.');
+  }
+}
+for (const file of ['medicaid-80-hour-tracker.html','medicaid-renewal-checklist.html','medicaid-notice-deadline-calculator.html','medicaid-hours-converter.html','medicaid-income-converter.html','medicaid-notice-action-planner.html','medicaid-call-prep.html','medicaid-state-resources.html']) {
+  const html = read(file);
+  check(!/<script[^>]+adsbygoogle\.js/i.test(html), file + ': utility/directory page must not load AdSense ad code.');
+  check(!/class=["']ad-panel["']/i.test(html), file + ': empty advertisement placeholder must not remain on a page without ads.');
+  const main = (html.match(/<main[\s\S]*?<\/main>/i) || ['', html])[0];
+  const readable = main.replace(/<script[\s\S]*?<\/script>/gi, ' ')
+    .replace(/<style[\s\S]*?<\/style>/gi, ' ')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/&nbsp;|&amp;|&mdash;|&#\d+;/g, ' ')
+    .replace(/\s+/g, ' ').trim();
+  check(readable.split(' ').length >= 400, file + ': utility page falls below the 400-word internal content benchmark (not a Google word-count rule).');
+  check(/content reviewed December 28, 2026/i.test(main), file + ': missing visible content review date.');
+}
+
 const investor = read('investor-overview.html');
 check(/name=["']robots["'][^>]*content=["']noindex,follow["']/i.test(investor), 'Investor page should remain noindex until owner chooses to publish it in search.');
 check(/not the same as 50 completed state-specific Medicaid guides/i.test(investor), 'Investor page must distinguish directory coverage from completed policy guides.');
