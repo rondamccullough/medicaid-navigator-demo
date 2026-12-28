@@ -230,3 +230,90 @@ test.describe("Accessibility and integration checks", () => {
     expect(requests).toEqual([]);
   });
 });
+
+
+test.describe("Assistive-technology proxy review (Chromium accessibility tree)", () => {
+  async function axTree(page) {
+    const session = await page.context().newCDPSession(page);
+    const result = await session.send("Accessibility.getFullAXTree");
+    await session.detach();
+    return result.nodes;
+  }
+  const prop = (node, name) => node.properties?.find(item => item.name === name)?.value?.value;
+
+  test("exposes meaningful roles and accessible names in the browser accessibility tree", async ({ page }) => {
+    await openPreview(page);
+    const nodes = await axTree(page);
+    const byRole = role => nodes.filter(node => node.role?.value === role);
+    const named = (role, name) => byRole(role).some(node => node.name?.value === name);
+    expect(named("link", "Skip to content")).toBe(true);
+    expect(named("group", "Language / Idioma")).toBe(true);
+    expect(named("button", "ENGLISH")).toBe(true);
+    expect(named("button", "ESPAÑOL")).toBe(true);
+    expect(named("combobox", "Choose from all 50 states")).toBe(true);
+    expect(named("button", "Continue")).toBe(true);
+    expect(named("heading", "Protecting Direct-Cash Grants, Housing Stability, and Depositor Growth in 2027.")).toBe(true);
+    expect(byRole("main").length).toBe(1);
+    expect(byRole("banner").length).toBe(1);
+    expect(byRole("contentinfo").length).toBe(1);
+  });
+
+  test("selected-state status region is exposed as polite live content and step changes move focus", async ({ page }) => {
+    await openPreview(page);
+    await page.locator("#statePicker").selectOption("NC");
+    await page.locator("#next1").click();
+    await expect(page.locator("#h2")).toBeFocused();
+    const nodes = await axTree(page);
+    const status = nodes.find(node => node.role?.value === "status");
+    expect(status, "selected state should be exposed with status role").toBeTruthy();
+    expect(prop(status, "live")).toBe("polite");
+    expect(nodes.some(node => node.name?.value === "North Carolina")).toBe(true);
+
+    await page.locator("#next2").click();
+    await expect(page.locator("#h3")).toBeFocused();
+    await page.locator("#back3").click();
+    await expect(page.locator("#h2")).toBeFocused();
+    await page.locator("#changeState").click();
+    await expect(page.locator("#h1")).toBeFocused();
+  });
+
+  test("validation error is exposed through assertive alert and language switch updates document language", async ({ page }) => {
+    await openPreview(page);
+    await page.locator("#next1").click();
+    await expect(page.locator("#stateError")).toContainText("Please select a state");
+    let nodes = await axTree(page);
+    const alert = nodes.find(node => node.role?.value === "alert");
+    expect(alert).toBeTruthy();
+    expect(prop(alert, "live")).toBe("assertive");
+    await page.locator('[data-lang="es"]').click();
+    await expect(page.locator("html")).toHaveAttribute("lang", "es");
+    await expect(page.locator("#stateError")).toBeEmpty();
+    nodes = await axTree(page);
+    expect(nodes.some(node => node.name?.value === "ESPAÑOL")).toBe(true);
+  });
+
+  for (const viewport of [
+    { name: "mobile", width: 390, height: 844 },
+    { name: "desktop", width: 1440, height: 900 }
+  ]) {
+    for (const language of ["en", "es"]) {
+      test(`keyboard and AX-tree checks at ${viewport.name} / ${language}`, async ({ page }) => {
+        await page.setViewportSize({ width: viewport.width, height: viewport.height });
+        await page.goto(language === "es" ? `${url}?lang=es` : url);
+        await expect(page.locator("#statePicker")).toBeVisible();
+        await page.keyboard.press("Tab");
+        await expect(page.locator("#skip")).toBeFocused();
+        await page.keyboard.press("Tab");
+        await expect(page.locator(".brand")).toBeFocused();
+        await page.keyboard.press("Tab");
+        await expect(page.locator(`[data-lang="${language}"]`)).toBeFocused();
+        const nodes = await axTree(page);
+        expect(nodes.some(node => node.role?.value === "combobox")).toBe(true);
+        expect(nodes.some(node => node.role?.value === "button" && node.name?.value === "Continue")).toBe(true);
+        const violations = await new (await import("@axe-core/playwright")).default({ page })
+          .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]).analyze();
+        expect(violations.violations.map(v => v.id)).toEqual([]);
+      });
+    }
+  }
+});
