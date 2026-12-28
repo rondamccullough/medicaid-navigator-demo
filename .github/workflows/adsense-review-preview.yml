@@ -1,0 +1,146 @@
+name: AdSense review validation and Netlify preview
+
+on:
+  push:
+    branches:
+      - adsense-privacy-crawler-seo-review-dec-2026
+    paths:
+      - 'public-medicaid/**'
+      - 'scripts/audit-adsense-pages.mjs'
+      - '.github/workflows/adsense-review-preview.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: adsense-review-preview
+  cancel-in-progress: false
+
+jobs:
+  validate-and-preview:
+    name: Validate AdSense readiness and publish review-only preview
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Require the review branch
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ "$GITHUB_REF" != "refs/heads/adsense-privacy-crawler-seo-review-dec-2026" ]]; then
+            echo "::error::This workflow is restricted to the AdSense review branch."
+            exit 1
+          fi
+
+      - name: Check out the exact source commit
+        uses: actions/checkout@v4
+        with:
+          ref: ${ github.sha }
+          fetch-depth: 1
+
+      - name: Verify source commit
+        id: source
+        shell: bash
+        run: |
+          set -euo pipefail
+          ACTUAL_SHA="$(git rev-parse HEAD)"
+          test "$ACTUAL_SHA" = "$GITHUB_SHA"
+          echo "sha=$ACTUAL_SHA" >> "$GITHUB_OUTPUT"
+          echo "Review source commit: $ACTUAL_SHA"
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Validate public-site structure, content, and state guides
+        run: |
+          node public-medicaid/tests/validate-public-site.mjs
+          node public-medicaid/tests/audit-state-guides.mjs
+
+      - name: Audit every HTML page for AdSense implementation
+        run: node scripts/audit-adsense-pages.mjs
+
+      - name: Create review artifact manifest
+        id: artifact
+        shell: bash
+        run: |
+          set -euo pipefail
+          FILE_COUNT="$(find public-medicaid -type f | wc -l | tr -d ' ')"
+          CONTENT_SHA256="$(find public-medicaid -type f ! -name release-manifest.json -print0 | sort -z | xargs -0 sha256sum | sha256sum | cut -d ' ' -f 1)"
+          export CONTENT_SHA256 FILE_COUNT
+          node -e 'const fs=require("fs"); fs.writeFileSync("public-medicaid/release-manifest.json", JSON.stringify({git_commit:process.env.GITHUB_SHA,git_ref:process.env.GITHUB_REF,artifact_content_sha256:process.env.CONTENT_SHA256,source_file_count:Number(process.env.FILE_COUNT)},null,2)+"\n")'
+          echo "content_sha256=$CONTENT_SHA256" >> "$GITHUB_OUTPUT"
+          echo "file_count=$FILE_COUNT" >> "$GITHUB_OUTPUT"
+
+      - name: Deploy to Netlify as a draft preview (never production)
+        id: netlify
+        shell: bash
+        env:
+          NETLIFY_AUTH_TOKEN: ${ secrets.NETLIFY_AUTH_TOKEN }
+          NETLIFY_SITE_ID: f3b23dea-e88e-4cab-8db7-1369f1e7f3ae
+        run: |
+          set -euo pipefail
+          if [[ -z "$NETLIFY_AUTH_TOKEN" ]]; then
+            echo "::error::NETLIFY_AUTH_TOKEN is missing from GitHub repository secrets."
+            exit 1
+          fi
+          npx --yes netlify-cli@23.11.0 deploy \
+            --dir=public-medicaid \
+            --site="$NETLIFY_SITE_ID" \
+            --message="AdSense review preview for $GITHUB_SHA" \
+            --json > "$RUNNER_TEMP/netlify-deploy.json"
+          DEPLOY_URL="$(node -e 'const d=JSON.parse(require("fs").readFileSync(process.argv[1],"utf8")); process.stdout.write(d.deploy_ssl_url || d.deploy_url || "")' "$RUNNER_TEMP/netlify-deploy.json")"
+          if [[ -z "$DEPLOY_URL" ]]; then
+            echo "::error::Netlify did not return a draft preview URL."
+            cat "$RUNNER_TEMP/netlify-deploy.json"
+            exit 1
+          fi
+          echo "url=$DEPLOY_URL" >> "$GITHUB_OUTPUT"
+          echo "Netlify review preview: $DEPLOY_URL"
+          echo "This command intentionally omits --prod."
+
+      - name: Check preview response and access protection
+        id: preview
+        shell: bash
+        env:
+          PREVIEW_URL: ${ steps.netlify.outputs.url }
+          EXPECTED_SHA: ${ steps.source.outputs.sha }
+          EXPECTED_CONTENT_SHA256: ${ steps.artifact.outputs.content_sha256 }
+        run: |
+          set -euo pipefail
+          CODE="$(curl --silent --show-error --location --max-redirs 5 --output "$RUNNER_TEMP/preview-home.html" --write-out '%{http_code}' "$PREVIEW_URL/")"
+          if [[ "$CODE" == "200" ]] && grep -qi 'Radiant Motive\|Medicaid' "$RUNNER_TEMP/preview-home.html"; then
+            echo "access=public-or-authenticated" >> "$GITHUB_OUTPUT"
+            echo "Preview returned HTTP 200 with site content."
+          elif [[ "$CODE" == "401" || "$CODE" == "403" || "$CODE" == "3"* || "$CODE" == "200" ]]; then
+            echo "access=protected" >> "$GITHUB_OUTPUT"
+            echo "Preview is protected by Netlify's non-production access controls (HTTP $CODE) or served a sign-in interstitial. Owner must inspect while signed in."
+          else
+            echo "::error::Preview returned unexpected HTTP status $CODE."
+            exit 1
+          fi
+          {
+            echo "## AdSense review preview"
+            echo
+            echo "- Source commit: $EXPECTED_SHA"
+            echo "- Artifact SHA-256: $EXPECTED_CONTENT_SHA256"
+            echo "- Netlify preview: $PREVIEW_URL"
+            echo "- Preview HTTP status: $CODE"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Publish validation summary
+        if: always()
+        shell: bash
+        env:
+          SOURCE_SHA: ${ steps.source.outputs.sha }
+          PREVIEW_URL: ${ steps.netlify.outputs.url }
+          CONTENT_SHA256: ${ steps.artifact.outputs.content_sha256 }
+        run: |
+          {
+            echo
+            echo "The workflow only creates a Netlify draft preview. It does not publish production, merge a pull request, or change DNS."
+            echo "- Commit: $SOURCE_SHA"
+            echo "- Content digest: $CONTENT_SHA256"
+            echo "- Preview: $PREVIEW_URL"
+          } >> "$GITHUB_STEP_SUMMARY"
