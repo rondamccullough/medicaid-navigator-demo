@@ -219,7 +219,7 @@ test.describe("Accessibility and integration checks", () => {
   test("organization form remains inert and cannot initiate a network submission", async ({ page }) => {
     await openPreview(page);
     const form = page.locator('form[name="redemption-evaluation"]');
-    await expect(form).toHaveAttribute("data-netlify", /^(?!.*)$/);
+    await expect(form).not.toHaveAttribute("data-netlify");
     const action = await form.getAttribute("action");
     expect(action).toBeNull();
     const requests = [];
