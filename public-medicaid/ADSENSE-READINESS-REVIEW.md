@@ -66,6 +66,13 @@ After the branch has been reviewed and the owner authorizes release, verify the 
 
 Do not weaken Cloudflare bot protection or add broad allow rules based solely on a fetcher error. If AdSense reports a block, use the exact crawler error and Cloudflare Security Events/Logs to identify the specific rule before making a narrow exception.
 
+## Automated validation status
+
+- GitHub Actions returned no workflow runs for the current review-branch head.
+- The GitHub commit status endpoint returned no checks (zero statuses; state reported as pending).
+- This is **not** a passing CI result. No automated test suite or browser test was available through the repository checks for this review.
+- Source-level checks above are verified from the branch files; live HTTP/crawler verification remains blocked as described above.
+
 ## Approval gate
 
 Production remains blocked until all of the following are documented:
