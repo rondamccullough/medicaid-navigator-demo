@@ -48,6 +48,7 @@ es:{skip:"Saltar al contenido",badge:"VISTA PREVIA CONCEPTUAL ILUSTRATIVA — No
 let lang=new URLSearchParams(location.search).get("lang")==="es"?"es":"en",step=1,selected="";
 const $=id=>document.getElementById(id);
 function set(id,val){$(id).textContent=val}
+let plannerWork=0,plannerService=0;
 function render(){
 const c=copy[lang];document.documentElement.lang=lang;document.title=lang==="es"?"Vista previa ejecutiva de Redemption Bank | Radiant Motive Navigator":"Redemption Bank Executive Preview | Radiant Motive Navigator";
 document.querySelectorAll("[data-lang]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.lang===lang)));
@@ -73,7 +74,6 @@ render();
 const organizationForm=document.querySelector('form[name="redemption-evaluation"]');
 organizationForm.querySelectorAll("input,select,textarea,button").forEach(control=>{control.disabled=true;control.setAttribute("aria-disabled","true")});
 organizationForm.addEventListener("submit",event=>{event.preventDefault();event.stopPropagation();return false});
-let plannerWork=0,plannerService=0;
 $("cards").addEventListener("input",e=>{if(!["workHours","serviceHours"].includes(e.target.id))return;plannerWork=Math.max(0,Number($("workHours")?.value)||0);plannerService=Math.max(0,Number($("serviceHours")?.value)||0);const total=["workHours","serviceHours"].reduce((n,id)=>n+(Number($(id)?.value)||0),0);const left=Math.max(0,80-total);$("hoursResult").textContent=lang==="es"?`Total combinado: ${total} horas. ${left?`Faltan ${left} horas.`:"Alcanza 80 horas; confirme las reglas aplicables."}`:`Combined total: ${total} hours. ${left?`${left} hours remaining.`:"80 hours reached; confirm applicable rules."}`;});
 })();
 </script>
