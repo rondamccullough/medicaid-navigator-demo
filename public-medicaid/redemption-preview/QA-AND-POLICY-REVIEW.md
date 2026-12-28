@@ -14,7 +14,8 @@
 - Corrected 2027 HOTMA wording: $54,898 is the adjusted net-family-asset self-certification / imputed-income threshold; $109,797 is the adjusted net-family-asset limitation for specified covered programs.
 - Added the important implementation distinction: PIH Notice 2026-15 generally requires covered PHAs to comply with HOTMA Sections 102 and 104 for covered transactions effective January 1, 2027, subject to exceptions; HUD Multifamily Housing's full compliance date was extended to January 1, 2028.
 - Revised the English and Spanish privacy text so it no longer claims form submissions are not stored when a hosting-provider form service may process them.
-- Changed the form notice to say that form capture is not verified and the form must not be used for live partner inquiries until recipient, access, retention and privacy controls are verified.
+- Removed Netlify Forms capture attributes and disabled the partner request submit control in this review build; the form cannot be used to submit live inquiries from this version.
+- Removed wording that could imply a prepared or endorsed relationship with Redemption Bank or Redemption Foundation; the preview now explicitly states that no partnership or endorsement is represented.
 - Preserved official CMS and HUD resource links when the language is switched.
 - Added visible keyboard focus treatment, focus management on step changes, and a reduced-motion preference.
 - Changed all three \`/redemption-bank\` rewrite aliases to the existing bilingual preview file at \`/redemption-preview/index.html\`, replacing the former missing \`/redemption-bank.html\` destination.
@@ -40,7 +41,7 @@
 | English and Spanish | **Content reviewed; runtime language test pending** | The English/Spanish copy dictionaries and key policy/privacy updates were inspected. Full visual review of every translated screen remains pending. |
 | HOTMA and Medicaid policy | **Core federal statements corrected; state-specific review pending** | Official CMS/HUD sources listed above. No claim is made that all 50 state Medicaid implementation choices or individual PHA policies have been researched. |
 | Mobile accessibility/usability | **Source-level improvements made; device test pending** | Responsive CSS, skip link, focus visibility and focus movement are present. Actual Android/iOS device testing remains pending. |
-| Privacy/data handling | **Wording corrected; live form configuration unverified** | No participant PHI/PII should be entered. Form capture, recipient, retention, access controls and host-side processing must be verified before accepting real inquiries. |
+| Privacy/data handling | **Wording corrected; live form configuration unverified** | No participant PHI/PII should be entered. The form is disabled and has no Netlify Forms capture attribute in this review build. Before enabling it later, verify the recipient, retention, access controls and host-side processing. |
 | \`/redemption-bank/\` route | **Configuration corrected; live route response unverified** | All three Netlify rewrite aliases now target the existing bilingual preview file. A live HTTP response cannot be confirmed without a deployment, which is intentionally prohibited. |
 | Final browser testing | **Not completed** | Requires a local/browser preview that does not invoke Netlify. No deployment preview or production deployment was used. |
 
