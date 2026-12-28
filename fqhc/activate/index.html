@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Activate selected Radiant Motive Navigator clinic sites after the no-cost FQHC evaluation.">
+<title>Activate Clinic Sites | Radiant Motive Navigator</title>
+<style>
+:root{--navy:#102b46;--navy2:#173b5c;--gold:#d7ad54;--teal:#16847d;--ink:#203244;--muted:#637487;--paper:#fff;--bg:#f3f6f9;--line:#dce4eb}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,Arial,Helvetica,sans-serif}
+header{background:linear-gradient(125deg,var(--navy),var(--navy2));color:#fff;padding:26px 20px 44px}
+.head,main{max-width:940px;margin:auto}
+.brand{font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:800;color:#e5cf9c}
+h1{font-size:clamp(30px,4vw,44px);line-height:1.1;margin:12px 0}
+header p{color:#e5edf3;margin:0}
+main{padding:26px 18px 60px}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:clamp(20px,4vw,34px);box-shadow:0 8px 28px rgba(16,43,70,.05);margin-bottom:20px}
+h2{color:var(--navy);margin:0 0 10px;font-size:24px}
+.price{font-size:36px;color:var(--navy);font-weight:850}
+.muted{color:var(--muted)}
+.note{background:#eaf3f4;border-left:5px solid var(--teal);padding:15px 18px;border-radius:8px;margin:16px 0}
+.warning{background:#fff7e6;border-left:5px solid var(--gold);padding:15px 18px;border-radius:8px;margin:16px 0}
+a{color:#087c82}
+#pricing-table{margin-top:20px;min-height:100px}
+.missing{border:1px dashed #aab9c7;background:#f8fafc;border-radius:10px;padding:20px}
+footer{background:var(--navy);color:#d8e2eb;padding:24px 20px;font-size:13px}
+footer .inner{max-width:940px;margin:auto}
+</style>
+<script src="/fqhc/config.js"></script>
+</head>
+<body>
+<header>
+ <div class="head">
+  <div class="brand">Radiant Motive LLC · Radiant Motive Navigator</div>
+  <h1>Activate selected clinic sites</h1>
+  <p>Separate paid activation after the no-cost 14-day evaluation.</p>
+ </div>
+</header>
+<main>
+ <section class="panel">
+  <h2>Monthly clinic-site subscription</h2>
+  <div class="price">$200 <span style="font-size:16px;font-weight:700">per clinic site / month</span></div>
+  <p class="muted">Select the number of clinic sites your organization elects to activate. The monthly subscription total is calculated by site quantity. You may start with selected locations and expand later under the applicable subscription arrangement.</p>
+  <div class="note"><strong>No automatic conversion:</strong> The LOI and 14-day evaluation do not authorize billing. A subscription begins only after your organization affirmatively completes Stripe checkout.</div>
+  <div class="warning"><strong>Before checkout:</strong> Confirm internally which clinic sites you want to activate. The quantity selected at checkout sets the number of billable sites. If you need to document specific site names, include them in the optional Stripe checkout field or contact Radiant Motive before completing checkout.</div>
+  <div id="pricing-table">
+   <div class="missing" id="pricing-missing">
+    <strong>Secure checkout is being configured.</strong>
+    <p>Contact <a href="mailto:Contact@radiantmotivenavigator.com">Contact@radiantmotivenavigator.com</a> to confirm the number of participating clinic sites and receive the checkout link.</p>
+   </div>
+  </div>
+ </section>
+ <section class="panel">
+  <h2>What happens after checkout?</h2>
+  <ol>
+   <li>Stripe confirms the subscription and first payment.</li>
+   <li>Radiant Motive records the subscription and clinic quantity.</li>
+   <li>Your organization receives an activation confirmation email.</li>
+   <li>Any additional site activation or scope changes are handled separately.</li>
+  </ol>
+  <p class="muted">Stripe processes the payment and recurring billing. Standard payment processing and Stripe Billing usage fees apply to completed transactions; there is no separate monthly software subscription fee for this checkout link.</p>
+ </section>
+</main>
+<footer><div class="inner">Radiant Motive LLC · Radiant Motive Navigator · <a href="mailto:Contact@radiantmotivenavigator.com" style="color:#f0d58e">Contact@radiantmotivenavigator.com</a></div></footer>
+<script>
+(function(){
+  const cfg = window.RMN_FQHC_CONFIG || {};
+  if (!cfg.stripePricingTableId || !cfg.stripePublishableKey) return;
+  const accountId = new URLSearchParams(window.location.search).get("account_id") || "";
+  const table = document.createElement("stripe-pricing-table");
+  table.setAttribute("pricing-table-id", cfg.stripePricingTableId);
+  table.setAttribute("publishable-key", cfg.stripePublishableKey);
+  if (accountId) table.setAttribute("client-reference-id", accountId);
+  document.getElementById("pricing-table").innerHTML = "";
+  document.getElementById("pricing-table").appendChild(table);
+  const script = document.createElement("script");
+  script.src = "https://js.stripe.com/v3/pricing-table.js";
+  script.async = true;
+  document.body.appendChild(script);
+})();
+</script>
+</body>
+</html>
