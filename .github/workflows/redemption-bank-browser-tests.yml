@@ -1,0 +1,70 @@
+name: Redemption Bank browser tests
+
+on:
+  push:
+    branches:
+      - redemption-bank-completion-review
+    paths:
+      - "public-medicaid/redemption-preview/**"
+      - "public-medicaid/tests/redemption-bank-browser.spec.mjs"
+      - ".github/workflows/redemption-bank-browser-tests.yml"
+  pull_request:
+    branches:
+      - main
+    paths:
+      - "public-medicaid/redemption-preview/**"
+      - "public-medicaid/tests/redemption-bank-browser.spec.mjs"
+      - ".github/workflows/redemption-bank-browser-tests.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: redemption-bank-browser-tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  browser-tests:
+    name: Local Chromium browser checks (no deployment)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out GitHub source
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install Playwright test runner
+        run: npm install --no-save --no-package-lock @playwright/test
+
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Start local static preview server
+        run: |
+          python3 -m http.server 4173 --bind 127.0.0.1 --directory public-medicaid > /tmp/redemption-preview-server.log 2>&1 &
+          echo $! > /tmp/redemption-preview-server.pid
+          for attempt in $(seq 1 30); do
+            if curl --fail --silent http://127.0.0.1:4173/redemption-preview/ > /dev/null; then
+              exit 0
+            fi
+            sleep 1
+          done
+          cat /tmp/redemption-preview-server.log
+          exit 1
+
+      - name: Run Redemption Bank browser tests
+        env:
+          BASE_URL: http://127.0.0.1:4173
+        run: npx playwright test public-medicaid/tests/redemption-bank-browser.spec.mjs --reporter=line
+
+      - name: Stop local preview server
+        if: always()
+        run: |
+          if [ -f /tmp/redemption-preview-server.pid ]; then
+            kill "$(cat /tmp/redemption-preview-server.pid)" || true
+          fi
