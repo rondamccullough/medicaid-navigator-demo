@@ -4,7 +4,7 @@
 # Standalone demo entry: serve a root-level HTML file to avoid directory-index ambiguity.
 [[redirects]]
   from = "/redemption-bank"
-  to = "/redemption-bank.html"
+  to = "/redemption-preview/index.html"
   status = 200
   force = true
 
