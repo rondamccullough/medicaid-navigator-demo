@@ -1,6 +1,13 @@
 name: Synchronized hosting review deployment
 
 on:
+  push:
+    branches:
+      - adsense-privacy-crawler-seo-review-dec-2026
+    paths:
+      - 'public-medicaid/**'
+      - 'scripts/validate-cloudflare-migration.mjs'
+      - '.github/workflows/synchronized-hosting-review.yml'
   workflow_dispatch:
 
 permissions:
