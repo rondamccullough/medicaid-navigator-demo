@@ -1,57 +1,58 @@
-# Redemption Bank Preview — Completion Review
+# Redemption Bank Preview — QA and Policy Review
 
-**Review branch:** \`redemption-bank-completion-review\`  
-**Scope:** \`public-medicaid/redemption-preview/index.html\`, the \`/redemption-bank\` route rewrite, and this review record.  
-**Deployment status:** GitHub-only. No Netlify build, deploy preview, production deployment, or form submission was initiated.
+**Review branch:** `redemption-bank-completion-review`  
+**Scope:** bilingual preview at `public-medicaid/redemption-preview/index.html`, route configuration in root `netlify.toml`, and local Playwright regression suite.  
+**Latest verified commit before this record:** `2cdedb7007eedab3a2f13270ffbcd8d1b93dc33e`  
+**Deployment status:** GitHub-only. No Netlify build, deploy preview, production deployment, merge, or live form submission was initiated.
 
-## Work completed in this branch
+## Completed code changes
 
-- Corrected the Medicaid community-engagement description: the 80-hour standard applies only to defined applicable adults, not all Medicaid members.
-- Clarified the qualifying activity routes: qualifying work/community service/work-program hours may be combined; half-time educational enrollment is a separate pathway and must not be added into the 80-hour activity calculator.
-- Clarified the caregiver and medical-frailty exclusions without promising automatic exemption based on a diagnosis or caregiver label.
-- Added the federal 30-calendar-day response opportunity after a state noncompliance notice, while directing readers to follow the actual state notice.
+- Corrected Medicaid community-engagement descriptions: the 80-hour standard applies only to defined applicable adults, not all Medicaid members.
+- Clarified that qualifying work, community service, and work-program hours may be combined; half-time educational enrollment is a separate pathway and is not added to the 80-hour calculator.
+- Clarified caregiver and medical-frailty exclusions without promising automatic exemption based only on a diagnosis or caregiver label.
+- Added the federal 30-calendar-day response opportunity after a state noncompliance notice, while directing users to follow their actual state notice.
 - Clarified that the optional CMS hold-harmless transition through June 30, 2027 is a state election, not a nationwide automatic delay.
-- Corrected 2027 HOTMA wording: $54,898 is the adjusted net-family-asset self-certification / imputed-income threshold; $109,797 is the adjusted net-family-asset limitation for specified covered programs.
-- Added the important implementation distinction: PIH Notice 2026-15 generally requires covered PHAs to comply with HOTMA Sections 102 and 104 for covered transactions effective January 1, 2027, subject to exceptions; HUD Multifamily Housing's full compliance date was extended to January 1, 2028.
-- Revised the English and Spanish privacy text so it no longer claims form submissions are not stored when a hosting-provider form service may process them.
-- Removed Netlify Forms capture attributes and disabled the partner request submit control in this review build; the form cannot be used to submit live inquiries from this version.
-- Removed wording that could imply a prepared or endorsed relationship with Redemption Bank or Redemption Foundation; the preview now explicitly states that no partnership or endorsement is represented.
-- Preserved official CMS and HUD resource links when the language is switched.
-- Added visible keyboard focus treatment, focus management on step changes, and a reduced-motion preference.
-- Changed all three \`/redemption-bank\` rewrite aliases to the existing bilingual preview file at \`/redemption-preview/index.html\`, replacing the former missing \`/redemption-bank.html\` destination.
+- Corrected 2027 HOTMA thresholds: $54,898 is the adjusted net-family-asset self-certification / imputed-income threshold; $109,797 is the adjusted net-family-asset limitation for specified covered programs.
+- Distinguished HUD implementation timing: PIH Notice 2026-15 generally requires covered PHAs to comply with HOTMA Sections 102 and 104 for covered transactions effective January 1, 2027, subject to exceptions; HUD Multifamily Housing's full compliance date was extended to January 1, 2028.
+- Restored detailed English and Spanish policy explanations and preserved translated official resource links.
+- Disabled every organization form input, select, textarea, and button; prevented form submission; removed Netlify Forms capture attributes.
+- Removed wording that implied a partnership or endorsement by Redemption Bank, Redemption Foundation, HUD, CMS, Medicaid, or a government agency.
+- Added official CMS and HUD reference links, visible keyboard focus, step focus management, and reduced-motion support.
+- Corrected the `/redemption-bank`, `/redemption-bank/`, and nested route rewrites to serve the existing bilingual preview file.
 
-## Policy source register
+## Automated browser verification
+
+**GitHub Actions run:** https://github.com/rondamccullough/medicaid-navigator-demo/actions/runs/52300848410  
+**Result:** SUCCESS — all job steps completed, including local Chromium installation, local static server startup, Playwright execution, and server shutdown. No Netlify deployment step exists in this workflow.
+
+The suite contains eight passing browser tests:
+1. All 50 state options and each state-selection/change-state path.
+2. Four featured-state shortcuts.
+3. 80-hour calculator arithmetic, threshold messaging, and negative-input clamping.
+4. English/Spanish switching while preserving selected state and current step, including detailed policy text and official source links.
+5. All eight organization form controls disabled and submission prevented.
+6. Keyboard tab order and visible focus.
+7. Mobile viewport (390 × 844) overflow and preparation-step rendering.
+8. Desktop viewport (1440 × 900) overflow and preparation-step rendering.
+
+## Remaining release checks — not represented as passed
+
+- **Assistive technology:** no actual NVDA, JAWS, or VoiceOver screen-reader session was run. Automated keyboard and ARIA checks do not replace this.
+- **Live route:** route rewrite configuration was inspected in GitHub, but the public URL was not requested or deployed; live HTTP behavior is unverified.
+- **Hosting configuration:** the documented Netlify publish directory is `public-medicaid`; verify this still matches the active site's settings before release.
+- **Form privacy:** this review build's form is inert. Before enabling a real form, confirm recipient, host-side processing, access controls, retention, deletion, and privacy disclosures. Do not collect participant PHI/PII.
+- **Policy scope:** federal policy explanations were reviewed against the official references below. This is not a 50-state Medicaid implementation determination or a local PHA legal review. Confirm local/state-specific statements before adding them.
+
+## Official policy source register
 
 ### Medicaid community engagement
-- CMS, Community Engagement overview and current implementation resources: https://www.medicaid.gov/resources-for-states/working-families-tax-cut-legislation/community-engagement
-- CMS, June 1, 2026 Interim Final Rule fact sheet: https://www.cms.gov/newsroom/fact-sheets/medicaid-community-engagement-requirement-certain-individuals-interim-final-rule-comment-period-cms
-- CMS, November 13, 2026 optional hold-harmless announcement: https://www.cms.gov/newsroom/press-releases/cms-announces-hold-harmless-period-strengthen-medicaid-work-requirement-systems-improve-beneficiary
+- CMS: https://www.medicaid.gov/resources-for-states/working-families-tax-cut-legislation/community-engagement
+- CMS June 1, 2026 Interim Final Rule fact sheet: https://www.cms.gov/newsroom/fact-sheets/medicaid-community-engagement-requirement-certain-individuals-interim-final-rule-comment-period-cms
+- CMS November 13, 2026 optional hold-harmless announcement: https://www.cms.gov/newsroom/press-releases/cms-announces-hold-harmless-period-strengthen-medicaid-work-requirement-systems-improve-beneficiary
 
 ### HOTMA
-- HUD, HOTMA resources and November 2026 implementation updates: https://www.hud.gov/hud-partners/hotma
-- HUD, PIH Notice 2026-15 (PHA compliance timing): https://www.hud.gov/sites/default/files/hudclips/documents/PIH-2026-15.pdf
-- HUD, Multifamily HOTMA implementation updates, including the January 1, 2028 extension: https://www.hud.gov/hud-partners/multifamily-hotma
-- HUD, 2027 inflationary-adjustment and passbook-rate resources are linked from the HOTMA resource pages. Confirm the program applicability before applying a figure to a household.
+- HUD HOTMA resources: https://www.hud.gov/hud-partners/hotma
+- HUD PIH Notice 2026-15: https://www.hud.gov/sites/default/files/hudclips/documents/PIH-2026-15.pdf
+- HUD Multifamily HOTMA implementation updates: https://www.hud.gov/hud-partners/multifamily-hotma
 
-## Verification status
-
-| Requested check | Current status | Evidence / limitation |
-|---|---|---|
-| Navigation and decision paths | **Code-reviewed; runtime test pending** | Three-step state → prepare → connect flow, back buttons, change-state action, and featured-state shortcuts are present. No live browser session was run. |
-| English and Spanish | **Content reviewed; runtime language test pending** | The English/Spanish copy dictionaries and key policy/privacy updates were inspected. Full visual review of every translated screen remains pending. |
-| HOTMA and Medicaid policy | **Core federal statements corrected; state-specific review pending** | Official CMS/HUD sources listed above. No claim is made that all 50 state Medicaid implementation choices or individual PHA policies have been researched. |
-| Mobile accessibility/usability | **Source-level improvements made; device test pending** | Responsive CSS, skip link, focus visibility and focus movement are present. Actual Android/iOS device testing remains pending. |
-| Privacy/data handling | **Wording corrected; live form configuration unverified** | No participant PHI/PII should be entered. The form is disabled and has no Netlify Forms capture attribute in this review build. Before enabling it later, verify the recipient, retention, access controls and host-side processing. |
-| \`/redemption-bank/\` route | **Configuration corrected; live route response unverified** | All three Netlify rewrite aliases now target the existing bilingual preview file. A live HTTP response cannot be confirmed without a deployment, which is intentionally prohibited. |
-| Final browser testing | **Not completed** | Requires a local/browser preview that does not invoke Netlify. No deployment preview or production deployment was used. |
-
-## Release blockers
-
-Do not describe this demo as fully browser-tested or release-ready until:
-1. A browser test is run against a local static copy or another non-Netlify preview.
-2. The route rewrite is verified against the actual configured publish directory.
-3. The English and Spanish screens are visually checked at mobile and desktop widths.
-4. The live organization form's provider, recipient, access controls and retention policy are confirmed—or the form is disabled.
-5. Any state-specific Medicaid policy or local PHA statements are verified against current official sources before being displayed as state-specific facts.
-
-**Important:** This record distinguishes completed code changes from tests that cannot honestly be claimed without running them.
+**Release recommendation:** browser-regression checks pass for the review artifact. Treat it as a tested release candidate, not as a production deployment or as having completed the outstanding assistive-technology, live-route, and hosting-configuration checks.
