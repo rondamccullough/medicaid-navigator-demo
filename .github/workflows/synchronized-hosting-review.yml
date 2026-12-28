@@ -82,6 +82,41 @@ jobs:
             fi
           done
 
+      - name: Audit Netlify repository and build settings
+        shell: bash
+        env:
+          NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+          NETLIFY_SITE_ID: ${{ vars.NETLIFY_SITE_ID }}
+        run: |
+          set -euo pipefail
+          curl --fail --silent --show-error \
+            -H "Authorization: Bearer $NETLIFY_AUTH_TOKEN" \
+            -H "Accept: application/json" \
+            "https://api.netlify.com/api/v1/sites/$NETLIFY_SITE_ID" \
+            -o "$RUNNER_TEMP/netlify-site-settings.json"
+          node -e '
+            const s = JSON.parse(require("fs").readFileSync(process.argv[1], "utf8"));
+            const b = s.build_settings || {};
+            const cfg = {
+              site_name: s.name || null,
+              repo_url: b.repo_url || s.repo_url || null,
+              production_branch: b.repo_branch || s.repo_branch || null,
+              base_directory: b.base || s.base || null,
+              publish_directory: b.dir || s.dir || null,
+              build_command: b.cmd || s.cmd || null,
+              functions_directory: b.functions_dir || s.functions_dir || null
+            };
+            console.log("Netlify build configuration (no secrets): " + JSON.stringify(cfg));
+            const fs = require("fs");
+            fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,
+              "## Netlify project configuration\\n\\n" +
+              Object.entries(cfg).map(([k,v]) => "- " + k + ": " + (v === null ? "not returned by API" : v)).join("\\n") + "\\n");
+            if (cfg.repo_url && !cfg.repo_url.includes("rondamccullough/medicaid-navigator-demo")) {
+              console.error("Connected Netlify repository does not match the expected GitHub repository.");
+              process.exit(1);
+            }
+          ' "$RUNNER_TEMP/netlify-site-settings.json"
+
       - name: Stamp the exact source commit into the shared artifact
         id: artifact
         shell: bash
