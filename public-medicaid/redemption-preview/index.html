@@ -60,6 +60,23 @@ $("statePicker").innerHTML='<option value="">'+c.choose+'</option>'+states.map((
 $("orgstate").innerHTML=states.map(([code,name])=>'<option value="'+code+'">'+(lang==="es"?(spanish[name]||name):name)+'</option>').join("");$("orgstate").value="UT";
 $("featured").innerHTML=featured.map(([code,name,en,es])=>'<button type="button" class="tile" data-feature="'+code+'"><b>'+code+' · '+(lang==="es"?(spanish[name]||name):name)+'</b><p>'+(lang==="es"?es:en)+'</p></button>').join("");
 $("cards").innerHTML=c.cards.map((a,i)=>'<article class="card"><h3>'+a[0]+'</h3><p>'+a[1]+'</p><details><summary>'+(lang==="es"?"Pasos y documentos":"Steps and documents")+'</summary><p>'+a[2]+'</p></details>'+(i===5?'<div class="hours"><h4>'+(lang==="es"?"Calculadora orientativa de 80 horas al mes":"Illustrative 80-hour monthly planner")+'</h4><label>'+(lang==="es"?"Trabajo (horas)":"Work hours")+' <input type="number" min="0" max="744" id="workHours" value="'+plannerWork+'"></label><p class="fine">'+(lang==="es"?"La inscripción educativa al menos a medio tiempo es una vía separada; no sume esas horas aquí.":"Enrollment in education at least half-time is a separate pathway; do not add school hours to this activity total.")+'</p><label>'+(lang==="es"?"Servicio comunitario":"Community service")+' <input type="number" min="0" max="744" id="serviceHours" value="'+plannerService+'"></label><p id="hoursResult" aria-live="polite">'+(lang==="es"?"Total: 0 de 80 horas.":"Total: 0 of 80 hours.")+'</p><p class="fine">'+(lang==="es"?"Herramienta de planificación únicamente; confirme qué actividades califican con Medicaid estatal.":"Planning aid only; confirm qualifying activities with your state Medicaid agency.")+'</p></div>':'')+'</article>').join("");
+const workInput=$("workHours"), serviceInput=$("serviceHours"), hoursResult=$("hoursResult");
+if(workInput && serviceInput && hoursResult){
+  const updateHours=()=>{
+    plannerWork=Math.max(0,Number(workInput.value)||0);
+    plannerService=Math.max(0,Number(serviceInput.value)||0);
+    const total=plannerWork+plannerService;
+    const remaining=Math.max(0,80-total);
+    if(lang==="es"){
+      hoursResult.textContent=total>=80?"Total: "+total+" de 80 horas. Se alcanzó el objetivo de 80 horas.":"Total: "+total+" de 80 horas. Faltan "+remaining+" horas.";
+    }else{
+      hoursResult.textContent=total>=80?"Total: "+total+" of 80 hours. 80 hours reached.":"Total: "+total+" of 80 hours. "+remaining+" hours remaining.";
+    }
+  };
+  workInput.addEventListener("input",updateHours);
+  serviceInput.addEventListener("input",updateHours);
+  updateHours();
+}
 $("statePicker").value=selected;$("selected").hidden=!selected||step===1;$("selectedName").textContent=selected?(lang==="es"?(spanish[states.find(s=>s[0]===selected)[1]]||states.find(s=>s[0]===selected)[1]):states.find(s=>s[0]===selected)[1]):"";$("selectedContext").textContent=selected?(lang==="es"?"La selección no confirma la disponibilidad de programas específicos.":"Selection does not confirm the availability of any specific program."):"";
 document.querySelectorAll("[data-step]").forEach(s=>s.hidden=Number(s.dataset.step)!==step);
 $("stateError").textContent="";
