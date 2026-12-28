@@ -1,4 +1,11 @@
+User-agent: Mediapartners-Google
+Allow: /
+
+User-agent: Google-Display-Ads-Bot
+Allow: /
+
 User-agent: *
 Allow: /
+Disallow: /cdn-cgi/
 
 Sitemap: https://radiantmotivenavigator.com/sitemap.xml
