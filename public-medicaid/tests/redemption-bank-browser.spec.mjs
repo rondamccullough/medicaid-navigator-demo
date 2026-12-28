@@ -61,6 +61,8 @@ test.describe("Redemption Bank bilingual preview", () => {
 
     await expect(page.locator("#policyNote")).toContainText("June 30, 2027");
     await expect(page.locator("#policyNote")).toContainText("$109,797");
+    await expect(page.locator("#officialSources a")).toHaveCount(3);
+    await expect(page.locator("#officialSources a").nth(0)).toHaveAttribute("href", "https://www.medicaid.gov/resources-for-states/working-families-tax-cut-legislation/community-engagement");
 
     await page.locator('[data-lang="es"]').click();
     await expect(page.locator("html")).toHaveAttribute("lang", "es");
