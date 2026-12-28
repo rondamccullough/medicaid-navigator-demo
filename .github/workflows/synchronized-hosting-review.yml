@@ -89,12 +89,10 @@ jobs:
           set -euo pipefail
           FILE_COUNT="$(find public-medicaid -type f | wc -l | tr -d ' ')"
           CONTENT_SHA256="$(find public-medicaid -type f ! -name release-manifest.json -print0 | sort -z | xargs -0 sha256sum | sha256sum | cut -d ' ' -f 1)"
+          export CONTENT_SHA256 FILE_COUNT
           node -e 'const fs=require("fs"); fs.writeFileSync("public-medicaid/release-manifest.json", JSON.stringify({git_commit:process.env.GITHUB_SHA, git_ref:process.env.GITHUB_REF, workflow_run:process.env.GITHUB_RUN_ID, artifact_content_sha256:process.env.CONTENT_SHA256, source_file_count:Number(process.env.FILE_COUNT)}, null, 2)+"\n")'
           echo "content_sha256=$CONTENT_SHA256" >> "$GITHUB_OUTPUT"
           echo "file_count=$FILE_COUNT" >> "$GITHUB_OUTPUT"
-        env:
-          CONTENT_SHA256: ${{ steps.artifact.outputs.content_sha256 }}
-          FILE_COUNT: ${{ steps.artifact.outputs.file_count }}
 
       - name: Deploy review artifact to Netlify first
         id: netlify
