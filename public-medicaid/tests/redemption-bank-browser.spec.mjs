@@ -41,8 +41,6 @@ test.describe("Redemption Bank bilingual preview", () => {
     await openPreview(page);
     await page.locator("#statePicker").selectOption("MD");
     await page.locator("#next1").click();
-    await page.locator("#next2").click();
-
     await page.locator("#workHours").fill("50");
     await page.locator("#serviceHours").fill("20");
     await expect(page.locator("#hoursResult")).toContainText("70");
