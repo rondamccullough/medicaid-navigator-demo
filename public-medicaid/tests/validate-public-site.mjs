@@ -131,6 +131,26 @@ for (const slug of addedGuides) {
   check(exists(slug + '.html'), slug + ': article page is missing.');
   check(urls.includes('https://radiantmotivenavigator.com/' + slug), slug + ': article is missing from sitemap.');
   check(read('_redirects').includes('/' + slug + '.html /' + slug + ' 301'), slug + ': canonical route is missing.');
+  check(read('guides.html').includes('href="' + slug + '"'), slug + ': article is missing from the learning-center hub.');
+  if (exists(slug + '.html')) {
+    const article = read(slug + '.html');
+    const main = (article.match(/<main[\\s\\S]*?<\\/main>/i) || ['', article])[0];
+    const readable = main.replace(/<script[\\s\\S]*?<\\/script>/gi, ' ')
+      .replace(/<style[\\s\\S]*?<\\/style>/gi, ' ')
+      .replace(/<[^>]+>/g, ' ')
+      .replace(/&nbsp;|&amp;|&mdash;|&#\\d+;/g, ' ')
+      .replace(/\\s+/g, ' ').trim();
+    const wordCount = readable ? readable.split(' ').length : 0;
+    const officialLinks = [...main.matchAll(/<a\\b[^>]*href=["'](https?:\\/\\/[^"']+)["']/gi)]
+      .map(match => match[1])
+      .filter(url => { try { return new URL(url).hostname.endsWith('.gov'); } catch { return false; } });
+    check(wordCount >= 600, slug + ': article falls below the 600-word internal editorial depth benchmark (not a Google word-count rule).');
+    check(officialLinks.length >= 2, slug + ': article must render at least two clickable official .gov source links.');
+    check(!/\\[[^\\]]+\\]\\(https?:\\/\\//.test(main), slug + ': raw Markdown source links remain unrendered in HTML.');
+    check(/<title>[^<]+<\\/title>/i.test(article), slug + ': missing page title.');
+    check(/<h1\\b/i.test(main), slug + ': missing article heading.');
+    check(/reviewed|updated/i.test(main), slug + ': missing visible review/update date.');
+  }
 }
 check(/\/index\.html \/ 301!/.test(read('_redirects')), 'Homepage index.html must redirect to the canonical root.');
 check(/id="medicaid-tools"/i.test(read('index.html')) && /medicaid-notice-action-planner\.html/i.test(read('index.html')), 'Homepage must expose core tools directly.');
