@@ -27,14 +27,14 @@ for (const s of states) {
     }
     check(/appeal|fair hearing/i.test(html), s.code + ': state page must explain where to find appeal instructions.');
     check(/renew/i.test(html), s.code + ': state page must explain renewal steps.');
-    const stateMain = (html.match(/<main[\\s\\S]*?<\\/main>/i) || ['', html])[0];
-    const stateText = stateMain.replace(/<script[\\s\\S]*?<\\/script>/gi, ' ')
-      .replace(/<style[\\s\\S]*?<\\/style>/gi, ' ')
+    const stateMain = (html.match(/<main[\s\S]*?<\/main>/i) || ['', html])[0];
+    const stateText = stateMain.replace(/<script[\s\S]*?<\/script>/gi, ' ')
+      .replace(/<style[\s\S]*?<\/style>/gi, ' ')
       .replace(/<[^>]+>/g, ' ')
-      .replace(/&nbsp;|&amp;|&mdash;|&#\\d+;/g, ' ')
-      .replace(/\\s+/g, ' ').trim();
+      .replace(/&nbsp;|&amp;|&mdash;|&#\d+;/g, ' ')
+      .replace(/\s+/g, ' ').trim();
     check(stateText.split(' ').length >= 450, s.code + ': state guide falls below the 450-word internal editorial benchmark (not a Google word-count rule).');
-    check(/<h1\\b/i.test(stateMain), s.code + ': state guide is missing its main heading.');
+    check(/<h1\b/i.test(stateMain), s.code + ': state guide is missing its main heading.');
     check(/name=["']description["']/i.test(html), s.code + ': state guide is missing its search description.');
 
   }
