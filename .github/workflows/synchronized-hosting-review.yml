@@ -182,8 +182,8 @@ jobs:
           {
             echo "## Synchronized review deployment"
             echo
-            echo "- Source commit: `$SOURCE_SHA`"
-            echo "- Artifact content SHA-256: `$CONTENT_SHA256`"
+            echo "- Source commit: $SOURCE_SHA"
+            echo "- Artifact content SHA-256: $CONTENT_SHA256"
             echo "- Netlify review: $NETLIFY_URL"
             echo "- Cloudflare test backup: $CLOUDFLARE_URL"
             echo
