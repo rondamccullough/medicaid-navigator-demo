@@ -99,6 +99,8 @@ test.describe("Redemption Bank bilingual preview", () => {
     await page.keyboard.press("Tab");
     await expect(page.locator("#skip")).toBeFocused();
     await page.keyboard.press("Tab");
+    await expect(page.locator(".brand")).toBeFocused();
+    await page.keyboard.press("Tab");
     await expect(page.locator('[data-lang="en"]')).toBeFocused();
     const focusStyle = await page.locator('[data-lang="en"]').evaluate(el =>
       getComputedStyle(el).outlineStyle
