@@ -71,4 +71,4 @@ jobs:
             echo "- Scope: static source validation only"
             echo "- No Netlify deployment, Cloudflare deployment, production publish, merge, or DNS change was performed."
             echo "- A review deployment is deferred because the Netlify account has reported that deploys are being skipped when account credit usage is exceeded."
-          }} >> "$GITHUB_STEP_SUMMARY"
+          } >> "$GITHUB_STEP_SUMMARY"
