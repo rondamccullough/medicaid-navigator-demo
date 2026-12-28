@@ -2,11 +2,22 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 
-const root = path.resolve('public-medicaid');
-const data = JSON.parse(fs.readFileSync(path.join(root,'state-status.json'),'utf8'));
+const root = path.resolve(process.env.POLICY_SITE_ROOT || 'public-medicaid');
+function readJsonFile(file, label) {
+  const raw = fs.readFileSync(file, 'utf8').replace(/^\uFEFF/, '').trim();
+  // Older Actions cache entries may contain a literal escaped newline after the JSON object.
+  // Ignore only that trailing artifact; malformed JSON elsewhere must still fail visibly.
+  const normalized = raw.replace(/(?:\\r?\\n)+\\s*$/, '');
+  try {
+    return JSON.parse(normalized);
+  } catch (error) {
+    throw new Error(label + ' is not valid JSON: ' + error.message);
+  }
+}
+const data = readJsonFile(path.join(root,'state-status.json'), 'State status registry');
 const baselinePath = process.env.POLICY_MONITOR_BASELINE || '.policy-monitor-cache/source-baseline.json';
 const reportPath = process.env.POLICY_MONITOR_REPORT || 'source-monitor-report.json';
-const previous = fs.existsSync(baselinePath) ? JSON.parse(fs.readFileSync(baselinePath,'utf8')) : {};
+const previous = fs.existsSync(baselinePath) ? readJsonFile(baselinePath, 'Cached policy source baseline') : {};
 const acceptChanges = process.env.POLICY_MONITOR_ACCEPT_CHANGES === 'true';
 const sources = new Map();
 const add = (url, label, code='FEDERAL') => {
