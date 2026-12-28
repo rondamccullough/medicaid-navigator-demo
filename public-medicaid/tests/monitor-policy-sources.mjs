@@ -7,7 +7,7 @@ function readJsonFile(file, label) {
   const raw = fs.readFileSync(file, 'utf8').replace(/^\uFEFF/, '').trim();
   // Older Actions cache entries may contain a literal escaped newline after the JSON object.
   // Ignore only that trailing artifact; malformed JSON elsewhere must still fail visibly.
-  const normalized = raw.replace(/(?:\\r?\\n)+\\s*$/, '');
+  const normalized = raw.replace(/(?:\\r?\\n)+\s*$/, '');
   try {
     return JSON.parse(normalized);
   } catch (error) {
