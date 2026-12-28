@@ -82,7 +82,7 @@ const privacy = read('privacy.html');
 check(/third parties may place and read cookies/i.test(privacy), 'Privacy notice must disclose third-party cookies.');
 check(/web beacons/i.test(privacy) && /IP addresses/i.test(privacy), 'Privacy notice must disclose web beacons and IP addresses.');
 check(/How Google uses information from sites or apps/i.test(privacy), 'Privacy notice must link to Google data-use information.');
-check(/does not state that a particular consent banner or platform is installed/i.test(privacy), 'Privacy notice must not claim an unverified consent banner or platform.');
+check(/Google-certified consent management platform/i.test(privacy) && /does not claim that a CMP is currently active/i.test(privacy), 'Privacy notice must explain the Google-certified CMP requirement without claiming an unverified installation.');
 for (const name of ['privacy.html','terms.html','404.html']) {
   check(!/<script[^>]+adsbygoogle\.js/i.test(read(name)), name + ': legal and error pages must not load AdSense.');
 }
@@ -159,6 +159,33 @@ check((read('index.html').match(/<aside class="sponsor-slot"/g) || []).length ==
 
 check(/October 29, 2026/i.test(policyGuide) && /medically frail/i.test(policyGuide), '2027 policy guide must cover the October 2026 medically-frail court ruling.');
 check(policyGuide.includes('https://litigationtracker.law.georgetown.edu/wp-content/uploads/2026/10/Commonwealth-of-Massachusetts_2026.10.29_ORDER-ON-MOTION-FOR-SUMMARY-JUDGMENT.pdf'), '2027 policy guide must link to the court decision source.');
+
+const coreGuides = ['medicaid-renewals-guide','medicaid-notices-guide','medicaid-retroactive-coverage-guide'];
+for (const slug of coreGuides) {
+  check(exists(slug + '.html'), slug + ': core guide page is missing.');
+  if (exists(slug + '.html')) {
+    const article = read(slug + '.html');
+    const main = (article.match(/<main[\s\S]*?<\/main>/i) || ['', article])[0];
+    const readable = main.replace(/<script[\s\S]*?<\/script>/gi, ' ')
+      .replace(/<style[\s\S]*?<\/style>/gi, ' ')
+      .replace(/<[^>]+>/g, ' ')
+      .replace(/&nbsp;|&amp;|&mdash;|&#\d+;/g, ' ')
+      .replace(/\s+/g, ' ').trim();
+    const wordCount = readable ? readable.split(' ').length : 0;
+    const officialLinks = [...main.matchAll(/<a\b[^>]*href=["'](https?:\/\/[^"']+)["']/gi)]
+      .map(match => match[1])
+      .filter(url => { try { return new URL(url).hostname.endsWith('.gov'); } catch { return false; } });
+    check(wordCount >= 600, slug + ': core guide falls below the 600-word internal editorial benchmark (not a Google word-count rule).');
+    check(officialLinks.length >= 2, slug + ': core guide must have at least two clickable official .gov sources.');
+    check(/<title>[^<]+<\/title>/i.test(article), slug + ': missing page title.');
+    check(/<h1\b/i.test(main), slug + ': missing main heading.');
+    check(/reviewed|updated/i.test(main), slug + ': missing visible review/update date.');
+  }
+}
+for (const file of ['medicaid-80-hour-tracker.html','medicaid-renewal-checklist.html','medicaid-notice-deadline-calculator.html','medicaid-hours-converter.html','medicaid-income-converter.html','medicaid-notice-action-planner.html','medicaid-call-prep.html','medicaid-state-resources.html']) {
+  check(!/<script[^>]+adsbygoogle\.js/i.test(read(file)), file + ': utility/directory page must not load AdSense ad code.');
+}
+
 const investor = read('investor-overview.html');
 check(/name=["']robots["'][^>]*content=["']noindex,follow["']/i.test(investor), 'Investor page should remain noindex until owner chooses to publish it in search.');
 check(/not the same as 50 completed state-specific Medicaid guides/i.test(investor), 'Investor page must distinguish directory coverage from completed policy guides.');
