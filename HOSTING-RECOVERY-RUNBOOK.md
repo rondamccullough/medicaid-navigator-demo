@@ -22,6 +22,41 @@
 
 The Cloudflare production Pages project currently has the custom domains `radiantmotivenavigator.com` and `www.radiantmotivenavigator.com`. Keep these configured, but do not change DNS or production routing without explicit owner approval.
 
+## Verified configuration snapshot (December 28, 2026)
+
+### Netlify public site
+
+- Site: `luxury-nougat-349ccc`; site ID: `f3b23dea-e88e-4cab-8db7-1369f1e7f3ae`.
+- Primary domain: `https://radiantmotivenavigator.com`.
+- The latest published production deploy inspected was from branch `public-medicaid-ad-revenue-mvp-2026-11`, commit `3166bfe29c45c95c21cadd056e215ea4c260ba08`.
+- The latest inspected Deploy Preview was from `public-site-adsense-release-dec-2026`, commit `9c3209f8ef77050cba6298c4a707eea5bae50c31`.
+- The Netlify project API connector did not expose its build settings. Exact configured production branch, base directory, publish directory, build command, and functions directory remain unverified until the authenticated Netlify site API audit in the workflow runs.
+- The latest inspected preview processed 45 redirect rules and deployed one function. It did not process header rules.
+
+### Cloudflare Pages production/backup project
+
+- Project: `radiant-motive-medicaid-prod`.
+- Git source: `rondamccullough/medicaid-navigator-demo`.
+- Production branch: `public-site-adsense-release-dec-2026`.
+- Root directory: `/`; destination directory: `public-medicaid`; build command: `exit 0`.
+- Production deployments from the connected Git source are currently enabled.
+- Custom domains: `radiantmotivenavigator.com` and `www.radiantmotivenavigator.com`.
+- Canonical production deployment inspected: commit `6fde674e9e5c5ae64652a1dab26f4fb17dafefaf`.
+- The review branch is not included in the configured preview-branch allowlist. Do not assume Git-triggered previews from that branch will run automatically.
+
+### Cloudflare Pages test project
+
+- Project: `radiant-motive-medicaid-test`.
+- Git source: `rondamccullough/medicaid-navigator-demo`.
+- Configured production branch: `main`, but production deployments are disabled.
+- Root directory: `/`; destination directory: `public-medicaid`; build command: `exit 0`.
+- Its preview allowlist currently names `cloudflare-migration-review-2026-12`; its path filters include `public-medicaid/**`, `functions/**`, `wrangler.toml`, `CLOUDFLARE-MIGRATION.md`, and `scripts/**`.
+- The most recent successful manual test deployment inspected contains review commit `2120fd92a8e4f424535e335dbbb5062b8b348eec`.
+
+### Synchronization gap and next configuration gate
+
+The current Netlify production deployment, Cloudflare production deployment, and Cloudflare test deployment do not yet represent one synchronized release. Cloudflare production's Git-triggered production deployments must be coordinated with or disabled before the production workflow is enabled; otherwise they can race the Netlify-first workflow. Do not change this production setting or DNS until the review pipeline is proven and the owner approves the production release plan.
+
 ## GitHub Actions configuration
 
 Add these repository Actions secrets (never commit or paste their values into source code or chat):
