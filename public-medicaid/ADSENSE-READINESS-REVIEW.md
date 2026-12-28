@@ -11,27 +11,26 @@
 
 | Check | Finding | Status |
 |---|---|---|
-| AdSense publisher ID | The site loader uses publisher ID `ca-pub-3511813244755014`. | Verified in sampled pages |
+| AdSense publisher ID | 18 pages contain exactly one AdSense loader in the document head, each using `ca-pub-3511813244755014`; no duplicate loader or manual `<ins class=adsbygoogle>` units were found in those pages. | Verified across all 18 tagged pages |
 | ads.txt | `google.com, pub-3511813244755014, DIRECT, f08c47fec0942fa0` matches the publisher ID in the page code. | Verified in branch |
 | robots.txt | Explicit allow groups added for `Mediapartners-Google` and `Google-Display-Ads-Bot`; wildcard group allows site crawling and disallows Cloudflare's internal `/cdn-cgi/` path. | Updated in branch; live response not verified |
-| Privacy notice | Explains advertising cookies, identifiers, Google advertising information, Google Ads Settings, and the DAA opt-out page. Clarifies that Radiant Motive will not build audience/remarketing lists from visitor activity here or use Medicaid/health/benefits page activity to target personalized ads. | Updated in branch; publisher account control still must be set |
+| Privacy notice | Includes third-party vendor cookie disclosure explicitly stating that vendors including Google may use cookies for ads based on prior visits to this website or other websites; includes Google Ads Settings and DAA opt-out links; states Radiant Motive does not create or upload site-derived audiences and will not use Medicaid/health/benefits page activity to select personalized ads. | Updated in branch; account-level controls to be verified when available |
 | Editorial credibility | Editorial policy, publisher identity, correction process, independent-resource disclaimer, and terms are present in the source. | Previously reviewed |
-| Ad placement scope | The homepage and sampled long-form editorial pages load AdSense; sampled interactive checklist and Maryland state page do not. | Sampled only; not a full 84-page audit |
-| Page metadata | Sampled state pages have distinct, state-specific descriptions. | Sampled only |
+| Ad placement scope | Full 84-page HTML audit: 18 selected editorial/landing pages each have one matching AdSense loader in `<head>`; 66 other pages do not load the ad script. Those pages include state navigation guides, interactive tools, directories, and legal/support pages. No manual ad-unit markup or `adsbygoogle.push()` calls were found in the 18 loader pages; implementation is loader/Auto Ads style. | Verified across all 84 HTML files and all 18 tagged pages |
+| Page metadata | 84 HTML files checked. All indexable pages have canonical URLs and page-specific titles/descriptions; the 404 page is intentionally `noindex` and has no description/canonical. Five state descriptions (DC, WA, WI, WV, WY) were expanded to provide distinct program-specific navigation details. | Audited and five descriptions improved in this branch |
 
-## Health-sensitive advertising requirement — account action still required
+## Health-sensitive advertising requirement — policy guardrail and post-approval verification
 
 This is a Medicaid and health-related information website. Google Publisher Policies prohibit using Google advertising products to select or target personalized ads, or to collect/use audience data, based on sensitive information such as health or medical history.
 
-Before approval, the publisher must sign in to AdSense and:
+The website's policy guardrail is implemented in publisher practice and documented in the privacy notice:
 
-1. Open **Brand safety → Content → Blocking controls → Manage Ad serving**.
-2. Under **Personalized ads**, opt out of **user-based ads** for AdSense for Content.
-3. Confirm the setting is saved and provide a screenshot or written confirmation for this review.
-4. Do not create or upload visitor audience lists, remarketing lists, or other audiences derived from visits, page views, or tool use on this site.
-5. Review the limitation that the user-based ads opt-out does not disable ads based on a user's prior interaction with an advertiser. Do not represent that control as a complete block on all remarketing.
+1. Do not create, upload, or use audience/remarketing lists derived from visitors' page views, tool use, or activity on this website.
+2. Do not use visits to Medicaid, health, or benefits pages to select or target personalized ads.
+3. When the relevant AdSense controls are available in the publisher account, review the user-based advertising controls and configure them to prevent sensitive site activity from being used for personalized advertising. This is an account-level step; it is not a prerequisite to preparing the website for initial AdSense review if the dashboard does not expose the setting before approval.
+4. Do not describe the user-based ads opt-out as blocking every possible form of advertiser remarketing; Google documents limitations.
 
-This account-level setting cannot be changed or verified from the repository or the connected Cloudflare account. Until the publisher confirms it, the health-sensitive advertising item remains **pending**, and this review is not ready for production approval.
+Radiant Motive's social-impact mission and public-benefits navigation purpose are not themselves a prohibition on contextual advertising. The restriction concerns sensitive-data-based personalized ad targeting and audience use. AdSense approval and the account's available controls remain Google's decision.
 
 ## Consent and privacy messaging — account action still required
 
@@ -42,7 +41,7 @@ In AdSense **Privacy & messaging**, review and publish the messages/settings app
 - Verify that the consent experience is live, understandable, and respects the visitor's choices before the relevant advertising technologies operate.
 - Keep the privacy notice aligned with the services actually enabled. The notice is disclosure, not a substitute for a consent message.
 
-The connected tools do not expose the AdSense account's Privacy & messaging configuration. This remains **pending publisher verification**.
+The connected tools do not expose the AdSense account's Privacy & messaging configuration. Configure and verify applicable consent messages when the publisher account makes them available. For a U.S.-focused site, prioritize applicable U.S. state privacy requirements; use a Google-certified CMP with IAB TCF for EEA/UK/Switzerland visitors if ads are served to those regions. This is a post-approval/account-availability verification item, not a code change.
 
 ## Crawler access verification
 
@@ -62,7 +61,9 @@ The connected tools do not expose the AdSense account's Privacy & messaging conf
 
 ### Required final crawler test
 
-After the branch has been reviewed and the owner authorizes release, verify the deployed `https://radiantmotivenavigator.com/robots.txt` and `/ads.txt` over HTTPS, then inspect AdSense **Sites → Crawler access** (and the AdSense crawler report) for access errors and successful crawl status. Google identifies `Mediapartners-Google` as the AdSense ads crawler and `Google-Display-Ads-Bot` as a separate site-verification crawler. A successful robots.txt check alone does not prove the crawler can fetch ad-tagged pages.
+Branch-source access is configured, but live crawler retrieval is **not established**. The public web retrieval service could not open the live `/robots.txt` or `/ads.txt` URLs; this tool failure is not evidence of a Google block and did not return an HTTP status. Direct network testing from the available runtime also failed at DNS resolution. Cloudflare edge-log retrieval returned HTTP 403 `auth.forbidden`, so no request-level evidence is available. Do not claim reliable live crawler access yet.
+
+After the branch has been reviewed and the owner authorizes release, verify the deployed `https://radiantmotivenavigator.com/robots.txt` and `/ads.txt` over HTTPS with HTTP 200 responses, then inspect AdSense **Sites → Crawler access** (and the AdSense crawler report) for access errors and successful crawl status. Google states the AdSense ads crawler is `Mediapartners-Google`; `Google-Display-Ads-Bot` is used for site verification. The AdSense crawler only attempts URLs where ad tags are implemented. Google identifies `Mediapartners-Google` as the AdSense ads crawler and `Google-Display-Ads-Bot` as a separate site-verification crawler. A successful robots.txt check alone does not prove the crawler can fetch ad-tagged pages.
 
 Do not weaken Cloudflare bot protection or add broad allow rules based solely on a fetcher error. If AdSense reports a block, use the exact crawler error and Cloudflare Security Events/Logs to identify the specific rule before making a narrow exception.
 
@@ -77,7 +78,7 @@ Do not weaken Cloudflare bot protection or add broad allow rules based solely on
 
 Production remains blocked until all of the following are documented:
 
-- [ ] AdSense user-based ads disabled and verified.
+- [ ] Confirm after AdSense approval / when controls are available that user-based advertising settings prevent use of sensitive site activity.
 - [ ] No site-derived audience/remarketing lists are in use.
 - [ ] Applicable Privacy & messaging / CMP configuration is published and tested.
 - [ ] Live HTTPS `robots.txt` and `ads.txt` responses verified after authorized release.
