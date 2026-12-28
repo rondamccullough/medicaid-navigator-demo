@@ -94,6 +94,41 @@ test.describe("Redemption Bank bilingual preview", () => {
     expect(prevented).toBe(true);
   });
 
+
+  test("axe accessibility audit covers all three steps and both languages", async ({ page }) => {
+    const { default: AxeBuilder } = await import("@axe-core/playwright");
+    await openPreview(page);
+    const audit = async (label) => {
+      const results = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]).analyze();
+      expect(results.violations, `Accessibility violations at ${label}: ${JSON.stringify(results.violations.map(v => ({ id: v.id, impact: v.impact, nodes: v.nodes.map(n => n.target) })))}`).toEqual([]);
+    };
+    await audit("English state selection");
+    await page.locator("#statePicker").selectOption("MD");
+    await page.locator("#next1").click();
+    await audit("English preparation step");
+    await page.locator('[data-lang="es"]').click();
+    await audit("Spanish preparation step");
+    await page.locator("#next2").click();
+    await audit("Spanish connection step");
+    await page.locator('[data-lang="en"]').click();
+    await audit("English connection step");
+  });
+
+  test("route and external-link integration configuration is internally consistent", async ({ page }) => {
+    const { readFileSync } = await import("node:fs");
+    const config = readFileSync("netlify.toml", "utf8");
+    const preview = readFileSync("public-medicaid/redemption-preview/index.html", "utf8");
+    expect(config).toContain('from = "/redemption-bank"');
+    expect(config).toContain('from = "/redemption-bank/"');
+    expect(config).toContain('from = "/redemption-bank/*"');
+    expect(config).toContain('to = "/redemption-preview/index.html"');
+    expect(preview).toContain('id="bankLink"');
+    const unsafeExternalLinks = await page.locator('a[target="_blank"]:not([rel~="noopener"])').count();
+    expect(unsafeExternalLinks).toBe(0);
+    const unnamedLinks = await page.locator('a').evaluateAll(links => links.filter(a => !(a.innerText.trim() || a.getAttribute("aria-label"))).map(a => a.outerHTML));
+    expect(unnamedLinks).toEqual([]);
+  });
+
   test("supports keyboard navigation and visible focus", async ({ page }) => {
     await openPreview(page);
     await page.keyboard.press("Tab");
