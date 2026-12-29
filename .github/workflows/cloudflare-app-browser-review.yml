@@ -16,7 +16,6 @@ jobs:
   browser-review:
     runs-on: ubuntu-latest
     timeout-minutes: 5
-    timeout-minutes: 20
     steps:
       - name: Check out app migration branch
         uses: actions/checkout@v4
@@ -24,7 +23,9 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Install browser test dependencies
+      - name: Check browser review script syntax
+        run: node --check scripts/smoke-cloudflare-app.cjs
+      - name: Install Playwright
         run: |
           npm install --no-save playwright
           npx playwright install --with-deps chromium
