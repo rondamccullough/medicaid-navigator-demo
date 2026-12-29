@@ -1,5 +1,5 @@
 name = "radiant-motive-app-test"
-pages_build_output_dir = "."
+pages_build_output_dir = "./dist-app"
 compatibility_date = "2026-12-29"
 
 [vars]
