@@ -4,12 +4,18 @@ on:
   push:
     branches:
       - cloudflare-benefits-migration-review-2026-12
+
 permissions:
   contents: read
+
+concurrency:
+  group: cloudflare-benefits-review-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   validate-benefits-site:
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
       - name: Check out Benefits site branch
         uses: actions/checkout@v4
@@ -17,6 +23,8 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Check Cloudflare build script syntax
+        run: node --check scripts/build-cloudflare-benefits.mjs
       - name: Validate site data and routes
         run: node public-medicaid/tests/validate-public-site.mjs
       - name: Audit all 51 state navigation guides
