@@ -41,7 +41,9 @@ async function auditA11y(page, label) {
   const browser = await chromium.launch({ headless: true });
   const pageErrors = [];
   const consoleErrors = [];
-  const page = await browser.newPage({ viewport: { width: 1365, height: 900 } });\n  page.setDefaultTimeout(15000);\n  page.setDefaultNavigationTimeout(20000);
+  const page = await browser.newPage({ viewport: { width: 1365, height: 900 } });
+  page.setDefaultTimeout(15000);
+  page.setDefaultNavigationTimeout(20000);
   page.on("pageerror", (error) => pageErrors.push(error.message));
   page.on("console", (message) => { if (message.type() === "error") consoleErrors.push(message.text()); });
 
