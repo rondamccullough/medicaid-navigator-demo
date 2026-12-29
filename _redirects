@@ -1,5 +1,5 @@
 # Preserve the South Carolina guide at its existing path.
- /sc /sc/index.html 200
+/sc /sc/index.html 200
 
 # Preserve configured clinic preview slugs formerly served by the Netlify catch-all.
 /bmsi /index.html 200
