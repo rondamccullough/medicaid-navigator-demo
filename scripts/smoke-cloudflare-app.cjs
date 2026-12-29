@@ -53,15 +53,18 @@ async function waitForPreview() {
   }
   await page.locator("#lang-en").click();
   console.log("Maryland language controls passed.");
+  await page.getByRole("button", { name: /I am a Medicaid member or applicant/i }).click();
+  const coverageChoice = page.getByRole("button", { name: /My coverage was denied or ended/i });
+  await coverageChoice.waitFor();
   await page.evaluate(() => {
     window.__mdLiveUpdates = 0;
     const target = document.querySelector("#result-panel");
     new MutationObserver(() => { window.__mdLiveUpdates += 1; })
       .observe(target, { childList: true, subtree: true, characterData: true });
   });
-  await page.locator("#buttons-container button").first().click();
+  await coverageChoice.click();
   await page.waitForFunction(() => window.__mdLiveUpdates > 0, null, { timeout: 8000 });
-  assert.ok((await page.locator("#result-panel").innerText()).trim().length > 0, "Maryland live region should announce updated content");
+  assert.match(await page.locator("#result-panel").innerText(), /90 days/i, "Maryland live region should announce appeal guidance");
 
   await page.goto(base + "/?clinic=preview&clinic_name=Cloudflare%20Review", { waitUntil: "domcontentloaded" });
   assert.match(await page.locator("#clinic-preview-note").innerText(), /Cloudflare Review/i);
