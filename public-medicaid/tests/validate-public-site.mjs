@@ -100,10 +100,10 @@ for (const name of ['privacy.html','terms.html','404.html']) {
 }
 const contact = read('contact.html');
 
-check(/under the direction of <strong>Ronda Marlene McCullough<\/strong>/i.test(read('editorial-policy.html')), 'Editorial standards must identify Ronda Marlene McCullough as the person directing site updates.');
+check(/under the direction of <strong>RM McCullough<\/strong>/i.test(read('editorial-policy.html')), 'Editorial standards must identify RM McCullough as the public author directing site updates.');
 check(/How information is researched and updated/i.test(read('editorial-policy.html')) && /federal statutes/i.test(read('editorial-policy.html')) && /official state Medicaid agency/i.test(read('editorial-policy.html')), 'Editorial standards must explain the source-based update process.');
-check(/Ronda Marlene McCullough/i.test(read('about.html')) && /not a licensed attorney/i.test(read('about.html')), 'About page must identify the founder and include the professional-scope disclosure.');
-check(/updated under the direction of Ronda Marlene McCullough/i.test(read('index.html')), 'Homepage must disclose who directs updates using the founder’s full name.');
+check(/RM McCullough/i.test(read('about.html')) && /not a licensed attorney/i.test(read('about.html')), 'About page must identify the approved public author identity and include the professional-scope disclosure.');
+check(/updated under the direction of RM McCullough/i.test(read('index.html')), 'Homepage must disclose who directs updates using the approved public author identity.');
 for (const name of ['index.html','about.html','contact.html','privacy.html','terms.html','editorial-policy.html','guides.html']) {
   const html = read(name);
   check(/contact@radiantmotivenavigator\.com/.test(html), name + ': must show the lowercase public contact email.');
