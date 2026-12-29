@@ -97,3 +97,14 @@ Production remains blocked until all of the following are documented:
 - About the AdSense ads crawler: https://support.google.com/adsense/answer/99376
 - Manage ad serving settings / opt out of user-based ads: https://support.google.com/adsense/answer/3234887 and https://support.google.com/adsense/answer/142293
 - Personalized and non-personalized ads: https://support.google.com/adsense/answer/9007336
+
+## Founder biography and author bylines — December 29, 2026
+
+- Replaced the abbreviated author identity on `public-medicaid/about.html` with the full founder biography for **Ronda Marlene McCullough**, Founder & Regulatory Systems Architect, Radiant Motive LLC.
+- Added the professional background supplied by the founder: 18+ years of paralegal and regulatory operations experience; mass tort settlement administration and municipal litigation; claims auditing against clinical/statutory matrices; healthcare subrogation and lien compliance; real-estate contract and regulatory due diligence; Temple University B.B.A. and Paralegal Institute associate degree.
+- Added an explicit professional-scope disclosure: the founder is not a licensed attorney, physician, or state eligibility caseworker; site content is educational and must be verified against official state Medicaid notices.
+- Added the compact author byline to all **51 state resource pages** (50 states plus DC) and **14 substantive Medicaid articles**. Byline links to the founder biography.
+- Updated the homepage publisher disclosure and editorial standards page to use the founder's full name.
+- These are source changes on the review branch. They have not been merged or deployed to the live site.
+- The biography and bylines support transparent authorship and accountability; they do not guarantee AdSense approval and do not replace accurate, source-linked, maintained policy content.
+
