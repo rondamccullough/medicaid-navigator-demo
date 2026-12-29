@@ -36,7 +36,12 @@ async function waitForPreview() {
   page.setDefaultTimeout(8000);
   page.setDefaultNavigationTimeout(12000);
   page.on("pageerror", (error) => pageErrors.push(error.message));
-  page.on("console", (message) => { if (message.type() === "error") consoleErrors.push(message.text()); });
+  page.on("console", (message) => {
+    if (message.type() !== "error") return;
+    const text = message.text();
+    if (/status of a (400|405|410)/.test(text)) return; // Expected negative API contract checks.
+    consoleErrors.push(text);
+  });
 
   // Maryland desktop: content, accessible language controls, live-region update.
   await page.goto(base + "/", { waitUntil: "domcontentloaded" });
