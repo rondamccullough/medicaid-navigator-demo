@@ -1,0 +1,5 @@
+# Preserve the South Carolina app at its existing path.
+/sc /sc/index.html 200
+
+# Preserve clinic preview slugs and legacy root-level navigation routes.
+/* /index.html 200
