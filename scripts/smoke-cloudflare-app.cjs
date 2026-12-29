@@ -5,6 +5,7 @@ const base = (process.env.CLOUDFLARE_PREVIEW_URL || "https://cloudflare-app-migr
 const overallTimeout = setTimeout(() => { console.error("Browser review exceeded three minutes."); process.exit(1); }, 180000);
 overallTimeout.unref();
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+let browser = null;
 
 async function waitForPreview() {
   let lastError;
@@ -28,7 +29,7 @@ async function waitForPreview() {
 
 (async () => {
   await waitForPreview();
-  const browser = await chromium.launch({ headless: true });
+  browser = await chromium.launch({ headless: true });
   const pageErrors = [];
   const consoleErrors = [];
   const page = await browser.newPage({ viewport: { width: 1365, height: 900 } });
@@ -41,7 +42,7 @@ async function waitForPreview() {
   await page.goto(base + "/", { waitUntil: "domcontentloaded" });
   await page.locator("#app-title").waitFor();
   console.log("Maryland page loaded.");
-  assert.match(await page.locator("#app-title").innerText(), /navigating your benefits easier/i);
+  assert.match(await page.locator("#app-title").innerText(), /Who are you helping today\?/i);
   assert.ok(await page.locator("#buttons-container button").count() > 0, "Maryland pathway buttons should render");
   assert.equal(await page.locator("#result-panel").getAttribute("aria-live"), "polite");
   for (const id of ["lang-en", "lang-es", "lang-zh", "lang-ko", "lang-vi"]) {
@@ -144,8 +145,13 @@ async function waitForPreview() {
   assert.deepEqual(consoleErrors, [], "No browser console errors should occur");
   console.log("Mobile, keyboard and browser-console checks passed.");
   await browser.close();
+  browser = null;
   console.log("PASS: Maryland and South Carolina browser, keyboard, live-region, API and mobile checks completed.");
-})().catch((error) => {
+})().catch(async (error) => {
   console.error(error);
+  if (browser) {
+    try { await browser.close(); } catch {}
+    browser = null;
+  }
   process.exitCode = 1;
 });
