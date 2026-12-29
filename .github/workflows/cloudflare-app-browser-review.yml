@@ -8,6 +8,10 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: cloudflare-app-browser-review-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   browser-review:
     runs-on: ubuntu-latest
