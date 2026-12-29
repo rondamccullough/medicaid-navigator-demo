@@ -62,7 +62,14 @@ Policy content is general information, not legal advice or an eligibility determ
 
 ## Deployment
 
-The project is configured for Netlify static hosting. The production branch is `main`; feature branches should be reviewed and tested before merging. A published Netlify deployment confirms publication, not end-to-end browser QA or procurement readiness.
+The app is configured for Cloudflare Pages static hosting. The Maryland experience is served from `/` and South Carolina from `/sc`. Hosting changes are reviewed on a dedicated branch and tested on an isolated Pages preview before any production domain cutover.
+
+## Cloudflare Pages functions
+
+- `/api/fqhc-api` handles organizational inquiries, LOI retrieval/signing, evaluation access and Stripe checkout through the configured Google Apps Script backend.
+- `/api/log-event` intentionally returns HTTP 410; clinic reporting remains disabled.
+- Configure `APP_ORIGIN` and `ALLOWED_ORIGINS` as preview/production environment variables. Configure `APPS_SCRIPT_URL`, `APPS_SCRIPT_SHARED_SECRET`, `STRIPE_SECRET_KEY`, `STRIPE_PRICE_ID` and `ADMIN_TOKEN` in Cloudflare as encrypted secrets or protected variables appropriate to their sensitivity. Never commit these values to Git.
+- The review preview has no live Apps Script or Stripe secrets configured; inquiry and checkout actions must not be treated as production-ready until secure configuration and end-to-end tests are complete.
 
 ## State routing
 
@@ -70,7 +77,7 @@ The project is configured for Netlify static hosting. The production branch is `
 - South Carolina loads as a parallel module at `/sc` or `/?state=sc`.\n- Alabama loads as a separate state experience at `/al`; its navigation content is stored in `data/al/rules.json`, with a separate Spanish-language interface file at `data/al/locales/es.json` and official source register at `data/al/SOURCES.md`. Maryland at `/` and South Carolina at `/sc` remain separate and unchanged.
 - South Carolina content is stored separately in `data/sc/rules.json`, `data/sc/locales/en.json`, and `data/sc/locales/es.json`.
 - The repository did not contain a `data/md/` JSON module before this work; the existing Maryland rules and localization are embedded in the root `index.html`. They were not copied, moved, or rewritten as part of the SC module.
-- Netlify's existing catch-all rewrite serves `index.html` for `/sc`; no redirect or rewrite change was needed.
+- Cloudflare Pages uses explicit `_redirects` rules for `/sc` and the configured clinic preview slugs. Unknown paths are not silently rewritten to the Maryland homepage.
 - South Carolina's debug preview is simulated only. It displays `site_id=sc-hertc-orangeburg-01`, `state_module=SC_HEALTHY_CONNECTIONS_2027`, the active logic node and `phi_collected=false`; public reporting remains disabled.
 - The South Carolina module includes a dedicated Medicare + Medicaid / D-SNP pathway for members and a separate clinic/CHW workflow. It distinguishes full-benefit from partial-benefit dual eligibility, HIDE from Coordination Only D-SNPs, and the conditional 2027 new-enrollment rule from the 2030 alignment requirement. It does not determine whether a specific member's plan is affected; see [data/sc/SOURCES.md](data/sc/SOURCES.md) for the official CMS and SCDHHS source basis.
 
