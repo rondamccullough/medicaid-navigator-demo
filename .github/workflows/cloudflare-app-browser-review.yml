@@ -1,0 +1,29 @@
+name: Cloudflare app browser review
+
+on:
+  push:
+    branches:
+      - cloudflare-app-migration-review-2026-12
+
+permissions:
+  contents: read
+
+jobs:
+  browser-review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out app migration branch
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install browser test dependencies
+        run: |
+          npm install --no-save playwright axe-core
+          npx playwright install --with-deps chromium
+      - name: Wait for Cloudflare preview and run browser review
+        run: node scripts/smoke-cloudflare-app.cjs
+        env:
+          CLOUDFLARE_PREVIEW_URL: https://cloudflare-app-migration-rev.radiant-motive-app-test.pages.dev
