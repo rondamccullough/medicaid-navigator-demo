@@ -1,3 +1,11 @@
 name = "radiant-motive-app-test"
 pages_build_output_dir = "."
 compatibility_date = "2026-12-29"
+
+[vars]
+APP_ORIGIN = "https://app.radiantmotivenavigator.com"
+ALLOWED_ORIGINS = "https://app.radiantmotivenavigator.com"
+
+[env.preview.vars]
+APP_ORIGIN = "https://cloudflare-app-migration-rev.radiant-motive-app-test.pages.dev"
+ALLOWED_ORIGINS = "https://cloudflare-app-migration-rev.radiant-motive-app-test.pages.dev"
