@@ -30,7 +30,7 @@ This branch prepares an isolated Cloudflare Pages preview for the existing Maryl
 1. Confirm the Cloudflare preview serves the Maryland home page and South Carolina page.
 2. Verify query-string clinic previews, language controls, state data JSON, logos, favicon, and all linked assets.
 3. Verify both event endpoints return HTTP 410 with no data collection.
-4. Test keyboard navigation, mobile and desktop layouts, browser console/network errors, and both Cloudflare API routes.
+4. Test keyboard navigation, mobile and desktop layouts, browser console/network errors, FQHC API validation, and the disabled reporting endpoint.
 5. Add and verify all required backend variables and secrets in Cloudflare; test Apps Script and Stripe in test mode before production.
 6. Obtain explicit owner approval before adding `app.radiantmotivenavigator.com` as a custom domain or changing DNS.
 
