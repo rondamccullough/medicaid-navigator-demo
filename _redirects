@@ -1,5 +1,15 @@
-# Preserve the South Carolina app at its existing path.
-/sc /sc/index.html 200
+# Preserve the South Carolina guide at its existing path.
+ /sc /sc/index.html 200
 
-# Preserve clinic preview slugs and legacy root-level navigation routes.
-/* /index.html 200
+# Preserve configured clinic preview slugs formerly served by the Netlify catch-all.
+/bmsi /index.html 200
+/baltimore-medical-system /index.html 200
+/baltimore-medical-system-inc /index.html 200
+/chase-brexton /index.html 200
+/chase-brexton-health-care /index.html 200
+/cci-health /index.html 200
+/cci-health-services /index.html 200
+/total-health-care /index.html 200
+/total-health-care-inc /index.html 200
+/choptank-health /index.html 200
+/choptank-community-health /index.html 200
