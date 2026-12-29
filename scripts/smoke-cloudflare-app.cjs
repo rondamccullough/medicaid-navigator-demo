@@ -1,7 +1,9 @@
 const assert = require("node:assert/strict");
 const { chromium } = require("playwright");
 
-const base = (process.env.CLOUDFLARE_PREVIEW_URL || "https://cloudflare-app-migration-rev.radiant-motive-app-test.pages.dev").replace(/\/$/, "");\nconst overallTimeout = setTimeout(() => { console.error("Browser review exceeded three minutes."); process.exit(1); }, 180000);\noverallTimeout.unref();
+const base = (process.env.CLOUDFLARE_PREVIEW_URL || "https://cloudflare-app-migration-rev.radiant-motive-app-test.pages.dev").replace(/\/$/, "");
+const overallTimeout = setTimeout(() => { console.error("Browser review exceeded three minutes."); process.exit(1); }, 180000);
+overallTimeout.unref();
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 async function waitForPreview() {
@@ -37,7 +39,8 @@ async function waitForPreview() {
 
   // Maryland desktop: content, accessible language controls, live-region update.
   await page.goto(base + "/", { waitUntil: "domcontentloaded" });
-  await page.locator("#app-title").waitFor();\n  console.log("Maryland page loaded.");
+  await page.locator("#app-title").waitFor();
+  console.log("Maryland page loaded.");
   assert.match(await page.locator("#app-title").innerText(), /navigating your benefits easier/i);
   assert.ok(await page.locator("#buttons-container button").count() > 0, "Maryland pathway buttons should render");
   assert.equal(await page.locator("#result-panel").getAttribute("aria-live"), "polite");
@@ -47,7 +50,8 @@ async function waitForPreview() {
     assert.equal(await button.getAttribute("aria-pressed"), "true", id + " should expose selected state");
     assert.ok((await button.innerText()).trim().length > 0, id + " should have an accessible name");
   }
-  await page.locator("#lang-en").click();\n  console.log("Maryland language controls passed.");
+  await page.locator("#lang-en").click();
+  console.log("Maryland language controls passed.");
   await page.evaluate(() => {
     window.__mdLiveUpdates = 0;
     const target = document.querySelector("#result-panel");
@@ -59,7 +63,8 @@ async function waitForPreview() {
   assert.ok((await page.locator("#result-panel").innerText()).trim().length > 0, "Maryland live region should announce updated content");
 
   await page.goto(base + "/?clinic=preview&clinic_name=Cloudflare%20Review", { waitUntil: "domcontentloaded" });
-  assert.match(await page.locator("#clinic-preview-note").innerText(), /Cloudflare Review/i);\n  console.log("Clinic preview route passed.");
+  assert.match(await page.locator("#clinic-preview-note").innerText(), /Cloudflare Review/i);
+  console.log("Clinic preview route passed.");
 
   // South Carolina desktop: data files, accessible choice names, focusable controls and bilingual live region.
   const scResponses = [];
@@ -72,7 +77,8 @@ async function waitForPreview() {
   await page.getByRole("heading", { name: /South Carolina Healthy Connections Guide/i }).waitFor();
   await page.locator("#options .option").first().waitFor();
   assert.equal(await page.locator("#guide").getAttribute("aria-live"), "polite");
-  assert.ok(scResponses.length >= 3 && scResponses.every((item) => item.status === 200), "South Carolina rules and locale JSON should load");\n  console.log("South Carolina data files loaded.");
+  assert.ok(scResponses.length >= 3 && scResponses.every((item) => item.status === 200), "South Carolina rules and locale JSON should load");
+  console.log("South Carolina data files loaded.");
   await page.evaluate(() => {
     window.__scLiveUpdates = 0;
     const target = document.querySelector("#guide");
@@ -87,7 +93,8 @@ async function waitForPreview() {
   await page.locator("#backBtn").click();
   await page.locator("#esBtn").click();
   assert.equal(await page.locator("#esBtn").getAttribute("aria-pressed"), "true");
-  assert.ok((await page.locator("#esBtn").innerText()).trim().length > 0, "Spanish control should have an accessible name");\n  console.log("South Carolina navigation and Spanish control passed.");
+  assert.ok((await page.locator("#esBtn").innerText()).trim().length > 0, "Spanish control should have an accessible name");
+  console.log("South Carolina navigation and Spanish control passed.");
 
   // Keyboard access and API route contracts; no inquiry or payment is submitted.
   await page.keyboard.press("Tab");
@@ -116,7 +123,8 @@ async function waitForPreview() {
     const r = await fetch("/api/log-event", { signal: AbortSignal.timeout(5000) });
     return { status: r.status, body: await r.json() };
   });
-  assert.equal(disabledCheck.status, 410, "Clinic reporting must remain disabled");\n  console.log("Cloudflare API route checks passed.");
+  assert.equal(disabledCheck.status, 410, "Clinic reporting must remain disabled");
+  console.log("Cloudflare API route checks passed.");
 
   // Mobile layouts and keyboard controls for both demos.
   await page.setViewportSize({ width: 390, height: 844 });
@@ -132,7 +140,8 @@ async function waitForPreview() {
   }
 
   assert.deepEqual(pageErrors, [], "No uncaught browser JavaScript errors should occur");
-  assert.deepEqual(consoleErrors, [], "No browser console errors should occur");\n  console.log("Mobile, keyboard and browser-console checks passed.");
+  assert.deepEqual(consoleErrors, [], "No browser console errors should occur");
+  console.log("Mobile, keyboard and browser-console checks passed.");
   await browser.close();
   console.log("PASS: Maryland and South Carolina browser, keyboard, live-region, API and mobile checks completed.");
 })().catch((error) => {
