@@ -113,6 +113,7 @@ async function waitForPreview() {
   const validationCheck = await page.evaluate(async () => {
     const r = await fetch("/api/fqhc-api", {
       method: "POST",
+      signal: AbortSignal.timeout(5000),
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ action: "create_inquiry", organizationName: "", contactName: "", contactEmail: "invalid", clinicCount: 0 })
     });
