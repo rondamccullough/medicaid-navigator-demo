@@ -6,9 +6,9 @@ const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 async function waitForPreview() {
   let lastError;
-  for (let attempt = 0; attempt < 36; attempt += 1) {
+  for (let attempt = 0; attempt < 6; attempt += 1) {
     try {
-      const response = await fetch(base, { redirect: "follow", signal: AbortSignal.timeout(8000) });
+      const response = await fetch(base, { redirect: "follow", signal: AbortSignal.timeout(5000) });
       if (response.ok) return;
       lastError = new Error("Preview returned HTTP " + response.status);
       console.log("Preview check " + (attempt + 1) + ": HTTP " + response.status);
@@ -16,7 +16,7 @@ async function waitForPreview() {
       lastError = error;
       console.log("Preview check " + (attempt + 1) + ": " + error.message);
     }
-    await sleep(10000);
+    await sleep(3000);
   }
   throw new Error("Cloudflare preview did not become ready: " + (lastError?.message || "unknown error"));
 }
