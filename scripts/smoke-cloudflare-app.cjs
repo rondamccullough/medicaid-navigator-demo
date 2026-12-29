@@ -10,9 +10,11 @@ async function waitForPreview() {
     try {
       const response = await fetch(base, { redirect: "follow", signal: AbortSignal.timeout(8000) });
       if (response.ok) return;
-      lastError = new Error("Preview returned HTTP " + response.status);\n      console.log("Preview check " + (attempt + 1) + ": HTTP " + response.status);
+      lastError = new Error("Preview returned HTTP " + response.status);
+      console.log("Preview check " + (attempt + 1) + ": HTTP " + response.status);
     } catch (error) {
-      lastError = error;\n      console.log("Preview check " + (attempt + 1) + ": " + error.message);
+      lastError = error;
+      console.log("Preview check " + (attempt + 1) + ": " + error.message);
     }
     await sleep(10000);
   }
