@@ -59,7 +59,7 @@ async function waitForPreview() {
       .observe(target, { childList: true, subtree: true, characterData: true });
   });
   await page.locator("#buttons-container button").first().click();
-  await page.waitForFunction(() => window.__mdLiveUpdates > 0);
+  await page.waitForFunction(() => window.__mdLiveUpdates > 0, null, { timeout: 8000 });
   assert.ok((await page.locator("#result-panel").innerText()).trim().length > 0, "Maryland live region should announce updated content");
 
   await page.goto(base + "/?clinic=preview&clinic_name=Cloudflare%20Review", { waitUntil: "domcontentloaded" });
@@ -88,7 +88,7 @@ async function waitForPreview() {
   const firstChoice = page.locator("#options .option").first();
   assert.ok((await firstChoice.innerText()).trim().length > 0, "South Carolina choice should have an accessible name");
   await firstChoice.click();
-  await page.waitForFunction(() => window.__scLiveUpdates > 0);
+  await page.waitForFunction(() => window.__scLiveUpdates > 0, null, { timeout: 8000 });
   assert.notEqual(await page.locator("#title").innerText(), "South Carolina Healthy Connections Guide", "Selecting a choice should advance the guide");
   await page.locator("#backBtn").click();
   await page.locator("#esBtn").click();
