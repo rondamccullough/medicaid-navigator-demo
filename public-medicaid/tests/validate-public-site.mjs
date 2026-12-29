@@ -41,6 +41,8 @@ for (const s of states) {
 }
 const allowed = new Set(['unverified','announced','intent','delayed','declined','not_applicable']);
 for (const s of states) {
+  const authorPage = read('state-' + s.code.toLowerCase() + '.html');
+  check(authorPage.includes('author-byline') && authorPage.includes('Ronda Marlene McCullough'), s.code + ': state guide must display the full author byline.');
   check(Boolean(s.name && s.code), 'State record is missing a name or code.');
   check(allowed.has(s.status), s.code + ': unknown tracker status ' + s.status);
   check(/^https:\/\//.test(s.agency_url || ''), s.code + ': missing official agency HTTPS URL.');
@@ -98,10 +100,10 @@ for (const name of ['privacy.html','terms.html','404.html']) {
 }
 const contact = read('contact.html');
 
-check(/under the direction of <strong>RM McCullough<\/strong>/i.test(read('editorial-policy.html')), 'Editorial standards must identify RM McCullough as the person directing site updates.');
+check(/under the direction of <strong>Ronda Marlene McCullough<\/strong>/i.test(read('editorial-policy.html')), 'Editorial standards must identify Ronda Marlene McCullough as the person directing site updates.');
 check(/How information is researched and updated/i.test(read('editorial-policy.html')) && /federal statutes/i.test(read('editorial-policy.html')) && /official state Medicaid agency/i.test(read('editorial-policy.html')), 'Editorial standards must explain the source-based update process.');
-check(/under the direction of <strong>RM McCullough<\/strong>/i.test(read('about.html')), 'About page must identify who directs site maintenance.');
-check(/updated under the direction of RM McCullough/i.test(read('index.html')), 'Homepage must disclose who directs updates.');
+check(/Ronda Marlene McCullough/i.test(read('about.html')) && /not a licensed attorney/i.test(read('about.html')), 'About page must identify the founder and include the professional-scope disclosure.');
+check(/updated under the direction of Ronda Marlene McCullough/i.test(read('index.html')), 'Homepage must disclose who directs updates using the founder’s full name.');
 for (const name of ['index.html','about.html','contact.html','privacy.html','terms.html','editorial-policy.html','guides.html']) {
   const html = read(name);
   check(/contact@radiantmotivenavigator\.com/.test(html), name + ': must show the lowercase public contact email.');
@@ -139,6 +141,7 @@ check(read('_redirects').includes('/medicaid-retroactive-coverage-guide.html /me
 const addedGuides = ['medicaid-community-engagement-who-is-affected','medicaid-community-engagement-exclusions','medicaid-qualifying-activities-80-hours','medicaid-gig-work-self-employment-records','medicaid-hold-harmless-period-2027','medicaid-six-month-renewals-guide','medicaid-retroactive-coverage-2027-medical-bills','medicaid-termination-notice-fair-hearing','medicaid-medicare-dual-eligible-dsnp-guide','lost-medicaid-coverage-next-steps'];
 for (const slug of addedGuides) {
   check(exists(slug + '.html'), slug + ': article page is missing.');
+  if (exists(slug + '.html')) check(read(slug + '.html').includes('author-byline') && read(slug + '.html').includes('Ronda Marlene McCullough'), slug + ': article must display the full author byline.');
   check(urls.includes('https://radiantmotivenavigator.com/' + slug), slug + ': article is missing from sitemap.');
   check(read('_redirects').includes('/' + slug + '.html /' + slug + ' 301'), slug + ': canonical route is missing.');
   check(read('guides.html').includes('href="' + slug + '"'), slug + ': article is missing from the learning-center hub.');
