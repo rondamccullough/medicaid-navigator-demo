@@ -4,8 +4,8 @@ on:
   push:
     branches:
       - cloudflare-benefits-migration-review-2026-12
-  permissions:
-    contents: read
+permissions:
+  contents: read
 
 jobs:
   validate-benefits-site:
