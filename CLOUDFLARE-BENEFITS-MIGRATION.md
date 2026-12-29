@@ -12,8 +12,10 @@ This branch prepares the separate Public Benefits Navigator deployment for Cloud
 - Cloudflare Pages test project: `radiant-motive-benefits-test`
 - GitHub source: `rondamccullough/medicaid-navigator-demo`
 - Review branch: `cloudflare-benefits-migration-review-2026-12`
-- Build command: `exit 0`
-- Output directory: `public-medicaid`
+- Build command: `node scripts/build-cloudflare-benefits.mjs`
+- Output directory: `dist-benefits`
+- The build preserves the public HTML pages, program data, images, styles, scripts, redirects, robots.txt, sitemap.xml and ads.txt.
+- Internal Markdown notes, policy-review reports, documentation and test scripts are excluded from published assets.
 - Production deployments are disabled.
 - Only the review branch is configured for preview deployment.
 - No custom domain is attached; no DNS has been changed.
