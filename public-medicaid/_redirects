@@ -1,7 +1,8 @@
-# Cloudflare Workers Static Assets redirects.
-# Host-level redirects (www and legacy benefits) are configured separately
-# as Cloudflare Redirect Rules after the domain is added to a Cloudflare zone.
-# Unknown paths use wrangler.toml not_found_handling = "404-page".
+# Public Benefits Navigator is a separate deployment on benefits.radiantmotivenavigator.com.
+# Do not redirect the Benefits host to the apex domain.
+# The www host redirect is managed separately in Cloudflare.
+
+# Unknown paths use the site's dedicated 404 page.
 
 /medicaid-tools /medicaid/ 301
 /404.html /404 301
@@ -44,3 +45,4 @@
 /state-sc.html /state-sc 301
 /state-va.html /state-va 301
 /terms.html /terms 301
+
