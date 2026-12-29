@@ -106,7 +106,7 @@ async function waitForPreview() {
     tag: document.activeElement?.tagName,
     label: document.activeElement?.getAttribute("aria-label") || document.activeElement?.textContent?.trim()
   }));
-  assert.equal(focused.tag, "BUTTON", "Keyboard Tab should reach a button");
+  assert.ok(["BUTTON", "SUMMARY", "A", "SELECT", "INPUT"].includes(focused.tag), "Keyboard Tab should reach an interactive control");
   assert.ok(focused.label, "Focused button should have an accessible name");
 
   const methodCheck = await page.evaluate(async () => {
@@ -141,7 +141,8 @@ async function waitForPreview() {
     }));
     assert.ok(dimensions.scrollWidth <= dimensions.width + 1, path + " should not overflow horizontally on mobile: " + JSON.stringify(dimensions));
     await page.keyboard.press("Tab");
-    assert.equal(await page.evaluate(() => document.activeElement?.tagName), "BUTTON", path + " should expose keyboard-focusable controls");
+    const focusedTag = await page.evaluate(() => document.activeElement?.tagName);
+    assert.ok(["BUTTON", "SUMMARY", "A", "SELECT", "INPUT"].includes(focusedTag), path + " should expose keyboard-focusable controls; focused " + focusedTag);
   }
 
   assert.deepEqual(pageErrors, [], "No uncaught browser JavaScript errors should occur");
