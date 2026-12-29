@@ -566,7 +566,7 @@ const ES = {
                     button.disabled=true;button.textContent='Submitting...';status.textContent='Sending your request...';
                     var data=Object.fromEntries(new FormData(form).entries());data.action='create_inquiry';data.clinicCount=Number(data.clinicCount);
                     try{
-                        var response=await fetch('/.netlify/functions/fqhc-api',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
+                        var response=await fetch('/api/fqhc-api',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
                         var result=await response.json();
                         if(!response.ok||result.ok===false)throw new Error(result.error||'Your request could not be submitted. Please try again.');
                         form.innerHTML='<div class="answer"><h3>Request received</h3><p>Your organizational inquiry has been submitted. Your evaluation has not started. A Radiant Motive Navigator representative will contact your designated work email to confirm participating locations, agree on the 14-day start date and provide access instructions. Please do not send patient information or documents.</p></div>';
