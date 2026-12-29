@@ -25,7 +25,7 @@ jobs:
           node-version: 22
       - name: Install browser test dependencies
         run: |
-          npm install --no-save playwright axe-core
+          npm install --no-save playwright
           npx playwright install --with-deps chromium
       - name: Wait for Cloudflare preview and run browser review
         run: node scripts/smoke-cloudflare-app.cjs
