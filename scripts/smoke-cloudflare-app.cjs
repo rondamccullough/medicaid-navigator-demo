@@ -39,7 +39,7 @@ async function waitForPreview() {
   page.on("console", (message) => {
     if (message.type() !== "error") return;
     const text = message.text();
-    if (/status of a (400|405|410)/.test(text)) return; // Expected negative API contract checks.
+    if (/status of (400|405|410)/.test(text)) return; // Expected negative API contract checks.
     consoleErrors.push(text);
   });
 
