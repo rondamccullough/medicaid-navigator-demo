@@ -21,16 +21,17 @@ This branch prepares an isolated Cloudflare Pages preview for the existing Maryl
 
 ## Routing and functions
 - `_redirects` preserves `/sc` and the existing root-level clinic preview routes.
-- `functions/api/log-event.js` preserves the disabled API endpoint.
-- `functions/.netlify/functions/log-event.js` preserves the legacy function URL during compatibility testing.
-- Both function routes return HTTP 410 and do not collect, transmit, or store visitor or patient data.
+- `functions/api/fqhc-api.js` routes organizational inquiry, LOI retrieval/signing, evaluation access and Stripe checkout to the Cloudflare Pages Function implementation in `functions/_lib/fqhc-api.js`.
+- `functions/api/log-event.js` returns HTTP 410 and does not collect, transmit, or store visitor or patient data.
+- Both Maryland and South Carolina forms call `/api/fqhc-api`; no Netlify function URL is required.
+- The backend requires secure Cloudflare configuration for `APPS_SCRIPT_URL`, `APPS_SCRIPT_SHARED_SECRET`, `STRIPE_SECRET_KEY`, `STRIPE_PRICE_ID` and `ADMIN_TOKEN`. `APP_ORIGIN` and `ALLOWED_ORIGINS` are preview/production origin settings. These values are not stored in GitHub.
 
 ## Required review before cutover
 1. Confirm the Cloudflare preview serves the Maryland home page and South Carolina page.
 2. Verify query-string clinic previews, language controls, state data JSON, logos, favicon, and all linked assets.
 3. Verify both event endpoints return HTTP 410 with no data collection.
-4. Test keyboard navigation, mobile and desktop layouts, and browser console/network errors.
-5. Confirm no Netlify-only function, redirect, or build behavior remains necessary.
+4. Test keyboard navigation, mobile and desktop layouts, browser console/network errors, and both Cloudflare API routes.
+5. Add and verify all required backend variables and secrets in Cloudflare; test Apps Script and Stripe in test mode before production.
 6. Obtain explicit owner approval before adding `app.radiantmotivenavigator.com` as a custom domain or changing DNS.
 
 This is a review deployment only. It is not production approval.
