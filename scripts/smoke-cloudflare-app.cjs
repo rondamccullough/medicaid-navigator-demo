@@ -8,11 +8,11 @@ async function waitForPreview() {
   let lastError;
   for (let attempt = 0; attempt < 36; attempt += 1) {
     try {
-      const response = await fetch(base, { redirect: "follow" });
+      const response = await fetch(base, { redirect: "follow", signal: AbortSignal.timeout(8000) });
       if (response.ok) return;
-      lastError = new Error("Preview returned HTTP " + response.status);
+      lastError = new Error("Preview returned HTTP " + response.status);\n      console.log("Preview check " + (attempt + 1) + ": HTTP " + response.status);
     } catch (error) {
-      lastError = error;
+      lastError = error;\n      console.log("Preview check " + (attempt + 1) + ": " + error.message);
     }
     await sleep(10000);
   }
@@ -39,12 +39,12 @@ async function auditA11y(page, label) {
   const browser = await chromium.launch({ headless: true });
   const pageErrors = [];
   const consoleErrors = [];
-  const page = await browser.newPage({ viewport: { width: 1365, height: 900 } });
+  const page = await browser.newPage({ viewport: { width: 1365, height: 900 } });\n  page.setDefaultTimeout(15000);\n  page.setDefaultNavigationTimeout(20000);
   page.on("pageerror", (error) => pageErrors.push(error.message));
   page.on("console", (message) => { if (message.type() === "error") consoleErrors.push(message.text()); });
 
   // Maryland desktop: page content, all language controls, and clinic preview.
-  await page.goto(base + "/", { waitUntil: "networkidle" });
+  await page.goto(base + "/", { waitUntil: "domcontentloaded" });
   await page.locator("#app-title").waitFor();
   assert.match(await page.locator("#app-title").innerText(), /navigating your benefits easier/i);
   assert.ok(await page.locator("#buttons-container button").count() > 0, "Maryland pathway buttons should render");
@@ -57,7 +57,7 @@ async function auditA11y(page, label) {
   await page.locator("#lang-en").click();
   await auditA11y(page, "Maryland desktop");
 
-  await page.goto(base + "/?clinic=preview&clinic_name=Cloudflare%20Review", { waitUntil: "networkidle" });
+  await page.goto(base + "/?clinic=preview&clinic_name=Cloudflare%20Review", { waitUntil: "domcontentloaded" });
   assert.match(await page.locator("#clinic-preview-note").innerText(), /Cloudflare Review/i);
 
   // South Carolina desktop: data files, accessible choices, navigation, and bilingual toggle.
@@ -67,7 +67,7 @@ async function auditA11y(page, label) {
       scResponses.push({ url: response.url(), status: response.status() });
     }
   });
-  await page.goto(base + "/sc", { waitUntil: "networkidle" });
+  await page.goto(base + "/sc", { waitUntil: "domcontentloaded" });
   await page.getByRole("heading", { name: /South Carolina Healthy Connections Guide/i }).waitFor();
   await page.locator("#options .option").first().waitFor();
   assert.equal(await page.locator("#guide").getAttribute("aria-live"), "polite");
@@ -117,7 +117,7 @@ async function auditA11y(page, label) {
   // Mobile layout and keyboard controls on both state guides.
   await page.setViewportSize({ width: 390, height: 844 });
   for (const path of ["/", "/sc"]) {
-    await page.goto(base + path, { waitUntil: "networkidle" });
+    await page.goto(base + path, { waitUntil: "domcontentloaded" });
     const dimensions = await page.evaluate(() => ({
       width: document.documentElement.clientWidth,
       scrollWidth: document.documentElement.scrollWidth
