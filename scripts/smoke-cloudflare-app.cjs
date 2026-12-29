@@ -100,7 +100,7 @@ async function auditA11y(page, label) {
   });
   assert.equal(methodCheck.status, 405, "FQHC API must reject GET");
   const validationCheck = await page.evaluate(async () => {
-    const r = await fetch("/.netlify/functions/fqhc-api", {
+    const r = await fetch("/api/fqhc-api", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ action: "create_inquiry", organizationName: "", contactName: "", contactEmail: "invalid", clinicCount: 0 })
@@ -109,7 +109,7 @@ async function auditA11y(page, label) {
   });
   assert.equal(validationCheck.status, 400, "FQHC API should validate inquiry data before contacting external services");
   const disabledCheck = await page.evaluate(async () => {
-    const r = await fetch("/.netlify/functions/log-event");
+    const r = await fetch("/api/log-event");
     return { status: r.status, body: await r.json() };
   });
   assert.equal(disabledCheck.status, 410, "Clinic reporting must remain disabled");
