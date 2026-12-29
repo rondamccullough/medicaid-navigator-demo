@@ -108,3 +108,17 @@ Production remains blocked until all of the following are documented:
 - These are source changes on the review branch. They have not been merged or deployed to the live site.
 - The biography and bylines support transparent authorship and accountability; they do not guarantee AdSense approval and do not replace accurate, source-linked, maintained policy content.
 
+
+## December 29, 2026 — author update, validation, and preview deployment status
+
+- Founder biography and editorial-scope disclosure are present on the About page.
+- Full-name author bylines are present in all 51 state resource pages and 14 substantive Medicaid articles. Homepage and editorial policy use the full founder name.
+- Updated structural validation now checks the full author name, the About-page professional-scope disclosure, and byline presence on all 51 state pages and the 10 new substantive articles. The core guide checks cover the remaining substantive articles.
+- GitHub Actions source validation passed on commit `f5b67e377fc8280343b888dc93be7a6823fc63e8`: public-site validation and the 84-page AdSense implementation audit both succeeded.
+- Public-site validation and Cloudflare compatibility validation passed again on commit `a9bdea02f9a121053d90e1c5db223db6e9b43ac0`.
+- The earlier synchronized hosting workflow was configured to deploy to Netlify before Cloudflare. Its run stopped at the required deployment-credentials check; all Netlify settings/deploy steps were skipped. No Netlify API call or deploy occurred.
+- Replaced that workflow with a Cloudflare-only review deployment workflow. It contains no Netlify credentials, API requests, or deployment commands. The new workflow passed the three source validation steps but stopped at the Cloudflare test-credential/identifier check; deployment was skipped. At least one of `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`, or `CLOUDFLARE_PAGES_TEST_PROJECT` is not configured in GitHub Actions.
+- Consequently, the latest author changes have **not** yet been deployed to the separate Cloudflare test project. The earlier preview URL represents the earlier commit and must not be used to claim that the new author page/bylines were browser-verified.
+- Live production `robots.txt`, `ads.txt`, and Google crawler access remain unverified. Attempts to retrieve these URLs using the available public web fetcher returned internal errors; this is not evidence of a Google block.
+- Production, the live domain, and Netlify remain outside the scope of this review. Do not merge or submit to AdSense until the owner reviews the latest preview and the remaining crawler, privacy/CMP, and browser checks are complete.
+
