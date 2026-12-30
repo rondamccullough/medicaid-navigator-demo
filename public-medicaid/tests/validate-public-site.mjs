@@ -21,7 +21,7 @@ for (const s of states) {
   if (exists(page)) {
     const html = read(page);
     check(html.includes(s.name), s.code + ': state page must identify its state.');
-    check(/<script[^>]+pagead\\.googlesyndication\\.com\\/pagead\\/js\\/adsbygoogle\\.js\\?client=ca-pub-3511813244755014/i.test(html), s.code + ': state guide must include the standard AdSense publisher loader.');
+    check(html.includes('pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3511813244755014'), s.code + ': state guide must include the standard AdSense publisher loader.');
     if (!legacyStateGuides.has(s.code)) {
       check(html.includes(s.agency_url), s.code + ': state page must include its official agency URL.');
       check(html.includes(s.cms_state_page_url), s.code + ': state page must include its CMS state URL.');
