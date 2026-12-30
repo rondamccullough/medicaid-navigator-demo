@@ -3,7 +3,7 @@ name: AdSense review validation
 on:
   push:
     branches:
-      - adsense-privacy-crawler-seo-review-dec-2026
+      - adsense-precheck-seo-cleanup-review-2026-12-30
     paths:
       - 'public-medicaid/**'
       - 'scripts/audit-adsense-pages.mjs'
@@ -27,7 +27,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          if [[ "$GITHUB_REF" != "refs/heads/adsense-privacy-crawler-seo-review-dec-2026" ]]; then
+          if [[ "$GITHUB_REF" != "refs/heads/adsense-precheck-seo-cleanup-review-2026-12-30" ]]; then
             echo "::error::This workflow is restricted to the AdSense review branch."
             exit 1
           fi
@@ -70,5 +70,5 @@ jobs:
             echo "- Review branch: $GITHUB_REF_NAME"
             echo "- Scope: static source validation only"
             echo "- No Netlify deployment, Cloudflare deployment, production publish, merge, or DNS change was performed."
-            echo "- A review deployment is deferred because the Netlify account has reported that deploys are being skipped when account credit usage is exceeded."
+            echo "- Cloudflare Pages preview deployment is used for review only. Production deployments remain disabled on the test project."
           } >> "$GITHUB_STEP_SUMMARY"
