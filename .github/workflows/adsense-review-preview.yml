@@ -69,6 +69,6 @@ jobs:
             echo "- Source commit: $GITHUB_SHA"
             echo "- Review branch: $GITHUB_REF_NAME"
             echo "- Scope: static source validation only"
-            echo "- No Netlify deployment, Cloudflare deployment, production publish, merge, or DNS change was performed."
+            echo "- No production Cloudflare deployment, production publish, merge, or DNS change was performed."
             echo "- Cloudflare Pages preview deployment is used for review only. Production deployments remain disabled on the test project."
           } >> "$GITHUB_STEP_SUMMARY"
