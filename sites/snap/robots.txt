@@ -1,0 +1,1 @@
+User-agent: *\nAllow: /\n# Add a sitemap after selecting the final domain.\n
