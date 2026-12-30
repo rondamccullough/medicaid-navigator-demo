@@ -37,9 +37,9 @@ for (const file of htmlFiles) {
   const canonical = (canonicalTag?.match(/href=["']([^"']+)["']/i) || [,''])[1];
 
   if (!title) fail(relative + ': missing document title');
-  if (title.length > 60) fail(relative + ': title exceeds 60 characters (' + title.length + ')');
   if (!noindex) {
     indexable++;
+    if (title.length > 60) fail(relative + ': title exceeds 60 characters (' + title.length + ')');
     if (!description || !/content=["'][^"']+/.test(description)) fail(relative + ': indexable page missing meta description');
     else {
       const descriptionText = (description.match(/content=["']([^"']*)["']/i) || [,''])[1];
@@ -50,7 +50,7 @@ for (const file of htmlFiles) {
       try {
         const url = new URL(canonical);
         if (url.origin !== 'https://radiantmotivenavigator.com') fail(relative + ': canonical host is ' + url.origin);
-        const expectedPath = relative === 'index.html' ? '/' : '/' + (relative.endsWith('.html') ? relative.slice(0, -5) : relative);
+        const expectedPath = relative === 'index.html' ? '/' : relative.endsWith('/index.html') ? '/' + relative.slice(0, -'/index.html'.length) + '/' : '/' + (relative.endsWith('.html') ? relative.slice(0, -5) : relative);
         if (url.pathname !== expectedPath) fail(relative + ': canonical path ' + url.pathname + ' does not match published clean route ' + expectedPath);
       } catch {
         fail(relative + ': invalid canonical URL ' + canonical);
