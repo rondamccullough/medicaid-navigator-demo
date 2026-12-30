@@ -77,7 +77,7 @@ for (const raw of urls) {
   const pageFile = candidates.find(exists);
   if (pageFile) {
     const pageHtml = read(pageFile);
-    const header = (pageHtml.match(/<header\\b[\\s\\S]*?<nav\\b[^>]*>[\\s\\S]*?<\\/nav>[\\s\\S]*?<\\/header>/i) || [''])[0];
+    const header = (pageHtml.match(/<header\b[\s\S]*?<nav\b[^>]*>[\s\S]*?<\/nav>[\s\S]*?<\/header>/i) || [''])[0];
     for (const [href,label] of [['index.html','Home'],['guides.html','Guides'],['medicaid-state-resources.html','State Resources'],['index.html#medicaid-tools','Free Tools'],['about.html','About']]) {
       check(header.includes('href="' + href + '"') && header.includes('>' + label + '<'), pageFile + ': missing standardized ' + label + ' navigation link.');
     }
