@@ -1,0 +1,74 @@
+name: AdSense review validation
+
+on:
+  push:
+    branches:
+      - adsense-privacy-crawler-seo-review-dec-2026
+    paths:
+      - 'public-medicaid/**'
+      - 'scripts/audit-adsense-pages.mjs'
+      - '.github/workflows/adsense-review-preview.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: adsense-review-validation
+  cancel-in-progress: false
+
+jobs:
+  validate:
+    name: Validate AdSense readiness source
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Require the review branch
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ "$GITHUB_REF" != "refs/heads/adsense-privacy-crawler-seo-review-dec-2026" ]]; then
+            echo "::error::This workflow is restricted to the AdSense review branch."
+            exit 1
+          fi
+
+      - name: Check out the exact source commit
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 1
+
+      - name: Verify source commit
+        shell: bash
+        run: |
+          set -euo pipefail
+          ACTUAL_SHA="$(git rev-parse HEAD)"
+          test "$ACTUAL_SHA" = "$GITHUB_SHA"
+          echo "Verified review source commit: $ACTUAL_SHA"
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Validate public-site structure, content, and state guides
+        run: |
+          node public-medicaid/tests/validate-public-site.mjs
+          node public-medicaid/tests/audit-state-guides.mjs
+
+      - name: Audit every HTML page for AdSense implementation
+        run: node scripts/audit-adsense-pages.mjs
+
+      - name: Publish validation summary
+        if: always()
+        shell: bash
+        run: |
+          {
+            echo "## AdSense review source validation"
+            echo
+            echo "- Source commit: $GITHUB_SHA"
+            echo "- Review branch: $GITHUB_REF_NAME"
+            echo "- Scope: static source validation only"
+            echo "- No Netlify deployment, Cloudflare deployment, production publish, merge, or DNS change was performed."
+            echo "- A review deployment is deferred because the Netlify account has reported that deploys are being skipped when account credit usage is exceeded."
+          } >> "$GITHUB_STEP_SUMMARY"
