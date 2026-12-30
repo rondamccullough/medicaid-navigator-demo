@@ -37,6 +37,7 @@ for (const file of htmlFiles) {
   const canonical = (canonicalTag?.match(/href=["']([^"']+)["']/i) || [,''])[1];
 
   if (!title) fail(relative + ': missing document title');
+  if (title.length > 60) fail(relative + ': title exceeds 60 characters (' + title.length + ')');
   if (!noindex) {
     indexable++;
     if (!description || !/content=["'][^"']+/.test(description)) fail(relative + ': indexable page missing meta description');
@@ -45,6 +46,8 @@ for (const file of htmlFiles) {
       try {
         const url = new URL(canonical);
         if (url.origin !== 'https://radiantmotivenavigator.com') fail(relative + ': canonical host is ' + url.origin);
+        const expectedPath = relative === 'index.html' ? '/' : '/' + relative.replace(/\\.html$/i, '');
+        if (url.pathname !== expectedPath) fail(relative + ': canonical path ' + url.pathname + ' does not match published clean route ' + expectedPath);
       } catch {
         fail(relative + ': invalid canonical URL ' + canonical);
       }
@@ -87,7 +90,9 @@ for (const raw of urls) {
 }
 if (urls.some(url => /404|investor-overview/i.test(url))) fail('Sitemap includes an error or noindex investor page.');
 
-console.log('AdSense source audit: ' + htmlFiles.length + ' HTML files; ' + indexable + ' indexable; ' + adPages + ' pages with one AdSense loader; ' + pagesWithoutAds + ' without ad code; ' + urls.length + ' sitemap URLs.');
+const stateGuideFiles = htmlFiles.filter(file => /^state-[a-z]{2}\\.html$/i.test(path.basename(file)));
+if (stateGuideFiles.length !== 51) fail('Expected 51 state guide HTML files (50 states plus DC); found ' + stateGuideFiles.length);
+console.log('AdSense/SEO source audit: ' + htmlFiles.length + ' HTML files checked; ' + stateGuideFiles.length + ' state guides; ' + indexable + ' indexable; ' + adPages + ' pages with one AdSense loader; ' + pagesWithoutAds + ' without ad code; ' + urls.length + ' sitemap URLs.');
 if (errors.length) {
   console.error('AdSense source audit failed:');
   for (const error of errors) console.error('- ' + error);
