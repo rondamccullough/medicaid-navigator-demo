@@ -94,7 +94,7 @@ for (const raw of urls) {
 }
 if (urls.some(url => /404|investor-overview/i.test(url))) fail('Sitemap includes an error or noindex investor page.');
 
-const stateGuideFiles = htmlFiles.filter(file => { const name = path.basename(file); return name.startsWith('state-') && name.length === 12 && name.endsWith('.html'); });
+const stateGuideFiles = htmlFiles.filter(file => { const name = path.basename(file); return name.startsWith('state-') && name.length === 13 && name.endsWith('.html'); });
 if (stateGuideFiles.length !== 51) fail('Expected 51 state guide HTML files (50 states plus DC); found ' + stateGuideFiles.length);
 console.log('AdSense/SEO source audit: ' + htmlFiles.length + ' HTML files checked; ' + stateGuideFiles.length + ' state guides; ' + indexable + ' indexable; ' + adPages + ' pages with one AdSense loader; ' + pagesWithoutAds + ' without ad code; ' + urls.length + ' sitemap URLs.');
 if (errors.length) {
