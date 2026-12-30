@@ -21,6 +21,7 @@ for (const s of states) {
   if (exists(page)) {
     const html = read(page);
     check(html.includes(s.name), s.code + ': state page must identify its state.');
+    check(html.includes('pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3511813244755014'), s.code + ': state guide must include the standard AdSense publisher loader.');
     if (!legacyStateGuides.has(s.code)) {
       check(html.includes(s.agency_url), s.code + ': state page must include its official agency URL.');
       check(html.includes(s.cms_state_page_url), s.code + ': state page must include its CMS state URL.');
@@ -78,7 +79,10 @@ for (const raw of urls) {
   if (pageFile) {
     const pageHtml = read(pageFile);
     const header = (pageHtml.match(/<header\b[\s\S]*?<nav\b[^>]*>[\s\S]*?<\/nav>[\s\S]*?<\/header>/i) || [''])[0];
-    for (const [href,label] of [['index.html','Home'],['guides.html','Guides'],['medicaid-state-resources.html','State Resources'],['index.html#medicaid-tools','Free Tools'],['about.html','About']]) {
+    const expectedNav = pageFile === path.join('medicaid', 'index.html')
+      ? [['/','Home'],['/guides','Guides'],['/medicaid-state-resources','State Resources'],['/#medicaid-tools','Free Tools'],['/about','About']]
+      : [['index.html','Home'],['guides.html','Guides'],['medicaid-state-resources.html','State Resources'],['index.html#medicaid-tools','Free Tools'],['about.html','About']];
+    for (const [href,label] of expectedNav) {
       check(header.includes('href="' + href + '"') && header.includes('>' + label + '<'), pageFile + ': missing standardized ' + label + ' navigation link.');
     }
   }
