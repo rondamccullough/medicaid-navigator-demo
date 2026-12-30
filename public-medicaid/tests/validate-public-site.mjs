@@ -74,6 +74,14 @@ for (const raw of urls) {
   const relative = pathname === '/' ? 'index.html' : pathname.endsWith('/') ? path.join(pathname.slice(1), 'index.html') : pathname.slice(1);
   const candidates = [relative, relative + '.html'];
   check(candidates.some(exists), 'Sitemap route has no matching published file: ' + pathname);
+  const pageFile = candidates.find(exists);
+  if (pageFile) {
+    const pageHtml = read(pageFile);
+    const header = (pageHtml.match(/<header\\b[\\s\\S]*?<nav\\b[^>]*>[\\s\\S]*?<\\/nav>[\\s\\S]*?<\\/header>/i) || [''])[0];
+    for (const [href,label] of [['index.html','Home'],['guides.html','Guides'],['medicaid-state-resources.html','State Resources'],['index.html#medicaid-tools','Free Tools'],['about.html','About']]) {
+      check(header.includes('href="' + href + '"') && header.includes('>' + label + '<'), pageFile + ': missing standardized ' + label + ' navigation link.');
+    }
+  }
 }
 check(!urls.some(u => u.includes('investor-overview')), 'Noindex investor page must not be in sitemap.');
 for (const s of states) {
@@ -113,11 +121,12 @@ for (const name of ['index.html','about.html','contact.html','privacy.html','ter
 check(contact.includes('mailto:contact@radiantmotivenavigator.com'), 'Contact page must provide the public contact email.');
 check(/do not include personal case details/i.test(contact), 'Contact page must warn against sending sensitive case details.');
 const stateDirectory = read('medicaid-state-resources.html');
-check(stateDirectory.includes("fetch('./state-status.json'"), 'State directory must load the state registry.');
-check(/states.length!==51/i.test(stateDirectory), 'State directory must guard against incomplete 50-state-plus-DC data.');
-check(/Official state agency/i.test(stateDirectory) && /CMS state information/i.test(stateDirectory), 'State directory must link to state agencies and CMS.');
-check(/not 51 completed state policy guides/i.test(stateDirectory), 'State directory must disclose that it is not a complete set of policy guides.');
-check(/reviewAge>14/i.test(stateDirectory), 'State directory must visibly flag stale transition tracker records.');
+check((stateDirectory.match(/class="state-card"/g) || []).length === 51, 'State directory must render all 50 states plus Washington, D.C. in crawlable HTML.');
+check(/state-[a-z]{2}\.html/i.test(stateDirectory), 'State directory must link to individual state navigation guides.');
+check(/Official state Medicaid agency/i.test(stateDirectory) && /CMS state information/i.test(stateDirectory), 'State directory must link to state agencies and CMS.');
+check(!/not 51 completed state policy guides/i.test(stateDirectory), 'State directory must not undermine the individual state navigation guides.');
+check(!/fetch\(['"]\.\/state-status\.json/i.test(stateDirectory), 'State directory must not depend on client-side fetching to render its primary content.');
+check(/state-search.*addEventListener/i.test(stateDirectory), 'State search should progressively enhance the static directory.');
 const policyGuide = read('medicaid-2027-overview.html');
 check(/former foster care youth/i.test(policyGuide) && /American Indian and Alaska Native/i.test(policyGuide) && /caregiver/i.test(policyGuide) && /veterans/i.test(policyGuide) && /pregnant/i.test(policyGuide), '2027 guide must explain key federal excluded groups.');
 check(/six months/i.test(policyGuide) && /retroactive coverage/i.test(policyGuide) && /Nebraska/i.test(policyGuide), '2027 guide must cover six-month renewals, retroactive coverage, and verified early state implementation.');
@@ -206,7 +215,8 @@ for (const file of ['medicaid-80-hour-tracker.html','medicaid-renewal-checklist.
     .replace(/&nbsp;|&amp;|&mdash;|&#\d+;/g, ' ')
     .replace(/\s+/g, ' ').trim();
   check(readable.split(' ').length >= 400, file + ': utility page falls below the 400-word internal content benchmark (not a Google word-count rule).');
-  check(/content reviewed December 28, 2026/i.test(main), file + ': missing visible content review date.');
+  const expectedReviewDate = file === 'medicaid-state-resources.html' ? 'December 30, 2026' : 'December 28, 2026';
+  check(main.toLowerCase().includes('content reviewed ' + expectedReviewDate.toLowerCase()), file + ': missing visible content review date.');
 }
 
 const investor = read('investor-overview.html');
