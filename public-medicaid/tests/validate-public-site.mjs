@@ -122,7 +122,7 @@ check(contact.includes('mailto:contact@radiantmotivenavigator.com'), 'Contact pa
 check(/do not include personal case details/i.test(contact), 'Contact page must warn against sending sensitive case details.');
 const stateDirectory = read('medicaid-state-resources.html');
 check((stateDirectory.match(/class="state-card"/g) || []).length === 51, 'State directory must render all 50 states plus Washington, D.C. in crawlable HTML.');
-check(/state-[a-z]{2}\.html/i.test(stateDirectory), 'State directory must link to individual state navigation guides.');
+check(/href="state-[a-z]{2}"/i.test(stateDirectory), 'State directory must link directly to canonical individual state navigation routes.');
 check(/Official state Medicaid agency/i.test(stateDirectory) && /CMS state information/i.test(stateDirectory), 'State directory must link to state agencies and CMS.');
 check(!/not 51 completed state policy guides/i.test(stateDirectory), 'State directory must not undermine the individual state navigation guides.');
 check(!/fetch\(['"]\.\/state-status\.json/i.test(stateDirectory), 'State directory must not depend on client-side fetching to render its primary content.');
