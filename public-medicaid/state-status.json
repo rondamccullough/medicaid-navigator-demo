@@ -1,5 +1,5 @@
 {
-  "last_reviewed": "2026-12-26",
+  "last_reviewed": "2026-12-31",
   "federal_source": "https://www.medicaid.gov/resources-for-states/working-families-tax-cut-legislation/community-engagement",
   "federal_summary": "CMS's current Community Engagement hub says the statutory requirement generally begins January 1, 2027 unless a state implemented it earlier. CMS's November 13, 2026 SMD 26-006 offers an optional hold-harmless period through June 30, 2027. A state using it must still assess whether people meet the requirement or qualify for an exclusion or exception; with CMS approval, the state may suspend denials and disenrollments based solely on community-engagement noncompliance during its approved period. Check the individual CMS state page and state agency instructions; not all Medicaid members are subject.",
   "states": [
@@ -653,17 +653,26 @@
       "status": "unverified",
       "announcement_date": null,
       "source_url": null,
-      "summary": "No public state hold-harmless election has been verified in this independent tracker. This does not mean the state declined or that the federal community-engagement requirement applies to every Medicaid member in this state. Check the CMS state-specific page and your state Medicaid agency for current applicability and instructions.",
-      "reviewed_on": "2026-12-26",
+      "summary": "North Dakota confirms that the community-engagement requirement begins January 1, 2027 for some Medicaid Expansion members ages 19–64. Most members are not affected. The state describes the qualifying month for new applicants, the review period for current members, verification and a 30-day response to an information request. No public hold-harmless election is recorded in this tracker.",
+      "reviewed_on": "2026-12-31",
       "agency_directory_url": "https://www.medicaid.gov/about-us/where-can-people-get-help-medicaid-chip",
       "cms_state_page_url": "https://www.medicaid.gov/renew-info/nd",
       "agency_url": "https://www.hhs.nd.gov/",
       "source_monitor_urls": [
-        "https://www.hhs.nd.gov/",
+        "https://www.hhs.nd.gov/human-services/medicaid/StayCoveredND",
+        "https://www.hhs.nd.gov/stayenrolled",
+        "https://www.hhs.nd.gov/healthcare-coverage/medicaid/file-appeal",
         "https://www.medicaid.gov/renew-info/nd"
       ],
-      "cms_state_page_reviewed_on": "2026-12-26",
-      "cms_state_page_note": "CMS's state-specific page was checked on December 26, 2026 and describes the community-engagement changes for the named Medicaid group. It does not establish a state hold-harmless election or mean every Medicaid member is subject."
+      "cms_state_page_reviewed_on": "2026-12-31",
+      "cms_state_page_note": "CMS's state-specific page was checked on December 26, 2026 and describes the community-engagement changes for the named Medicaid group. It does not establish a state hold-harmless election or mean every Medicaid member is subject.",
+      "community_engagement_status": "effective_2027-01-01_expansion_group",
+      "community_engagement_start_date": "2027-01-01",
+      "community_engagement_start_note": "North Dakota says new applicants subject to the rule must meet it or an exclusion in the month before application; current members are checked at their first 2027 renewal and generally need one qualifying month in the review period. If HHS requests proof, the state says to respond within 30 days.",
+      "implementation_source_url": "https://www.hhs.nd.gov/human-services/medicaid/StayCoveredND",
+      "implementation_reviewed_on": "2026-12-31",
+      "retroactive_coverage_note": "Beginning January 1, 2027, retroactive coverage is limited to one month for Medicaid Expansion members and two months for traditional Medicaid members.",
+      "renewal_frequency_note": "Beginning January 1, 2027, Medicaid Expansion members move to six-month eligibility reviews; traditional Medicaid members remain on annual reviews."
     },
     {
       "name": "Ohio",
@@ -786,17 +795,29 @@
       "status": "unverified",
       "announcement_date": null,
       "source_url": null,
-      "summary": "No public state hold-harmless election has been verified in this independent tracker. This does not mean the state declined or that the federal community-engagement requirement applies to every Medicaid member in this state. Check the CMS state-specific page and your state Medicaid agency for current applicability and instructions.",
-      "reviewed_on": "2026-12-26",
+      "summary": "South Dakota DSS says it is prepared to implement community engagement on January 1, 2027 for certain Medicaid Expansion adults ages 19–64. DSS reviewed the optional six-month hold-harmless period and says it is not using it. Expansion members move to six-month reviews; retroactive coverage is limited to one month for Expansion adults and two months for other covered groups.",
+      "reviewed_on": "2026-12-31",
       "agency_directory_url": "https://www.medicaid.gov/about-us/where-can-people-get-help-medicaid-chip",
       "cms_state_page_url": "https://www.medicaid.gov/renew-info/sd",
       "agency_url": "https://dss.sd.gov/",
       "source_monitor_urls": [
-        "https://dss.sd.gov/",
+        "https://dss.sd.gov/medicaid/HR1.aspx",
+        "https://dss.sd.gov/docs/medicaid/HR1/New_Medicaid_Work_Requirements.pdf",
+        "https://dss.sd.gov/medicaid/rr.aspx",
         "https://www.medicaid.gov/renew-info/sd"
       ],
-      "cms_state_page_reviewed_on": "2026-12-26",
-      "cms_state_page_note": "CMS's state-specific page was checked on December 26, 2026 and describes the community-engagement changes for the named Medicaid group. It does not establish a state hold-harmless election or mean every Medicaid member is subject."
+      "cms_state_page_reviewed_on": "2026-12-31",
+      "cms_state_page_note": "CMS's state-specific page was checked on December 26, 2026 and describes the community-engagement changes for the named Medicaid group. It does not establish a state hold-harmless election or mean every Medicaid member is subject.",
+      "community_engagement_status": "effective_2027-01-01_expansion_group",
+      "community_engagement_start_date": "2027-01-01",
+      "community_engagement_start_note": "South Dakota DSS says it is prepared to implement January 1, 2027 and has notified current enrollees. DSS states it is not adopting the optional six-month hold-harmless period.",
+      "hold_harmless_status": "not_elected",
+      "hold_harmless_source_url": "https://dss.sd.gov/docs/medicaid/HR1/New_Medicaid_Work_Requirements.pdf",
+      "hold_harmless_reviewed_on": "2026-12-31",
+      "implementation_source_url": "https://dss.sd.gov/medicaid/HR1.aspx",
+      "implementation_reviewed_on": "2026-12-31",
+      "retroactive_coverage_note": "Beginning January 1, 2027, retroactive coverage is limited to one month for adults eligible through Medicaid Expansion and two months for adults and children in other coverage groups.",
+      "renewal_frequency_note": "Beginning January 1, 2027, Medicaid Expansion members move to six-month reviews; other adult and child coverage groups remain on annual reviews."
     },
     {
       "name": "Tennessee",
@@ -804,17 +825,23 @@
       "status": "unverified",
       "announcement_date": null,
       "source_url": null,
-      "summary": "No public state hold-harmless election has been verified in this independent tracker. This does not mean the state declined or that the federal community-engagement requirement applies to every Medicaid member in this state. Check the CMS state-specific page and your state Medicaid agency for current applicability and instructions.",
-      "reviewed_on": "2026-12-26",
+      "summary": "CMS says only a small number of TennCare members fall within the federal community-engagement group; those members have already shown sufficient income and TennCare can verify it automatically. Most members need no additional action. This tracker status concerns hold-harmless election reporting, not whether a member's individual case is subject to the requirement.",
+      "reviewed_on": "2026-12-31",
       "agency_directory_url": "https://www.medicaid.gov/about-us/where-can-people-get-help-medicaid-chip",
       "cms_state_page_url": "https://www.medicaid.gov/renew-info/tn",
       "agency_url": "https://www.tn.gov/health.html",
       "source_monitor_urls": [
-        "https://www.tn.gov/health.html",
-        "https://www.medicaid.gov/renew-info/tn"
+        "https://www.tn.gov/tenncare/information-statistics/notices.html",
+        "https://www.tn.gov/tenncare/members-applicants/redetermination.html",
+        "https://www.medicaid.gov/renew-info/TN"
       ],
-      "cms_state_page_reviewed_on": "2026-12-26",
-      "cms_state_page_note": "CMS's state-specific page was checked on December 26, 2026 and describes the community-engagement changes for the named Medicaid group. It does not establish a state hold-harmless election or mean every Medicaid member is subject."
+      "cms_state_page_reviewed_on": "2026-12-31",
+      "cms_state_page_note": "CMS's state-specific page was checked on December 26, 2026 and describes the community-engagement changes for the named Medicaid group. It does not establish a state hold-harmless election or mean every Medicaid member is subject.",
+      "community_engagement_status": "limited_group_auto_verification",
+      "community_engagement_start_date": "2027-01-01",
+      "community_engagement_start_note": "CMS's Tennessee-specific page says only a small number of members fall within the covered group and that their income already satisfies the requirement; TennCare can verify automatically. Most members need no additional action. Follow any direct TennCare notice.",
+      "implementation_source_url": "https://www.medicaid.gov/renew-info/TN",
+      "implementation_reviewed_on": "2026-12-31"
     },
     {
       "name": "Texas",
@@ -822,17 +849,21 @@
       "status": "not_applicable",
       "announcement_date": null,
       "source_url": "https://www.medicaid.gov/renew-info/tx",
-      "summary": "CMS's state-specific page says the new Medicaid work requirement does not apply to Texas Medicaid. This is an applicability statement, not a hold-harmless election.",
-      "reviewed_on": "2026-12-26",
+      "summary": "CMS's current Texas-specific page says the new Medicaid community-engagement requirement does not apply to Texas Medicaid. Texas HHSC separately identifies a January 1, 2027 reduction in prior-month Medicaid coverage from three months to two months.",
+      "reviewed_on": "2026-12-31",
       "cms_state_page_url": "https://www.medicaid.gov/renew-info/tx",
       "agency_url": "https://www.hhs.texas.gov/",
       "source_monitor_urls": [
         "https://www.hhs.texas.gov/",
-        "https://www.medicaid.gov/renew-info/tx",
+        "https://www.hhs.texas.gov/sites/default/files/documents/feb-2026-mcac-agenda-item-4.pdf",
         "https://www.medicaid.gov/renew-info/tx"
       ],
-      "cms_state_page_reviewed_on": "2026-12-26",
-      "cms_state_page_note": "CMS's state-specific page says the new Medicaid work requirement does not apply to Texas Medicaid. This is an applicability statement, not a hold-harmless election."
+      "cms_state_page_reviewed_on": "2026-12-31",
+      "cms_state_page_note": "CMS's state-specific page says the new Medicaid work requirement does not apply to Texas Medicaid. This is an applicability statement, not a hold-harmless election.",
+      "community_engagement_status": "not_applicable",
+      "community_engagement_start_note": "CMS says the new Medicaid community-engagement requirement does not apply to Texas Medicaid. Texas HHSC's federal policy summary lists the prior-month coverage change effective January 1, 2027.",
+      "implementation_source_url": "https://www.hhs.texas.gov/sites/default/files/documents/feb-2026-mcac-agenda-item-4.pdf",
+      "implementation_reviewed_on": "2026-12-31"
     },
     {
       "name": "Utah",
@@ -958,17 +989,21 @@
       "status": "not_applicable",
       "announcement_date": null,
       "source_url": "https://www.medicaid.gov/renew-info/wy",
-      "summary": "CMS's state-specific page says the new Medicaid work requirement does not apply to Wyoming Medicaid. This is an applicability statement, not a hold-harmless election.",
-      "reviewed_on": "2026-12-26",
+      "summary": "CMS and Wyoming Department of Health say the new Medicaid community-engagement requirement does not apply to Wyoming Medicaid. Wyoming separately states that retroactive Medicaid coverage is limited to two months beginning January 1, 2027.",
+      "reviewed_on": "2026-12-31",
       "cms_state_page_url": "https://www.medicaid.gov/renew-info/wy",
       "agency_url": "https://health.wyo.gov/",
       "source_monitor_urls": [
-        "https://health.wyo.gov/",
-        "https://www.medicaid.gov/renew-info/wy",
+        "https://health.wyo.gov/healthcarefin/apply/",
+        "https://health.wyo.gov/healthcarefin/medicaid/",
         "https://www.medicaid.gov/renew-info/wy"
       ],
-      "cms_state_page_reviewed_on": "2026-12-26",
-      "cms_state_page_note": "CMS's state-specific page says the new Medicaid work requirement does not apply to Wyoming Medicaid. This is an applicability statement, not a hold-harmless election."
+      "cms_state_page_reviewed_on": "2026-12-31",
+      "cms_state_page_note": "CMS's state-specific page says the new Medicaid work requirement does not apply to Wyoming Medicaid. This is an applicability statement, not a hold-harmless election.",
+      "community_engagement_status": "not_applicable",
+      "community_engagement_start_note": "CMS's Wyoming-specific page and Wyoming Department of Health both state that Wyoming Medicaid is not impacted by the new community-engagement requirement.",
+      "implementation_source_url": "https://health.wyo.gov/healthcarefin/apply/",
+      "implementation_reviewed_on": "2026-12-31"
     }
   ],
   "federal_source_documents": [
@@ -989,11 +1024,11 @@
     }
   ],
   "monitoring": {
-    "status": "all_51_cms_pages_reviewed_state_transition_status_refreshed_from_primary_sources",
+    "status": "five_priority_state_policy_pages_rechecked_against_current_state_and_CMS_sources",
     "last_automated_check": null,
-    "last_manual_review": "2026-12-26",
+    "last_manual_review": "2026-12-31",
     "review_interval_days": 7,
     "stale_after_days": 14,
-    "note": "All 51 CMS state-specific community-engagement pages were checked on 2026-12-26. Seven say the new requirement does not apply to the named state Medicaid program (AL, FL, KS, MS, SC, TX, WY). State primary sources confirm hold-harmless participation for 23 states plus D.C.; California's status remains intent pending CMS approval. Arizona has a CMS-approved implementation delay with earliest start April 1, 2027, not a hold-harmless election. Iowa, Montana, and Nebraska have earlier implementation records. Other states remain unverified rather than being labeled as declining. Automated source monitoring detects changes but never makes policy decisions."
+    "note": "On December 31, 2026, priority checks were completed for Tennessee, Texas, Wyoming, North Dakota, and South Dakota. The status field tracks state hold-harmless election reporting and must not be read as a determination that the community-engagement requirement applies to every Medicaid member. Tennessee has a small affected group whose income can be verified automatically; Texas and Wyoming are listed by CMS as not subject to the new requirement; North Dakota and South Dakota apply it to certain Medicaid Expansion members beginning January 1, 2027. South Dakota DSS states it is not using the optional hold-harmless period. Other state records retain their previously documented review dates until their next source check."
   }
 }
