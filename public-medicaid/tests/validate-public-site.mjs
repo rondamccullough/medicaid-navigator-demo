@@ -226,6 +226,47 @@ for (const file of ['medicaid-80-hour-tracker.html','medicaid-renewal-checklist.
   check(main.toLowerCase().includes('content reviewed ' + expectedReviewDate.toLowerCase()), file + ': missing visible content review date.');
 }
 
+const helperNavigators = [
+  ['housing/index.html','housing/','housing'],
+  ['housing/prepare.html','housing/prepare.html','housing'],
+  ['snap/index.html','snap/','snap'],
+  ['snap/prepare.html','snap/prepare.html','snap'],
+  ['veterans/index.html','veterans/','veterans'],
+  ['veterans/prepare.html','veterans/prepare.html','veterans']
+];
+for (const [file, route, family] of helperNavigators) {
+  check(exists(file), file + ': helper navigator page is missing.');
+  if (!exists(file)) continue;
+  const html = read(file);
+  const main = (html.match(/<main[\\s\\S]*?<\\/main>/i) || ['', html])[0];
+  const readable = main.replace(/<script[\\s\\S]*?<\\/script>/gi, ' ')
+    .replace(/<style[\\s\\S]*?<\\/style>/gi, ' ')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/&nbsp;|&amp;|&mdash;|&#\\d+;/g, ' ')
+    .replace(/\\s+/g, ' ').trim();
+  const wordCount = readable ? readable.split(' ').length : 0;
+  const officialLinks = [...main.matchAll(/<a\\b[^>]*href=["'](https?:\\/\\/[^"']+)["']/gi)]
+    .map(match => match[1])
+    .filter(url => /\\.gov(?:\\/|$)/i.test(url.split('/')[2] || ''));
+  check(wordCount >= 600, file + ': helper guide falls below the 600-word internal editorial depth benchmark (not a Google word-count rule).');
+  check(officialLinks.length >= 2, file + ': helper guide must contain at least two clickable official .gov links.');
+  check(/<title>[^<]+<\\/title>/i.test(html), file + ': missing page title.');
+  check(/<meta name=["']description["'] content=["'][^"']{70,160}["']/i.test(html), file + ': missing or out-of-range meta description.');
+  check(/<h1\\b/i.test(main), file + ': missing main heading.');
+  check(/By Ronda Marlene McCullough/.test(main), file + ': missing approved full author byline.');
+  check(/Source review: December 31, 2026|Source review: January 1, 2027/i.test(main), file + ': missing visible source review date.');
+  check(html.includes('https://radiantmotivenavigator.com/' + route), file + ': canonical URL does not match the public route.');
+  check(/adsbygoogle\\.js\\?client=ca-pub-3511813244755014/i.test(html), file + ': missing the standard AdSense publisher loader.');
+  check(!/<form\\b/i.test(main), file + ': helper checklist must not submit personal data through an HTML form.');
+  if (file.endsWith('prepare.html')) check(/type=["']checkbox["']/.test(main), file + ': preparation page must provide a private browser-side checklist.');
+}
+for (const route of ['housing/','snap/','veterans/']) {
+  check(read('index.html').includes('href="' + route + '"'), route + ': homepage must link to the helper navigator.');
+  check(read('sitemap.xml').includes('https://radiantmotivenavigator.com/' + route), route + ': landing page must be in the sitemap.');
+  check(read('sitemap.xml').includes('https://radiantmotivenavigator.com/' + route + 'prepare.html'), route + ': preparation page must be in the sitemap.');
+}
+check(/href="housing\\/"/.test(read('index.html')) && /href="snap\\/"/.test(read('index.html')) && /href="veterans\\/"/.test(read('index.html')), 'Homepage must expose all three helper navigators as crawlable links.');
+
 const investor = read('investor-overview.html');
 check(/name=["']robots["'][^>]*content=["']noindex,follow["']/i.test(investor), 'Investor page should remain noindex until owner chooses to publish it in search.');
 check(/not the same as 50 completed state-specific Medicaid guides/i.test(investor), 'Investor page must distinguish directory coverage from completed policy guides.');
