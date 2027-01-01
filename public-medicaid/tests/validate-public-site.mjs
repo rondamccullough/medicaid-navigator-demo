@@ -80,9 +80,11 @@ for (const raw of urls) {
     const pageHtml = read(pageFile);
     const header = (pageHtml.match(/<header\b[\s\S]*?<nav\b[^>]*>[\s\S]*?<\/nav>[\s\S]*?<\/header>/i) || [''])[0];
     const isNestedHelper = /^(housing|snap|veterans)\//.test(pageFile);
-    const expectedNav = pageFile === path.join('medicaid', 'index.html') || isNestedHelper
-      ? [['/index.html','Home'],['/guides.html','Guides'],['/medicaid-state-resources.html','State Resources'],['/index.html#medicaid-tools','Free Tools'],['/about.html','About']]
-      : [['index.html','Home'],['guides.html','Guides'],['medicaid-state-resources.html','State Resources'],['index.html#medicaid-tools','Free Tools'],['about.html','About']];
+    const expectedNav = pageFile === path.join('medicaid', 'index.html')
+      ? [['/','Home'],['/guides','Guides'],['/medicaid-state-resources','State Resources'],['/#medicaid-tools','Free Tools'],['/about','About']]
+      : isNestedHelper
+        ? [['/index.html','Home'],['/guides.html','Guides'],['/medicaid-state-resources.html','State Resources'],['/index.html#medicaid-tools','Free Tools'],['/about.html','About']]
+        : [['index.html','Home'],['guides.html','Guides'],['medicaid-state-resources.html','State Resources'],['index.html#medicaid-tools','Free Tools'],['about.html','About']];
     for (const [href,label] of expectedNav) {
       check(header.includes('href="' + href + '"') && header.includes('>' + label + '<'), pageFile + ': missing standardized ' + label + ' navigation link.');
     }
