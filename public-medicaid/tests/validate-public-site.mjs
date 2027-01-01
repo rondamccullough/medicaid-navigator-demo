@@ -79,9 +79,12 @@ for (const raw of urls) {
   if (pageFile) {
     const pageHtml = read(pageFile);
     const header = (pageHtml.match(/<header\b[\s\S]*?<nav\b[^>]*>[\s\S]*?<\/nav>[\s\S]*?<\/header>/i) || [''])[0];
+    const isNestedHelper = /^(housing|snap|veterans)\//.test(pageFile);
     const expectedNav = pageFile === path.join('medicaid', 'index.html')
       ? [['/','Home'],['/guides','Guides'],['/medicaid-state-resources','State Resources'],['/#medicaid-tools','Free Tools'],['/about','About']]
-      : [['index.html','Home'],['guides.html','Guides'],['medicaid-state-resources.html','State Resources'],['index.html#medicaid-tools','Free Tools'],['about.html','About']];
+      : isNestedHelper
+        ? [['/index.html','Home'],['/guides.html','Guides'],['/medicaid-state-resources.html','State Resources'],['/index.html#medicaid-tools','Free Tools'],['/about.html','About']]
+        : [['index.html','Home'],['guides.html','Guides'],['medicaid-state-resources.html','State Resources'],['index.html#medicaid-tools','Free Tools'],['about.html','About']];
     for (const [href,label] of expectedNav) {
       check(header.includes('href="' + href + '"') && header.includes('>' + label + '<'), pageFile + ': missing standardized ' + label + ' navigation link.');
     }
@@ -222,6 +225,57 @@ for (const file of ['medicaid-80-hour-tracker.html','medicaid-renewal-checklist.
   const expectedReviewDate = file === 'medicaid-state-resources.html' ? 'December 30, 2026' : 'December 28, 2026';
   check(main.toLowerCase().includes('content reviewed ' + expectedReviewDate.toLowerCase()), file + ': missing visible content review date.');
 }
+
+const helperNavigators = [
+  ['housing/index.html','housing/','housing'],
+  ['housing/prepare.html','housing/prepare.html','housing'],
+  ['snap/index.html','snap/','snap'],
+  ['snap/prepare.html','snap/prepare.html','snap'],
+  ['veterans/index.html','veterans/','veterans'],
+  ['veterans/prepare.html','veterans/prepare.html','veterans'],
+  ['housing/section-8-guide.html','housing/section-8-guide.html','housing'],
+  ['snap/snap-application-guide.html','snap/snap-application-guide.html','snap'],
+  ['veterans/va-decision-review-guide.html','veterans/va-decision-review-guide.html','veterans']
+];
+for (const [file, route, family] of helperNavigators) {
+  check(exists(file), file + ': helper navigator page is missing.');
+  if (!exists(file)) continue;
+  const html = read(file);
+  const main = (html.match(/<main[\s\S]*?<\/main>/i) || ['', html])[0];
+  const readable = main.replace(/<script[\s\S]*?<\/script>/gi, ' ')
+    .replace(/<style[\s\S]*?<\/style>/gi, ' ')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/&nbsp;|&amp;|&mdash;|&#\d+;/g, ' ')
+    .replace(/\s+/g, ' ').trim();
+  const wordCount = readable ? readable.split(' ').length : 0;
+  const officialLinks = [...main.matchAll(/<a\b[^>]*href=["'](https?:\/\/[^"']+)["']/gi)]
+    .map(match => match[1])
+    .filter(url => /\.gov(?:\/|$)/i.test(url.split('/')[2] || ''));
+  check(wordCount >= 600, file + ': helper guide falls below the 600-word internal editorial depth benchmark (not a Google word-count rule).');
+  check(officialLinks.length >= 2, file + ': helper guide must contain at least two clickable official .gov links.');
+  check(/<title>[^<]+<\/title>/i.test(html), file + ': missing page title.');
+  check(/<meta name=["']description["'] content=["'][^"']{70,160}["']/i.test(html), file + ': missing or out-of-range meta description.');
+  check(/<h1\b/i.test(main), file + ': missing main heading.');
+  check(/By Ronda Marlene McCullough/.test(main), file + ': missing approved full author byline.');
+  check(/Source review: December 31, 2026|Source review: January 1, 2027/i.test(main), file + ': missing visible source review date.');
+  check(html.includes('https://radiantmotivenavigator.com/' + route), file + ': canonical URL does not match the public route.');
+  check(/adsbygoogle\.js\?client=ca-pub-3511813244755014/i.test(html), file + ': missing the standard AdSense publisher loader.');
+  check(!/<form\b/i.test(main), file + ': helper checklist must not submit personal data through an HTML form.');
+  if (file.endsWith('prepare.html')) check(/type=["']checkbox["']/.test(main), file + ': preparation page must provide a private browser-side checklist.');
+}
+for (const route of ['housing/','snap/','veterans/']) {
+  check(read('index.html').includes('href="' + route + '"'), route + ': homepage must link to the helper navigator.');
+  check(read('sitemap.xml').includes('https://radiantmotivenavigator.com/' + route), route + ': landing page must be in the sitemap.');
+  check(read('sitemap.xml').includes('https://radiantmotivenavigator.com/' + route + 'prepare.html'), route + ': preparation page must be in the sitemap.');
+}
+check(/href="housing\/"/.test(read('index.html')) && /href="snap\/"/.test(read('index.html')) && /href="veterans\/"/.test(read('index.html')), 'Homepage must expose all three helper navigators as crawlable links.');
+
+check(read('housing/section-8-guide.html').includes('between 60 and 120 days'), 'Section 8 guide must explain HUD’s PHA-set voucher search period.');
+check(read('housing/section-8-guide.html').includes('https://www.hud.gov/contactus/public-housing-contacts'), 'Section 8 guide must use the current HUD PHA directory URL.');
+check(read('snap/snap-application-guide.html').includes('within 30 days') && read('snap/snap-application-guide.html').includes('within 7 days'), 'SNAP guide must distinguish regular and expedited federal processing standards.');
+check(read('snap/snap-application-guide.html').includes('https://www.ecfr.gov/current/title-7/subtitle-B/chapter-II/subchapter-C/part-273/subpart-A/section-273.2'), 'SNAP guide must link to the current federal processing regulation.');
+check(read('veterans/va-decision-review-guide.html').includes('1 year') && read('veterans/va-decision-review-guide.html').includes('60 days'), 'VA review guide must flag ordinary and contested-claim deadline distinctions.');
+check(read('veterans/index.html').includes('HUD-VASH') && read('veterans/index.html').includes('SSVF'), 'Veterans Navigator must distinguish veteran rental support pathways from home loans.');
 
 const investor = read('investor-overview.html');
 check(/name=["']robots["'][^>]*content=["']noindex,follow["']/i.test(investor), 'Investor page should remain noindex until owner chooses to publish it in search.');
