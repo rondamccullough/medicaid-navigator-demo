@@ -270,6 +270,13 @@ for (const route of ['housing/','snap/','veterans/']) {
 }
 check(/href="housing\/"/.test(read('index.html')) && /href="snap\/"/.test(read('index.html')) && /href="veterans\/"/.test(read('index.html')), 'Homepage must expose all three helper navigators as crawlable links.');
 
+check(read('housing/section-8-guide.html').includes('between 60 and 120 days'), 'Section 8 guide must explain HUD’s PHA-set voucher search period.');
+check(read('housing/section-8-guide.html').includes('https://www.hud.gov/contactus/public-housing-contacts'), 'Section 8 guide must use the current HUD PHA directory URL.');
+check(read('snap/snap-application-guide.html').includes('within 30 days') && read('snap/snap-application-guide.html').includes('within 7 days'), 'SNAP guide must distinguish regular and expedited federal processing standards.');
+check(read('snap/snap-application-guide.html').includes('https://www.ecfr.gov/current/title-7/subtitle-B/chapter-II/subchapter-C/part-273/subpart-A/section-273.2'), 'SNAP guide must link to the current federal processing regulation.');
+check(read('veterans/va-decision-review-guide.html').includes('1 year') && read('veterans/va-decision-review-guide.html').includes('60 days'), 'VA review guide must flag ordinary and contested-claim deadline distinctions.');
+check(read('veterans/index.html').includes('HUD-VASH') && read('veterans/index.html').includes('SSVF'), 'Veterans Navigator must distinguish veteran rental support pathways from home loans.');
+
 const investor = read('investor-overview.html');
 check(/name=["']robots["'][^>]*content=["']noindex,follow["']/i.test(investor), 'Investor page should remain noindex until owner chooses to publish it in search.');
 check(/not the same as 50 completed state-specific Medicaid guides/i.test(investor), 'Investor page must distinguish directory coverage from completed policy guides.');
