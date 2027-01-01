@@ -232,7 +232,10 @@ const helperNavigators = [
   ['snap/index.html','snap/','snap'],
   ['snap/prepare.html','snap/prepare.html','snap'],
   ['veterans/index.html','veterans/','veterans'],
-  ['veterans/prepare.html','veterans/prepare.html','veterans']
+  ['veterans/prepare.html','veterans/prepare.html','veterans'],
+  ['housing/section-8-guide.html','housing/section-8-guide.html','housing'],
+  ['snap/snap-application-guide.html','snap/snap-application-guide.html','snap'],
+  ['veterans/va-decision-review-guide.html','veterans/va-decision-review-guide.html','veterans']
 ];
 for (const [file, route, family] of helperNavigators) {
   check(exists(file), file + ': helper navigator page is missing.');
